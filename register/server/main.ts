@@ -2,6 +2,7 @@ import postgres from 'postgres';
 import { forgetSignupsBefore, recordAccount, recordSignup, signupsSince } from './db';
 import { BurstLimit, bucketFor, clientIp } from '../../src/core/rateLimit';
 import { createAccount, validate } from './accounts';
+import { guilds, ranking, status } from './stats';
 
 /**
  * The account-creation endpoint behind `register.ignies.net`.
@@ -118,6 +119,23 @@ Bun.serve({
   async fetch(req, server) {
     const url = new URL(req.url);
     const cors = corsHeaders(req);
+
+    // MU MDx: the website's public, read-only numbers (register/server/stats.ts).
+    const statsRoute = url.pathname.match(/^\/api\/register\/(ranking|guilds|status)$/);
+    if (statsRoute) {
+      if (req.method !== 'GET') return json({ error: 'Method not allowed' }, 405);
+      const pub = { 'Access-Control-Allow-Origin': '*', 'Cache-Control': 'public, max-age=30' };
+      try {
+        const body =
+          statsRoute[1] === 'ranking' ? await ranking(sql)
+          : statsRoute[1] === 'guilds' ? await guilds(sql)
+          : await status(sql);
+        return json(body, 200, pub);
+      } catch (err) {
+        console.error(`stats ${statsRoute[1]} failed:`, err);
+        return json({ error: 'Unavailable' }, 503, pub);
+      }
+    }
 
     if (url.pathname !== '/api/register') {
       return json({ error: 'Not found' }, 404, cors);

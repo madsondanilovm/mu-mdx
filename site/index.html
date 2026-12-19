@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>MU MDx — MU Online no navegador</title>
+  <meta name="description" content="MU MDx: o MU Online clássico Season 6 direto no navegador. Sem download. Crie sua conta e jogue grátis." />
+  <meta property="og:title" content="MU MDx — MU Online no navegador" />
+  <meta property="og:description" content="Season 6, asas de 3º nível, Loren Market e shop. Jogue grátis, sem download." />
+  <meta property="og:image" content="assets/hero.jpg" />
+  <meta name="theme-color" content="#0b0a0f" />
+  <link rel="icon" href="assets/icon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar" id="topo">
+    <a class="brand" href="#inicio" aria-label="MU MDx início">
+      <span class="brand-mu">MU</span><span class="brand-mdx">MDx</span>
+    </a>
+    <button class="menu-btn" aria-label="Abrir menu" aria-expanded="false">☰</button>
+    <nav class="nav">
+      <a href="#inicio">Início</a>
+      <a href="#noticias">Notícias</a>
+      <a href="#servidor">Servidor</a>
+      <a href="#ranking">Ranking</a>
+      <a href="#doacao" data-if="doacao">Doação</a>
+      <a href="#regras">Regras</a>
+      <a class="btn btn-ghost js-cadastro" href="#">Criar conta</a>
+      <a class="btn btn-gold js-jogar" href="#">Jogar agora</a>
+    </nav>
+  </header>
+
+  <section class="hero" id="inicio">
+    <div class="hero-bg"></div>
+    <div class="hero-inner">
+      <div class="status-pill" id="status-pill"><span class="dot"></span><span id="status-text">Verificando servidor…</span></div>
+      <h1 class="logo"><span class="logo-mu">MU</span><span class="logo-mdx">MDx</span></h1>
+      <p class="pron" id="pronuncia"></p>
+      <p class="slogan" id="slogan"></p>
+      <p class="sub" id="subtitulo"></p>
+      <div class="cta">
+        <a class="btn btn-gold btn-lg js-jogar" href="#">▶ Jogar agora</a>
+        <a class="btn btn-ghost btn-lg js-cadastro" href="#">Criar conta grátis</a>
+      </div>
+      <div class="stats">
+        <div><strong id="st-online">–</strong><span>Online agora</span></div>
+        <div><strong id="st-contas">–</strong><span>Contas</span></div>
+        <div><strong id="st-chars">–</strong><span>Personagens</span></div>
+        <div><strong id="st-guilds">–</strong><span>Guilds</span></div>
+      </div>
+    </div>
+    <a class="scroll-hint" href="#recursos" aria-label="Rolar">⌄</a>
+  </section>
+
+  <section class="features" id="recursos">
+    <div class="feature"><div class="ico">🌐</div><h3>Direto no navegador</h3><p>Nada para baixar ou instalar. Abriu, jogou.</p></div>
+    <div class="feature"><div class="ico">🪽</div><h3>Asas de 3º nível</h3><p>Tormenta, Ilusão, Ruína e outras asas lendárias.</p></div>
+    <div class="feature"><div class="ico">⚖️</div><h3>Loren Market</h3><p>Mapa de comércio para negociar com outros jogadores.</p></div>
+    <div class="feature"><div class="ico">🛡️</div><h3>Anti-hack</h3><p>Servidor autoritativo: o que vale é o que o servidor decide.</p></div>
+  </section>
+
+  <section class="section" id="noticias">
+    <div class="section-head"><span class="kicker">Fique por dentro</span><h2>Notícias</h2></div>
+    <div class="news" id="news"></div>
+  </section>
+
+  <section class="section showcase">
+    <div class="section-head"><span class="kicker">Itens lendários</span><h2>Equipe seu herói</h2></div>
+    <div class="items">
+      <figure><img src="assets/wing-tormenta.png" alt="Asa da Tormenta" loading="lazy"><figcaption>Asa da Tormenta</figcaption></figure>
+      <figure><img src="assets/wing-tempo.png" alt="Asa do Espaço-Tempo" loading="lazy"><figcaption>Asa do Espaço-Tempo</figcaption></figure>
+      <figure><img src="assets/wing-ilusao.png" alt="Asa da Ilusão" loading="lazy"><figcaption>Asa da Ilusão</figcaption></figure>
+      <figure><img src="assets/wing-ruina.png" alt="Asa da Ruína" loading="lazy"><figcaption>Asa da Ruína</figcaption></figure>
+      <figure><img src="assets/capa-imperador.png" alt="Capa do Imperador" loading="lazy"><figcaption>Capa do Imperador</figcaption></figure>
+      <figure><img src="assets/espada-arcanjo.png" alt="Espada do Arcanjo" loading="lazy"><figcaption>Espada do Arcanjo</figcaption></figure>
+      <figure><img src="assets/armadura-1.png" alt="Armadura lendária" loading="lazy"><figcaption>Armaduras épicas</figcaption></figure>
+      <figure><img src="assets/armadura-2.png" alt="Armadura lendária" loading="lazy"><figcaption>Sets completos</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="section" id="servidor">
+    <div class="section-head"><span class="kicker">Informações</span><h2>O servidor</h2></div>
+    <div class="server-grid">
+      <table class="info" id="info"></table>
+      <div class="howto">
+        <h3>Como começar</h3>
+        <ol>
+          <li><strong>Crie sua conta</strong> — leva 10 segundos, só login e senha.</li>
+          <li><strong>Clique em Jogar agora</strong> — o jogo abre no navegador.</li>
+          <li><strong>Crie seu personagem</strong> — Dark Knight, Dark Wizard, Elf, MG, Dark Lord, Summoner ou Rage Fighter.</li>
+          <li><strong>Divirta-se!</strong> — primeira vez carrega os gráficos; depois é bem mais rápido.</li>
+        </ol>
+        <a class="btn btn-gold js-jogar" href="#">▶ Jogar agora</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="ranking">
+    <div class="section-head"><span class="kicker">Os mais fortes</span><h2>Ranking</h2></div>
+    <div class="tabs" role="tablist">
+      <button class="tab active" data-tab="players" role="tab">Jogadores</button>
+      <button class="tab" data-tab="guilds" role="tab">Guilds</button>
+    </div>
+    <div class="rank-wrap">
+      <table class="rank" id="rank-players">
+        <thead><tr><th>#</th><th>Personagem</th><th>Classe</th><th>Level</th><th>Master</th><th>Resets</th><th>Guild</th></tr></thead>
+        <tbody><tr><td colspan="7" class="muted">Carregando ranking…</td></tr></tbody>
+      </table>
+      <table class="rank hidden" id="rank-guilds">
+        <thead><tr><th>#</th><th>Guild</th><th>Membros</th><th>Pontos</th></tr></thead>
+        <tbody><tr><td colspan="4" class="muted">Carregando…</td></tr></tbody>
+      </table>
+    </div>
+    <p class="muted small" id="rank-updated"></p>
+  </section>
+
+  <section class="section" id="doacao" data-if="doacao">
+    <div class="section-head"><span class="kicker">Apoie o servidor</span><h2>Doação via Pix</h2></div>
+    <div class="donate">
+      <p id="doacao-texto"></p>
+      <div class="pix">
+        <span class="pix-label">Chave Pix</span>
+        <code id="pix-chave"></code>
+        <button class="btn btn-gold" id="pix-copiar">Copiar chave</button>
+        <span class="muted small" id="pix-nome"></span>
+      </div>
+      <p class="muted small">Doações são voluntárias e não são obrigatórias para jogar.</p>
+    </div>
+  </section>
+
+  <section class="section" id="regras">
+    <div class="section-head"><span class="kicker">Jogo limpo</span><h2>Regras</h2></div>
+    <ol class="rules" id="rules"></ol>
+  </section>
+
+  <footer class="footer">
+    <div class="footer-brand"><span class="brand-mu">MU</span><span class="brand-mdx">MDx</span></div>
+    <div class="footer-links" id="contatos"></div>
+    <p class="muted small">MU Online é marca registrada da Webzen Inc. O MU MDx é um projeto de fãs, sem vínculo com a Webzen.<br>
+      Cliente baseado no OpenMU e no OpenMu-Client-Babylon (licença MIT).</p>
+    <p class="muted small">© <span id="ano"></span> MU MDx</p>
+  </footer>
+
+  <div class="toast" id="toast" role="status"></div>
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

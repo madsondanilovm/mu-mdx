@@ -6,6 +6,7 @@ import { MODULES_PATH } from './manifest';
 
 const CLIENT_ROOT = '/srv/client';
 const REGISTER_ROOT = '/srv/register';
+const SITE_ROOT = '/srv/site';
 
 /** The shop and the marketplace share `/api`; the more specific route goes first. */
 function apiRoutes(): string {
@@ -47,6 +48,14 @@ function registerSite(): string {
   ].join('\n');
 }
 
+/** MU MDx: the website (portal). Its rankings and status come from the register service, same origin. */
+function portalSite(): string {
+  return [
+    `\thandle /api/register* {\n\t\treverse_proxy ${HOSTS.register}:${PORTS.register}\n\t}`,
+    `\thandle {\n\t\troot * ${SITE_ROOT}\n\t\ttry_files {path} {path}.html {path}/index.html /index.html\n\t\tfile_server\n\t}`,
+  ].join('\n');
+}
+
 const block = (address: string, body: string) => `${address} {\n${body}\n}\n`;
 const proxyTo = (port: number) => `\treverse_proxy ${HOSTS.openmu}:${port}`;
 
@@ -59,7 +68,8 @@ export function caddyfile(c: Config): string {
     return [
       // Let's Encrypt needs no e-mail; without one Caddy just sends no expiry warnings.
       ...(c.email ? [`{\n\temail ${c.email}\n}\n`] : []),
-      block(d, `\tredir https://play.${d}{uri}`),
+      block(d, portalSite()),
+      block(`www.${d}`, `\tredir https://${d}{uri}`),
       block(`play.${d}`, clientSite(`https://register.${d}`)),
       block(`api.${d}`, apiRoutes()),
       block(`ws.${d}`, proxySite()),
@@ -74,12 +84,13 @@ export function caddyfile(c: Config): string {
     block(':80', clientSite(`http://${c.publicIp}:${PORTS.registerSite}`)),
     block(`:${PORTS.proxy}`, proxySite()),
     block(`:${PORTS.registerSite}`, registerSite()),
+    block(`:${PORTS.site}`, portalSite()),
     block(`:${PORTS.admin}`, adminSite(c)),
   ].join('\n');
 }
 
 /** Ports the firewall opens. SSH stays open so the installer never locks you out. */
 export function publicPorts(c: Config): number[] {
-  if (c.mode !== 'domain') return [22, 80, PORTS.proxy, PORTS.registerSite, PORTS.admin];
+  if (c.mode !== 'domain') return [22, 80, PORTS.proxy, PORTS.registerSite, PORTS.site, PORTS.admin];
   return [22, 80, 443, ...(mailOn(c) ? MAIL_PORTS : [])];
 }

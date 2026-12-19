@@ -1,7 +1,7 @@
 {
-  "name": "OpenMUCB",
-  "short_name": "OpenMUCB",
-  "description": "MU Online, played in the browser.",
+  "name": "MU MDx",
+  "short_name": "MU MDx",
+  "description": "MU MDx - MU Online no navegador.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

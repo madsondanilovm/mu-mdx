@@ -17,6 +17,8 @@ export const PORTS = {
   gameServers: 6,
   /** IP mode only: the register site on its own port. */
   registerSite: 8081,
+  /** IP mode only: the MU MDx website (portal) on its own port. */
+  site: 8082,
   /** The webmail behind Caddy, and the mail server's public ports (the `mail` profile only). */
   webmail: 80,
   smtp: 25,

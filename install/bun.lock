@@ -5,8 +5,8 @@
     "": {
       "name": "mu-server-installer",
       "dependencies": {
-        "@clack/prompts": "^1.8.1",
-        "picocolors": "^1.1.1",
+        "@clack/prompts": "1.8.1",
+        "picocolors": "1.1.1",
       },
     },
   },

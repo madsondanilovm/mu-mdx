@@ -56,6 +56,7 @@ export function serviceEnv(c: Config): Partial<Record<Service, Env>> {
       CORS_ORIGIN: origin,
       RATE_DB_PATH: DATA.register,
       TRUSTED_PROXIES: WEB_IP,
+      PRESENCE_URL: presence,
     },
     cashshop: {
       PORT: String(PORTS.cashshop),
