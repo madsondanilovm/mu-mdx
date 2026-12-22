@@ -5,7 +5,7 @@ import { backup, listBackups, restore } from '../backup';
 import type { Config } from '../config';
 import { Stack } from '../docker';
 import { must, run } from '../exec';
-import { checks } from '../health';
+import { checks, settledChecks } from '../health';
 import { isWindows, type Paths } from '../paths';
 import { mailOn } from '../render/mail';
 import { saveState } from '../state';
@@ -68,7 +68,7 @@ export async function update(c: Config, p: Paths): Promise<void> {
     saveState(c, p);
     await buildAll(stack, logFile(p, 'update'));
     await ui.task('Restarting', () => stack.up());
-    const failed = (await checks(stack)).filter(r => !r.ok);
+    const failed = (await ui.task('Waiting for every service to answer', () => settledChecks(() => checks(stack)))).filter(r => !r.ok);
     if (failed.length) throw new Error(`Not answering after the update: ${failed.map(f => f.name).join(', ')}`);
     ui.outro('Updated.');
   } catch (e) {

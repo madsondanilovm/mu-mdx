@@ -43,6 +43,16 @@ export async function checks(stack: Stack): Promise<Check[]> {
   return [...tcp.map(t => t[0]), ...HTTP.map(h => h[0])].map((name, i) => ({ name, ok: results[i]?.trim() === '1' }));
 }
 
+/** The checks, asked again until all pass or the time is up: services take a while to answer after a restart. */
+export async function settledChecks(ask: () => Promise<Check[]>, timeoutMs = 3 * 60_000, everyMs = 5000): Promise<Check[]> {
+  const until = Date.now() + timeoutMs;
+  for (;;) {
+    const results = await ask();
+    if (results.every(r => r.ok) || Date.now() >= until) return results;
+    await new Promise(done => setTimeout(done, everyMs));
+  }
+}
+
 /** The first game port OpenMU listens on, checked from the web container; the newer scheme when none answers yet. */
 export async function liveGamePort(stack: Stack): Promise<number> {
   const r = await stack.exec('web', ['sh', '-c', firstOpen(HOSTS.openmu, GAME_PORTS)]);
