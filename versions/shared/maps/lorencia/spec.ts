@@ -4,7 +4,6 @@ import { isOn } from '@/controllers/fidelity';
 import { createFire } from '../shared/lights';
 import type { MapTerrain } from '@/controllers/terrain';
 import type { MeshAnimations } from '@/controllers/render';
-import { christmasSeason } from './season';
 import { rollTenths, saw } from '../shared/meshAnimation';
 import {
   MODEL_CANDLE,
@@ -148,17 +147,11 @@ export const LORENCIA_LIGHTS: Partial<Record<number, readonly LightEmitter[]>> =
   ],
 };
 
-const CHRISTMAS_BED = { 0: 0.8, 1: 0.8, 2: 0.22, 3: 0.22, 4: 0.18, 5: 0, 6: 0.18, 7: 0.18, 8: 0.18 };
-
 /**
  * Lorencia's ground rows (`MapTerrain`): the seats and the pose box, and the
  * pub objects the shipped `EncTerrain1.obj` sinks into the floor.
  */
 export const LORENCIA_TERRAIN: MapTerrain = {
-  // Ours, for the Christmas snow: it lies on the grass (0, 1) and only dusts the paths and paving.
-  get snowBed() {
-    return christmasSeason() ? CHRISTMAS_BED : undefined;
-  },
   rest: {
     [MODEL_POSE_BOX]: pose(true),
     [MODEL_TREE01 + 6]: sit(false),

@@ -27,9 +27,9 @@ const LORENCIA_SKYLINE: SkylineLook = {
 const LORENCIA_ROOM = { keyLevel: 1.4, candles: 1 };
 
 const DAY: MapLighting['look'] = {
-  // Measured (wave 1, Standard mapper): 1.6 lands p50 0.424, 1.8 lands 0.451.
-  ev: 1.8,
-  whiteBalance: [1.02, 1.0, 0.97],
+  // A lower exposure keeps the stone and grass readable in daylight.
+  ev: 1.3,
+  whiteBalance: [1.01, 1.0, 0.99],
   sky: { ...OPEN_SKY, skyline: LORENCIA_SKYLINE },
   fog: GRADED_HAZE,
   sun: NOON_SUN,
