@@ -26,6 +26,7 @@ afterAll(() => {
 // room began, then upscaled, put the wall's depth on the floor beside it and blacked it (depthRenderer.js:84).
 describe('the room mask depth map', () => {
   it('follows a window or render-scale resize on the next tick', () => {
+    fidelity.setFidelityChoice(fidelity.FIDELITY_CLASSIC, {}); // `openRooms` builds no mask
     syncRoomMask(scene, camera, {} as LightingTier, ROOM, false);
     const depthMap = () => scene.enableDepthRenderer(camera, false, true, bjs.Texture.NEAREST_SAMPLINGMODE, true).getDepthMap();
     expect([depthMap().getRenderWidth(), depthMap().getRenderHeight()]).toEqual([512, 256]);
@@ -53,7 +54,7 @@ describe('the room mask under openRooms', () => {
   afterAll(() => fidelity.setFidelityChoice(fidelity.FIDELITY_DEFAULT, {}));
 
   it('is built on Classic and left out while the improvement is on', () => {
-    fidelity.registerImprovements([{ id: 'openRooms', preset: 'ultra', labelKey: 'fidelity.openRooms', hintKey: 'fidelity.openRooms.hint' }]);
+    fidelity.registerImprovements([{ id: 'openRooms', preset: 'enhanced', labelKey: 'fidelity.openRooms', hintKey: 'fidelity.openRooms.hint' }]);
     fidelity.setFidelityChoice(fidelity.FIDELITY_CLASSIC, {});
     syncRoomMask(scene, camera, {} as LightingTier, ROOM, false);
     expect(masked()).toBe(true);

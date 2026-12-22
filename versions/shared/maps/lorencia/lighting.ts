@@ -1,6 +1,5 @@
 import type { MapLighting, SkylineLook } from '@/controllers/lighting';
 import { GRADED_HAZE, NOON_SUN, OPEN_SKY } from '../shared/looks';
-import { isOn } from '@/controllers/fidelity';
 import { LORENCIA_LIGHTS } from './spec';
 
 /**
@@ -36,19 +35,9 @@ const DAY: MapLighting['look'] = {
   sun: NOON_SUN,
 };
 
-/** Ours (`lorenciaDusk`): under a stop darker and cooler, so the lamps and item glow carry. */
-const DUSK: MapLighting['look'] = {
-  ...DAY,
-  ev: 0.95,
-  whiteBalance: [0.98, 1.0, 1.04],
-  sky: { zenith: [0.2, 0.27, 0.45], horizon: [0.5, 0.48, 0.55], clouds: 0.3, skyline: LORENCIA_SKYLINE },
-};
-
 /** Lorencia's lighting (`MapLayer.lighting`), read by the lighting controller. */
 export const LORENCIA_LIGHTING: MapLighting = {
-  get look() {
-    return isOn('lorenciaDusk') ? DUSK : DAY;
-  },
+  look: DAY,
   areas: {
     lorenciaTavern: LORENCIA_ROOM,
     lorenciaCabin: LORENCIA_ROOM,

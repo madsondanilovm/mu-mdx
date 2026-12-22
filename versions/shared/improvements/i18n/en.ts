@@ -90,8 +90,10 @@ const en = {
     'Reads the smaller WebP textures and Opus music this server ships beside the original files: quicker downloads, slightly lower quality, on worlds that offer them. Classic: the original files, as in the original.',
   'fidelity.mdxHud': 'MU MDx interface',
   'fidelity.mdxHud.hint': 'Hero panel in the corner, large orbs and menu buttons with names. Classic: the original bar.',
-  'fidelity.lorenciaDusk': 'Lorencia at dusk',
-  'fidelity.lorenciaDusk.hint': 'Darker evening light and the MU MDx emblem on the square; from the next map load. Classic: plain daylight.',
+  'fidelity.lorenciaSquare': 'Emblem on the square',
+  'fidelity.lorenciaSquare.hint': 'The MU MDx emblem on the floor of Lorencia; from the next map load. Classic: none.',
+  'fidelity.brightMaps': 'Brighter maps',
+  'fidelity.brightMaps.hint': 'Every map is a little lighter. Classic: the original level.',
   'fidelity.lorenciaChristmas': 'Christmas in Lorencia',
   'fidelity.lorenciaChristmas.hint': 'Snow, trees and gifts from December 1 to January 6; from the next map load. Classic: none.',
 };

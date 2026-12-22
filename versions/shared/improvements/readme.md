@@ -41,9 +41,10 @@ asks `isOn('<id>')`. Classic turns them all off and runs the original.
 | `statCommandNotice` | Enhanced | `modules/social/statCommandNotice.ts`, called by `Social.sendChat` | a stat command gets only the server's answer (OpenMU sends no text) |
 | `loadBarCreep` | Enhanced | `controllers/loading/creep.ts` (`barMotion`), read by `loading/classic/progressBar.tsx` and the preloader's `loadingRunner.tsx` | a load bar shows the last report and waits for the next |
 | `warpFade` | Enhanced | `controllers/loading/fade` (`warpFades`, `WarpFade`), started by `app/boot.tsx`; `App.tsx` hides the classic screen for it; `terrain/loadMapIntoScene.ts` lets one frame draw for the still | the loading screen art covers every map change |
-| `openRooms` | Ultra | `controllers/render/scenes/roomMask.ts` (`syncRoomMask`) | inside a room everything outside it is black (the room mask) |
+| `openRooms` | Enhanced | `controllers/render/scenes/roomMask.ts` (`syncRoomMask`) | inside a room everything outside it is black (the room mask) |
 | `mdxHud` | Enhanced | `ui/hud/bottom_bar` (`mdxFrame.tsx`), `ui/hud/hero_plate` | the original main frame, no hero plate |
-| `lorenciaDusk` | Enhanced | `maps/lorencia/lighting.ts`, `maps/lorencia/decor.ts` | Lorencia in plain daylight, no emblem |
+| `lorenciaSquare` | Enhanced | `maps/lorencia/decor.ts` | no emblem on the square |
+| `brightMaps` | Enhanced | `controllers/lighting/director.ts` | every map at its own level |
 | `lorenciaChristmas` | Enhanced | `maps/lorencia/season.ts`, read by its `index.ts` and `decor.ts` | no snow, trees or gifts in December |
 
 - The file's comment cites the original and names the site; the site keeps the original path when

@@ -23,7 +23,7 @@ const TREE_SCALE = 0.75;
 const GIFT_SCALE = 0.45;
 
 /** The open paving between the fountain and the north planters. */
-const EMBLEM = { x: 141.5, y: 134.3, width: 7, depth: 4.6 };
+const EMBLEM = { x: 141.5, y: 134.3, width: 1.8, depth: 1.2 };
 
 class DecorObject extends ModelObject {
   static Batchable = true;
@@ -74,7 +74,7 @@ function placeEmblem(world: World): void {
 }
 
 export function dressSquare(world: World): void {
-  if (isOn('lorenciaDusk')) placeEmblem(world);
+  if (isOn('lorenciaSquare')) placeEmblem(world);
   if (!christmasSeason()) return;
 
   const tree = decor(TREE);

@@ -1,3 +1,4 @@
+import { isOn } from '../fidelity';
 import {
   Observable,
   type ArcRotateCamera,
@@ -177,6 +178,9 @@ export interface LookDirector {
 }
 
 export { lookDirector } from './activeDirector';
+
+/** Stops the `brightMaps` improvement adds to every map. */
+const BRIGHT_MAPS_EV = 0.5;
 
 type Rgb3 = [number, number, number];
 
@@ -577,7 +581,7 @@ export function createLookDirector(
       syncSunShafts(scene, camera, lightTier, tier, shafts, postOn, reordered) || reordered;
 
     // 6. post: the viewer's brightness only; the map's level is in the key.
-    const brightness = graded ? GameOptions.brightness / 10 : 0;
+    const brightness = graded ? GameOptions.brightness / 10 + (isOn('brightMaps') ? BRIGHT_MAPS_EV : 0) : 0;
     const postExposure = 2 ** brightness;
     const toneMapperIndex =
       graded

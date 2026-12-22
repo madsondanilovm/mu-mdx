@@ -72,6 +72,8 @@ vi.mock('../render/renderingStyle', () => ({
   styleIndex: () => (env.style ? 2 : 0),
   syncRenderingStyle: writer('syncRenderingStyle'),
 }));
+// Pinned with the improvements off: each map at its own level.
+vi.mock('../fidelity', () => ({ isOn: () => false }));
 vi.mock('./lightModel', () => ({ linearBufferActive: () => env.linear }));
 vi.mock('../render/materialQuality', () => ({
   pbrMaterialsOn: () => env.pbr,

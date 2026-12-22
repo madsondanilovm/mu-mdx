@@ -40,7 +40,7 @@ import { chaosCastleTimer } from '@/modules/events/chaosCastle';
 import type { ENUM_WORLD } from '@/core/types';
 
 // Lorencia's own dressing is off here: these are the original's rows (and December must not move them).
-setFidelityChoice(FIDELITY_DEFAULT, { lorenciaDusk: false, lorenciaChristmas: false });
+setFidelityChoice(FIDELITY_DEFAULT, { lorenciaChristmas: false });
 
 /**
  * Every per-map row the sound, lighting, weather and terrain controllers answer with, for every
