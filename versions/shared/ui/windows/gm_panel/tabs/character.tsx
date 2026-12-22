@@ -1,4 +1,5 @@
 import { observer } from 'mobx-react-lite';
+import { useState } from 'react';
 import { t, type TextKey } from '@/i18n';
 import { GmPanel } from '@/modules/gm/gmPanel';
 import { gmCommand } from '@/modules/gm/gmCommands';
@@ -15,6 +16,27 @@ const StatPair = observer(
     </div>
   )
 );
+
+const LevelControl = observer(() => {
+  const [level, setLevel] = useState('');
+  const value = Number(level);
+  const valid = Number.isInteger(value) && value >= 1 && value <= 400;
+  const command = gmCommand('/setlevel');
+  return (
+    <div className="gm-level-control">
+      <label className="gm-field">
+        <span className="gm-field-label">{t('common.level')}</span>
+        <input className="gm-input" type="number" min={1} max={400} value={level}
+          placeholder="1–400" onChange={e => setLevel(e.target.value)} />
+      </label>
+      <RunButton command={gmCommand('/getlevel')} labelKey="gm.action.read" compact />
+      <button type="button" className="gm-btn gm-btn-compact" disabled={!valid}
+        onClick={() => GmPanel.run(command, { level: String(value) })}>
+        {valid && GmPanel.isArmed(command, { level: String(value) }) ? t('gm.confirm') : t('gm.action.set')}
+      </button>
+    </div>
+  );
+});
 
 /**
  * One character, read and written. The name is the shared target, so a
@@ -43,7 +65,7 @@ export const CharacterTab = observer(() => (
       </div>
 
       <h4 className="gm-section-title">{t('gm.character.values')}</h4>
-      <StatPair labelKey="common.level" get="/getlevel" set="/setlevel" />
+      <LevelControl />
       <StatPair labelKey="common.zen" get="/getmoney" set="/setmoney" />
       <StatPair labelKey="gm.param.resets" get="/getresets" set="/setresets" />
       <StatPair labelKey="gm.param.points" get="/getleveluppoints" set="/setleveluppoints" />

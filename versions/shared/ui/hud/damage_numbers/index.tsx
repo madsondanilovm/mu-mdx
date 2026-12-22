@@ -10,6 +10,7 @@ import {
 } from '@/controllers/interface/hooks';
 import { useMuSprite } from '@/controllers/interface/components/mu_sprite';
 import { pageHidden } from '@/core/utils';
+import { isOn } from '@/controllers/fidelity';
 
 const FONT_FILE = 'FontTest.OZT';
 
@@ -258,7 +259,11 @@ const FloatingDamageNumber = ({
   return (
     <div ref={anchorRef} className="damage-number">
       <div ref={glyphsRef} className="glyphs">
-        {font &&
+        {isOn('mdxHud') ? (
+          <span className={`combat-value${number.value === MISS ? ' miss' : ''}`} style={{ color: colour }}>
+            {number.value === MISS ? 'MISS' : number.value.toLocaleString('en-US')}
+          </span>
+        ) : font &&
           (number.value === MISS ? (
             <MissGlyph font={font} colour={colour} />
           ) : (

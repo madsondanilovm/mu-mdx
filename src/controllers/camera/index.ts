@@ -236,13 +236,13 @@ export function installCameraControl(
 
   const canvas = camera.getEngine().getRenderingCanvas();
 
-  // SetViewPortLevel (SceneCommon.cpp:237-253): Ctrl+wheel, up zooms in.
+  // Enhanced mode also accepts the wheel directly over the game canvas.
   // Canvas only, so UI scroll areas keep their wheel; app/main.tsx already
   // preventDefaults the browser's Ctrl+wheel page zoom.
   window.addEventListener(
     'wheel',
     ev => {
-      if (!ev.ctrlKey || ev.target !== canvas) return;
+      if (ev.target !== canvas || (!ev.ctrlKey && !isOn('cameraKeepsView'))) return;
       if (!GameOptions.cameraControl || !isActive()) return;
 
       if (ev.deltaY < 0) level--;
