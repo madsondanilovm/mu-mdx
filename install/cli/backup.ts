@@ -1,5 +1,5 @@
 // Backups: the OpenMU database (pg_dump), every service's SQLite file and the mail server's data, into one dated folder.
-import { copyFileSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
+import { chownSync, copyFileSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import type { Stack } from './docker';
 import { files } from './paths';
@@ -10,6 +10,8 @@ const DUMP = 'openmu.dump';
 /** OpenMU's own login roles (config, account, guild, friend): cluster-wide, so not in the dump. */
 const ROLES = 'roles.sql';
 const DATA = 'data';
+/** `bun` in the services image (services.Dockerfile): the user that writes the SQLite copies. */
+const SERVICE_UID = 1000;
 
 /** Our `postgres` password stays ours: an imported role file never sets it. */
 export function withoutPostgresRole(sql: string): string {
@@ -24,6 +26,7 @@ export function stamp(now = new Date()): string {
 export async function backup(stack: Stack, label = ''): Promise<string> {
   const dir = join(stack.paths.backups, stamp() + (label ? `-${label}` : ''));
   mkdirSync(join(dir, DATA), { recursive: true, mode: 0o700 });
+  if (process.getuid?.() === 0) chownSync(join(dir, DATA), SERVICE_UID, SERVICE_UID);
 
   const dump = Bun.spawn(['docker', ...stack.command(), 'exec', '-T', 'database', 'pg_dump', '-U', 'postgres', '-Fc', 'openmu'], {
     stdout: Bun.file(join(dir, DUMP)),
