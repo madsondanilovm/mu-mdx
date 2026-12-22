@@ -1,7 +1,9 @@
 import {
   Color3,
   Constants,
+  CreateCylinder,
   CreatePlane,
+  CreateTorus,
   DynamicTexture,
   type IVector3Like,
   Mesh,
@@ -10,6 +12,7 @@ import {
   StandardMaterial,
   Vector3,
 } from '../../controllers/render/babylon/exports';
+import { isOn } from '@/controllers/fidelity';
 import type { Entity, ISystemFactory } from '../world';
 import { CharSelect } from '../../modules/character_select';
 import { AppState, UIState } from '../../controllers/interface/uiState';
@@ -182,6 +185,9 @@ export const CharacterSelectSystem: ISystemFactory = world => {
 
   /** Visual ground circle for each spawned character. */
   const circleVisuals = new Map<Entity, CircleVisual>();
+  const podiums = new Map<Entity, Mesh[]>();
+  let podiumStone: StandardMaterial | null = null;
+  let podiumTrim: StandardMaterial | null = null;
 
   /** Shared procedural texture for selection circles. */
   let sharedCircleTexture: DynamicTexture | null = null;
@@ -309,7 +315,12 @@ export const CharacterSelectSystem: ISystemFactory = world => {
 
       const pos = entity.transform?.pos;
       if (pos) {
-        vis.mesh.position.set(pos.x, pos.y + RING_LIFT, pos.z);
+          const podium = podiums.get(entity);
+          vis.mesh.position.set(pos.x, pos.y + (podium ? 0.065 : RING_LIFT), pos.z);
+          if (podium) {
+            podium[0].position.set(pos.x, pos.y + 0.015, pos.z);
+            podium[1].position.set(pos.x, pos.y + 0.045, pos.z);
+          }
       }
 
       // Gentle continuous rotation of the circle. The plane is pitched flat,
@@ -374,6 +385,14 @@ export const CharacterSelectSystem: ISystemFactory = world => {
       vis.material.dispose();
     }
     circleVisuals.clear();
+    for (const parts of podiums.values()) {
+      for (const part of parts) part.dispose();
+    }
+    podiums.clear();
+    podiumStone?.dispose();
+    podiumTrim?.dispose();
+    podiumStone = null;
+    podiumTrim = null;
 
     if (releaseLight) {
       releaseLight();
@@ -475,6 +494,31 @@ export const CharacterSelectSystem: ISystemFactory = world => {
         material: circleMat,
         alpha: 0,
       });
+
+      if (isOn('closeLineup')) {
+        if (!podiumStone) {
+          podiumStone = new StandardMaterial('lineupStone', world.scene);
+          podiumStone.diffuseColor = new Color3(0.12, 0.09, 0.10);
+          podiumStone.specularColor = new Color3(0.18, 0.13, 0.09);
+          podiumTrim = new StandardMaterial('lineupBronze', world.scene);
+          podiumTrim.diffuseColor = new Color3(0.55, 0.32, 0.13);
+          podiumTrim.specularColor = new Color3(0.45, 0.31, 0.16);
+        }
+        const base = CreateCylinder(`lineupBase_${character.Name}`, {
+          height: 0.045, diameter: 1.58, tessellation: 48,
+        }, world.scene);
+        base.position.set(position.x, position.y + 0.015, position.z);
+        base.material = podiumStone;
+        base.isPickable = false;
+        const trim = CreateTorus(`lineupTrim_${character.Name}`, {
+          diameter: 1.54, thickness: 0.025, tessellation: 48,
+        }, world.scene);
+        trim.position.set(position.x, position.y + 0.045, position.z);
+        trim.material = podiumTrim;
+        trim.isPickable = false;
+        podiums.set(entity, [base, trim]);
+        circleMesh.position.y = position.y + 0.065;
+      }
 
       spawned.push(entity);
     }

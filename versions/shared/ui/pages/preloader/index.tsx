@@ -28,7 +28,7 @@ import { WorldsView } from './worldsView';
 import { SetupView } from './setupView';
 import { DownloadView } from './downloadView';
 import { LoadingRunner } from './loadingRunner';
-import { LogoLight } from './logoLight';
+import { MdxBrand } from './mdxBrand';
 import { LightningLine } from './lightningLine';
 import { Hellfire } from './hellfire';
 import { FooterStrike } from './footerStrike';
@@ -392,7 +392,7 @@ export const PreloaderPage = observer(({ onPlayOffline }: { onPlayOffline: () =>
       </header>
 
       <main className="ws-main">
-        <LogoLight />
+        <MdxBrand />
 
         <div className="ws-stage">
           <LightningLine phase={phase} />

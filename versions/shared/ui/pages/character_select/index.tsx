@@ -19,6 +19,8 @@ import { isOn } from '@/controllers/fidelity';
 import { useIsMobile } from '@/controllers/interface/mobile';
 import { useUiViewport } from '@/controllers/interface/components/ui_stage';
 import { GameOptions } from '@/controllers/settings';
+import { classFromAppearance } from '@/controllers/actors/deserializeAppearance';
+import { getClassName } from '@/modules/hero/characterStats';
 
 import { CharMakeWin } from './CharMakeWin';
 import { LineupBar } from './LineupBar';
@@ -149,6 +151,18 @@ export const CharactersPage = observer(() => {
 
   return (
     <div className="characters-page">
+      <div className="character-scene-shade" aria-hidden="true" />
+      <header className="character-scene-heading">
+        <div className="character-scene-brand">MU <strong>MDX</strong> <span>ONLINE</span></div>
+        <div className="character-scene-rule" />
+        <div className="character-scene-title">{t('characters.select')}</div>
+        {selected && (
+          <div className="character-scene-detail">
+            <strong>{selected.Name}</strong>
+            <span>{getClassName(classFromAppearance(selected.Appearance))} · {t('common.level')} {selected.Level}</span>
+          </div>
+        )}
+      </header>
       <CharacterList source={CharSelect} look="lineup" onList={() => setSelecting(false)} />
 
       {close ? (
