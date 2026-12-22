@@ -186,7 +186,7 @@ export function relationStyle(relation: GuildRelation): {
  */
 export const GM_BG = 'rgba(30, 30, 30, 0.78)';
 export const GM_GUILD_TEXT = 'rgb(200, 255, 255)';
-export const GM_NAME_TEXT = 'rgb(100, 250, 250)';
+export const GM_NAME_TEXT = 'rgb(255, 218, 133)';
 export const GM_CHAT_TEXT = 'rgb(250, 200, 50)';
 
 /** Chat line background by `GuildColor` (`GuildTeam`, WSclient.cpp:221). */

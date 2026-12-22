@@ -28,12 +28,12 @@ export function openPvpSquare(world: World): void {
   world.setTerrainFlags(x, y, size, size, TW_NOMOVE | TW_SAFEZONE, false);
 
   const stone = new StandardMaterial('pvpSquareStone', scene);
-  stone.diffuseColor = new Color3(0.05, 0.045, 0.05);
-  stone.specularColor = Color3.Black();
+  stone.diffuseColor = new Color3(0.24, 0.17, 0.11);
+  stone.specularColor = new Color3(0.12, 0.09, 0.05);
   const ember = new StandardMaterial('pvpSquareEmber', scene);
   ember.diffuseColor = Color3.Black();
   ember.specularColor = Color3.Black();
-  ember.emissiveColor = new Color3(0.55, 0.05, 0.02);
+  ember.emissiveColor = new Color3(0.48, 0.25, 0.07);
 
   const box = (cx: number, cy: number, width: number, depth: number, height: number, lift: number, material: StandardMaterial) => {
     const mesh = CreateBox('pvpSquare', { width, height, depth }, scene);
@@ -61,6 +61,17 @@ export function openPvpSquare(world: World): void {
       ])
     )
   );
+
+  // Segmented stonework and inset brass tiles follow the same arena boundary.
+  // The server's PvP coordinates and movement flags remain unchanged.
+  for (let i = 0; i < size; i++) {
+    for (const edge of [y, y + size]) {
+      meshes.push(box(x + i + 0.5, edge, 0.14, 0.3, 0.035, CURB.height + 0.02, ember));
+    }
+    for (const edge of [x, x + size]) {
+      meshes.push(box(edge, y + i + 0.5, 0.3, 0.14, 0.035, CURB.height + 0.02, ember));
+    }
+  }
 
   world.add({
     worldIndex: ENUM_WORLD.WD_0LORENCIA,

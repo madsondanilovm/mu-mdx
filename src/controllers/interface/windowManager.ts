@@ -19,6 +19,8 @@ export const MAX_SCALE = 3;
 
 const DEFAULT_SCALES: Record<string, number> = {
   'bottom-bar': 1,
+  inventory: 1.9,
+  'character-info': 1.7,
   // Laid out at 760x500 rather than the item window's 190x429, so it opens at
   // its own size instead of the 1.5x every small window wants.
   marketplace: 1,

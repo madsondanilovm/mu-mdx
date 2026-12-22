@@ -67,6 +67,7 @@ type Line = {
   bg: string;
   alpha?: number;
   bold?: boolean;
+  gm?: boolean;
   /** The name line: the only one the safe-zone hover blink inverts. */
   isName?: true;
   /** The `[Store] ` half of a shop-title line, drawn in its own colour. */
@@ -153,6 +154,7 @@ function buildLines(entity: TagEntity): Line[] {
     colour: nameColour,
     bg: box.bg,
     bold: isGm,
+    gm: isGm,
     isName: true,
     mark:
       ownMark && ownMark.length > 0 && !isEmptyGuildMark(ownMark)
@@ -318,7 +320,7 @@ const NameTag = ({
       {state.lines.map((line, i) => (
         <div
           key={i}
-          className={`line${line.bold ? ' bold' : ''}${
+          className={`line${line.bold ? ' bold' : ''}${line.gm ? ' gm-name' : ''}${
             state.blink && line.isName ? ' blink' : ''
           }`}
           style={{
@@ -331,6 +333,14 @@ const NameTag = ({
             ['--tag-bg' as string]: line.bg,
           }}
         >
+          {line.gm && (
+            <span className="gm-insignia" aria-label="Game Master">
+              <svg viewBox="0 0 24 26" aria-hidden="true">
+                <path d="M12 1 22 5v10c0 5-5 8-10 10C7 23 2 20 2 15V5z" fill="#392313" stroke="#e9bd68" strokeWidth="1.5" />
+                <path d="m6 9 3 3 3-5 3 5 3-3-2 8H8z" fill="#f7d388" />
+              </svg>
+            </span>
+          )}
           {line.mark && (
             <img
               className="name-tag-mark"

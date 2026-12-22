@@ -23,7 +23,7 @@ export const WINDOW_MENU = 'window_menu';
 
 const WIDTH = 112;
 /** `MENU_MAX_INDEX`: Gens Info is the sixth (`PBG_ADD_GENSRANKING`). */
-const ROWS = 6;
+const ROWS = 7;
 /** `STANDARD_POS_X`, `STANDARD_POS_Y - 20 * (MENU_MAX_INDEX - 4)`. */
 const X = UI_STAGE_WIDTH - WIDTH;
 const Y = UI_STAGE_HEIGHT - 156 - 20 * (ROWS - 4);
@@ -40,6 +40,7 @@ const LABELS: readonly TextKey[] = [
   'windowMenu.move',
   'windowMenu.map',
   'windowMenu.gens',
+  'windowMenu.mdxShop',
 ];
 
 const close = () => MuWindows.setOpen(WINDOW_MENU, false);
@@ -62,6 +63,10 @@ export function chooseWindowMenu(index: number): void {
       case 4:
         close();
         MuWindows.setOpen('minimap', !MuWindows.isOpen('minimap'));
+        break;
+      case 6:
+        close();
+        MuWindows.setOpen('md_shop', !MuWindows.isOpen('md_shop'));
         break;
     }
   });

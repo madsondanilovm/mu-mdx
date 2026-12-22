@@ -25,6 +25,20 @@
     position: relative;
   }
 
+  .combat-value {
+    display: inline-block;
+    font: italic 800 19px/1.1 'Trebuchet MS', Arial, sans-serif;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: -0.7px;
+    -webkit-text-stroke: 0.6px #351b10;
+    text-shadow: 0 1px 1px #000, 0 2px 3px #000, 0 0 5px #a46436;
+
+    &.miss {
+      font-size: 15px;
+      letter-spacing: 1px;
+    }
+  }
+
   // A glyph is a solid colour cut out by the atlas, which is how the original
   // gets its tint (a white texture modulated by `glColor4f`).
   .digit {
