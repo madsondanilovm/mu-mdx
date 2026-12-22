@@ -8,6 +8,7 @@
  * that wants a flash. Read by: nobody; it is fire-and-forget.
  */
 import { Constants, Material, StandardMaterial, Vector3, type Scene } from '../render/babylon/exports';
+import { isOn } from '@/controllers/fidelity';
 import {
   LiveList,
   TICK,
@@ -179,10 +180,13 @@ export function spawnSprite(
 ): EffectHandle {
   const colour = opts.colour ?? RGBS.white;
   const dark = opts.blend === 'subtract';
+  // Enhanced effects fade at the quad boundary so bright sprites do not expose
+  // the rectangular edges of their source textures. Explicit choices win.
+  const soft = opts.soft ?? (opts.softEdge === undefined && isOn('enhancedSkillEffects'));
   const material = dark
     ? darkMaterial(scene, opts.texture, opts.cover ?? luma(colour) * darkCardGain(scene))
-    : additiveMaterial(scene, opts.texture, colour, 'add', opts.soft ? opts.cells ?? true : opts.softEdge ? 'card' : undefined);
-  const flip = !dark && opts.frames ? opts.frames.textures.map(tex => additiveMaterial(scene, tex, colour)) : null;
+    : additiveMaterial(scene, opts.texture, colour, 'add', soft ? opts.cells ?? true : opts.softEdge ? 'card' : undefined);
+  const flip = !dark && opts.frames ? opts.frames.textures.map(tex => additiveMaterial(scene, tex, colour, 'add', soft ? true : undefined)) : null;
   const flipUntil = opts.frames?.until ?? 1;
   const seconds = opts.seconds ?? DEFAULT_SECONDS;
   const size = opts.size ?? DEFAULT_SIZE;
