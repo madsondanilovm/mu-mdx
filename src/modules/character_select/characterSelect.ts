@@ -64,6 +64,33 @@ export function characterCameraTarget(): Vector3 {
   );
 }
 
+/** Ours (`closeLineup`): half the line-up's width with its margin, and the height the camera looks at. */
+const CLOSE_HALF_WIDTH = 6.9;
+const CLOSE_AIM_HEIGHT = 1.75;
+
+const lineupCentre = [0, 1, 2, 3, 4]
+  .reduce((sum, slot) => sum.addInPlace(characterSlotPosition(slot)!), Vector3.Zero())
+  .scaleInPlace(1 / CHARACTER_SLOTS.length);
+const originalTarget = characterCameraTarget();
+const originalDistance = Vector3.Distance(originalTarget, CHARACTER_CAMERA_POSITION);
+
+/**
+ * The line-up shot: the original's, or with `close` the same view from as near as the five still fit the
+ * screen's width. Writes both vectors; `aspect` is width / height, `fov` the vertical angle.
+ */
+export function lineupShotToRef(close: boolean, aspect: number, fov: number, position: Vector3, target: Vector3): void {
+  if (!close) {
+    position.copyFrom(CHARACTER_CAMERA_POSITION);
+    target.copyFrom(originalTarget);
+    return;
+  }
+  const distance = Math.min(originalDistance, CLOSE_HALF_WIDTH / (Math.tan(fov / 2) * aspect));
+  target.copyFrom(lineupCentre);
+  target.y += CLOSE_AIM_HEIGHT;
+  CHARACTER_CAMERA_FORWARD.scaleToRef(-distance, position);
+  position.addInPlace(target);
+}
+
 /**
  * Right-click close-up: the name of the character the camera is closed in on,
  * or null for the line-up shot. Set by CharacterSelectSystem, eased in and

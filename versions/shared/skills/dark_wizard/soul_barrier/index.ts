@@ -1,5 +1,5 @@
 import { defineSkill } from '@/controllers/skills/define';
-import { BUFF_VISUALS, BuffArrival, type BuffHit, Step, afterRelease, cm, keepLook, seq, ticks } from '@/controllers/skills/visuals';
+import { buffLook, BuffArrival, type BuffHit, Step, afterRelease, cm, keepLook, seq, ticks } from '@/controllers/skills/visuals';
 import { CLOAK_EFFECT } from '../_shared';
 import { type Entity } from '@/ecs/world';
 import { MODEL, RGBS, SOUL_MOTES, TEX } from '@/controllers/fx/recipes';
@@ -26,7 +26,7 @@ function rebuildSoulKnot(scene: Scene, e: Entity, width: number | null): void {
   if (width === null) soulKnotWidth.delete(e);
   else soulKnotWidth.set(e, width);
   keepLook(scene, e, SOUL_BARRIER_EFFECT, null);
-  keepLook(scene, e, SOUL_BARRIER_EFFECT, BUFF_VISUALS[SOUL_BARRIER_EFFECT] ?? null);
+  keepLook(scene, e, SOUL_BARRIER_EFFECT, buffLook(SOUL_BARRIER_EFFECT));
 }
 
 /**

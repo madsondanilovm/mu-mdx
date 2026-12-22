@@ -109,6 +109,23 @@ export function isNpcOrTrapType(type: number): boolean {
   return false;
 }
 
+/** The attackable body nearest the hero within `range` tiles: the touch attack button's pick. */
+export function nearestAttackable(world: Parameters<ISystemFactory>[0], range: number): Entity | null {
+  const from = world.playerEntity?.transform?.pos;
+  if (!from) return null;
+  let best: Entity | null = null;
+  let bestSq = range * range;
+  for (const e of world.netObjsQuery.entities) {
+    const pos = e.transform?.pos;
+    if (!pos) continue;
+    const d = (pos.x - from.x) ** 2 + (pos.z - from.z) ** 2;
+    if (d > bestSq || !isAttackableEntity(world, e)) continue;
+    best = e;
+    bestSq = d;
+  }
+  return best;
+}
+
 export function isAttackableEntity(
   world: Parameters<ISystemFactory>[0],
   e: Entity

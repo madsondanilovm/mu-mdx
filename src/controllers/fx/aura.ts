@@ -373,6 +373,17 @@ interface Pulse {
   first?: number;
 }
 
+export interface Seal {
+  texture: string;
+  colour: RGB;
+  /** Diameter in tiles. */
+  size: number;
+  /** Degrees a second; the sign is the way it turns. */
+  spin: number;
+  /** Draws nothing while true: a cloaked body must not be given away. */
+  hidden?: () => boolean;
+}
+
 export interface AuraOptions {
   follow: PointSource;
   /** Ends the aura on its own when true (the wearer left the world). */
@@ -389,6 +400,8 @@ export interface AuraOptions {
   boneGlow?: BoneGlow;
   groundGlow?: GroundGlow;
   pulse?: Pulse;
+  /** Ours (`betterBuffs`): a slow ring of runes on the ground, breathing, and motes rising off it. */
+  seal?: Seal;
   /** Thorns: the rising pin lights. */
   pins?: { colour: RGB };
   /** Weakness / Innovation: shiny drops off random bones, with their flare01 underlay and pin_lights when asked. */
@@ -612,6 +625,72 @@ function groundGlow(scene: Scene, o: AuraOptions, g: GroundGlow, isStopping: () 
     update() {},
     release() {
       for (const r of rings) r.stop();
+    },
+  };
+}
+
+/** Motes a tick, and how far up the ring's radius they are born. */
+const SEAL_MOTES = 0.22;
+const SEAL_EDGE = 0.42;
+/** Over 1: the ring is added to a sunlit floor and has to read on it. */
+const SEAL_LIGHT = 3;
+const sealRecipes = new Map<string, ParticleRecipe>();
+function sealMotes(colour: RGB): ParticleRecipe {
+  const key = colour.join(',');
+  let r = sealRecipes.get(key);
+  if (!r) {
+    r = {
+      texture: TEX.flare,
+      colour,
+      size: 0.13,
+      sizeJitter: 0.4,
+      life: 1.5,
+      lifeJitter: 0.3,
+      dir1: [-0.05, 1, -0.05],
+      dir2: [0.05, 1, 0.05],
+      power: 0.85,
+      powerJitter: 0.3,
+      endScale: 0.2,
+      capacity: 160,
+    };
+    sealRecipes.set(key, r);
+  }
+  return r;
+}
+
+function seal(scene: Scene, o: AuraOptions, p: Seal, isStopping: () => boolean): Part {
+  const at = o.follow(new Vector3());
+  const phase = hash(seed++) * Math.PI * 2;
+  let shown = 0;
+  const ring = spawnRing(scene, at, {
+    texture: p.texture,
+    colour: p.colour,
+    scale: p.size,
+    seconds: Infinity,
+    spin: p.spin,
+    follow: o.follow,
+    until: isStopping,
+    overbright: true,
+    brightness: () => shown * (SEAL_LIGHT + 0.5 * Math.sin(fxNow() * 1.8 + phase)),
+    fadeTail: 0,
+  });
+  const recipe = sealMotes(p.colour);
+  return {
+    update(_dt, ramp, ticks) {
+      shown = p.hidden?.() ? 0 : ramp;
+      if (!shown) return;
+      for (let t = 0; t < ticks; t++) {
+        if (Math.random() > SEAL_MOTES) continue;
+        const angle = Math.random() * Math.PI * 2;
+        o.follow(tmp);
+        tmp.x += Math.cos(angle) * p.size * SEAL_EDGE;
+        tmp.y += 0.1;
+        tmp.z += Math.sin(angle) * p.size * SEAL_EDGE;
+        emitBurst(scene, recipe, tmp, 1);
+      }
+    },
+    release() {
+      ring.stop();
     },
   };
 }
@@ -1069,6 +1148,7 @@ function spawn(scene: Scene, _at: Vector3, opts: AuraOptions): EffectHandle {
   if (opts.boneGlow) parts.push(boneGlow(scene, opts, opts.boneGlow));
   if (opts.groundGlow) parts.push(groundGlow(scene, opts, opts.groundGlow, isStopping));
   if (opts.pulse) parts.push(pulse(opts.pulse));
+  if (opts.seal) parts.push(seal(scene, opts, opts.seal, isStopping));
   if (opts.pins) parts.push(pins(scene, opts, opts.pins.colour));
   if (opts.boneSparks) parts.push(boneSparks(scene, opts, opts.boneSparks));
   if (opts.sleepDrops) parts.push(boneEmitter(scene, opts, sleepDrops(opts.sleepDrops.colour), 0.5, 0.2));

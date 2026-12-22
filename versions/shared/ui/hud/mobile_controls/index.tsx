@@ -2,6 +2,8 @@ import './style.less';
 import { observer } from 'mobx-react-lite';
 import { AppState, UIState } from '@/controllers/interface/uiState';
 import { useIsMobile } from '@/controllers/interface/mobile';
+import { AttackButton } from './attackButton';
+import { MoveStick } from './moveStick';
 import { MoveButton } from './moveButton';
 import { MenuCluster } from './menuCluster';
 import { SkillPad } from './skillPad';
@@ -24,8 +26,10 @@ export const MobileControls = observer(() => {
   return (
     <div className="mobile-controls">
       <MoveButton />
+      <MoveStick />
       <MenuCluster />
       <SkillPad />
+      <AttackButton />
     </div>
   );
 });

@@ -10,15 +10,15 @@ import {
   type CameraWaypoint,
 } from '../../controllers/terrain/cameraWalkScript';
 import {
-  CHARACTER_CAMERA_POSITION,
-  characterCameraTarget,
   characterSelectView,
   characterSlotPosition,
+  lineupShotToRef,
 } from '../../modules/character_select/characterSelect';
 import { prefetchWorldTerrain } from '../../controllers/assets/prefetchWorld';
 import { warmWorldObjects } from '../../controllers/assets/warmWorld';
 import { LOGIN_SCENE_ABSENT_MODELS } from '@versions/shared/maps/loginscene/spec';
 import { pregameLoad } from '../../controllers/loading/pregameLoad';
+import { isOn } from '../../controllers/fidelity';
 import { loadVersionUi, versionUi } from '../../version';
 import type {
   PregameBackdrop,
@@ -256,7 +256,8 @@ export const LoginSceneSystem: ISystemFactory = world => {
   // aim point eases too, so switching focus while zoomed glides across.
   let zoom = 0;
   const zoomAim = Vector3.Zero();
-  const baseTarget = characterCameraTarget();
+  const basePosition = Vector3.Zero();
+  const baseTarget = Vector3.Zero();
   const camTarget = Vector3.Zero();
   const camPosition = Vector3.Zero();
   const closePosition = Vector3.Zero();
@@ -416,6 +417,8 @@ export const LoginSceneSystem: ISystemFactory = world => {
       }
 
       camera.fov = CHARACTER_FOV;
+      const engine = camera.getEngine();
+      lineupShotToRef(isOn('closeLineup'), engine.getAspectRatio(camera), CHARACTER_FOV, basePosition, baseTarget);
 
       const zoomedOn = CharSelect.charactersList.find(
         c => c.Name === characterSelectView.zoomedOn
@@ -434,11 +437,11 @@ export const LoginSceneSystem: ISystemFactory = world => {
 
       // Same viewing direction as the line-up shot, just ZOOM_DISTANCE away.
       zoomAim
-        .subtractToRef(CHARACTER_CAMERA_POSITION, closePosition)
+        .subtractToRef(basePosition, closePosition)
         .normalize()
         .scaleInPlace(-ZOOM_DISTANCE)
         .addInPlace(zoomAim);
-      Vector3.LerpToRef(CHARACTER_CAMERA_POSITION, closePosition, zoom, camPosition);
+      Vector3.LerpToRef(basePosition, closePosition, zoom, camPosition);
       Vector3.LerpToRef(baseTarget, zoomAim, zoom, camTarget);
       camera.setTarget(camTarget);
       camera.setPosition(camPosition);

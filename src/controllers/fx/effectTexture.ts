@@ -7,12 +7,23 @@ const OZJ_HEADER_SIZE = 24;
 
 const textureCache = new Map<string, Promise<Texture>>();
 
+function fromUrl(scene: Scene, url: string): Promise<Texture> {
+  return new Promise((resolve, reject) => {
+    const texture: Texture = new Texture(url, scene, undefined, undefined, undefined, () => resolve(texture), (message, exception) => reject(exception ?? new Error(message ?? url)));
+    texture.wrapU = Texture.CLAMP_ADDRESSMODE;
+    texture.wrapV = Texture.CLAMP_ADDRESSMODE;
+  });
+}
+
 /** An effect texture from the original `Data/` tree (OZJ or OZT), one shared copy per file. */
 export function loadEffectTexture(scene: Scene, file: string): Promise<Texture> {
   const cached = textureCache.get(file);
   if (cached) return cached;
 
   const pending = (async () => {
+    // Ours, from `public/`: a plain picture at its own address.
+    if (file.startsWith('/')) return await fromUrl(scene, file);
+
     // A file this version's tree does not have goes through the sprite
     // loader too: it hands back a 1x1 transparent pixel, so the effect draws
     // nothing instead of retrying a 404 every frame (`hasDataFile`).

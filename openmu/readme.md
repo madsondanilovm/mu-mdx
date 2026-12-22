@@ -11,10 +11,12 @@ plugins/            MuPlugins.csproj: one DLL with every plugin, compiled agains
   StartupHook.cs    loads the DLL before OpenMU starts (DOTNET_STARTUP_HOOKS), so its plugin discovery finds it
   GameLogic/        marketplace escrow: token check, item and Zen moves (EscrowToken, MarketplaceEscrowAction);
                     Modules/IModulePacketPlugIn and Views/Modules/IModulePacketViewPlugIn (module packets);
-                    LoginTokens/: the token table, issue and token login, the upkeep task; Views/LoginTokens
+                    LoginTokens/: the token table, issue and token login, the upkeep task; Views/LoginTokens;
+                    PvpSquare/: the square in Lorencia where a kill gives no PK (MU_PVP_SQUARE)
   GameServer/       packet group 0xE7: the group handler, the escrow request handler, the result view,
                     the login token handlers (03, 05) and view (04);
                     the module packet 0xE8: ModulePacketHandlerPlugIn and ModulePacketViewPlugIn
+sql/                one-time changes to OpenMU's configuration, run by hand (crywolf_warp.sql)
 Dockerfile          FROM the OpenMU image, + plugins/ in /app/plugins, + the startup hook
 appsettings.Production.json   adds a compact JSON log (logs/events-*.jsonl) that ops/server reads
 ```

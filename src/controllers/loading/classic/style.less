@@ -19,6 +19,24 @@
   transform: translate(-50%, -50%);
 }
 
+// The sheet has "Now Loading..." painted on it: other languages write theirs over a dark patch.
+.loading-word {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 33%;
+  height: 11%;
+  background: radial-gradient(ellipse at center, #14110b 62%, rgba(20, 17, 11, 0) 100%);
+  color: #b98d3e;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-variant: small-caps;
+  font-weight: bold;
+  letter-spacing: 0.06em;
+}
+
 // The copy behind the readable one, scaled to cover and blurred. Fills a
 // widescreen window without cropping the map or leaving black bars, and echoes
 // the blurred backdrop the artwork already has baked into it.

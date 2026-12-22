@@ -3,6 +3,12 @@
 const en = {
   'characters.loading': 'Loading characters...',
   'characters.select': 'Select a character',
+  'characters.create': 'Create',
+  'characters.menu': 'Menu',
+  'characters.connect': 'Connect',
+  'characters.delete': 'Delete',
+  'characters.rotate': 'Turn the phone sideways to see everyone',
+  'characters.gameMaster': 'Game Master',
   'characters.hint.select': 'Select',
   'characters.hint.zoomIn': 'Zoom in',
   'characters.hint.zoomOut': 'Zoom out',

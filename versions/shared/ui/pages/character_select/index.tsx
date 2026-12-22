@@ -15,7 +15,13 @@ import { MuButton } from '@/controllers/interface/components/mu_button';
 import { MuSpriteFrame } from '@/controllers/interface/components/mu_sprite';
 import { MsgWindow } from '@/controllers/interface/components/msg_window';
 
+import { isOn } from '@/controllers/fidelity';
+import { useIsMobile } from '@/controllers/interface/mobile';
+import { useUiViewport } from '@/controllers/interface/components/ui_stage';
+import { GameOptions } from '@/controllers/settings';
+
 import { CharMakeWin } from './CharMakeWin';
+import { LineupBar } from './LineupBar';
 import {
   CharacterList,
   hasFreeSlot,
@@ -48,6 +54,12 @@ function isDeleteBlocked(character: ListedCharacter): boolean {
 }
 
 export const CharactersPage = observer(() => {
+  // `isOn` is a plain map: the options are read so a switch redraws the page.
+  void [GameOptions.fidelity, GameOptions.fidelityOverrides];
+  const close = isOn('closeLineup');
+  // Five side by side do not fit an upright phone.
+  const screen = useUiViewport();
+  const upright = useIsMobile() && screen.height > screen.width;
   const [creating, setCreating] = useState(false);
   // From the request until the world replaces this screen: a second
   // SelectCharacter finds OpenMU past CharacterSelection and it drops the
@@ -139,6 +151,15 @@ export const CharactersPage = observer(() => {
     <div className="characters-page">
       <CharacterList source={CharSelect} look="lineup" onList={() => setSelecting(false)} />
 
+      {close ? (
+        <LineupBar
+          status={status === 'loading' ? t('characters.loading') : status === 'select' ? t('characters.select') : upright ? t('characters.rotate') : null}
+          onCreate={hasFreeSlot(CharSelect.charactersList) ? () => setCreating(v => !v) : undefined}
+          onMenu={() => MuWindows.setOpen(PREGAME_MENU, true)}
+          onConnect={selected && !selecting ? onConnect : undefined}
+          onDelete={selected ? onDelete : undefined}
+        />
+      ) : (
       <div className="char-sel-bar" style={{ height: BTN_HEIGHT }}>
         {}
         <MuSpriteFrame
@@ -217,6 +238,7 @@ export const CharactersPage = observer(() => {
           style={{ position: 'absolute', right: 0, top: 0 }}
         />
       </div>
+      )}
 
       {}
       <MsgWindow />

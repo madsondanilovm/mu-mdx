@@ -82,6 +82,11 @@ describe('parseServerManifest', () => {
     expect(parseServerManifest({ version: 1, settings: { liteAssets: 'yes' } })).toBeNull();
   });
 
+  it('reads pvpSquare, off on the original', () => {
+    expect(ORIGINAL_SETTINGS.pvpSquare).toBe(false);
+    expect(parseServerManifest({ version: 1, settings: { pvpSquare: true } })?.settings.pvpSquare).toBe(true);
+  });
+
   it('reads jewelBundling, off on the original', () => {
     expect(ORIGINAL_SETTINGS.jewelBundling).toBe(false);
     expect(parseServerManifest({ version: 1, settings: { jewelBundling: true } })?.settings.jewelBundling).toBe(true);

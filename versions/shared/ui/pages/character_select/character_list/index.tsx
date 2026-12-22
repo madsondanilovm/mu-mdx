@@ -8,7 +8,9 @@ import {
   CharacterFocusedPacket,
   CharacterListPacket,
 } from '@versions/shared/packets/ServerToClientPackets';
+import { isOn } from '@/controllers/fidelity';
 import { CharacterSelectionPlate } from '../CharacterSelectionPlate';
+import { LineupPlates } from '../LineupPlates';
 import { rosterRows, type ListedCharacter, type RowBox } from './roster';
 
 export {
@@ -82,7 +84,7 @@ export const CharacterList = observer((props: CharacterListProps) => {
     };
   }, []);
 
-  if (props.look === 'lineup') return <CharacterSelectionPlate />;
+  if (props.look === 'lineup') return isOn('closeLineup') ? <LineupPlates /> : <CharacterSelectionPlate />;
 
   const { source } = props;
 

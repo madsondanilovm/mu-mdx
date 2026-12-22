@@ -5,5 +5,5 @@ import type en from './en';
 export default {
   'muHelperButtons.start': 'Iniciar ajudante',
   'muHelperButtons.stop': 'Parar ajudante',
-  'muHelperButtons.settings': 'Ajustes do ajudante',
+  'muHelperButtons.settings': 'Ajustes',
 } satisfies Partial<Record<keyof typeof en, string>>;

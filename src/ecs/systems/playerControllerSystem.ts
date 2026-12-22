@@ -201,6 +201,12 @@ export const PlayerControllerSystem: ISystemFactory = world => {
       if (keys.has(WALK_KEYS.left)) strafe--;
     }
 
+    const stick = world.touchStick;
+    if (stick && playerEntity && !playerEntity.dying && AppState.uiState === UIState.World) {
+      forward = stick.forward;
+      strafe = stick.strafe;
+    }
+
     if ((!forward && !strafe) || !playerEntity || !camera) {
       stopWalking(playerEntity);
       return false;

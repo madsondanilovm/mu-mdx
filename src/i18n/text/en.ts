@@ -1,6 +1,9 @@
 /** English text of no single owner: shared by many (`common.*`, language names). See src/i18n/readme.md. */
 
 const en = {
+  'mobile.walk': 'Walk',
+  'mobile.attack': 'Attack the nearest monster',
+  'loading.word': 'Now loading...',
   'common.ok': 'OK',
   'common.cancel': 'Cancel',
   'common.close': 'Close',

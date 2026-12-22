@@ -55,6 +55,9 @@ function seeded(seed: number) {
 
 const absorb: unknown = new Proxy(function () {}, { get: (_t, k) => (k === 'alive' ? false : absorb), apply: () => absorb });
 
+// Pinned on the original's looks: `betterBuffs` draws its own.
+setFidelityChoice(FIDELITY_DEFAULT, { betterBuffs: false });
+
 let trace: unknown[] = [];
 
 describe('skill visuals golden trace', () => {
@@ -136,7 +139,7 @@ describe('skill visuals golden trace', () => {
         setFidelityChoice(FIDELITY_CLASSIC, {});
         original = castBoth(id);
       } finally {
-        setFidelityChoice(FIDELITY_DEFAULT, {});
+        setFidelityChoice(FIDELITY_DEFAULT, { betterBuffs: false });
       }
       const end = fxTicks();
       setFxTicks(start);

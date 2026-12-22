@@ -87,6 +87,8 @@ export interface RingOptions {
    * was (BITMAP_MAGIC+1 sub4's `sin((60 - LT) x 0.05) + 0.5` pulse, ZzzEffect.cpp:9787-9805).
    */
   brightness?: (t: number) => number;
+  /** Ours: lets `brightness` go past 1, for a decal that must read on a sunlit floor of the graded tiers. */
+  overbright?: boolean;
 }
 
 const live = new LiveList();
@@ -137,6 +139,7 @@ export function spawnRing(_scene: Scene, at: Vector3, opts: RingOptions): Effect
   const fadeColour = opts.fadeColour === true;
   const decay = opts.decay ?? 1;
   const brightness = opts.brightness;
+  const ceiling = opts.overbright ? Infinity : 1;
   const scaleAt = opts.scaleAt;
   const lit: [number, number, number] = [colour[0], colour[1], colour[2]];
   let x = at.x;
@@ -160,7 +163,7 @@ export function spawnRing(_scene: Scene, at: Vector3, opts: RingOptions): Effect
       let light: readonly [number, number, number] = colour;
       if (brightness) {
         const k = brightness(t);
-        for (let i = 0; i < 3; i++) lit[i] = Math.min(1, colour[i] * k);
+        for (let i = 0; i < 3; i++) lit[i] = Math.min(ceiling, colour[i] * k);
         light = lit;
       }
       if (dark) decal.setAlpha(cover * level);

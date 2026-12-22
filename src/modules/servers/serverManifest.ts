@@ -28,6 +28,8 @@ type ServerSettings = {
   readonly jewelryUpgrade: boolean;
   /** A right click bundles and unbundles jewels with no Lahap open (ours: the original needs Lahap); the server must support it. */
   readonly jewelBundling: boolean;
+  /** Lorencia's fountain gives way to a square where players fight without PK (ours); the server must run the plugin. */
+  readonly pvpSquare: boolean;
   /** The client served here has lighter copies of its files (ours: WebP, Opus; `tools/liteAssets.ts`); the original reads the originals. */
   readonly liteAssets: boolean;
 };
@@ -76,6 +78,7 @@ export const ORIGINAL_SETTINGS: ServerSettings = {
   restAnyWall: false,
   jewelryUpgrade: false,
   jewelBundling: false,
+  pvpSquare: false,
   liteAssets: false,
 };
 
@@ -99,6 +102,7 @@ const SETTING_TYPES: { readonly [K in keyof ServerSettings]: 'boolean' } = {
   restAnyWall: 'boolean',
   jewelryUpgrade: 'boolean',
   jewelBundling: 'boolean',
+  pvpSquare: 'boolean',
   liteAssets: 'boolean',
 };
 

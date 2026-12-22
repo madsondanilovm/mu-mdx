@@ -19,6 +19,7 @@ import { tierIndex } from '@/controllers/lighting/lightingQuality';
 import { weather } from '@/controllers/weather';
 import { castIsDrawn } from './castBudget';
 import { enhancedSkillFx } from './effectsTier';
+import { isOn } from '@/controllers/fidelity';
 
 /**
  * Skill visual engine: step DSL, dispatch, fallbacks, buff looks (see readme.md).
@@ -759,6 +760,16 @@ const GREEN_KNOT: SpearJoints = { count: 5, width: 0.2, colour: [0.4, 0.8, 0.2],
  */
 export const BUFF_VISUALS: Partial<Record<number, BuffLook>> = {};
 
+/** The looks the `betterBuffs` improvement draws in their place (content registers them). */
+const BETTER_BUFFS: Partial<Record<number, BuffLook>> = {};
+export function registerBetterBuffs(looks: Partial<Record<number, BuffLook>>): void {
+  Object.assign(BETTER_BUFFS, looks);
+}
+
+export function buffLook(id: number): BuffLook | null {
+  return (isOn('betterBuffs') ? BETTER_BUFFS[id] : undefined) ?? BUFF_VISUALS[id] ?? null;
+}
+
 /** Work a buff does as it lands or lifts before its look is kept; true means the look is handled. */
 export type BuffArrival = (scene: Scene, entity: Entity, active: boolean) => boolean;
 
@@ -816,10 +827,10 @@ export function keepLook(scene: Scene, entity: Entity, key: number, look: BuffLo
 /** Command: keep (or drop) the persistent look of `effectId` on `entity`, whose `buffs` set is already up to date. */
 export function setBuffVisual(scene: Scene, entity: Entity, effectId: number, active: boolean): void {
   if (BUFF_ARRIVALS[effectId]?.(scene, entity, active)) return;
-  keepLook(scene, entity, effectId, active ? (BUFF_VISUALS[effectId] ?? null) : null);
+  keepLook(scene, entity, effectId, active ? buffLook(effectId) : null);
   for (const shared of SHARED_LOOKS) {
     if (!shared.ids.includes(effectId)) continue;
-    const on = active || shared.ids.some(id => entity.buffs?.has(id));
+    const on = !isOn('betterBuffs') && (active || shared.ids.some(id => entity.buffs?.has(id)));
     keepLook(scene, entity, shared.key, on ? shared.look : null);
   }
 }
@@ -828,7 +839,8 @@ export function setBuffVisual(scene: Scene, entity: Entity, effectId: number, ac
 export function refreshBuffVisuals(scene: Scene, entity: Entity): void {
   const held = entity.buffs;
   if (!held) return;
-  for (const id of held) keepLook(scene, entity, id, BUFF_VISUALS[id] ?? null);
+  for (const id of held) keepLook(scene, entity, id, buffLook(id));
+  if (isOn('betterBuffs')) return;
   for (const shared of SHARED_LOOKS) if (shared.ids.some(id => held.has(id))) keepLook(scene, entity, shared.key, shared.look);
 }
 

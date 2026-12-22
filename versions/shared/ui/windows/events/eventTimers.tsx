@@ -10,17 +10,17 @@ import {
 } from '@/modules/events/schedule';
 import { rowText } from '@/modules/events/scheduleClock';
 import { EVENT_TEXT } from '@/modules/events/recipes';
+import { useIsMobile } from '@/controllers/interface/mobile';
+import { useUiViewport } from '@/controllers/interface/components/ui_stage';
 import { MuText } from '@/controllers/interface/components/mu_text';
 import {
   EVENT_ROW_CLOCK_WIDTH,
   EVENT_ROW_COLOR,
   EVENT_ROW_COLOR_OPEN,
   EVENT_ROW_COLOR_UNKNOWN,
-  EVENT_ROW_GAP,
   EVENT_ROW_HEIGHT,
   EVENT_ROW_LABEL_WIDTH,
-  MINIMAP_SLOT_HEIGHT,
-  MINIMAP_SLOT_TOP,
+  eventsCorner,
 } from './layout';
 
 /**
@@ -88,15 +88,18 @@ const Row = observer(({ row }: { row: EventScheduleRow }) => {
 
 export const EventTimers = observer(() => {
   const rows = eventSchedule();
+  const screen = useUiViewport();
+  const phone = useIsMobile();
   if (!GameOptions.eventTimers || !Ecs.world) return null;
 
   const scale = uiScaleFactor(GameOptions.uiScale);
+  const corner = eventsCorner(scale, phone ? screen : null);
 
   return (
     <div
       className="event-timers"
       style={{
-        top: MINIMAP_SLOT_TOP + (MINIMAP_SLOT_HEIGHT + EVENT_ROW_GAP) * scale,
+        ...corner,
         transform: `scale(${scale})`,
       }}
     >

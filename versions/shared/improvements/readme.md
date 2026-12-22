@@ -44,6 +44,8 @@ asks `isOn('<id>')`. Classic turns them all off and runs the original.
 | `openRooms` | Enhanced | `controllers/render/scenes/roomMask.ts` (`syncRoomMask`) | inside a room everything outside it is black (the room mask) |
 | `mdxHud` | Enhanced | `ui/hud/bottom_bar` (`mdxFrame.tsx`), `ui/hud/hero_plate` | the original main frame, no hero plate |
 | `lorenciaSquare` | Enhanced | `maps/lorencia/decor.ts` | no emblem on the square |
+| `closeLineup` | Enhanced | `ecs/systems/loginSceneSystem.ts`, `ui/pages/character_select/` | the original's distant shot, one plate and its button art |
+| `betterBuffs` | Enhanced | `controllers/skills/visuals.ts` (`buffLook`), looks in `skills/betterBuffs.ts` | the original's ribbons and glows |
 | `brightMaps` | Enhanced | `controllers/lighting/director.ts` | every map at its own level |
 | `lorenciaChristmas` | Enhanced | `maps/lorencia/season.ts`, read by its `index.ts` and `decor.ts` | no snow, trees or gifts in December |
 

@@ -1,4 +1,5 @@
 import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest';
+import { FIDELITY_DEFAULT, setFidelityChoice } from '@/controllers/fidelity';
 import { NullEngine } from '@babylonjs/core/Engines/nullEngine';
 import { Scene } from '@babylonjs/core/scene';
 import { Vector3 } from '@babylonjs/core/Maths/math.vector';
@@ -182,6 +183,9 @@ const drawTicks = (r: Run, texture: string): [number, number][] => {
   return [...n.entries()];
 };
 const range = (from: number, to: number): number[] => Array.from({ length: to - from + 1 }, (_, i) => from + i);
+
+// Pinned on the original's looks: `betterBuffs` draws its own.
+setFidelityChoice(FIDELITY_DEFAULT, { betterBuffs: false });
 
 describe('Dragon Slasher (265): MODEL_DRAGON_KICK_DUMMY reads the caster\'s DRAGONKICK clip (MoveHandlers.cpp:9826-9915)', () => {
   const KICK = PlayerAction.PLAYER_SKILL_DRAGONKICK;

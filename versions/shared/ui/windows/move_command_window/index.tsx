@@ -119,12 +119,21 @@ function effectiveMoveLevel(reqLevel: number, cls: BaseClass): number {
  * The Season 6 `Gates.cs` warp list numbers every row the same as the file
  * (1 Arena, 2 Lorencia, 3 Noria, 4 Devias, 31 Elveland, 23 Icarus, …)
  * except Vulcanus, which the file calls 42 (the original's gens `anStrifeIndex`)
- * and OpenMU seeds as 37. OpenMU's 44 LorenMarket / 48 LaCleon have no row in
+ * and OpenMU seeds as 37. OpenMU's 48 LaCleon has no row in
  * the Eng file (34 LaCleon maps to OpenMU's 34 "Raklion", the same gate).
  */
 const SERVER_INDEX: Readonly<Record<number, number>> = {
   42: 37,
 };
+
+/**
+ * Towns the file has no row for. 44 is OpenMU's own Loren Market; 49 is Crywolf, which a server adds with
+ * `openmu/sql/crywolf_warp.sql` (without it the server refuses the click).
+ */
+const EXTRA_ROWS: readonly MoveReqEntry[] = [
+  { index: 44, name: 'Loren Market', alias: 'LorenMarket', reqLevel: 200, reqMaxLevel: 400, zen: 18000, gate: 333 },
+  { index: 49, name: 'Crywolf', alias: 'Crywolf', reqLevel: 50, reqMaxLevel: 400, zen: 5000, gate: 118 },
+];
 
 /** The staged maps an offline click can still land on, by the file's `index`. */
 const OFFLINE_MAPS: Readonly<Record<number, ENUM_WORLD>> = {
@@ -250,7 +259,7 @@ export const MoveCommandWindow = observer(() => {
     let cancelled = false;
     loadMoveReqList().then(
       list => {
-        if (!cancelled) setEntries(list);
+        if (!cancelled) setEntries([...list, ...EXTRA_ROWS]);
       },
       err => console.error('Could not load MoveReq_eng.bmd:', err)
     );

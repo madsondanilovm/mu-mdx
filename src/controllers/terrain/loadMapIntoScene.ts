@@ -100,6 +100,7 @@ function createObjects(world: World, objs: MapObjectRecord[]) {
 
   for (const data of objs) {
     if (!placesObject(data)) continue;
+    if (world.terrain!.leavesOut?.(data.pos.x / world.terrainScale, data.pos.y / world.terrainScale)) continue;
 
     // AngleMatrix is Rz·Ry·Rx in a Z-up right-handed frame; our model-root
     // mirror means every axis is negated on the way in. Pitch/roll are

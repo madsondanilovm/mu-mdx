@@ -7,14 +7,10 @@ import { MuHelper } from '@/modules/mu_helper';
 import { toggleMuHelperWindow } from '@/modules/mu_helper/state';
 import { eventSchedule } from '@/modules/events/schedule';
 import { t } from '@/i18n';
-import {
-  EVENT_ROW_GAP,
-  EVENT_ROW_HEIGHT,
-  MINIMAP_SLOT_HEIGHT,
-  MINIMAP_SLOT_TOP,
-} from '../../windows/events/layout';
+import { useIsMobile } from '@/controllers/interface/mobile';
+import { useUiViewport } from '@/controllers/interface/components/ui_stage';
+import { EVENT_ROW_HEIGHT, eventsCorner } from '../../windows/events/layout';
 
-const RIGHT = 10;
 const GAP = 6;
 
 /**
@@ -22,19 +18,22 @@ const GAP = 6;
  * and the event timers. Draws nothing on Classic.
  */
 export const MuHelperButtons = observer(() => {
+  const screen = useUiViewport();
+  const phone = useIsMobile();
   if (!isOn('muHelperButtons') || !Ecs.world?.playerEntity) return null;
 
   const ui = uiScaleFactor(GameOptions.uiScale);
   // The event timers' slot (`events/eventTimers.tsx`), then below their rows.
   const rows = GameOptions.eventTimers ? eventSchedule().length : 0;
-  const top = MINIMAP_SLOT_TOP + (MINIMAP_SLOT_HEIGHT + EVENT_ROW_GAP + rows * EVENT_ROW_HEIGHT + GAP) * ui;
+  const corner = eventsCorner(ui, phone ? screen : null);
+  const top = corner.top + (rows * EVENT_ROW_HEIGHT + GAP) * ui;
 
   return (
     <div
       style={{
         position: 'absolute',
         top,
-        right: RIGHT,
+        right: corner.right,
         display: 'flex',
         gap: 4,
         transform: `scale(${ui})`,

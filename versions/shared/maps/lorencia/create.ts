@@ -62,6 +62,7 @@ import { TreeObject } from './treeObject';
 import { WaterSpoutObject } from './waterSpoutObject';
 import { WellObject } from './wellObject';
 import { dressSquare } from './decor';
+import { hasPvpSquare, openPvpSquare } from './pvpSquare';
 
 const DISABLE = false;
 
@@ -132,6 +133,7 @@ export async function createLorencia(world: World) {
   if (DISABLE) return;
 
   dressSquare(world);
+  if (hasPvpSquare()) openPvpSquare(world);
 
   for (let i = 0; i < 13; i++) terrain.MapTileObjects[i] = TreeObject;
 

@@ -8,6 +8,8 @@
 @edge-gap: 12px;
 @button-gap: 8px;
 @bar-clearance: 63px;
+@attack-size: 72px;
+@stick-size: 116px;
 
 .mobile-controls {
   position: absolute;
@@ -22,6 +24,8 @@
   .mobile-menu-button,
   .mobile-skill-slot,
   .mobile-picker-slot,
+  .mobile-stick,
+  .mobile-attack-button,
   .mobile-picker-action {
     pointer-events: auto;
     cursor: pointer;
@@ -38,8 +42,8 @@
 
 .mobile-move-button {
   position: absolute;
-  top: @edge-gap;
-  left: @edge-gap;
+  top: calc(@edge-gap + env(safe-area-inset-top));
+  left: calc(@edge-gap + env(safe-area-inset-left));
 
   .mobile-move-glyph {
     position: absolute;
@@ -76,7 +80,7 @@
 
 .mobile-skill-pad {
   position: absolute;
-  right: @edge-gap;
+  right: calc(@edge-gap + @attack-size + @button-gap + env(safe-area-inset-right));
   bottom: @bar-clearance;
   display: flex;
   flex-direction: column;
@@ -187,5 +191,61 @@
     background: rgba(255, 255, 255, 0.1);
     border: 1px solid rgba(255, 255, 255, 0.25);
     text-align: center;
+  }
+}
+
+// ---- the thumb stick, bottom left, and the attack button, bottom right ------
+
+.mobile-stick {
+  position: absolute;
+  left: calc(@edge-gap + env(safe-area-inset-left));
+  bottom: @bar-clearance;
+  width: @stick-size;
+  height: @stick-size;
+  border: 2px solid rgba(255, 196, 120, 0.45);
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(20, 10, 6, 0.25), rgba(20, 10, 6, 0.6));
+}
+
+.mobile-stick-knob {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 50px;
+  height: 50px;
+  margin: -25px 0 0 -25px;
+  border: 1px solid #ffb765;
+  border-radius: 50%;
+  background: radial-gradient(circle at 40% 35%, #b4552a, #3d140a);
+  pointer-events: none;
+}
+
+.mobile-attack-button {
+  position: absolute;
+  right: calc(@edge-gap + env(safe-area-inset-right));
+  bottom: @bar-clearance;
+}
+
+.mobile-attack-face {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: @attack-size;
+  height: @attack-size;
+  border: 2px solid #ff9a4d;
+  border-radius: 50%;
+  background: radial-gradient(circle at 40% 35%, #b53a18, #3a0d05);
+  color: #ffe9cc;
+
+  &.is-pressed {
+    filter: brightness(1.5);
+  }
+}
+
+// An upright narrow phone: the pad goes over the attack button, so the thumb stick keeps its room.
+@media (max-width: 480px) {
+  .mobile-skill-pad {
+    right: @edge-gap;
+    bottom: @bar-clearance + @attack-size + @button-gap;
   }
 }

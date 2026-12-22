@@ -5,6 +5,12 @@ import type en from './en';
 export default {
   'characters.loading': 'Carregando personagens...',
   'characters.select': 'Escolha um personagem',
+  'characters.create': 'Criar',
+  'characters.menu': 'Menu',
+  'characters.connect': 'Conectar',
+  'characters.delete': 'Excluir',
+  'characters.rotate': 'Vire o celular de lado para ver todos',
+  'characters.gameMaster': 'Mestre do Jogo',
   'characters.hint.select': 'Selecionar',
   'characters.hint.zoomIn': 'Aproximar',
   'characters.hint.zoomOut': 'Afastar',

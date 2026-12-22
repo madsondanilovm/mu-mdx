@@ -563,6 +563,8 @@ export class World extends ECSWorld<Entity> {
     picker: TerrainPicker;
     MapTileObjects: (typeof ModelObject)[];
     extraHeight: number;
+    /** Set by a map's `create`: the scenery records standing at a tile it leaves out. */
+    leavesOut?: (x: number, y: number) => boolean;
   } | null = null;
 
   readonly pathfinder = createPathfinding({
@@ -573,6 +575,9 @@ export class World extends ECSWorld<Entity> {
   currentPointerTarget: Entity | null = null;
 
   attackTarget: Entity | null = null;
+
+  /** The touch stick, camera-relative, -1..1; null while no thumb is on it (`hud/mobile_controls/moveStick.tsx`). */
+  touchStick: { forward: number; strafe: number } | null = null;
 
   /** Drop the hero walks to and picks up (MOVEMENT_GET); ItemPickupSystem. */
   pickupTarget: Entity | null = null;

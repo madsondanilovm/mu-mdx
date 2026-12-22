@@ -3,6 +3,9 @@
 import type en from './en';
 
 export default {
+  'mobile.walk': 'Andar',
+  'mobile.attack': 'Atacar o monstro mais próximo',
+  'loading.word': 'Carregando...',
   'common.ok': 'OK',
   'common.cancel': 'Cancelar',
   'common.close': 'Fechar',
@@ -19,5 +22,6 @@ export default {
   'common.zen': 'Zen',
   'common.notEnoughZen': 'Zen insuficiente',
   'options.quality.classic': 'Clássica',
-  'options.quality.enhanced': 'Melhorada',
+  'options.quality.enhanced': 'Melhorada',
+
 } satisfies Partial<Record<keyof typeof en, string>>;

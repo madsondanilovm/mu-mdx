@@ -4,6 +4,7 @@ import { isOn } from '@/controllers/fidelity';
 import { loadGLTF } from '@/controllers/assets/modelLoader';
 import { ModelObject } from '@/controllers/render/modelObject';
 import { Color3, CreatePlane, StandardMaterial, Texture, Vector3 } from '@/controllers/render/babylon/exports';
+import { hasPvpSquare } from './pvpSquare';
 import { christmasSeason } from './season';
 
 /** MU MDx's dressing of the square: the emblem on the floor, and the Christmas trees and gifts. */
@@ -23,7 +24,10 @@ const TREE_SCALE = 0.75;
 const GIFT_SCALE = 0.45;
 
 /** The open paving between the fountain and the north planters. */
-const EMBLEM = { x: 141.5, y: 134.3, width: 1.8, depth: 1.2 };
+const EMBLEM = { x: 141.5, y: 134.3, width: 1.8 };
+/** The same in the middle of the PvP square, which has the room. */
+const SQUARE_EMBLEM = { x: 141, y: 128, width: 2.6 };
+const EMBLEM_RATIO = 1.5;
 
 class DecorObject extends ModelObject {
   static Batchable = true;
@@ -53,9 +57,9 @@ function place(world: World, factory: typeof DecorObject, x: number, y: number, 
 }
 
 function placeEmblem(world: World): void {
-  const { x, y, width, depth } = EMBLEM;
+  const { x, y, width } = hasPvpSquare() ? SQUARE_EMBLEM : EMBLEM;
   const { scene } = world;
-  const mesh = CreatePlane('mdxEmblem', { width, height: depth }, scene);
+  const mesh = CreatePlane('mdxEmblem', { width, height: width / EMBLEM_RATIO }, scene);
   const material = new StandardMaterial('mdxEmblem', scene);
   const texture = new Texture('/ui/world_select/logo.webp', scene);
   texture.hasAlpha = true;
@@ -65,7 +69,7 @@ function placeEmblem(world: World): void {
   material.zOffset = -2;
   mesh.material = material;
   mesh.isPickable = false;
-  mesh.position.set(x, world.getTerrainHeight(x, y) + 0.03, y);
+  mesh.position.set(x, world.getTerrainHeight(x, y) + 0.04, y);
   mesh.rotation.set(Math.PI / 2, -Math.PI / 4, 0);
   world.add({
     worldIndex: ENUM_WORLD.WD_0LORENCIA,

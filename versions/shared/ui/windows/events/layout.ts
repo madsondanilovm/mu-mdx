@@ -208,6 +208,14 @@ export const MINIMAP_SLOT_HEIGHT = 240 * 0.75 + 3 * 0.75 + 13;
 
 /** Between the minimap slot and the first row. */
 export const EVENT_ROW_GAP = 6;
+/**
+ * Where the rows start, in screen pixels from the top right. On a phone the minimap has no corner: they go
+ * right under the menu buttons, or beside that column when it stands upright, clear of the skill pad.
+ */
+export function eventsCorner(scale: number, screen: { width: number; height: number } | null): { top: number; right: number } {
+  if (!screen) return { top: MINIMAP_SLOT_TOP + (MINIMAP_SLOT_HEIGHT + EVENT_ROW_GAP) * scale, right: 10 };
+  return screen.height >= screen.width ? { top: 14, right: 66 } : { top: 76, right: 12 };
+}
 /** One row, at interface size 1. */
 export const EVENT_ROW_HEIGHT = 14;
 /** Label column width, so the clocks line up under each other. */

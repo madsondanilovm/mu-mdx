@@ -32,6 +32,7 @@ export function serviceEnv(c: Config): Partial<Record<Service, Env>> {
       // The proxy dials OpenMU on loopback, so that is the address it advertises; no public IP lookup.
       RESOLVE_IP: 'loopback',
       MARKETPLACE_ESCROW_SECRET: c.escrowSecret,
+      MU_PVP_SQUARE: onOff(c.pvpSquare),
     },
     proxy: {
       PORT: String(PORTS.proxy),
@@ -79,6 +80,7 @@ export function serviceEnv(c: Config): Partial<Record<Service, Env>> {
       MARKETPLACE_DB: DATA.marketplace,
       MARKETPLACE_CORS_ORIGIN: origin,
       MARKETPLACE_ESCROW_SECRET: c.escrowSecret,
+      MU_PVP_SQUARE: onOff(c.pvpSquare),
       MARKETPLACE_TICKET_SECRET: c.marketTicketSecret,
       MARKETPLACE_LISTING_FEE: String(c.marketFee),
       MARKETPLACE_COMMISSION_PERCENT: String(c.marketCommission),

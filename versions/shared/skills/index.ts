@@ -3,6 +3,7 @@ import { registerBuffLooks, registerLauncherArrows, registerMonsterSkills, regis
 import { LAUNCHER_ARROWS } from '../items/launcher_arrows';
 import { ARROW_FLIGHTS } from '../items/arrow_flights';
 import commonBuffLooks from './common/buff_looks';
+import './betterBuffs';
 
 // Every skill file under <class>/<skill>/, found at build time: adding a skill is
 // adding its file. Helper files in a skill folder (no default export) are skipped.
