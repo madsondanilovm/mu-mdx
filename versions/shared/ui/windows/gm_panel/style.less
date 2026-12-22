@@ -2403,3 +2403,14 @@
   .gm-field { flex: 1; min-width: 65px; }
   button:disabled { opacity: 0.45; cursor: not-allowed; }
 }
+
+.gm-character {
+  > * { min-width: 0; }
+
+  .gm-pairline {
+    grid-template-columns: minmax(56px, 0.8fr) auto minmax(38px, 1fr) auto;
+  }
+
+  .gm-field, .gm-input { min-width: 0; width: 100%; }
+  .gm-pairline .gm-input { padding-inline: 6px; }
+}
