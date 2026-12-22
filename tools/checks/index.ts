@@ -60,11 +60,11 @@ function baseline(name: string, current: string[]): string[] {
 
 // 5. Server processes never load client code: the game-version layer, Babylon or React.
 {
-  const SERVERS = ['proxy/main.ts', 'register/server/main.ts', 'register/server/accountsCli.ts', 'cashshop/server/main.ts', 'marketplace/server/main.ts', 'ops/server/opsCli.ts'];
+  const SERVERS = ['proxy/main.ts', 'register/server/main.ts', 'register/server/accountsCli.ts', 'cashshop/server/main.ts', 'marketplace/server/main.ts', 'ops/server/opsCli.ts', 'discord/server/main.ts'];
   // `src/version/index.ts` holds `gameVersion`, which only a browser boot fills in (contract.ts is plain types).
   const CLIENT_FILE = /^src\/(version\/index\.ts|app\/)/;
   const CLIENT_PACKAGE = /^(@babylonjs\/|react|mobx-react)/;
-  const edges = importGraph(['src', 'versions', 'proxy', 'register/server', 'cashshop/server', 'marketplace/server', 'ops/server', 'tools'], runtimeSpecifiers);
+  const edges = importGraph(['src', 'versions', 'proxy', 'register/server', 'cashshop/server', 'marketplace/server', 'ops/server', 'discord/server', 'tools'], runtimeSpecifiers);
   const next = new Map<string, string[]>();
   for (const e of edges) (next.get(e.from) ?? next.set(e.from, []).get(e.from)!).push(e.to);
   const bad: string[] = [];

@@ -6,7 +6,7 @@ import { readFileSync } from 'fs';
 import { trackedFiles } from './graph';
 
 const prefix = process.argv[2] ?? '';
-const files = trackedFiles(['src', 'versions', 'tools', 'proxy', 'cashshop', 'marketplace', 'register', 'ops']).filter(f => /\.(ts|tsx)$/.test(f));
+const files = trackedFiles(['src', 'versions', 'tools', 'proxy', 'cashshop', 'marketplace', 'register', 'ops', 'discord']).filter(f => /\.(ts|tsx)$/.test(f));
 const texts = new Map(files.map(f => [f, readFileSync(f, 'utf8')]));
 
 const words = new Map<string, Set<string>>();

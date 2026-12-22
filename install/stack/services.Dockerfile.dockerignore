@@ -9,6 +9,8 @@
 !cashshop/server/**
 !marketplace/server/**
 !ops/server/**
+!discord/server/**
+!discord/news.json
 !tools/sqliteMigrate.ts
 !tools/sqliteBackup.ts
 **/*.test.ts

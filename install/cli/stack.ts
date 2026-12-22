@@ -43,7 +43,7 @@ export const HOSTS = {
   webmail: 'webmail',
 } as const;
 
-export type Service = 'database' | 'openmu' | 'proxy' | 'register' | 'cashshop' | 'marketplace' | 'ops' | 'web' | 'mailserver' | 'webmail';
+export type Service = 'database' | 'openmu' | 'proxy' | 'register' | 'cashshop' | 'marketplace' | 'ops' | 'discord' | 'web' | 'mailserver' | 'webmail';
 
 /** The Compose profile the mail server and webmail run under. */
 export const MAIL_PROFILE = 'mail';
@@ -55,5 +55,6 @@ export const DATA = {
   cashshop: '/data/cashshop/shop.sqlite',
   marketplace: '/data/marketplace/market.sqlite',
   ops: '/data/ops/ops.sqlite',
+  discord: '/data/discord/state.json',
   openmuLogs: '/openmu-logs',
 } as const;

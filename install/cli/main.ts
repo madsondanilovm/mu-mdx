@@ -4,6 +4,7 @@ import { loadConfig } from './state';
 import { ui, pc } from './ui';
 import { install } from './commands/install';
 import { adopt } from './commands/adopt';
+import { discord } from './commands/discord';
 import { mail } from './commands/mail';
 import { mailOn } from './render/mail';
 import { backupNow, configure, logs, restoreBackup, status, uninstall, update } from './commands/manage';
@@ -18,6 +19,7 @@ const HELP = `mu [command]
   logs [svc]   follow the logs (proxy, openmu-startup, cashshop, ...)
   backup       back up the database, all service data and the mail server
   restore [d]  put a backup back
+  discord      connect the Discord channels (events, news)
   mail [...]   the mail server: add, remove or passwd <address>, list, dns
   uninstall    remove the server (data kept unless you say otherwise)`;
 
@@ -43,6 +45,7 @@ async function menu(): Promise<string> {
     { value: 'status', label: 'Status' },
     { value: 'update', label: 'Update from GitHub' },
     { value: 'config', label: 'Change settings' },
+    { value: 'discord', label: 'Discord', hint: 'events and news channels' },
     { value: 'logs', label: 'Logs' },
     { value: 'backup', label: 'Back up now' },
     { value: 'restore', label: 'Restore a backup' },
@@ -78,6 +81,9 @@ try {
       break;
     case 'restore':
       await restoreBackup(await needsConfig(), p, arg);
+      break;
+    case 'discord':
+      await discord(await needsConfig(), p);
       break;
     case 'mail':
       await mail(await needsConfig(), p, arg, arg2);

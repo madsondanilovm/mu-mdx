@@ -50,6 +50,9 @@ export type Config = {
   modulesOff: string;
   /** The owner's ed25519 public key (base64url) baked into the client: modules it signed run in the page. Empty: none. */
   moduleSigningKey: string;
+  /** Webhooks of the Discord channels for events and for news; empty: not connected (`mu discord`). */
+  discordEvents: string;
+  discordNews: string;
   /** Host a mail server and webmail at mail.<domain> (domain mode only); its admin mailbox is the certificate e-mail. */
   mail: boolean;
   /** bcrypt of the admin@<domain> mailbox password; the password itself is never stored. */
@@ -92,6 +95,8 @@ const KEYS: Record<keyof Config, string> = {
   liteAssets: 'MU_LITE_ASSETS',
   modulesOff: 'MU_MODULES_OFF',
   moduleSigningKey: 'MU_MODULE_SIGNING_KEY',
+  discordEvents: 'MU_DISCORD_EVENTS',
+  discordNews: 'MU_DISCORD_NEWS',
   mail: 'MU_MAIL',
   mailAdminHash: 'MU_MAIL_ADMIN_HASH',
 };
@@ -132,6 +137,8 @@ export const DEFAULTS: Config = {
   liteAssets: false,
   modulesOff: '',
   moduleSigningKey: '',
+  discordEvents: '',
+  discordNews: '',
   mail: false,
   mailAdminHash: '',
 };

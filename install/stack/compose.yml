@@ -80,6 +80,15 @@ services:
       database: { condition: service_healthy }
       proxy: { condition: service_started }
 
+  # Posts to Discord (`mu discord`); idle until a channel is connected.
+  discord:
+    <<: *service
+    command: ["bun", "discord/server/main.ts"]
+    env_file: ${MU_STATE}/env/discord.env
+    depends_on:
+      database: { condition: service_healthy }
+      proxy: { condition: service_started }
+
   ops:
     <<: *service
     command: ["bun", "ops/server/opsCli.ts", "follow"]

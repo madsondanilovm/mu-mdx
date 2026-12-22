@@ -37,6 +37,11 @@ export const ui = {
     }
   },
 
+  /** Hidden while it is pasted, asked once. Empty is an answer. */
+  async secret(message: string, validate: (v: string) => string | undefined): Promise<string> {
+    return answered<string | undefined>(await p.password({ message, validate: v => validate((v ?? '').trim()) }))?.trim() ?? '';
+  },
+
   async confirm(message: string, initial = true) {
     return answered<boolean>(await p.confirm({ message, initialValue: initial }));
   },

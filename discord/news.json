@@ -1,0 +1,19 @@
+[
+  {
+    "id": "2026-12-22-arena",
+    "title": "Arena PvP, celular e muito mais",
+    "added": [
+      "Arena PvP no centro de Lorencia: matar ali não dá PK",
+      "Crywolf e Loren Market na lista de mapas (tecla M)",
+      "Direcional e botão de ataque para jogar no celular",
+      "Seleção de personagem mais perto, com placa em todos",
+      "Buffs com círculos de runas",
+      "Natal em Lorencia"
+    ],
+    "fixed": [
+      "Mapas escuros demais",
+      "O lado de fora do bar de Lorencia ficava preto",
+      "Itens, magias e avisos que ainda estavam em inglês"
+    ]
+  }
+]
