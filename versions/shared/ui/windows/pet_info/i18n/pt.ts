@@ -4,8 +4,8 @@ import type en from './en';
 
 export default {
   'petInfo.title': 'Mascote',
-  'petInfo.darkHorse': 'Dark Horse',
-  'petInfo.darkRaven': 'Dark Raven',
+  'petInfo.darkHorse': 'Cavalo Negro',
+  'petInfo.darkRaven': 'Corvo Negro',
   'petInfo.notEquipped': '{pet} não está equipado.',
   'petInfo.waiting': 'Aguardando os dados do mascote...',
   'petInfo.level': 'Nível {level}',

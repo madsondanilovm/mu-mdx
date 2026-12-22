@@ -116,3 +116,9 @@ quest dialogue pages by number.
 - `serverText.test.ts`: every catalogued server message matches itself, keeps its values, free
   text is left alone, and the line shows in the chosen language.
 - `tools/i18n.test.ts`: the translator sheet (export, CSV, writing lines back).
+
+## Portuguese skills
+
+`Data/Local/Por` ships its master skills and most of their tooltips in English. `portuguese_skills.ts` puts the
+names (`dataPack.skillName`) and the tooltip lines (`dataPack.masterInfo`) into Portuguese by rule, so the pack
+file stays as it is; a line no rule knows is shown untouched.

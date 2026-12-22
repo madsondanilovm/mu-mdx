@@ -17,7 +17,7 @@ export default {
   'options.section.language': 'Idioma',
   'options.section.connection': 'Conexão',
   'options.section.camera': 'Câmera',
-  'options.section.chat': 'Chat',
+  'options.section.chat': 'Bate-papo',
   'options.section.world': 'Mundo',
   'options.section.vitals': 'Vida e mana',
   'options.tab.interface': 'Interface',
@@ -55,8 +55,8 @@ export default {
   'options.dropTooltips': 'Detalhes dos itens no chão',
   'options.lootFilter': 'Filtrar nomes no chão',
   'options.lootJewels': 'Joias',
-  'options.lootExcellent': 'Excellent',
-  'options.lootAncient': 'Ancient',
+  'options.lootExcellent': 'Excelente',
+  'options.lootAncient': 'Ancestral',
   'options.lootHighLevel': 'Nível +7 ou mais',
   'options.lootOther': 'Todos os outros itens',
   'options.lootZen': 'Montes de Zen a partir de',
@@ -202,7 +202,7 @@ export default {
   'options.help.quickItemActions':
     'Ctrl-clique envia um item para a janela aberta (baú, troca, combinação ou loja) ou compra vários de uma vez numa loja.',
   'options.help.confirmValuableItems':
-    'Pergunta antes de você largar ou vender uma joia ou um item excellent, ancient ou +7.',
+    'Pergunta antes de você largar ou vender uma joia ou um item excelente, ancestral ou +7.',
   'options.help.compareTooltips':
     'Mostra o item equipado ao lado do item sob o cursor, marcando as linhas melhores e piores.',
   'options.help.statPointAmounts':
@@ -230,7 +230,7 @@ export default {
   'options.help.slideHelp':
     'Mostra os anúncios do servidor passando em uma faixa no topo da tela.',
   'options.help.stateWarnings':
-    'Avisa quando o equipamento está quase quebrado, o inventário está cheio, as poções acabam ou um buff está terminando.',
+    'Avisa quando o equipamento está quase quebrado, o inventário está cheio, as poções acabam ou um bônus está terminando.',
   'options.help.lowHealthWarning':
     'A borda da tela brilha em vermelho quando a vida está baixa, com som de coração batendo perto da morte.',
   'options.help.lowHealthPercent': 'O nível de vida em que a borda vermelha começa a aparecer.',
@@ -295,9 +295,9 @@ export default {
   'options.help.monsterEffects':
     'Efeitos que os monstros produzem em si mesmos, como sopro, poeira, areia e chamas.',
   'options.help.itemEffects':
-    'Como brilham os itens aprimorados e excellent: o brilho original, um halo moderno com luz, ou ambos.',
+    'Como brilham os itens aprimorados e excelentes: o brilho original, um halo moderno com luz, ou ambos.',
   'options.help.effectLevel':
-    'Até que nível do item o brilho aparece. 13 mostra todos; 5 também oculta o brilho excellent.',
+    'Até que nível do item o brilho aparece. 13 mostra todos; 5 também oculta o brilho excelente.',
   'options.help.propBatching':
     'Desenha o cenário repetido em lotes, para uma taxa de quadros bem maior. Alterar esta opção recarrega o cenário.',
   'options.help.postProcessing':
@@ -373,7 +373,7 @@ export default {
   'options.help.minimapCorner':
     'Um mapa pequeno no canto superior direito. A tecla Minimapa continua abrindo o mapa completo.',
   'options.help.eventTimers':
-    'Contagem regressiva para o próximo Blood Castle, Devil Square e Chaos Castle.',
+    'Contagem regressiva para o próximo Castelo de Sangue, Praça do Demônio e Castelo do Caos.',
   'options.help.questTracker': 'Suas missões em andamento e a contagem de monstros derrotados, na tela.',
   'options.help.performanceReadout':
     'Taxa de quadros, tempo de quadro e ping em um pequeno painel no canto.',
@@ -422,7 +422,7 @@ export default {
     'Para atacantes muito rápidos e multidões: no máximo 10 efeitos de habilidade por segundo por personagem e 40 para todos os outros jogadores juntos. Golpes e números continuam.',
   'options.dropDrawCap': 'Limitar itens no chão',
   'options.help.dropDrawCap':
-    'Desenha no máximo os 150 itens do chão mais próximos, para servidores com drop muito alto. O resto aparece quando fica entre os mais próximos.',
+    'Desenha no máximo os 150 itens do chão mais próximos, para servidores em que cai muito item. O resto aparece quando fica entre os mais próximos.',
   'options.fpsLimit': 'Limite de FPS',
   'options.fpsUnlimited': 'Sem limite',
   'options.help.fpsLimit':

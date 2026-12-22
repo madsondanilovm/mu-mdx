@@ -11,7 +11,7 @@ export default {
   'guild.hostility': 'Guilda hostil : {name}',
   'guild.hostilityShort': 'Guilda hostil',
   'guild.war': 'Guerra de guildas',
-  'guild.battleSoccer': 'Battle Soccer',
+  'guild.battleSoccer': 'Futebol de Batalha',
   'guild.disband': 'Dissolver',
   'guild.leave': 'Sair',
   'guild.position': 'Cargo',

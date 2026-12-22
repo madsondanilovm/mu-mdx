@@ -6,14 +6,14 @@ export default {
   'item.takeItemOffFirst': 'Tire o item antes de melhorá-lo',
   'item.jewelNotAJewel': 'Esse item não pode ser usado sobre outro item',
   'item.jewelNotUpgradable': 'Esse item não pode ser melhorado',
-  'item.jewelBlessLimit': 'Jewel of Bless só funciona até +6',
-  'item.jewelSoulLimit': 'Jewel of Soul só funciona até +9',
+  'item.jewelBlessLimit': 'Joia da Bênção só funciona até +6',
+  'item.jewelSoulLimit': 'Joia da Alma só funciona até +9',
   'item.jewelHarmonyAncient':
-    'Jewel of Harmony não pode ser usada em itens ancient',
+    'Joia da Harmonia não pode ser usada em itens ancestrais',
   'item.jewelHarmonySocket':
-    'Jewel of Harmony não pode ser usada em itens com socket',
+    'Joia da Harmonia não pode ser usada em itens com soquete',
   'item.refineStoneSocket':
-    'As pedras de refino não podem ser usadas em itens com socket',
+    'As pedras de refino não podem ser usadas em itens com soquete',
   'item.jewelWrongTarget': 'Esse item não pode ser usado sobre outro item',
   'notify.cannotStore': 'Este item não pode ser guardado',
   'notify.cannotTrade': 'Este item não pode ser trocado',

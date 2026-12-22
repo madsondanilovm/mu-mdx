@@ -87,18 +87,12 @@ const SHAPES: Record<FlagRegion, ReactNode> = {
   IT: stripes(['#008c45', '#f4f5f0', '#cd212a']),
 
   // 2:3 split with the armillary sphere reduced to its yellow ring.
-  PT: (
+  BR: (
     <>
-      <rect x={0} y={0} width={W} height={H} fill="#da291c" />
-      <rect x={0} y={0} width={9.6} height={H} fill="#046a38" />
-      <circle
-        cx={9.6}
-        cy={8}
-        r={3.2}
-        fill="#da291c"
-        stroke="#ffe900"
-        strokeWidth={1.2}
-      />
+      <rect x={0} y={0} width={W} height={H} fill="#009739" />
+      <path d="M12,1.6 L22,8 L12,14.4 L2,8 Z" fill="#fedd00" />
+      <circle cx={12} cy={8} r={3.5} fill="#012169" />
+      <path d="M8.7,7.2 Q12.4,6.4 15.3,9" fill="none" stroke="#ffffff" strokeWidth={0.7} />
     </>
   ),
 

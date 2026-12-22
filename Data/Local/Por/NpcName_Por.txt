@@ -628,8 +628,8 @@
 541	1	"Baú de recompensa temporário"
 542	1	"Baú de recompensa final"
 // ?? NPC		
-543	1	"Gens Duprian Steward"
-544	1	"Gens Vanert Steward"
+543	1	"Intendente Gens Duprian"
+544	1	"Intendente Gens Vanert"
 //???? NPC ?? 2009.11.24 ???		
 545	1	"Christine, Merc. Prod. Gerais"
 546	1	"Joalheiro Raul"
@@ -666,9 +666,9 @@
 575	1	"Condra"
 576	1	"Narcondra"																						
 // Ä®·çÅº NPC Ãß°¡ 2010-06-30 È«½Â¿í																													
-577	1	"Leina the General Goods Merchant"																											
-578	1	"Weapons Merchant Bolo"																											
+577	1	"Leina, a Mercadora"																											
+578	1	"Bolo, o Mercador de Armas"																											
 // ·°Å°¾ÆÀÌÅÛ NPC Ãß°¡ 2010-09-01 ÀÌ±â¼ö																													
 579	1	"David"
-585	1	"Scarecrow"		
+585	1	"Espantalho"		
 end		

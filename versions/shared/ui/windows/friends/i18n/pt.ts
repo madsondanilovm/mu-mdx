@@ -28,7 +28,7 @@ export default {
   'friends.to': 'Para',
   'friends.subject': 'Assunto',
   'friends.replyPrefix': 'Re: {subject}',
-  'friends.tab.rooms': 'Chat',
+  'friends.tab.rooms': 'Bate-papo',
   'friends.roomsEmpty': 'Nenhuma sala de chat aberta.',
   'friends.roomsCount': 'Salas de chat ({count})',
   'friends.roomAlert': 'Novo',

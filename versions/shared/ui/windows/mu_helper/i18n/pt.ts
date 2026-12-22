@@ -3,7 +3,7 @@
 import type en from './en';
 
 export default {
-  'muHelper.title': 'MU Helper',
+  'muHelper.title': 'Ajudante MU',
   'muHelper.tabHunt': 'Caça',
   'muHelper.tabObtain': 'Coleta',
   'muHelper.huntRange': 'Raio de caça',
@@ -19,9 +19,9 @@ export default {
   'muHelper.basisAttacking': 'Monstros atacando',
   'muHelper.minMobs': '{count}+ monstros',
   'muHelper.combo': 'Usar combo',
-  'muHelper.buffs': 'Habilidades de buff',
-  'muHelper.buffDuration': 'Só relançar quando o buff cair',
-  'muHelper.buffDurationParty': 'O mesmo para os buffs do grupo',
+  'muHelper.buffs': 'Habilidades de bônus',
+  'muHelper.buffDuration': 'Só relançar quando o bônus cair',
+  'muHelper.buffDurationParty': 'O mesmo para os bônus do grupo',
   'muHelper.buffInterval': 'Relançar a cada (s)',
   'muHelper.supportParty': 'Apoiar o grupo',
   'muHelper.autoHeal': 'Cura automática',
@@ -37,9 +37,9 @@ export default {
   'muHelper.pickAll': 'Pegar todos os itens',
   'muHelper.pickSelected': 'Pegar os itens escolhidos:',
   'muHelper.pickJewel': 'Joias e gemas',
-  'muHelper.pickAncient': 'Itens ancient',
+  'muHelper.pickAncient': 'Itens ancestrais',
   'muHelper.pickZen': 'Zen',
-  'muHelper.pickExcellent': 'Itens excellent',
+  'muHelper.pickExcellent': 'Itens excelentes',
   'muHelper.pickExtra': 'Itens extras:',
   'muHelper.itemName': 'Nome do item',
   'muHelper.addItem': 'Adicionar',

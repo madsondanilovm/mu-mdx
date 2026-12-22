@@ -6,12 +6,12 @@ export default {
   'fidelity.otherPlayersOwnSpeed': 'Outros jogadores na própria velocidade',
   'fidelity.otherPlayersOwnSpeed.hint':
     'Os outros jogadores atacam e lançam magias na própria velocidade. Clássica: todos se movem na sua velocidade, como no original.',
-  'fidelity.masterBuffCancel': 'Buffs de mestre acabam ao serem cancelados',
+  'fidelity.masterBuffCancel': 'Bônus de mestre acabam ao serem cancelados',
   'fidelity.masterBuffCancel.hint':
-    'Um buff de mestre ou de Rage Fighter some assim que o servidor o cancela. Clássica: ele fica até o tempo acabar.',
+    'Um bônus de mestre ou de Lutador Furioso some assim que o servidor o cancela. Clássica: ele fica até o tempo acabar.',
   'fidelity.archangelFeathers': 'Penas dos arcanjos',
   'fidelity.archangelFeathers.hint':
-    'Os arcanjos do Blood Castle soltam penas e o brilho no chão é maior. Clássica: o pequeno brilho original, sem penas.',
+    'Os arcanjos do Castelo de Sangue soltam penas e o brilho no chão é maior. Clássica: o pequeno brilho original, sem penas.',
   'fidelity.loginChandeliers': 'Lustres acesos no login',
   'fidelity.loginChandeliers.hint':
     'Os lustres da tela de login ficam acesos. Clássica: ficam apagados, como no original.',
@@ -70,9 +70,9 @@ export default {
   'fidelity.menuLabelFit': 'Ajustar textos longos do menu',
   'fidelity.menuLabelFit.hint':
     'Um texto longo do menu Esc diminui para caber no botão. Clássico: cada texto mantém o tamanho, como no original.',
-  'fidelity.muHelperButtons': 'Botões do MU Helper',
+  'fidelity.muHelperButtons': 'Botões do Ajudante MU',
   'fidelity.muHelperButtons.hint':
-    'Botões Iniciar / Parar e Ajustes do MU Helper abaixo dos temporizadores de eventos. Clássico: só as teclas Home e End, como no original.',
+    'Botões Iniciar / Parar e Ajustes do Ajudante MU abaixo dos temporizadores de eventos. Clássico: só as teclas Home e End, como no original.',
   'fidelity.statCommandNotice': 'Aviso dos comandos de pontos',
   'fidelity.statCommandNotice.hint':
     'Depois de /addstr e dos outros comandos de pontos, o registro do sistema diz quantos pontos foram para cada atributo. Clássico: só a resposta do servidor, como no original.',
@@ -81,7 +81,7 @@ export default {
     'As barras de carregamento continuam avançando devagar entre os avisos, então nunca ficam paradas enquanto um mapa é montado. Clássico: a barra mostra o progresso e espera, como no original.',
   'fidelity.jewelryUpgrade': 'Joias em anéis e pingentes',
   'fidelity.jewelryUpgrade.hint':
-    'Bless, Soul e Life podem ser postas nos anéis e pingentes comuns, em mundos cujo servidor suporta. Clássico: anéis e pingentes as recusam, como no original.',
+    'As joias da Bênção, da Alma e da Vida podem ser postas nos anéis e pingentes comuns, em mundos cujo servidor suporta. Clássico: anéis e pingentes as recusam, como no original.',
   'fidelity.jewelBundling': 'Agrupar joias com clique direito',
   'fidelity.jewelBundling.hint':
     'Um clique direito numa joia do inventário agrupa 10, 20 ou 30, e num pacote o separa, sem Lahap, em mundos cujo servidor suporta. Clássico: as joias só são agrupadas com Lahap, como no original.',

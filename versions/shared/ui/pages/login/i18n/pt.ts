@@ -7,7 +7,7 @@ export default {
   'login.createAccount': 'Criar conta',
   'login.rememberMe': 'Lembrar de mim?',
 
-  'register.id': 'ID',
+  'register.id': 'Conta',
   'register.password': 'Senha',
   'register.confirm': 'Confirmar',
   'register.fillEveryField': 'Preencha todos os campos.',

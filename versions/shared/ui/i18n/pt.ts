@@ -5,7 +5,7 @@ import type en from './en';
 export default {
   'servers.loading': 'Carregando a lista de servidores...',
   'servers.serverName': 'Servidor {number}',
-  'login.id': 'ID',
+  'login.id': 'Conta',
   'login.password': 'Senha',
 
   'options.title': 'Opções',

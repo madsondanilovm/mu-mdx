@@ -13,9 +13,9 @@ export default {
   'party.reply.status': 'Convites de grupo: /re {mode}. Use /re on, /re off ou /re auto.',
   'party.reply.declined': 'Convite de grupo de {name} recusado (/re).',
   'party.reply.accepted': 'Convite de grupo de {name} aceito (/re).',
-  'guild.joinRequestSent': 'Pedido de guild enviado para {name}.',
-  'guild.onlyMasterAppoints': 'Só o mestre da guild pode nomear membros.',
-  'guild.onlyMasterCan': 'Só o mestre da guild pode fazer isso.',
+  'guild.joinRequestSent': 'Pedido de guilda enviado para {name}.',
+  'guild.onlyMasterAppoints': 'Só o mestre da guilda pode nomear membros.',
+  'guild.onlyMasterCan': 'Só o mestre da guilda pode fazer isso.',
   'guild.allianceRequestSent': 'Pedido de aliança enviado para {name}.',
   'guild.hostilityRequestSent':
     'Declaração de rivalidade enviada para {name}.',

@@ -1,7 +1,7 @@
 /**
  * The master skill tree, `CNewUIMasterLevel` (NewUIMasterLevel.cpp, NewUIMasterLevel.h:31) minus the drawing; see readme.md.
  */
-import { onLanguageChanged, t, textTable, type TextKey } from '../../i18n';
+import { i18n, onLanguageChanged, t, textTable, type TextKey } from '../../i18n';
 import { observable, runInAction } from 'mobx';
 import { CharacterClassNumber } from '../../core/types';
 import { EventBus } from '../../core/eventBus';
@@ -281,6 +281,9 @@ function parseTree(buffer: Uint8Array): MasterTreeEntry[] {
   });
 }
 
+/** A pack that ships these lines in English puts them right by rule (`LanguageLayer.dataPack.masterInfo`). */
+const inLanguage = (info: string[]): string[] => i18n.dataPack?.masterInfo?.(info) ?? info;
+
 function parseTooltips(buffer: Uint8Array): MasterSkillTooltip[] {
   return decodeRecords(buffer, TOOLTIP_RECORD_SIZE, MAX_RECORDS, (v, b) => {
     const skill = v.getInt32(0, true);
@@ -292,7 +295,7 @@ function parseTooltips(buffer: Uint8Array): MasterSkillTooltip[] {
     return {
       skill,
       classCode: v.getUint16(4, true),
-      info: TOOLTIP_FIELDS.map(([offset, length]) => cString(b, offset, length)),
+      info: inLanguage(TOOLTIP_FIELDS.map(([offset, length]) => cString(b, offset, length))),
     };
   });
 }

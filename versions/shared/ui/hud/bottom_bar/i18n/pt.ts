@@ -26,8 +26,8 @@ export default {
   'mdxHud.inventory': 'Inventário',
   'mdxHud.friends': 'Amigos',
   'mdxHud.party': 'Grupo',
-  'mdxHud.guild': 'Guild',
+  'mdxHud.guild': 'Guilda',
   'mdxHud.shop': 'Mercado',
-  'mdxHud.skills': 'Skills',
+  'mdxHud.skills': 'Magias',
   'mdxHud.menu': 'Menu',
 } satisfies Partial<Record<keyof typeof en, string>>;

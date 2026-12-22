@@ -19,7 +19,7 @@ export default {
   'class.desc.rageFighter':
     'Herdeiros legítimos dos Cavaleiros Reais de Karutan e artistas marciais de grande força física. Também ajudam o grupo com bênçãos de apoio.',
   'class.desc.magicGladiator':
-    'Personagem misto, com traços do Dark Knight e do Dark Wizard. Mestre do combate corpo a corpo e capaz de lançar feitiços com facilidade.',
+    'Personagem misto, com traços do Cavaleiro Negro e do Mago Negro. Mestre do combate corpo a corpo e capaz de lançar feitiços com facilidade.',
   'class.desc.darkLord':
     'Personagem carismático que comanda tropas e domina o espírito sombrio e o cavalo sombrio.',
 } satisfies Partial<Record<keyof typeof en, string>>;

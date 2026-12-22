@@ -3,7 +3,7 @@
 import type en from './en';
 
 export default {
-  'goldenArcher.title': 'Golden Archer',
+  'goldenArcher.title': 'Arqueiro Dourado',
   'goldenArcher.intro1': 'Traga-me suas Rena',
   'goldenArcher.intro2': 'e eu as registrarei.',
   'goldenArcher.intro3': 'Quem persiste recebe recompensa.',

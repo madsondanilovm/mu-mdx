@@ -83,7 +83,8 @@ function loadSkillNames(): Promise<void> {
 
 /** The localised name for a skill number, or undefined for the English one. */
 export function localisedSkillName(number: number): string | undefined {
-  return names.get().get(number);
+  const name = names.get().get(number);
+  return name && (i18n.dataPack?.skillName?.(name) ?? name);
 }
 
 onLanguageChanged(() => {

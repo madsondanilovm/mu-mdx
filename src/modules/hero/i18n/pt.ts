@@ -3,7 +3,7 @@
 import type en from './en';
 
 export default {
-  'class.elf': 'Elf',
+  'class.elf': 'Elfa',
 
   'emote.greeting': 'Saudação',
   'emote.goodbye': 'Despedida',

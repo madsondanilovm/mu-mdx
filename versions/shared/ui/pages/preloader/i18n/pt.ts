@@ -82,7 +82,7 @@ export default {
   'account.storedLocally': 'Guardado apenas neste navegador: o nome e, nos mundos que o emitem, um token de acesso. Nunca a palavra-passe.',
   'account.cannotSave': 'Este mundo não pode guardar uma conta.',
   'account.needSignup': 'Ainda sem conta? Crie uma no ecrã de acesso.',
-  'worlds.tabDownload': 'Download',
+  'worlds.tabDownload': 'Baixar',
   'download.group.core': 'Jogo base',
   'download.group.monsters': 'Monstros',
   'download.group.audio': 'Músicas e sons',

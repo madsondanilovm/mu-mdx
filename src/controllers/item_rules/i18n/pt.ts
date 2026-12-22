@@ -14,7 +14,7 @@ export default {
   'item.goldMedal': 'Medalha de Ouro',
   'item.boxOfHeaven': 'Caixa do Céu',
   'item.boxOfKundun': 'Caixa de Kundun',
-  'item.heartOfDarkLord': 'Coração do Dark Lord',
+  'item.heartOfDarkLord': 'Coração do Lorde Negro',
   'item.blueLuckyPouch': 'Bolsa da Sorte Azul',
   'item.redLuckyPouch': 'Bolsa da Sorte Vermelha',
   'item.absoluteStaffOfArchangel': 'Cajado Absoluto do Arcanjo',

@@ -3,7 +3,7 @@
 import type en from './en';
 
 export default {
-  'item.ancientPrefix': 'Ancient {name}',
+  'item.ancientPrefix': '{name} Ancestral',
   'marketplace.cat.all': 'Tudo',
   'marketplace.cat.weapons': 'Armas',
   'marketplace.cat.shields': 'Escudos',

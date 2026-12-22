@@ -21,7 +21,7 @@ export type FlagRegion =
   | 'ES'
   | 'FR'
   | 'IT'
-  | 'PT'
+  | 'BR'
   | 'RU'
   | 'CN'
   | 'JP'
@@ -121,6 +121,12 @@ export interface LanguageDataPack {
    * `itemNames.ts`; read by `controllers/assets/mu/itemNameFile.ts` in front of the table.
    */
   readonly itemNames?: ItemNameFixes;
+
+  /** Puts a skill name the pack left in English into the language. */
+  readonly skillName?: (name: string) => string;
+
+  /** The same for the strings of one master-tree tooltip. */
+  readonly masterInfo?: (info: readonly string[]) => string[];
 
   /**
    * Quest dialogue pages this pack gets wrong, by page number. See

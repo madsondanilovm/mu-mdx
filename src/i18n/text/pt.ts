@@ -14,7 +14,7 @@ export default {
   'common.loading': 'Carregando...',
   'common.warning': 'Atenção',
   'common.level': 'Nível',
-  'common.offline': 'Offline',
+  'common.offline': 'Desconectado',
   'common.off': 'Não',
   'common.zen': 'Zen',
   'common.notEnoughZen': 'Zen insuficiente',

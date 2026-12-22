@@ -33,7 +33,7 @@ export default {
   'chaos.takeItemsOut': 'Tire antes seus itens da Chaos Machine.',
   'chaos.putItemsIn': 'Coloque na Chaos Machine os itens a combinar.',
   'chaos.notEnoughZen': 'Zen insuficiente para a combinação.',
-  'chaos.devilSquareLevel': 'É preciso passar do nível 10 para combinar o convite da Devil Square.',
+  'chaos.devilSquareLevel': 'É preciso passar do nível 10 para combinar o convite da Praça do Demônio.',
   'chaos.cloakLevel': 'É preciso passar do nível 15 para combinar uma Capa da Invisibilidade.',
   'notify.wrongVaultPin': 'PIN do baú incorreto',
   'notify.unlockBeforePin': 'Destranque o baú antes de mudar o PIN',
