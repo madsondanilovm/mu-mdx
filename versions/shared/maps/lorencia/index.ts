@@ -10,6 +10,7 @@ import {
 } from './spec';
 import { LORENCIA_SOUND } from './sound';
 import { LORENCIA_LIGHTING } from './lighting';
+import { christmasSeason } from './season';
 
 /**
  * Lorencia (World1 / Object1) - the map entry: identity and the per-world data the
@@ -52,6 +53,10 @@ export const lorenciaLayer: MapLayer = {
   spawn: SPAWN,
   outdoor: OUTDOOR,
   rain: RAIN,
+  // Ours: `lorenciaChristmas`.
+  get snow() {
+    return christmasSeason();
+  },
   clearColor: CLEAR_COLOR,
   blendMeshes: LORENCIA_BLEND_MESHES,
   effectOnly: LORENCIA_EFFECT_ONLY_TYPES,

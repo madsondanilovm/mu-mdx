@@ -20,6 +20,11 @@ import { MuWindows } from '@/controllers/interface/windowManager';
 import { SkillIcon } from '../../components/skill_icon';
 import { MasterExpBar } from '../../windows/master_skills/masterExpBar';
 import { PetCommandBar } from './petCommands';
+import { MdxFrame } from './mdxFrame';
+import { isOn } from '@/controllers/fidelity';
+import { useIsMobile } from '@/controllers/interface/mobile';
+import { useUiViewport } from '@/controllers/interface/components/ui_stage';
+import { GameOptions } from '@/controllers/settings';
 import {
   MAIN_FRAME_BUTTONS,
   MAIN_FRAME_BUTTON_FRAMES,
@@ -152,6 +157,7 @@ const ConsumableItem = observer(({ index, hotKey }: { index: number; hotKey: str
     <>
       <div
         className={`consumable-item${canBind ? ' can-bind' : ''}`}
+        data-key={hotKey}
         title={
           name
             ? t('bottomBar.itemSlot', { name, key: hotKey })
@@ -791,13 +797,37 @@ const Orbs = observer(() => {
   );
 });
 
+/** `mdxHud` draws the bar this much larger, as far as the screen's width allows. */
+const MDX_ZOOM = 1.5;
+/** Orb to orb. */
+const MDX_WIDTH = 510;
+
 export const BottomBar = observer(() => {
   const scale = MuWindows.scaleOf(BAR_ID);
+  const { width } = useUiViewport();
+  const mobile = useIsMobile();
+  // Read so a change in Options redraws; `isOn` itself is not observable.
+  const { fidelity, fidelityOverrides } = GameOptions;
+  void fidelity;
+  void fidelityOverrides;
 
   // `CMuHelper::Toggle`: the Start / Stop button of the position panel, on its key.
   useEventBus('keyPressed', code => {
     if (isKey('muHelper', code) && Ecs.world?.playerEntity) MuHelper.toggleMuHelper();
   });
+
+  if (!mobile && isOn('mdxHud')) {
+    const zoom = Math.min(scale * MDX_ZOOM, width / MDX_WIDTH);
+    return (
+      <div
+        className="bottom-bar mdx"
+        style={{ width: BAR_WIDTH, height: BAR_HEIGHT, transform: `translateX(-50%) scale(${zoom})`, transformOrigin: '50% 100%' }}
+      >
+        <MdxFrame items={<ConsumableItems />} slots={<SkillSlots />} />
+        <PetCommandBar />
+      </div>
+    );
+  }
 
   return (
     <div

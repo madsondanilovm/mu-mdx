@@ -15,6 +15,8 @@ const BAR_Y = 15;
 /** BUFF_IMG_SPACE / BUFF_MAX_LINE_COUNT. */
 const ICON_SPACE = 5;
 const ICONS_PER_LINE = 8;
+/** The game master's own mark: its cell in the shipped atlas is a blank plate reading "28". */
+const GM_EFFECT = 28;
 /** How often the remaining-time tip is refreshed; the layer clock is not observable. */
 const TICK_MS = 500;
 
@@ -61,7 +63,7 @@ function askCancel(buff: ActiveBuff): void {
  * 640×480 stage. Hovering an icon shows its tip under the icon's centre.
  */
 export const BuffBar = observer(() => {
-  const buffs = skills.activeBuffs;
+  const buffs = skills.activeBuffs.filter(buff => buff.id !== GM_EFFECT);
   const scale = useUiStageScale();
   const [hovered, setHovered] = useState(-1);
 

@@ -61,6 +61,7 @@ import { TreasureDrumObject } from './treasureDrumObject';
 import { TreeObject } from './treeObject';
 import { WaterSpoutObject } from './waterSpoutObject';
 import { WellObject } from './wellObject';
+import { dressSquare } from './decor';
 
 const DISABLE = false;
 
@@ -129,6 +130,8 @@ export async function createLorencia(world: World) {
   await createRooms(world);
 
   if (DISABLE) return;
+
+  dressSquare(world);
 
   for (let i = 0; i < 13; i++) terrain.MapTileObjects[i] = TreeObject;
 

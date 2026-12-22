@@ -152,6 +152,8 @@ export const LORENCIA_LIGHTS: Partial<Record<number, readonly LightEmitter[]>> =
  * pub objects the shipped `EncTerrain1.obj` sinks into the floor.
  */
 export const LORENCIA_TERRAIN: MapTerrain = {
+  // Ours, for the Christmas snow: it lies on the grass (0, 1) and only dusts the paths and paving.
+  snowBed: { 0: 0.8, 1: 0.8, 2: 0.22, 3: 0.22, 4: 0.18, 5: 0, 6: 0.18, 7: 0.18, 8: 0.18 },
   rest: {
     [MODEL_POSE_BOX]: pose(true),
     [MODEL_TREE01 + 6]: sit(false),

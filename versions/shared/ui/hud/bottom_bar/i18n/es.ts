@@ -22,4 +22,12 @@ export default {
   'bottomBar.pet.target': 'Obj',
   'bottomBar.pet.needTarget': 'Elige antes un objetivo para el cuervo',
   'exp.title': 'Experiencia',
+  'mdxHud.character': 'Personaje',
+  'mdxHud.inventory': 'Inventario',
+  'mdxHud.friends': 'Amigos',
+  'mdxHud.party': 'Grupo',
+  'mdxHud.guild': 'Guild',
+  'mdxHud.shop': 'Mercado',
+  'mdxHud.skills': 'Skills',
+  'mdxHud.menu': 'Menú',
 } satisfies Partial<Record<keyof typeof en, string>>;

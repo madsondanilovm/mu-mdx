@@ -1,0 +1,226 @@
+// The `mdxHud` bar: dark steel, ember red and silver, after the MU MDx logo.
+.bottom-bar.mdx {
+  color: #f1ece6;
+  font: 600 7px/1 'Trebuchet MS', Verdana, sans-serif;
+
+  .mdx-panel {
+    position: absolute;
+    left: 132px;
+    top: -4px;
+    width: 376px;
+    height: 55px;
+    border: 1px solid #7d8188;
+    border-bottom: 0;
+    border-radius: 5px 5px 0 0;
+    background: linear-gradient(#2a1510, #0d0b0c 60%);
+    box-shadow: inset 0 0 0 1px #000, inset 0 1px 0 2px rgba(255, 98, 40, 0.28), 0 0 8px rgba(0, 0, 0, 0.7);
+  }
+
+  .mdx-items,
+  .mdx-skills {
+    position: absolute;
+    left: 0;
+    top: 0;
+  }
+
+  .mdx-items {
+    transform: translate(142px, 0);
+  }
+
+  .mdx-skills {
+    transform: translate(78px, 0);
+  }
+
+  // The recesses the original paints into its bar art.
+  .consumable-item::before,
+  .skill-slot:not(.fan)::before {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    border: 1px solid #6a5a50;
+    border-radius: 3px;
+    background: linear-gradient(#0a090a, #1d1613);
+    box-shadow: inset 0 0 4px #000;
+  }
+
+  .consumable-item::before {
+    inset: -9px -7px -3px;
+  }
+
+  .skill-slot:not(.fan)::before {
+    inset: 1px;
+  }
+
+  .skill-slot.current::before {
+    border-color: #ff7a3c;
+    box-shadow: 0 0 5px rgba(255, 98, 40, 0.7), inset 0 0 4px #000;
+  }
+
+  .consumable-item::after {
+    content: attr(data-key);
+    position: absolute;
+    left: -5px;
+    top: -8px;
+    color: #ffd9a8;
+    text-shadow: 0 0 2px #000;
+  }
+
+  .mdx-menu {
+    position: absolute;
+    left: 142px;
+    top: -29px;
+    display: flex;
+    gap: 2px;
+    width: 356px;
+    height: 25px;
+    padding: 2px 3px 0;
+    box-sizing: border-box;
+    border: 1px solid #7d8188;
+    border-bottom: 0;
+    border-radius: 4px 4px 0 0;
+    background: rgba(13, 10, 10, 0.92);
+  }
+
+  .mdx-menu-button {
+    position: relative;
+    flex: 1;
+    min-width: 0;
+    height: 21px;
+    padding: 2px 0 0;
+    border: 1px solid #54433a;
+    border-radius: 2px;
+    background: linear-gradient(#33201a, #150f0e);
+    color: #e9dccd;
+    font: inherit;
+    font-size: 5.6px;
+    text-align: center;
+    cursor: inherit;
+
+    svg {
+      display: block;
+      width: 9px;
+      height: 9px;
+      margin: 0 auto 1px;
+      fill: none;
+      stroke: #ffb37e;
+      stroke-width: 1.4;
+      stroke-linejoin: round;
+      stroke-linecap: round;
+    }
+
+    i {
+      position: absolute;
+      left: 2px;
+      top: 2px;
+      color: #a99a8c;
+      font-size: 5px;
+      font-style: normal;
+    }
+
+    &:hover,
+    &.open {
+      border-color: #ff7a3c;
+      background: linear-gradient(#6b2411, #24100b);
+    }
+  }
+
+  .mdx-orb {
+    position: absolute;
+    top: -25px;
+    display: grid;
+    align-content: center;
+    justify-items: center;
+    gap: 3px;
+    width: 76px;
+    height: 76px;
+    border-radius: 50%;
+    background: conic-gradient(from 30deg, #d5d9de, #4c4f55, #aeb3ba, #3b3d42, #d5d9de, #4c4f55, #d5d9de);
+    box-shadow: 0 0 0 1px #000, 0 0 10px rgba(0, 0, 0, 0.8);
+    text-shadow: 0 0 2px #000, 0 1px 2px #000, 0 0 3px #000;
+    pointer-events: none;
+
+    strong,
+    span {
+      position: relative;
+    }
+
+    strong {
+      font-size: 13px;
+    }
+
+    span {
+      font-size: 7px;
+      color: #ffd9a8;
+    }
+
+    &.hp {
+      left: 68px;
+    }
+
+    &.mp {
+      left: 496px;
+    }
+  }
+
+  .mdx-orb-glass {
+    position: absolute;
+    inset: 5px;
+    overflow: hidden;
+    border-radius: 50%;
+    background: radial-gradient(circle at 50% 40%, #241d1e, #060506 75%);
+    box-shadow: 0 0 0 1px #000;
+
+    // The highlight and the rim shade over the liquid.
+    &::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      background: radial-gradient(ellipse 45% 26% at 42% 20%, rgba(255, 255, 255, 0.55), transparent),
+        radial-gradient(circle, transparent 52%, rgba(0, 0, 0, 0.65) 72%);
+    }
+  }
+
+  .mdx-orb-fill {
+    position: absolute;
+    inset: 0;
+    transition: transform 0.2s linear;
+  }
+
+  .hp .mdx-orb-fill {
+    background: radial-gradient(circle at 45% 60%, #ff5a3a, #b01510 45%, #4a0605);
+    border-top: 1px solid #ff9d80;
+  }
+
+  .mp .mdx-orb-fill {
+    background: radial-gradient(circle at 45% 60%, #58a8ff, #1a50c4 45%, #081c5c);
+    border-top: 1px solid #a5d0ff;
+  }
+
+  .mdx-exp {
+    position: absolute;
+    left: 142px;
+    top: 44px;
+    width: 356px;
+    height: 6px;
+    overflow: hidden;
+    border-radius: 1px;
+    background: #050404;
+    box-shadow: 0 0 0 1px #4b3a30;
+
+    div {
+      height: 100%;
+      transform-origin: 0 0;
+      background: linear-gradient(#ffb067, #c2431a);
+    }
+
+    span {
+      position: absolute;
+      inset: 0;
+      text-align: center;
+      font-size: 5.5px;
+      line-height: 6px;
+      text-shadow: 0 0 2px #000;
+    }
+  }
+}

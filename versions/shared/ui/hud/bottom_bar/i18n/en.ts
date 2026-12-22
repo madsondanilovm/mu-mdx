@@ -20,6 +20,14 @@ const en = {
   'bottomBar.pet.needTarget': 'Select a target for the raven first',
 
   'exp.title': 'Experience',
+  'mdxHud.character': 'Character',
+  'mdxHud.inventory': 'Inventory',
+  'mdxHud.friends': 'Friends',
+  'mdxHud.party': 'Party',
+  'mdxHud.guild': 'Guild',
+  'mdxHud.shop': 'Market',
+  'mdxHud.skills': 'Skills',
+  'mdxHud.menu': 'Menu',
 };
 
 export default en;

@@ -1,5 +1,6 @@
 import type { MapLighting, SkylineLook } from '@/controllers/lighting';
 import { GRADED_HAZE, NOON_SUN, OPEN_SKY } from '../shared/looks';
+import { isOn } from '@/controllers/fidelity';
 import { LORENCIA_LIGHTS } from './spec';
 
 /**
@@ -26,15 +27,27 @@ const LORENCIA_SKYLINE: SkylineLook = {
  */
 const LORENCIA_ROOM = { keyLevel: 1.4, candles: 1 };
 
+const DAY: MapLighting['look'] = {
+  // Measured (wave 1, Standard mapper): 1.6 lands p50 0.424, 1.8 lands 0.451.
+  ev: 1.8,
+  whiteBalance: [1.02, 1.0, 0.97],
+  sky: { ...OPEN_SKY, skyline: LORENCIA_SKYLINE },
+  fog: GRADED_HAZE,
+  sun: NOON_SUN,
+};
+
+/** Ours (`lorenciaDusk`): under a stop darker and cooler, so the lamps and item glow carry. */
+const DUSK: MapLighting['look'] = {
+  ...DAY,
+  ev: 0.95,
+  whiteBalance: [0.98, 1.0, 1.04],
+  sky: { zenith: [0.2, 0.27, 0.45], horizon: [0.5, 0.48, 0.55], clouds: 0.3, skyline: LORENCIA_SKYLINE },
+};
+
 /** Lorencia's lighting (`MapLayer.lighting`), read by the lighting controller. */
 export const LORENCIA_LIGHTING: MapLighting = {
-  look: {
-    // Measured (wave 1, Standard mapper): 1.6 lands p50 0.424, 1.8 lands 0.451.
-    ev: 1.8,
-    whiteBalance: [1.02, 1.0, 0.97],
-    sky: { ...OPEN_SKY, skyline: LORENCIA_SKYLINE },
-    fog: GRADED_HAZE,
-    sun: NOON_SUN,
+  get look() {
+    return isOn('lorenciaDusk') ? DUSK : DAY;
   },
   areas: {
     lorenciaTavern: LORENCIA_ROOM,

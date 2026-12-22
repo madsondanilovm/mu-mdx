@@ -1,0 +1,86 @@
+import { ENUM_WORLD } from '@/core/types';
+import type { World } from '@/ecs/world';
+import { isOn } from '@/controllers/fidelity';
+import { loadGLTF } from '@/controllers/assets/modelLoader';
+import { ModelObject } from '@/controllers/render/modelObject';
+import { Color3, CreatePlane, StandardMaterial, Texture, Vector3 } from '@/controllers/render/babylon/exports';
+import { christmasSeason } from './season';
+
+/** MU MDx's dressing of the square: the emblem on the floor, and the Christmas trees and gifts. */
+
+/** Santa Village's own models (`Object63`): the decorated fir and the three gift boxes. */
+const TREE = 'Object63/Object11.glb';
+const GIFTS = ['Object63/Object08.glb', 'Object63/Object09.glb', 'Object63/Object10.glb'];
+
+/** One in each planter round the fountain, off the walkable tiles. */
+const TREES: readonly (readonly [number, number])[] = [
+  [136, 133.5],
+  [136, 123.5],
+  [148, 131],
+  [148, 125],
+];
+const TREE_SCALE = 0.75;
+const GIFT_SCALE = 0.45;
+
+/** The open paving between the fountain and the north planters. */
+const EMBLEM = { x: 141.5, y: 134.3, width: 7, depth: 4.6 };
+
+class DecorObject extends ModelObject {
+  static Batchable = true;
+  static File = '';
+
+  async init(world: World) {
+    this.load(await loadGLTF((this.constructor as typeof DecorObject).File, world));
+  }
+}
+
+const decor = (file: string) =>
+  class extends DecorObject {
+    static File = file;
+  };
+
+function place(world: World, factory: typeof DecorObject, x: number, y: number, scale: number, turn: number): void {
+  world.add({
+    worldIndex: world.mapIndex,
+    transform: {
+      pos: new Vector3(x, world.getTerrainHeight(x, y), y),
+      rot: new Vector3(0, turn, 0),
+      scale,
+    },
+    modelFactory: factory,
+    visibility: { lastChecked: 0, state: 'hidden' },
+  });
+}
+
+function placeEmblem(world: World): void {
+  const { x, y, width, depth } = EMBLEM;
+  const { scene } = world;
+  const mesh = CreatePlane('mdxEmblem', { width, height: depth }, scene);
+  const material = new StandardMaterial('mdxEmblem', scene);
+  const texture = new Texture('/ui/world_select/logo.webp', scene);
+  texture.hasAlpha = true;
+  material.diffuseTexture = texture;
+  material.useAlphaFromDiffuseTexture = true;
+  material.specularColor = Color3.Black();
+  material.zOffset = -2;
+  mesh.material = material;
+  mesh.isPickable = false;
+  mesh.position.set(x, world.getTerrainHeight(x, y) + 0.03, y);
+  mesh.rotation.set(Math.PI / 2, -Math.PI / 4, 0);
+  world.add({
+    worldIndex: ENUM_WORLD.WD_0LORENCIA,
+    onDispose: () => mesh.dispose(false, true),
+  });
+}
+
+export function dressSquare(world: World): void {
+  if (isOn('lorenciaDusk')) placeEmblem(world);
+  if (!christmasSeason()) return;
+
+  const tree = decor(TREE);
+  const gifts = GIFTS.map(decor);
+  TREES.forEach(([x, y], i) => {
+    place(world, tree, x, y, TREE_SCALE, i);
+    gifts.forEach((gift, g) => place(world, gift, x - 0.8 + g * 0.8, y - 0.6, GIFT_SCALE, g));
+  });
+}

@@ -1,0 +1,122 @@
+// The hero plate: dark steel with the logo's ember edge.
+.hero-plate {
+  position: absolute;
+  left: 14px;
+  top: 8px;
+  display: flex;
+  align-items: center;
+  transform-origin: 0 0;
+  pointer-events: none;
+  user-select: none;
+  color: #f1ece6;
+  font: 600 12px/1.2 'Trebuchet MS', Verdana, sans-serif;
+  text-shadow: 0 1px 2px #000, 0 0 2px #000;
+
+  .hero-level {
+    z-index: 1;
+    display: grid;
+    place-items: center;
+    width: 58px;
+    height: 58px;
+    margin-right: -14px;
+    transform: rotate(45deg) scale(0.74);
+    border: 3px solid #b9bfc7;
+    outline: 2px solid #1a0c08;
+    background: linear-gradient(135deg, #5b1408, #1c0a07 70%);
+    box-shadow: 0 0 12px rgba(255, 84, 32, 0.55), inset 0 0 10px #000;
+
+    // The number stands upright inside the turned square.
+    span {
+      transform: rotate(-45deg);
+      font-size: 24px;
+    }
+  }
+
+  .hero-body {
+    width: 236px;
+    padding: 6px 10px 5px 22px;
+    border: 1px solid #6d7076;
+    border-left: 0;
+    border-radius: 0 6px 6px 0;
+    background: linear-gradient(90deg, rgba(10, 9, 10, 0.92), rgba(24, 14, 12, 0.8));
+    box-shadow: inset 0 0 0 1px rgba(255, 98, 40, 0.22), 0 2px 8px rgba(0, 0, 0, 0.6);
+  }
+
+  .hero-title {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-bottom: 4px;
+
+    strong {
+      font-size: 15px;
+      color: #ffd9a8;
+    }
+
+    span {
+      font-size: 11px;
+      color: #c3c6cb;
+    }
+  }
+
+  .hero-pool {
+    position: relative;
+    display: flex;
+    flex: 1;
+    justify-content: space-between;
+    align-items: center;
+    height: 15px;
+    margin-bottom: 3px;
+    padding: 0 6px;
+    overflow: hidden;
+    border: 1px solid #000;
+    border-radius: 2px;
+    background: #141214;
+    font-size: 11px;
+
+    b,
+    span {
+      position: relative;
+    }
+  }
+
+  .hero-pool-fill {
+    position: absolute;
+    inset: 0;
+    transform-origin: 0 0;
+    transition: transform 0.15s linear;
+  }
+
+  .hp .hero-pool-fill {
+    background: linear-gradient(#e2503c, #8b130d);
+  }
+
+  .mp .hero-pool-fill {
+    background: linear-gradient(#4a8bf0, #143c9c);
+  }
+
+  .sd .hero-pool-fill {
+    background: linear-gradient(#d9a441, #7f5210);
+  }
+
+  .ag .hero-pool-fill {
+    background: linear-gradient(#a566e0, #4d2187);
+  }
+
+  .hero-pair {
+    display: flex;
+    gap: 4px;
+
+    .hero-pool {
+      height: 13px;
+      font-size: 10px;
+    }
+  }
+
+  .hero-readout {
+    display: flex;
+    justify-content: space-between;
+    font-size: 10px;
+    color: #9fc3ff;
+  }
+}

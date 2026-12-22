@@ -91,4 +91,10 @@ export default {
   'fidelity.liteAssets': 'Arquivos mais leves',
   'fidelity.liteAssets.hint':
     'Lê as texturas WebP e a música Opus menores que este servidor oferece ao lado dos arquivos originais: downloads mais rápidos, qualidade um pouco menor, em mundos que as oferecem. Clássico: os arquivos originais, como no original.',
+  'fidelity.mdxHud': 'Interface MU MDx',
+  'fidelity.mdxHud.hint': 'Painel do herói no canto, orbes grandes e botões do menu com nome. Clássico: a barra original.',
+  'fidelity.lorenciaDusk': 'Lorencia ao anoitecer',
+  'fidelity.lorenciaDusk.hint': 'Luz mais escura de fim de tarde e o emblema MU MDx na praça; vale no próximo carregamento do mapa. Clássico: luz do dia.',
+  'fidelity.lorenciaChristmas': 'Natal em Lorencia',
+  'fidelity.lorenciaChristmas.hint': 'Neve, árvores e presentes de 1 de dezembro a 6 de janeiro; vale no próximo carregamento do mapa. Clássico: nada disso.',
 } satisfies Partial<Record<keyof typeof en, string>>;
