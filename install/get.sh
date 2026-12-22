@@ -1,9 +1,9 @@
 #!/usr/bin/env bash
-# One-line entry: curl -fsSL https://raw.githubusercontent.com/Ignies/OpenMu-Client-Babylon/main/install/get.sh | sudo bash
+# One-line entry: curl -fsSL https://raw.githubusercontent.com/madsondanilovm/mu-mdx/main/install/get.sh | sudo bash
 # Gets git, clones (or updates) the repository into /opt/mu-server, then runs install/install.sh.
 set -euo pipefail
 
-REPO_URL="${MU_REPO_URL:-https://github.com/Ignies/OpenMu-Client-Babylon.git}"
+REPO_URL="${MU_REPO_URL:-https://github.com/madsondanilovm/mu-mdx.git}"
 BRANCH="${MU_BRANCH:-main}"
 DIR="${MU_DIR:-/opt/mu-server}"
 

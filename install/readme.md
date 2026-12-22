@@ -7,11 +7,11 @@ or runs a server and wants to know what it did.
 ## One line
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/Ignies/OpenMu-Client-Babylon/main/install/get.sh | sudo bash
+curl -fsSL https://raw.githubusercontent.com/madsondanilovm/mu-mdx/main/install/get.sh | sudo bash
 ```
 
 ```powershell
-irm https://raw.githubusercontent.com/Ignies/OpenMu-Client-Babylon/main/install/get.ps1 | iex
+irm https://raw.githubusercontent.com/madsondanilovm/mu-mdx/main/install/get.ps1 | iex
 ```
 
 `get.*` installs git, clones the repo (`/opt/mu-server`, `C:\mu-server`) and runs `install.*`, which

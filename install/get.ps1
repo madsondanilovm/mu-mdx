@@ -1,9 +1,9 @@
 # One-line entry (PowerShell as Administrator):
-#   irm https://raw.githubusercontent.com/Ignies/OpenMu-Client-Babylon/main/install/get.ps1 | iex
+#   irm https://raw.githubusercontent.com/madsondanilovm/mu-mdx/main/install/get.ps1 | iex
 # Gets git, clones (or updates) the repository into C:\mu-server, then runs install\install.ps1.
 $ErrorActionPreference = 'Stop'
 
-$RepoUrl = if ($env:MU_REPO_URL) { $env:MU_REPO_URL } else { 'https://github.com/Ignies/OpenMu-Client-Babylon.git' }
+$RepoUrl = if ($env:MU_REPO_URL) { $env:MU_REPO_URL } else { 'https://github.com/madsondanilovm/mu-mdx.git' }
 $Branch = if ($env:MU_BRANCH) { $env:MU_BRANCH } else { 'main' }
 $Dir = if ($env:MU_DIR) { $env:MU_DIR } else { 'C:\mu-server' }
 

@@ -34,7 +34,7 @@ ssh root@YOUR.SERVER.IP
 Copy this line, paste it into the SSH window and press Enter:
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/Ignies/OpenMu-Client-Babylon/main/install/get.sh | sudo bash
+curl -fsSL https://raw.githubusercontent.com/madsondanilovm/mu-mdx/main/install/get.sh | sudo bash
 ```
 
 It installs Git, Docker and Bun if they are missing, downloads this repository and starts the
@@ -72,7 +72,7 @@ Open `https://play.<your-domain>` (or `http://YOUR.SERVER.IP`), create an accoun
 Open **PowerShell as Administrator** and run:
 
 ```powershell
-irm https://raw.githubusercontent.com/Ignies/OpenMu-Client-Babylon/main/install/get.ps1 | iex
+irm https://raw.githubusercontent.com/madsondanilovm/mu-mdx/main/install/get.ps1 | iex
 ```
 
 It installs Docker Desktop if needed. If Docker Desktop asks for a restart, restart and run the
