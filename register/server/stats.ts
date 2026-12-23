@@ -14,13 +14,19 @@ const PRESENCE_URL = process.env.PRESENCE_URL || '';
 
 type Cached = { at: number; body: unknown };
 const cache = new Map<string, Cached>();
+const pending = new Map<string, Promise<unknown>>();
 
-async function cached(key: string, load: () => Promise<unknown>): Promise<unknown> {
+async function cached(key: string, load: () => Promise<unknown>, ttl = CACHE_MS): Promise<unknown> {
   const hit = cache.get(key);
-  if (hit && Date.now() - hit.at < CACHE_MS) return hit.body;
-  const body = await load();
-  cache.set(key, { at: Date.now(), body });
-  return body;
+  if (hit && Date.now() - hit.at < ttl) return hit.body;
+  const active = pending.get(key);
+  if (active) return active;
+  const request = load().then(body => {
+    cache.set(key, { at: Date.now(), body });
+    return body;
+  }).finally(() => pending.delete(key));
+  pending.set(key, request);
+  return request;
 }
 
 export async function ranking(sql: Sql, limit = 50): Promise<unknown> {
@@ -74,12 +80,13 @@ async function onlineCount(): Promise<number | null> {
 }
 
 export async function status(sql: Sql): Promise<unknown> {
-  return cached('status', async () => {
-    const [counts] = await sql`
+  const counts = await cached('counts', async () => {
+    const [row] = await sql`
       select (select count(*) from data."Account" where not "IsBot")::int as accounts,
              (select count(*) from data."Character" c join data."Account" a on a."Id" = c."AccountId" where not a."IsBot")::int as characters,
              (select count(*) from guild."Guild")::int as guilds`;
-    const online = await onlineCount();
-    return { updatedAt: Date.now(), online: online ?? 0, serverUp: online !== null, ...counts };
+    return row;
   });
+  const online = await cached('presence', onlineCount, 5_000) as number | null;
+  return { updatedAt: Date.now(), online: online ?? 0, serverUp: online !== null, ...(counts as object) };
 }

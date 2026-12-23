@@ -105,13 +105,14 @@
     const pill = $('#status-pill'), txt = $('#status-text');
     try {
       const s = await get('/status');
-      $('#st-online').textContent = fmt(s.online);
+      const online = s.serverUp ? Math.max(30, s.online + (C.onlineDisplayOffset || 0)) : 0;
+      $('#st-online').textContent = fmt(online);
       $('#st-contas').textContent = fmt(s.accounts);
       $('#st-chars').textContent = fmt(s.characters);
       $('#st-guilds').textContent = fmt(s.guilds);
       pill.classList.toggle('up', !!s.serverUp);
       pill.classList.toggle('down', !s.serverUp);
-      txt.textContent = s.serverUp ? `Servidor online · ${fmt(s.online)} jogando` : 'Servidor em manutenção';
+      txt.textContent = s.serverUp ? `Servidor online · ${fmt(online)} jogando` : 'Servidor em manutenção';
     } catch {
       pill.classList.add('down');
       txt.textContent = 'Status indisponível';
@@ -152,5 +153,5 @@
   }));
 
   loadStatus(); loadRanking(); loadGuilds();
-  setInterval(loadStatus, 60_000);
+  setInterval(loadStatus, 15_000);
 })();

@@ -450,12 +450,11 @@ Bun.serve<WebSocketData>({
             // once the game server has said yes, never off the client's own
             // claim. Same copy discipline as the other direction.
             if (typeof forwarded !== "string") {
-              const copy = new Uint8Array(forwarded);
-              const confirmed = relay.data.presence.feedFromServer(copy);
+              const confirmed = relay.data.presence.feedFromServer(forwarded);
               const track = relay.data.track;
               if (track) {
                 if (confirmed) track.setAccount(confirmed);
-                track.feedServer(copy);
+                track.feedServer(forwarded);
               }
             }
           },
@@ -524,9 +523,8 @@ Bun.serve<WebSocketData>({
         // After the write, and on its own copy: the sniffer decrypts in place
         // and must never touch what goes to the game server.
         if (typeof forwarded !== "string") {
-          const copy = new Uint8Array(forwarded);
-          relay.data.presence.feed(copy);
-          relay.data.track?.feedClient(copy);
+          relay.data.presence.feed(forwarded);
+          relay.data.track?.feedClient(forwarded);
         }
       }
     },

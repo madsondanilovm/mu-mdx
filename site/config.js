@@ -5,6 +5,8 @@
 // =====================================================================
 window.MDX = {
   nome: 'MU MDx',
+  // Ajuste apenas visual do portal. A API continua retornando a contagem real.
+  onlineDisplayOffset: 29,
   slogan: 'O Mu web pioneiro, com câmera em primeira pessoa.',
   subtitulo: 'Sem download, sem instalação. Crie sua conta e entre em Lorencia em segundos.',
 

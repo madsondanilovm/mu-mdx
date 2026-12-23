@@ -127,7 +127,10 @@ Bun.serve({
     const statsRoute = url.pathname.match(/^\/api\/register\/(ranking|guilds|status)$/);
     if (statsRoute) {
       if (req.method !== 'GET') return json({ error: 'Method not allowed' }, 405);
-      const pub = { 'Access-Control-Allow-Origin': '*', 'Cache-Control': 'public, max-age=30' };
+      const pub = {
+        'Access-Control-Allow-Origin': '*',
+        'Cache-Control': statsRoute[1] === 'status' ? 'public, max-age=5' : 'public, max-age=30',
+      };
       try {
         const body =
           statsRoute[1] === 'ranking' ? await ranking(sql)

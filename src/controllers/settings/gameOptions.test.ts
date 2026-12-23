@@ -34,12 +34,18 @@ describe('gameOptions migration', () => {
   it('upgrades the old default material preset once and preserves custom settings', () => {
     const defaults: Record<string, unknown> = { materialQuality: 1, materialDetail: 6 };
     expect(migrate(defaults)).toBe(true);
-    expect(defaults).toMatchObject({ materialQuality: 2, materialDetail: 7, mdxVisualPresetVersion: 1 });
+    expect(defaults).toMatchObject({ materialQuality: 1, materialDetail: 7, mdxVisualPresetVersion: 2 });
     defaults.materialQuality = 1;
     defaults.materialDetail = 6;
     expect(migrate(defaults)).toBe(false);
     const custom = { materialQuality: 0, materialDetail: 3 };
     expect(migrate(custom)).toBe(false);
+  });
+
+  it('reduces the previous world material preset for smoother rendering', () => {
+    const previous = { materialQuality: 2, materialDetail: 7, mdxVisualPresetVersion: 1 };
+    expect(migrate(previous)).toBe(true);
+    expect(previous).toEqual({ materialQuality: 1, materialDetail: 7, mdxVisualPresetVersion: 2 });
   });
  afterEach(() => {
   vi.restoreAllMocks();

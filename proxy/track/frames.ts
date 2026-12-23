@@ -112,7 +112,7 @@ export class FrameReader {
     if (bytes.length <= codeIndex) return null;
 
     // The generated packet classes read view-relative offsets from 0.
-    const copy = bytes.slice(0, bytes.length);
+    const copy = bytes;
     const view = new DataView(copy.buffer, copy.byteOffset, copy.byteLength);
 
     return {
