@@ -37,6 +37,7 @@ export const MdShopWindow = observer(() => {
       } : {}) }}>
       <header>
         <div><small>{t('mdShop.subtitle')}</small><h2>{t('mdShop.title')}</h2></div>
+        <button data-no-drag type="button" onClick={() => MuWindows.setOpen('md_reward', true)}>{t('reward.title')}</button>
         <button data-no-drag type="button" onClick={close}>{t('mdShop.close')}</button>
       </header>
       <nav data-no-drag>

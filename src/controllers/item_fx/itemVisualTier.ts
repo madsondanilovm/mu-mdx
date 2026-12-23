@@ -11,9 +11,9 @@ import { itemDrawLevel } from './itemDrawLevel';
 /** Improved emissive scale while the legacy passes are also drawn ("Both"). */
 const BOTH_SCALE = 0.65;
 // Keep the item colour visible without washing out the underlying textures.
-const SURFACE_GAIN = 0.3;
-const HALO_GAIN = 0.25;
-const LIGHT_GAIN = 0.45;
+const SURFACE_GAIN = 0.22;
+const HALO_GAIN = 0.15;
+const LIGHT_GAIN = 0.15;
 
 /**
  * Item visual identity: a pure `(item) → ItemVisualTier` lookup every renderer reads.
@@ -73,19 +73,11 @@ const NONE: RGB = [0, 0, 0];
  * Improved-look colour of an item: the original's chrome colour for it
  * (PartObjectColor - gold for most, blue for Legendary / Lightning, white for
  * Silver Bow…), so the halo, the motes and the floor light all agree with the
- * legacy passes. From +11 the PartObjectColor2 tint is mixed in, as the
- * original adds that pass on top. Normalised so the brightest channel is 1;
+ * legacy passes. Normalised so the brightest channel is 1;
  * `intensity` carries the level.
  */
-function improvedColour(legacy: LegacyItemColours, level: number): RGB {
-  let [r, g, b] = legacy.chrome;
-
-  if (level >= 11 && legacy.chrome2) {
-    const [r2, g2, b2] = legacy.chrome2;
-    r = r * 0.6 + r2 * 0.4;
-    g = g * 0.6 + g2 * 0.4;
-    b = b * 0.6 + b2 * 0.4;
-  }
+function improvedColour(legacy: LegacyItemColours): RGB {
+  const [r, g, b] = legacy.chrome;
 
   const peak = Math.max(r, g, b, 0.001);
 
@@ -136,7 +128,7 @@ export function itemVisualTier(item: Item | null | undefined, ground = false): I
 
   const glow = glowTierOf(level);
   const legacy = legacyItemColours(group, num);
-  const colour = improvedColour(legacy, level);
+  const colour = improvedColour(legacy);
 
   let emissive: RGB = NONE;
   let intensity = 0;
@@ -178,12 +170,12 @@ export function itemVisualTier(item: Item | null | undefined, ground = false): I
       break;
     case 4:
       emissive = colour;
-      intensity = 2.1 + (level - 13) * 0.3;
-      halo = 0.62 + (level - 13) * 0.08;
-      pulse = 0.4;
+      intensity = 0.45 + (level - 13) * 0.06;
+      halo = 0.08 + (level - 13) * 0.01;
+      pulse = 0.15;
       pulseRate = 4;
-      auraRate = 52 + (level - 13) * 8;
-      crackleRate = 12 + (level - 13) * 2;
+      auraRate = 6 + (level - 13) * 2;
+      crackleRate = 1 + (level - 13) * 0.5;
       break;
   }
 
@@ -276,7 +268,7 @@ export function itemGlowClock(): number {
 
 const EXC_A: RGB = [0.2, 0.9, 1]; // cyan
 const EXC_B: RGB = [0.3, 1, 0.45]; // green
-const EXC_GAIN = 0.4;
+const EXC_GAIN = 0.08;
 const EXC_RATE = 2.4;
 
 const ANCIENT: RGB = [0.12, 0.65, 0.28];

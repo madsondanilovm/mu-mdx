@@ -345,6 +345,8 @@ export type GameOptions = {
    */
   firstPersonBob: boolean;
   firstPersonLock: boolean;
+  /** Prevent manual changes to the current camera framing. */
+  cameraViewLocked: boolean;
   /**
    * Run the latched ALT drop names through `lootFilter.ts` instead of naming
    * every pile on the ground. ALT held still shows all of them.
@@ -688,6 +690,7 @@ const DEFAULTS: GameOptions = {
   thirdPersonMouseLook: false,
   firstPersonBob: true,
   firstPersonLock: false,
+  cameraViewLocked: false,
   autoReconnect: true,
   lootFilter: false,
   dropTooltips: true,
