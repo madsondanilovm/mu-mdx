@@ -1,0 +1,49 @@
+import type { ReactNode } from 'react';
+import { ItemIcon } from '@/controllers/interface/components/item_icon';
+import { itemDisplayName } from '@/controllers/interface/itemTooltip';
+import { t } from '@/i18n';
+import { shopItem, type ShopProduct } from '@/modules/mdx_shop/shop';
+
+export const number = (value: number): string => value.toLocaleString(document.documentElement.lang);
+export const date = (ms: number): string => new Date(ms).toLocaleDateString(document.documentElement.lang);
+
+/** The MD Coin, ours. */
+export const Coin = ({ size = 16 }: { size?: number }) => (
+  <svg className="mds-coin" width={size} height={size} viewBox="0 0 32 32" aria-hidden="true">
+    <defs>
+      <linearGradient id="mds-coin-face" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stopColor="#ffeeb0" /><stop offset=".5" stopColor="#e0a53a" /><stop offset="1" stopColor="#8d5312" />
+      </linearGradient>
+    </defs>
+    <circle cx="16" cy="16" r="15" fill="url(#mds-coin-face)" stroke="#5b3208" />
+    <circle cx="16" cy="16" r="11.5" fill="none" stroke="#fff3c4" strokeOpacity=".7" />
+    <text x="16" y="20.5" textAnchor="middle" fontSize="12" fontWeight="900" fontFamily="Georgia, serif" fill="#4a2705">MD</text>
+  </svg>
+);
+
+const Crown = () => (
+  <svg className="mds-crown" viewBox="0 0 64 48" aria-hidden="true">
+    <path d="M6 40 2 12l16 12L32 4l14 20 16-12-4 28z" fill="url(#mds-coin-face)" stroke="#5b3208" strokeWidth="2" strokeLinejoin="round" />
+    <path d="M8 44h48" stroke="#ffe9a6" strokeWidth="4" strokeLinecap="round" />
+    <circle cx="32" cy="28" r="4" fill="#b3242b" stroke="#ffe9a6" />
+  </svg>
+);
+
+/** What a product is called: the game's own name for the item, with its colour and level. */
+export function productName(product: ShopProduct): string {
+  const item = shopItem(product);
+  return item ? itemDisplayName(item) : t('mdShop.vipName', { count: product.days });
+}
+
+export function Picture({ product, spin = false }: { product: ShopProduct; spin?: boolean }): ReactNode {
+  const item = shopItem(product);
+  return (
+    <span className={`mds-picture${product.variant ? ` is-${product.variant}` : ''}`}>
+      {item ? <ItemIcon item={item} spin={spin} /> : <Crown />}
+    </span>
+  );
+}
+
+export function PriceLabel({ value }: { value: number }): ReactNode {
+  return value === 0 ? <b className="mds-free">{t('mdShop.free')}</b> : <b className="mds-price"><Coin />{number(value)}</b>;
+}

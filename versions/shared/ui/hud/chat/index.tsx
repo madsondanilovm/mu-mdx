@@ -33,6 +33,8 @@ import { EmojiText } from '../../components/emoji_text';
 import { EMOJI_CATALOG } from '@/modules/chat/emojis';
 import { EmojiPicker, RecentEmojis } from './emojiPicker';
 import { installItemLinkGesture } from './itemLinkGesture';
+import { isOn } from '@/controllers/fidelity';
+import { BAR_HEIGHT, LineTag, MODERN_EMOJI, MODERN_FIELD, MODERN_WHISPER, ModernBar, ModernPanel, modernLineStyle, PANEL_WIDTH } from './modern';
 import {
   freshDraft,
   labelsToWire,
@@ -82,6 +84,10 @@ import {
  */
 
 const CHAT_ID = 'chat-window';
+const BAR_ID = 'bottom-bar';
+/** The `mdxHud` bar, orb to orb with its menu row (`../bottom_bar`). */
+const MDX_BAR = { width: 510, height: 82, zoom: 1.5 };
+const MODERN_MARGIN = 8;
 // The chat rides on the main bar (`480 - 51 - 47`); the bar is player-scaled.
 
 // NewUIChatInputBox.h
@@ -282,8 +288,12 @@ function selectedRows(log: HTMLElement, range: Range): Parameters<typeof joinCop
   return rows;
 }
 
-const ChatLog = observer(() => {
-  const framed = Social.chatLogFramed;
+/** The log's height: what `showing` rows and its edges take. */
+const logHeight = (showing: number): number =>
+  SCROLL_MIDDLE_PART_HEIGHT * showing + SCROLL_TOP_BOTTOM_PART_HEIGHT * 2 + WND_TOP_BOTTOM_EDGE * 2;
+
+const ChatLog = observer(({ modern }: { modern: boolean }) => {
+  const framed = Social.chatLogFramed && !modern;
   const showing = Social.chatLogLines;
   const lines = Social.visibleChatLines;
   // `m_iPointedMessageIndex`, by message rather than by row: a message that
@@ -310,11 +320,8 @@ const ChatLog = observer(() => {
   const visible = end < 0 ? [] : lines.slice(layout.start, end + 1);
   const floor = Social.chatLogFloor(lines);
 
-  const height =
-    SCROLL_MIDDLE_PART_HEIGHT * showing +
-    SCROLL_TOP_BOTTOM_PART_HEIGHT * 2 +
-    WND_TOP_BOTTOM_EDGE * 2;
-  const width = CHATBOX_WIDTH;
+  const height = logHeight(showing);
+  const width = modern ? PANEL_WIDTH : CHATBOX_WIDTH;
 
   // Lines are drawn from the bottom up when fewer than `showing` exist.
   const firstLineY = SCROLL_TOP_BOTTOM_PART_HEIGHT + FONT_LEADING;
@@ -416,7 +423,7 @@ const ChatLog = observer(() => {
       style={{
         width,
         height,
-        bottom: CHATBOX_HEIGHT,
+        bottom: modern ? BAR_HEIGHT : CHATBOX_HEIGHT,
         backgroundColor: framed ? `rgba(0,0,0,${Social.chatLogAlpha})` : undefined,
       }}
       onWheel={onWheel}
@@ -451,7 +458,7 @@ const ChatLog = observer(() => {
               top: firstLineY + layout.tops[s],
               ...(height !== CHAT_LINE_HEIGHT && { height, lineHeight: `${height}px` }),
               maxWidth: width - WND_LEFT_RIGHT_EDGE * 2 - (framed ? SCROLL_BAR_WIDTH + 4 : 0),
-              ...lineStyle(line, framed, pointed === line.messageId && !!line.sender),
+              ...(modern && pointed !== line.messageId ? modernLineStyle(line) : lineStyle(line, framed, pointed === line.messageId && !!line.sender)),
             }}
             onMouseEnter={() => setPointed(line.messageId)}
             onContextMenu={e => {
@@ -473,6 +480,7 @@ const ChatLog = observer(() => {
                 {chatTimestamp(line.at)}{' '}
               </span>
             )}
+            {modern && <LineTag line={line} />}
             {line.sender && !line.continued ? (
               <>
                 {line.senderGuild ? (
@@ -610,7 +618,7 @@ const StripButton = ({
   </div>
 );
 
-const ChatInput = observer(() => {
+const ChatInput = observer(({ modern }: { modern: boolean }) => {
   const inputRef = useRef<HTMLInputElement>(null);
   const whisperRef = useRef<HTMLInputElement>(null);
   const emojiButtonRef = useRef<HTMLDivElement>(null);
@@ -739,7 +747,7 @@ const ChatInput = observer(() => {
     }
   });
 
-  if (!open) return null;
+  if (!open) return modern ? <ModernBar /> : null;
 
   const whispering = Social.whisperEnabled;
   const framed = Social.chatLogFramed;
@@ -804,6 +812,223 @@ const ChatInput = observer(() => {
   const completeEmoji = (emoji: ChatEmoji) => {
     if (emojiQuery) placeEmoji(emojiQuery.start, caret, emoji);
   };
+
+  const emojiAt = modern ? MODERN_EMOJI : EMOJI_BUTTON;
+  const listAt: CSSProperties = modern
+    ? { left: MODERN_FIELD.left, bottom: BAR_HEIGHT + 2 }
+    : { left: CHAT_FIELD.left, bottom: CHATBOX_HEIGHT - (CHAT_FIELD.top as number) + 2 };
+  const boxes = (
+    <>
+      {/* RenderTooltip: white on black(180), centred over the button and
+          clamped to the screen edge (`if (x < 0) x = 0`). */}
+      {tip && (
+        <div className="chat-tooltip" style={{ left: Math.max(0, tip.x - TOOLTIP_HALF_WIDTH) }}>
+          {tip.text}
+        </div>
+      )}
+
+      {/* m_pWhsprIDInputBox: hidden by F3 (`m_bWhisperSend`), then a red tint. */}
+      {whispering ? (
+        <input
+          ref={whisperRef}
+          className="chat-field chat-whisper-field"
+          style={modern ? MODERN_WHISPER : WHISPER_FIELD}
+          placeholder={modern ? t('chat.whisperTo') : undefined}
+          maxLength={10}
+          spellCheck={false}
+          autoComplete="off"
+          value={Social.whisperTarget}
+          onChange={e => setWhisperTarget(e.target.value)}
+          onKeyDown={e => {
+            // Mid-composition (CJK IME): Enter / Escape commit or cancel the
+            // syllable, not the field.
+            if (e.nativeEvent.isComposing || e.keyCode === 229) return;
+            if (e.key === 'Enter') {
+              e.preventDefault();
+              inputRef.current?.focus();
+            } else if (e.key === 'Escape') {
+              e.preventDefault();
+              Social.closeChatInput();
+            } else if (e.key === 'ArrowUp' || e.key === 'ArrowDown') {
+              const history = Social.whisperHistory;
+              if (!history.length) return;
+              e.preventDefault();
+              const i = history.indexOf(Social.whisperTarget);
+              const next =
+                (i + (e.key === 'ArrowUp' ? -1 : 1) + history.length) % history.length;
+              setWhisperTarget(history[next]);
+            } else if (e.key === 'F3') {
+              e.preventDefault();
+              Social.toggle('whisperEnabled');
+              inputRef.current?.focus();
+            }
+          }}
+        />
+      ) : (
+        <div
+          className="chat-whisper-off"
+          style={modern ? MODERN_WHISPER : WHISPER_OFF_TINT}
+          title={t('chat.whisperOff')}
+          onClick={() => {
+            Social.toggle('whisperEnabled');
+            requestAnimationFrame(() => whisperRef.current?.focus());
+          }}
+        />
+      )}
+
+      {/* m_pChatInputBox */}
+      <input
+        ref={inputRef}
+        className="chat-field chat-text-field"
+        style={modern ? MODERN_FIELD : emojis ? CHAT_FIELD_BESIDE_EMOJIS : CHAT_FIELD}
+        // The box holds link names, the line sends the links.
+        maxLength={Math.max(text.length, budget - (wireOf(text).length - text.length))}
+        value={text}
+        spellCheck={false}
+        autoComplete="off"
+        onChange={e => {
+          const caretNow = e.target.selectionStart ?? e.target.value.length;
+          setText(e.target.value);
+          setCaret(caretNow);
+          setCompletionIndex(0);
+          // A list put away with Escape stays away only for the code it was on.
+          if (emojiQueryAt(e.target.value, caretNow)?.start !== hiddenQuery) setHiddenQuery(-1);
+        }}
+        onSelect={e => setCaret(e.currentTarget.selectionStart ?? 0)}
+        onKeyDown={e => {
+          if (e.nativeEvent.isComposing || e.keyCode === 229) return;
+          if (e.key === 'Enter') {
+            e.preventDefault();
+            // With the `:` list up, Enter takes the code: half a code is never meant to be sent.
+            if (selectedEmoji) completeEmoji(selectedEmoji);
+            else submit();
+          } else if (e.key === 'Escape') {
+            e.preventDefault();
+            if (pickerOpen) setPickerOpen(false);
+            else if (emojiQuery && emojiMatches.length) setHiddenQuery(emojiQuery.start);
+            else Social.closeChatInput();
+          } else if (listLength > 1 && (e.key === 'ArrowUp' || e.key === 'ArrowDown')) {
+            // With a list up the arrows walk it instead of the history.
+            e.preventDefault();
+            const step = e.key === 'ArrowUp' ? -1 : 1;
+            setCompletionIndex(i => (Math.min(i, listLength - 1) + step + listLength) % listLength);
+          } else if (e.key === 'ArrowUp') {
+            e.preventDefault();
+            recall(-1);
+          } else if (e.key === 'ArrowDown') {
+            e.preventDefault();
+            recall(1);
+          } else if (e.key === 'PageUp' || e.key === 'PageDown') {
+            // `m_bShowFrame` + PageUp / PageDown pages the log (NewUIChatInputBox.cpp:455), framed or not here.
+            e.preventDefault();
+            Social.pageChatLog(e.key === 'PageUp' ? -1 : 1);
+          } else if (e.key === 'F3') {
+            e.preventDefault();
+            Social.toggle('whisperEnabled');
+          } else if (e.key === 'Tab' && selectedEmoji) {
+            e.preventDefault();
+            completeEmoji(selectedEmoji);
+          } else if (e.key === 'Tab' && selectedCompletion) {
+            e.preventDefault();
+            complete(selectedCompletion);
+          } else if (e.key === 'Tab') {
+            e.preventDefault();
+            const i = CHAT_INPUT_MODES.indexOf(mode);
+            setMode(CHAT_INPUT_MODES[(i + 1) % CHAT_INPUT_MODES.length]);
+          }
+        }}
+      />
+
+      {/* The emoji button, at the end of the text slot; a new face each hover. */}
+      {emojis && (
+        <div
+          ref={emojiButtonRef}
+          className={`chat-emoji-button${pickerOpen ? ' open' : ''}`}
+          style={emojiAt}
+          onMouseDown={e => e.preventDefault()}
+          onMouseEnter={() => {
+            setFace(f => (f + 1 + Math.floor(Math.random() * (ALL_EMOJIS.length - 1))) % ALL_EMOJIS.length);
+            setTip({ text: t('chat.emoji.button'), x: emojiAt.left });
+          }}
+          onMouseLeave={() => setTip(null)}
+          onClick={uiClick(() => setPickerOpen(o => !o))}
+        >
+          <img
+            src={ALL_EMOJIS[face % ALL_EMOJIS.length].url}
+            alt=""
+            draggable={false}
+            style={EMOJI_FACE}
+          />
+        </div>
+      )}
+      {/* Out of the way while the `:` list is up: the list is what Enter takes. */}
+      {emojis && pickerOpen && !emojiMatches.length && (
+        <EmojiPicker
+          onPick={pickEmoji}
+          onClose={closePicker}
+          refocus={() => inputRef.current?.focus()}
+          buttonRef={emojiButtonRef}
+          bottom={(modern ? BAR_HEIGHT : CHATBOX_HEIGHT) + 2}
+        />
+      )}
+
+      {/* The `:` list: the matching emojis over the box; Tab, Enter or a click takes one. */}
+      {emojiMatches.length > 0 && (
+        <div
+          className="chat-completion"
+          style={listAt}
+        >
+          {emojiMatches.map((emoji, i) => (
+            <div
+              key={emoji.code}
+              className={`chat-completion-row${i === selectedIndex ? ' selected' : ''}`}
+              onMouseDown={e => {
+                e.preventDefault();
+                completeEmoji(emoji);
+              }}
+            >
+              <img
+                className="chat-completion-emoji"
+                src={emoji.url}
+                alt=""
+                draggable={false}
+                style={COMPLETION_EMOJI}
+              />
+              <span className="chat-completion-name">:{emoji.code}:</span>
+              <span className="chat-completion-help">{emojiPackLabel(emoji.pack)}</span>
+            </div>
+          ))}
+        </div>
+      )}
+
+      {/* The `/` command help: the matching commands over the box, newest
+          first row selected; Tab or a click completes. */}
+      {completions.length > 0 && (
+        <div
+          className="chat-completion"
+          style={listAt}
+        >
+          {completions.map(c => (
+            <CompletionRow
+              key={c.name}
+              command={c}
+              selected={c === selectedCompletion}
+              onPick={() => complete(c)}
+            />
+          ))}
+        </div>
+      )}
+
+      {/* The field is empty and unfocused only for a frame; the prefix hint
+          shows what the mode will prepend. */}
+      {!modern && !text && CHAT_INPUT_PREFIX[mode] && (
+        <div className="chat-prefix-hint" style={{ left: CHAT_FIELD.left, top: CHAT_FIELD.top }}>
+          {CHAT_INPUT_PREFIX[mode]}
+        </div>
+      )}
+    </>
+  );
+  if (modern) return <div className="chat-input is-modern" style={{ width: PANEL_WIDTH, height: BAR_HEIGHT }}><ModernBar onSend={submit}>{boxes}</ModernBar></div>;
 
   return (
     <MuSpriteFrame
@@ -893,212 +1118,7 @@ const ChatInput = observer(() => {
         </>
       )}
 
-      {/* RenderTooltip: white on black(180), centred over the button and
-          clamped to the screen edge (`if (x < 0) x = 0`). */}
-      {tip && (
-        <div className="chat-tooltip" style={{ left: Math.max(0, tip.x - TOOLTIP_HALF_WIDTH) }}>
-          {tip.text}
-        </div>
-      )}
-
-      {/* m_pWhsprIDInputBox: hidden by F3 (`m_bWhisperSend`), then a red tint. */}
-      {whispering ? (
-        <input
-          ref={whisperRef}
-          className="chat-field chat-whisper-field"
-          style={WHISPER_FIELD}
-          maxLength={10}
-          spellCheck={false}
-          autoComplete="off"
-          value={Social.whisperTarget}
-          onChange={e => setWhisperTarget(e.target.value)}
-          onKeyDown={e => {
-            // Mid-composition (CJK IME): Enter / Escape commit or cancel the
-            // syllable, not the field.
-            if (e.nativeEvent.isComposing || e.keyCode === 229) return;
-            if (e.key === 'Enter') {
-              e.preventDefault();
-              inputRef.current?.focus();
-            } else if (e.key === 'Escape') {
-              e.preventDefault();
-              Social.closeChatInput();
-            } else if (e.key === 'ArrowUp' || e.key === 'ArrowDown') {
-              const history = Social.whisperHistory;
-              if (!history.length) return;
-              e.preventDefault();
-              const i = history.indexOf(Social.whisperTarget);
-              const next =
-                (i + (e.key === 'ArrowUp' ? -1 : 1) + history.length) % history.length;
-              setWhisperTarget(history[next]);
-            } else if (e.key === 'F3') {
-              e.preventDefault();
-              Social.toggle('whisperEnabled');
-              inputRef.current?.focus();
-            }
-          }}
-        />
-      ) : (
-        <div
-          className="chat-whisper-off"
-          style={WHISPER_OFF_TINT}
-          title={t('chat.whisperOff')}
-          onClick={() => {
-            Social.toggle('whisperEnabled');
-            requestAnimationFrame(() => whisperRef.current?.focus());
-          }}
-        />
-      )}
-
-      {/* m_pChatInputBox */}
-      <input
-        ref={inputRef}
-        className="chat-field chat-text-field"
-        style={emojis ? CHAT_FIELD_BESIDE_EMOJIS : CHAT_FIELD}
-        // The box holds link names, the line sends the links.
-        maxLength={Math.max(text.length, budget - (wireOf(text).length - text.length))}
-        value={text}
-        spellCheck={false}
-        autoComplete="off"
-        onChange={e => {
-          const caretNow = e.target.selectionStart ?? e.target.value.length;
-          setText(e.target.value);
-          setCaret(caretNow);
-          setCompletionIndex(0);
-          // A list put away with Escape stays away only for the code it was on.
-          if (emojiQueryAt(e.target.value, caretNow)?.start !== hiddenQuery) setHiddenQuery(-1);
-        }}
-        onSelect={e => setCaret(e.currentTarget.selectionStart ?? 0)}
-        onKeyDown={e => {
-          if (e.nativeEvent.isComposing || e.keyCode === 229) return;
-          if (e.key === 'Enter') {
-            e.preventDefault();
-            // With the `:` list up, Enter takes the code: half a code is never meant to be sent.
-            if (selectedEmoji) completeEmoji(selectedEmoji);
-            else submit();
-          } else if (e.key === 'Escape') {
-            e.preventDefault();
-            if (pickerOpen) setPickerOpen(false);
-            else if (emojiQuery && emojiMatches.length) setHiddenQuery(emojiQuery.start);
-            else Social.closeChatInput();
-          } else if (listLength > 1 && (e.key === 'ArrowUp' || e.key === 'ArrowDown')) {
-            // With a list up the arrows walk it instead of the history.
-            e.preventDefault();
-            const step = e.key === 'ArrowUp' ? -1 : 1;
-            setCompletionIndex(i => (Math.min(i, listLength - 1) + step + listLength) % listLength);
-          } else if (e.key === 'ArrowUp') {
-            e.preventDefault();
-            recall(-1);
-          } else if (e.key === 'ArrowDown') {
-            e.preventDefault();
-            recall(1);
-          } else if (e.key === 'PageUp' || e.key === 'PageDown') {
-            // `m_bShowFrame` + PageUp / PageDown pages the log (NewUIChatInputBox.cpp:455), framed or not here.
-            e.preventDefault();
-            Social.pageChatLog(e.key === 'PageUp' ? -1 : 1);
-          } else if (e.key === 'F3') {
-            e.preventDefault();
-            Social.toggle('whisperEnabled');
-          } else if (e.key === 'Tab' && selectedEmoji) {
-            e.preventDefault();
-            completeEmoji(selectedEmoji);
-          } else if (e.key === 'Tab' && selectedCompletion) {
-            e.preventDefault();
-            complete(selectedCompletion);
-          } else if (e.key === 'Tab') {
-            e.preventDefault();
-            const i = CHAT_INPUT_MODES.indexOf(mode);
-            setMode(CHAT_INPUT_MODES[(i + 1) % CHAT_INPUT_MODES.length]);
-          }
-        }}
-      />
-
-      {/* The emoji button, at the end of the text slot; a new face each hover. */}
-      {emojis && (
-        <div
-          ref={emojiButtonRef}
-          className={`chat-emoji-button${pickerOpen ? ' open' : ''}`}
-          style={EMOJI_BUTTON}
-          onMouseDown={e => e.preventDefault()}
-          onMouseEnter={() => {
-            setFace(f => (f + 1 + Math.floor(Math.random() * (ALL_EMOJIS.length - 1))) % ALL_EMOJIS.length);
-            setTip({ text: t('chat.emoji.button'), x: EMOJI_BUTTON.left });
-          }}
-          onMouseLeave={() => setTip(null)}
-          onClick={uiClick(() => setPickerOpen(o => !o))}
-        >
-          <img
-            src={ALL_EMOJIS[face % ALL_EMOJIS.length].url}
-            alt=""
-            draggable={false}
-            style={EMOJI_FACE}
-          />
-        </div>
-      )}
-      {/* Out of the way while the `:` list is up: the list is what Enter takes. */}
-      {emojis && pickerOpen && !emojiMatches.length && (
-        <EmojiPicker
-          onPick={pickEmoji}
-          onClose={closePicker}
-          refocus={() => inputRef.current?.focus()}
-          buttonRef={emojiButtonRef}
-          bottom={CHATBOX_HEIGHT + 2}
-        />
-      )}
-
-      {/* The `:` list: the matching emojis over the box; Tab, Enter or a click takes one. */}
-      {emojiMatches.length > 0 && (
-        <div
-          className="chat-completion"
-          style={{ left: CHAT_FIELD.left, bottom: CHATBOX_HEIGHT - (CHAT_FIELD.top as number) + 2 }}
-        >
-          {emojiMatches.map((emoji, i) => (
-            <div
-              key={emoji.code}
-              className={`chat-completion-row${i === selectedIndex ? ' selected' : ''}`}
-              onMouseDown={e => {
-                e.preventDefault();
-                completeEmoji(emoji);
-              }}
-            >
-              <img
-                className="chat-completion-emoji"
-                src={emoji.url}
-                alt=""
-                draggable={false}
-                style={COMPLETION_EMOJI}
-              />
-              <span className="chat-completion-name">:{emoji.code}:</span>
-              <span className="chat-completion-help">{emojiPackLabel(emoji.pack)}</span>
-            </div>
-          ))}
-        </div>
-      )}
-
-      {/* The `/` command help: the matching commands over the box, newest
-          first row selected; Tab or a click completes. */}
-      {completions.length > 0 && (
-        <div
-          className="chat-completion"
-          style={{ left: CHAT_FIELD.left, bottom: CHATBOX_HEIGHT - (CHAT_FIELD.top as number) + 2 }}
-        >
-          {completions.map(c => (
-            <CompletionRow
-              key={c.name}
-              command={c}
-              selected={c === selectedCompletion}
-              onPick={() => complete(c)}
-            />
-          ))}
-        </div>
-      )}
-
-      {/* The field is empty and unfocused only for a frame; the prefix hint
-          shows what the mode will prepend. */}
-      {!text && CHAT_INPUT_PREFIX[mode] && (
-        <div className="chat-prefix-hint" style={{ left: CHAT_FIELD.left, top: CHAT_FIELD.top }}>
-          {CHAT_INPUT_PREFIX[mode]}
-        </div>
-      )}
+      {boxes}
     </MuSpriteFrame>
   );
 });
@@ -1108,6 +1128,8 @@ const NOTHING_TO_CLOSE = () => false;
 
 export const ChatWindow = observer(() => {
   const mobile = useIsMobile();
+  const modern = !mobile && isOn('mdxHud');
+  const width = modern ? PANEL_WIDTH : CHATBOX_WIDTH;
   const viewport = useUiViewport();
   // 281 px at the default 1.5 is 422 - wider than a phone, so the log hangs
   // off the right edge. Capped for the draw only; the placement the player
@@ -1115,6 +1137,10 @@ export const ChatWindow = observer(() => {
   const scale = mobile
     ? Math.min(MuWindows.scaleOf(CHAT_ID), viewport.width / CHATBOX_WIDTH)
     : MuWindows.scaleOf(CHAT_ID);
+
+  // Beside MU MDx's bar where the screen has the room, over it where not.
+  const barZoom = Math.min(MuWindows.scaleOf(BAR_ID) * MDX_BAR.zoom, viewport.width / MDX_BAR.width);
+  const overBar = modern && width * scale > (viewport.width - MDX_BAR.width * barZoom) / 2;
 
   useWindowStackEntry(CHAT_ID, true, NOTHING_TO_CLOSE);
 
@@ -1144,11 +1170,11 @@ export const ChatWindow = observer(() => {
 
   return (
     <div
-      className="chat-window"
+      className={`chat-window${modern ? ' is-modern' : ''}`}
       style={{
-        bottom: bottomBarScreenHeight(),
-        width: CHATBOX_WIDTH,
-        height: CHATBOX_HEIGHT,
+        bottom: overBar ? MDX_BAR.height * barZoom : modern ? MODERN_MARGIN : bottomBarScreenHeight(),
+        width,
+        height: modern ? BAR_HEIGHT : CHATBOX_HEIGHT,
         zIndex: MuWindows.zIndexOf(CHAT_ID),
         transform: `scale(${scale})`,
         transformOrigin: '0 100%',
@@ -1158,9 +1184,10 @@ export const ChatWindow = observer(() => {
         MuWindows.raise(CHAT_ID);
       }}
     >
-      <ChatLog />
-      <ChatInput />
-      <MuResizeGrip id={CHAT_ID} width={CHATBOX_WIDTH} />
+      {modern && <ModernPanel logHeight={logHeight(Social.chatLogLines)} />}
+      <ChatLog modern={modern} />
+      <ChatInput modern={modern} />
+      <MuResizeGrip id={CHAT_ID} width={width} />
     </div>
   );
 });

@@ -107,6 +107,8 @@ const en = {
   'gm.map.menu.goHere': 'Go here',
   'gm.map.menu.movesYou': 'Spawning here takes you there and back.',
   'gm.map.menu.copy': 'Copy coordinates',
+  'gm.map.menu.moveNpc': 'Bring an NPC here',
+  'gm.map.menu.moveNpcBack': 'Put it back',
   'gm.map.menuHint': 'Right-click a tile or a player for more.',
   'gm.macros.new': 'New macro',
   'gm.macros.empty': 'No macros yet. Make one to chain commands for an event.',

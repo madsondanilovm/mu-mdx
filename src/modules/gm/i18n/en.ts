@@ -96,6 +96,8 @@ const en = {
     'Walk a monster you can see to a coordinate instead of putting it there.',
   'gm.cmd.removenpc.label': 'Remove NPC',
   'gm.cmd.removenpc.help': 'Remove an NPC or monster you can see, by its id.',
+  'gm.cmd.movenpc.label': 'Move NPC',
+  'gm.cmd.movenpc.help': 'Move an NPC you can see to a tile for good (owner only). 0 0 puts it back.',
   'gm.cmd.showids.label': 'Show NPC ids',
   'gm.cmd.showids.help': 'Print the ids of the NPCs around you.',
   'gm.cmd.openware.label': 'Open warehouse',

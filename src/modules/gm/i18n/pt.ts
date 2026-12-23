@@ -98,6 +98,8 @@ export default {
     'Fazer um monstro que você vê andar até uma coordenada em vez de colocá-lo lá.',
   'gm.cmd.removenpc.label': 'Remover NPC',
   'gm.cmd.removenpc.help': 'Remover um NPC ou monstro que você vê, pelo id dele.',
+  'gm.cmd.movenpc.label': 'Mover NPC',
+  'gm.cmd.movenpc.help': 'Mover um NPC que você vê para um lugar, para sempre (só o dono). 0 0 devolve ao original.',
   'gm.cmd.showids.label': 'Mostrar ids de NPC',
   'gm.cmd.showids.help': 'Escrever os ids dos NPCs em volta de você.',
   'gm.cmd.openware.label': 'Abrir o armazém',

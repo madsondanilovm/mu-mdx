@@ -15,4 +15,11 @@ export default {
   'chat.emoji.button': 'Emojis',
   'chat.emoji.recent': 'Usados recentemente',
   'chat.latest': 'Voltar às mensagens mais recentes',
+  'chat.tag.notice': 'Aviso',
+  'chat.tag.whisper': 'Sussurro',
+  'chat.options': 'Opções do chat',
+  'chat.letters': 'Cartas',
+  'chat.invite': 'Pressione Enter para falar',
+  'chat.send': 'Enviar',
+  'chat.whisperTo': '@nick',
 } satisfies Partial<Record<keyof typeof en, string>>;

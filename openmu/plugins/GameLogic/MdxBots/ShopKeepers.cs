@@ -8,8 +8,6 @@ using MUnique.OpenMU.DataModel.Configuration.Items;
 using MUnique.OpenMU.DataModel.Entities;
 using MUnique.OpenMU.GameLogic.Offline;
 using MUnique.OpenMU.GameLogic.PlayerActions.PlayerStore;
-using MUnique.OpenMU.GameLogic.Views;
-using MUnique.OpenMU.Interfaces;
 using MUnique.OpenMU.Pathfinding;
 
 /// <summary>What a shop sells.</summary>
@@ -19,10 +17,11 @@ public enum ShopGoods
     Wings,
     Sets,
     Weapons,
+    Pets,
 }
 
 /// <summary>One shop: its keeper, where it stands (the nearest free tile is taken), its title and its goods.</summary>
-public sealed record ShopProfile(string Name, byte Class, ushort Map, byte X, byte Y, string Title, ShopGoods Goods, bool English);
+public sealed record ShopProfile(string Name, byte Class, ushort Map, byte X, byte Y, string Title, ShopGoods Goods);
 
 /// <summary>A character that stands with its store open and does nothing else.</summary>
 internal sealed class ShopKeeper(IGameContext gameContext, ShopProfile profile) : OfflinePlayer(gameContext)
@@ -30,8 +29,6 @@ internal sealed class ShopKeeper(IGameContext gameContext, ShopProfile profile) 
     public ShopProfile Profile { get; } = profile;
 
     public DateTime NextStockUtc { get; set; } = DateTime.MinValue;
-
-    public DateTime NextLineUtc { get; set; } = DateTime.UtcNow.AddSeconds(Random.Shared.Next(30, 200));
 
     /// <inheritdoc />
     protected override void StartIntelligence()
@@ -50,7 +47,6 @@ internal sealed class ShopKeepers
     private const int PerAccount = 4;
     private const int KeeperLevel = 60;
     private const int SeenRange = 14;
-    private const int TalkRange = 7;
 
     private const byte DarkWizard = 0;
     private const byte DarkKnight = 4;
@@ -59,6 +55,8 @@ internal sealed class ShopKeepers
 
     private const ushort Lorencia = 0;
     private const ushort Devias = 2;
+    private const ushort Noria = 3;
+    private const ushort Elveland = 51;
     private const ushort LorenMarket = 79;
 
     private static readonly TimeSpan StockEvery = TimeSpan.FromHours(6);
@@ -66,32 +64,41 @@ internal sealed class ShopKeepers
 
     private static readonly ShopProfile[] All =
     [
-        new("seuzedaloj", DarkKnight, Lorencia, 147, 122, "joias baratinhas confia", ShopGoods.Jewels, false),
-        new("mike", DarkWizard, Lorencia, 147, 128, "exc sets cheap!!", ShopGoods.Sets, true),
-        new("donacleide", FairyElf, Lorencia, 134, 121, "vendo asa lvl 1 e pena", ShopGoods.Wings, false),
-        new("sarah", Summoner, Lorencia, 134, 130, "WTS exc weapons", ShopGoods.Weapons, true),
-        new("tonhao", DarkKnight, Devias, 204, 40, "set ecelente barato vem ve", ShopGoods.Sets, false),
-        new("lukas", DarkWizard, Devias, 209, 40, "jewels, good price", ShopGoods.Jewels, true),
-        new("zefinha", Summoner, Devias, 213, 43, "arma ecelente so as boa", ShopGoods.Weapons, false),
-        new("hannah", FairyElf, Devias, 209, 46, "lvl1 wings + feathers", ShopGoods.Wings, true),
-        new("ricardao", DarkKnight, LorenMarket, 122, 128, "joia e aki msm, bless soul life", ShopGoods.Jewels, false),
-        new("alex", DarkWizard, LorenMarket, 127, 130, "best exc sets in town", ShopGoods.Sets, true),
-        new("neidinha", FairyElf, LorenMarket, 122, 122, "azas e penas presso bom", ShopGoods.Wings, false),
-        new("chris", DarkKnight, LorenMarket, 128, 122, "exc weapons, zen only", ShopGoods.Weapons, true),
+        new("seuzedaloj", DarkKnight, Lorencia, 147, 122, "joias baratinhas confia", ShopGoods.Jewels),
+        new("mike", DarkWizard, Lorencia, 147, 128, "exc sets cheap!!", ShopGoods.Sets),
+        new("donacleide", FairyElf, Lorencia, 134, 121, "vendo asa lvl 1 e pena", ShopGoods.Wings),
+        new("sarah", Summoner, Lorencia, 134, 130, "WTS exc weapons", ShopGoods.Weapons),
+        new("tonhao", DarkKnight, Devias, 204, 40, "set ecelente barato vem ve", ShopGoods.Sets),
+        new("lukas", DarkWizard, Devias, 209, 40, "jewels, good price", ShopGoods.Jewels),
+        new("zefinha", Summoner, Devias, 213, 43, "arma ecelente so as boa", ShopGoods.Weapons),
+        new("hannah", FairyElf, Devias, 209, 46, "lvl1 wings + feathers", ShopGoods.Wings),
+        new("ricardao", DarkKnight, LorenMarket, 122, 128, "joia e aki msm, bless soul life", ShopGoods.Jewels),
+        new("alex", DarkWizard, LorenMarket, 127, 130, "best exc sets in town", ShopGoods.Sets),
+        new("neidinha", FairyElf, LorenMarket, 122, 122, "azas e penas presso bom", ShopGoods.Wings),
+        new("chris", DarkKnight, LorenMarket, 128, 122, "exc weapons, zen only", ShopGoods.Weapons),
+        new("jorginho", DarkKnight, Lorencia, 150, 125, "bless soul chaos por zen", ShopGoods.Jewels),
+        new("claudia", FairyElf, Lorencia, 131, 126, "pets: uniria, dino, imp, anjo", ShopGoods.Pets),
+        new("peter", DarkWizard, Lorencia, 142, 134, "all jewels for zen", ShopGoods.Jewels),
+        new("vanessa", Summoner, Lorencia, 137, 135, "set exc por zen", ShopGoods.Sets),
+        new("adilson", DarkKnight, Noria, 176, 112, "joias por zen", ShopGoods.Jewels),
+        new("grazi", FairyElf, Noria, 182, 114, "asas e penas", ShopGoods.Wings),
+        new("simon", DarkWizard, Noria, 178, 118, "pets for zen", ShopGoods.Pets),
+        new("neusa", Summoner, Noria, 186, 117, "armas exc", ShopGoods.Weapons),
+        new("valdir", DarkKnight, Elveland, 48, 226, "joias por zen", ShopGoods.Jewels),
+        new("luana", FairyElf, Elveland, 40, 224, "sets exc", ShopGoods.Sets),
+        new("grace", Summoner, Elveland, 52, 223, "jewels here", ShopGoods.Jewels),
+        new("nilton", DarkWizard, Devias, 217, 47, "joias: life, creation, harmony", ShopGoods.Jewels),
     ];
 
-    /// <summary>Jewels and feathers: group, number, price in zen, how many a full shop has.</summary>
+    /// <summary>Jewels, pets and feathers: group, number, price in zen, how many a full shop has.</summary>
     private static readonly (byte Group, short Number, int Price, int Count)[] JewelGoods =
-        [(14, 13, 12_000_000, 4), (14, 14, 9_000_000, 4), (12, 15, 4_000_000, 3), (14, 16, 60_000_000, 2), (14, 22, 50_000_000, 1)];
+        [(14, 13, 12_000_000, 8), (14, 14, 9_000_000, 8), (12, 15, 4_000_000, 6), (14, 16, 60_000_000, 3), (14, 22, 50_000_000, 2), (14, 31, 40_000_000, 1), (14, 42, 30_000_000, 1)];
+
+    private static readonly (byte Group, short Number, int Price, int Count)[] PetGoods =
+        [(13, 0, 6_000_000, 3), (13, 1, 6_000_000, 3), (13, 2, 10_000_000, 3), (13, 3, 60_000_000, 2)];
 
     private static readonly (byte Group, short Number, int Price, int Count)[] WingGoods =
         [(12, 0, 45_000_000, 1), (12, 1, 45_000_000, 1), (12, 2, 45_000_000, 1), (12, 41, 45_000_000, 1), (13, 14, 90_000_000, 2)];
-
-    private static readonly string[] Lines =
-        ["olha a promocao galera", "vem ve a lojinha, so coisa boa", "to vendendo barato pq preciso de zen", "chega mais freguesia", "n eh caro n, eh investimento kkk", "qm compra hj upa mais rapido", "aki eh so zen, fiado so amanha", "repuz a loja agora poko, da uma olhada"];
-
-    private static readonly string[] EnglishLines =
-        ["check my shop!", "cheap stuff here", "selling fast, take a look", "good prices, zen only", "best deals in town", "need zen, buy something lol", "fresh stock today"];
 
     private readonly OpenStoreAction _open = new();
     private readonly CloseStoreAction _close = new();
@@ -104,20 +111,6 @@ internal sealed class ShopKeepers
         {
             this._nextRollCallUtc = DateTime.UtcNow + RollCall;
             await this.CallRollAsync(gameContext, players, logger).ConfigureAwait(false);
-        }
-
-        foreach (var keeper in this._keepers.Values)
-        {
-            if (keeper.CurrentMap is not { } map || !players.Any(p => p is not OfflinePlayer && ReferenceEquals(p.CurrentMap, map) && p.GetDistanceTo(keeper) <= TalkRange)
-                || DateTime.UtcNow < keeper.NextLineUtc)
-            {
-                continue;
-            }
-
-            keeper.NextLineUtc = DateTime.UtcNow.AddSeconds(Random.Shared.Next(150, 420));
-            var lines = keeper.Profile.English ? EnglishLines : Lines;
-            var line = lines[Random.Shared.Next(lines.Length)];
-            await keeper.ForEachWorldObserverAsync<IChatViewPlugIn>(p => p.ChatMessageAsync(line, keeper.Name, ChatMessageType.Normal), false).ConfigureAwait(false);
         }
     }
 
@@ -271,10 +264,10 @@ internal sealed class ShopKeepers
 
     private IEnumerable<(Item Item, int Price)> MissingGoods(ShopKeeper keeper, List<Item> there)
     {
-        if (keeper.Profile.Goods is ShopGoods.Jewels or ShopGoods.Wings)
+        if (keeper.Profile.Goods is ShopGoods.Jewels or ShopGoods.Pets or ShopGoods.Wings)
         {
             // Two pairs of wings fill a shop: which ones, and the feathers beside them, changes from stock to stock.
-            foreach (var (group, number, price, count) in keeper.Profile.Goods == ShopGoods.Jewels ? JewelGoods : [WingGoods[^1], .. WingGoods[..^1].OrderBy(_ => Random.Shared.Next())])
+            foreach (var (group, number, price, count) in keeper.Profile.Goods == ShopGoods.Jewels ? JewelGoods : keeper.Profile.Goods == ShopGoods.Pets ? PetGoods : [WingGoods[^1], .. WingGoods[..^1].OrderBy(_ => Random.Shared.Next())])
             {
                 var definition = keeper.GameContext.Configuration.Items.FirstOrDefault(d => d.Group == group && d.Number == number);
                 for (var n = there.Count(i => Equals(i.Definition, definition)); definition is not null && n < count; n++)

@@ -186,6 +186,14 @@ export const GM_GROUPS: readonly GmGroup[] = [
         confirm: true,
       },
       {
+        // Ours, and the server owner's alone (`MoveNpcCommand.cs`): the NPC stays there for good; 0 0 puts it back.
+        command: '/movenpc',
+        labelKey: 'gm.cmd.movenpc.label',
+        helpKey: 'gm.cmd.movenpc.help',
+        params: [{ name: 'id', labelKey: 'gm.param.npcId', type: 'number', required: true }, ...COORDS],
+        at: 'myMap',
+      },
+      {
         command: '/showids',
         labelKey: 'gm.cmd.showids.label',
         helpKey: 'gm.cmd.showids.help',

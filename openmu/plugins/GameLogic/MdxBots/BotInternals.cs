@@ -26,8 +26,6 @@ internal static class BotInternals
     private static readonly PropertyInfo Invite = Need(typeof(OfflinePlayer).GetProperty("PendingPartyInvite", Hidden), "OfflinePlayer.PendingPartyInvite");
     private static readonly PropertyInfo Shopping = Need(typeof(OfflinePlayer).GetProperty("IsOnShoppingTrip", Hidden), "OfflinePlayer.IsOnShoppingTrip");
     private static readonly PropertyInfo LastAttack = Need(typeof(OfflinePlayer).GetProperty("LastAttackUtc", Hidden), "OfflinePlayer.LastAttackUtc");
-    private static readonly MethodInfo Aggressor = Need(typeof(OfflinePlayer).GetMethod("RegisterAggressor", Hidden), "OfflinePlayer.RegisterAggressor");
-
     public static object NewGenerator(IGameContext context, ILogger logger) => Activator.CreateInstance(GeneratorType, context, logger)!;
 
     public static void CreateCharacter(object generator, IPlayerContext context, Account account, string name, CharacterClass characterClass, int level, byte slot, long[] experienceTable)
@@ -67,8 +65,6 @@ internal static class BotInternals
     public static DateTime LastAttackUtc(BotPlayer bot) => (DateTime)LastAttack.GetValue(bot)!;
 
     public static void ResetLastAttack(BotPlayer bot) => LastAttack.SetValue(bot, DateTime.UtcNow);
-
-    public static void Hunt(BotPlayer bot, Player target) => Aggressor.Invoke(bot, [target]);
 
     private static T Need<T>(T? member, string name)
         where T : class

@@ -13,6 +13,13 @@ const en = {
   'chat.emoji.button': 'Emojis',
   'chat.emoji.recent': 'Recently used',
   'chat.latest': 'Back to the newest messages',
+  'chat.tag.notice': 'Notice',
+  'chat.tag.whisper': 'Whisper',
+  'chat.options': 'Chat options',
+  'chat.letters': 'Letters',
+  'chat.invite': 'Press Enter to talk',
+  'chat.send': 'Send',
+  'chat.whisperTo': '@name',
 };
 
 export default en;

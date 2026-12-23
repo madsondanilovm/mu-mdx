@@ -36,6 +36,7 @@ import credits from './credits/module';
 import voice from './mdx_voice/module';
 import rewards from './mdx_rewards/module';
 import npcPrices from './mdx_npcprice/module';
+import shop from './mdx_shop/module';
 
 export const MODULES: readonly ModuleDef[] = [
   servers,
@@ -73,4 +74,5 @@ export const MODULES: readonly ModuleDef[] = [
   voice,
   rewards,
   npcPrices,
+  shop,
 ];

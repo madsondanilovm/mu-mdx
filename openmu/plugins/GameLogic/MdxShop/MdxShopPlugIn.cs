@@ -1,0 +1,562 @@
+// Licensed under the MIT License. See LICENSE in the project root for full license information.
+namespace MUnique.OpenMU.GameLogic.MdxShop;
+
+using System.Runtime.CompilerServices;
+using System.Runtime.InteropServices;
+using System.Text.Json;
+using Microsoft.Extensions.Logging;
+using MUnique.OpenMU.AttributeSystem;
+using MUnique.OpenMU.DataModel.Configuration.Items;
+using MUnique.OpenMU.DataModel.Entities;
+using MUnique.OpenMU.GameLogic.Attributes;
+using MUnique.OpenMU.GameLogic.Modules;
+using MUnique.OpenMU.GameLogic.Offline;
+using MUnique.OpenMU.GameLogic.PlugIns;
+using MUnique.OpenMU.GameLogic.Views.Inventory;
+using MUnique.OpenMU.GameLogic.Views.Modules;
+using MUnique.OpenMU.Persistence;
+using MUnique.OpenMU.PlugIns;
+using Npgsql;
+
+/// <summary>
+/// The MD Shop: sells the game's items, rented pets and VIP for MD Coins, gives the class quest items and the
+/// spells away each day, sends coins to a player by name and sells coins for Pix (<see cref="BitFlow"/>).
+/// The client half is `src/modules/mdx_shop`. See ../../../readme.md.
+/// </summary>
+[PlugIn]
+[Display(Name = "MD Shop", Description = "The shop for MD Coins: items, rented pets, VIP, transfers and Pix.")]
+[Guid("7c5e0b7e-9f35-4d0c-8a53-1f6f3a0f4e21")]
+public sealed class MdxShopPlugIn : IModulePacketPlugIn, IPlayerStateChangedPlugIn, IPeriodicTaskPlugIn
+{
+    private const float VipExperience = 0.5f;
+    private const int MaxAtOnce = 10;
+    private const int MaxTransfer = 10_000_000;
+    private const int MaxOpenOrders = 5;
+    private const int RowsPerPacket = 200;
+
+    /// <summary>Coin packages: coins with the bonus in them, bonus, price in cents.</summary>
+    private static readonly (int Coins, int Bonus, int Cents)[] Packages = [(500, 0, 500), (1000, 0, 1000), (2750, 250, 2500), (5750, 750, 5000), (12000, 2000, 10000)];
+    private static readonly HashSet<string> Tags = ["", "new", "promo", "limited", "best"];
+    private static readonly TimeSpan CheckEvery = TimeSpan.FromSeconds(8);
+    private static readonly JsonSerializerOptions Json = new() { PropertyNamingPolicy = JsonNamingPolicy.CamelCase };
+
+    private static readonly ConditionalWeakTable<Player, Visitor> Visitors = new();
+    private static readonly SemaphoreSlim CatalogueGate = new(1);
+    private static Dictionary<string, ShopProduct>? catalogue;
+    private static long nextCheckTicks;
+    private static int checking;
+    private static int rounds;
+
+    /// <inheritdoc />
+    public string Key => "mdx_shop";
+
+    /// <inheritdoc />
+    public async ValueTask HandlePacketAsync(Player player, ReadOnlyMemory<byte> payload)
+    {
+        if (payload.Length > 512 || player is OfflinePlayer || player.CurrentMap is null || player.Account is not IIdentifiable account)
+        {
+            return;
+        }
+
+        var visitor = Visitors.GetValue(player, _ => new Visitor());
+        await visitor.Gate.WaitAsync().ConfigureAwait(false);
+        try
+        {
+            using var document = JsonDocument.Parse(payload);
+            var ask = document.RootElement;
+            var op = Text(ask, "op");
+            await using var db = await ShopStore.OpenAsync().ConfigureAwait(false);
+            var error = op switch
+            {
+                "open" => await SendCatalogueAsync(player, db).ConfigureAwait(false),
+                "buy" => await BuyAsync(player, account.Id, db, ask).ConfigureAwait(false),
+                "collect" => await CollectAsync(player, account.Id, db, Number(ask, "purchase")).ConfigureAwait(false),
+                "history" => await SendHistoryAsync(player, account.Id, db).ConfigureAwait(false),
+                "send" => await SendCoinsAsync(player, account.Id, db, ask).ConfigureAwait(false),
+                "pix" => await ChargeAsync(player, account.Id, db, visitor, Number(ask, "pack")).ConfigureAwait(false),
+                "price" => await ChangeAsync(player, db, ask).ConfigureAwait(false),
+                "wallet" => string.Empty,
+                _ => null,
+            };
+            if (error is null)
+            {
+                return;
+            }
+
+            await SendWalletAsync(player, account.Id, db).ConfigureAwait(false);
+            await AnswerAsync(player, new { op = "result", what = op, error }).ConfigureAwait(false);
+        }
+        catch (JsonException)
+        {
+            // Not from our client.
+        }
+        catch (Exception ex)
+        {
+            player.Logger.LogError(ex, "MD Shop failed for {Player}.", player.Name);
+            await AnswerAsync(player, new { op = "result", what = string.Empty, error = "failed" }).ConfigureAwait(false);
+        }
+        finally
+        {
+            visitor.Gate.Release();
+        }
+    }
+
+    /// <inheritdoc />
+    public ValueTask PlayerStateChangedAsync(Player player, State previousState, State currentState)
+    {
+        // A VIP's experience: added when a character enters, worth nothing until the account is known to be VIP.
+        if (previousState == PlayerState.CharacterSelection && currentState == PlayerState.EnteredWorld && player is not OfflinePlayer
+            && player.Attributes is { } attributes && player.Account is IIdentifiable account)
+        {
+            var visitor = Visitors.GetValue(player, _ => new Visitor());
+            visitor.Experience = new SimpleElement(0, AggregateType.AddRaw);
+            attributes.AddElement(visitor.Experience, Stats.BonusExperienceRate);
+            _ = Task.Run(() => RefreshVipAsync(player, account.Id));
+        }
+
+        return ValueTask.CompletedTask;
+    }
+
+    /// <inheritdoc />
+    public async ValueTask ExecuteTaskAsync(GameContext gameContext)
+    {
+        // One server asks BitFlow for all of them.
+        if (gameContext is not IGameServerContext { Id: 0 } || DateTime.UtcNow.Ticks < Volatile.Read(ref nextCheckTicks) || Interlocked.Exchange(ref checking, 1) == 1)
+        {
+            return;
+        }
+
+        try
+        {
+            Volatile.Write(ref nextCheckTicks, (DateTime.UtcNow + CheckEvery).Ticks);
+            var round = rounds++;
+            await using var db = await ShopStore.OpenAsync().ConfigureAwait(false);
+            if (BitFlow.IsReady)
+            {
+                await CheckOrdersAsync(gameContext, db, round % 40 == 0).ConfigureAwait(false);
+            }
+
+            if (round % 8 == 0)
+            {
+                await TakeBackRentedAsync(gameContext, db).ConfigureAwait(false);
+            }
+        }
+        catch (Exception ex)
+        {
+            gameContext.LoggerFactory.CreateLogger<MdxShopPlugIn>().LogError(ex, "MD Shop: the round failed.");
+        }
+        finally
+        {
+            Volatile.Write(ref checking, 0);
+        }
+    }
+
+    /// <inheritdoc />
+    public void ForceStart()
+    {
+        Volatile.Write(ref nextCheckTicks, 0);
+    }
+
+    private static async ValueTask CheckOrdersAsync(GameContext gameContext, NpgsqlConnection db, bool old)
+    {
+        foreach (var (id, account, coins) in await ShopStore.OpenOrdersAsync(db, old).ConfigureAwait(false))
+        {
+            try
+            {
+                switch (await BitFlow.StatusAsync(id).ConfigureAwait(false))
+                {
+                    case "paid" when await ShopStore.PaidAsync(db, id, account, coins).ConfigureAwait(false):
+                        gameContext.LoggerFactory.CreateLogger<MdxShopPlugIn>().LogInformation("MD Shop: Pix {Id} paid, {Coins} MD Coins.", id, coins);
+                        foreach (var player in (await gameContext.GetPlayersAsync().ConfigureAwait(false)).Where(p => p is not OfflinePlayer && p.Account is IIdentifiable a && a.Id == account))
+                        {
+                            await SendWalletAsync(player, account, db).ConfigureAwait(false);
+                            await AnswerAsync(player, new { op = "paid", id, coins }).ConfigureAwait(false);
+                            await player.ShowBlueMessageAsync($"Pix confirmado: +{coins} MD Coins.").ConfigureAwait(false);
+                        }
+
+                        break;
+                    case "dead":
+                        await ShopStore.CloseOrderAsync(db, id).ConfigureAwait(false);
+                        break;
+                    default:
+                        break;
+                }
+            }
+            catch (Exception ex)
+            {
+                gameContext.LoggerFactory.CreateLogger<MdxShopPlugIn>().LogWarning("MD Shop: Pix {Id} could not be checked: {Reason}", id, ex.Message);
+            }
+        }
+    }
+
+    /// <summary>A rented item whose days are over goes from the bag it is in; one in a vault goes when it comes out.</summary>
+    private static async ValueTask TakeBackRentedAsync(GameContext gameContext, NpgsqlConnection db)
+    {
+        var expired = await ShopStore.ExpiredAsync(db).ConfigureAwait(false);
+        foreach (var player in await gameContext.GetPlayersAsync().ConfigureAwait(false))
+        {
+            if (player is OfflinePlayer || player.PlayerState.CurrentState != PlayerState.EnteredWorld || player.Account is not IIdentifiable account)
+            {
+                continue;
+            }
+
+            await RefreshVipAsync(player, account.Id).ConfigureAwait(false);
+            foreach (var item in expired.Count == 0 ? [] : player.Inventory?.Items.Where(i => i is IIdentifiable known && expired.Contains(known.Id)).ToList() ?? [])
+            {
+                var id = ((IIdentifiable)item).Id;
+                await player.DestroyInventoryItemAsync(item).ConfigureAwait(false);
+                await player.SaveProgressAsync().ConfigureAwait(false);
+                await ShopStore.ReturnedAsync(db, id).ConfigureAwait(false);
+                await player.ShowBlueMessageAsync($"O aluguel terminou: {item.Definition?.Name}.").ConfigureAwait(false);
+            }
+        }
+    }
+
+    private static async Task RefreshVipAsync(Player player, Guid account)
+    {
+        try
+        {
+            await using var db = await ShopStore.OpenAsync().ConfigureAwait(false);
+            var vip = await ShopStore.VipUntilAsync(db, account).ConfigureAwait(false) != default;
+            if (Visitors.TryGetValue(player, out var visitor) && visitor.Experience is { } experience && experience.Value > 0 != vip)
+            {
+                experience.Value = vip ? VipExperience : 0;
+            }
+        }
+        catch (Exception ex)
+        {
+            player.Logger.LogError(ex, "MD Shop: the VIP of {Player} could not be read.", player.Name);
+        }
+    }
+
+    private static async ValueTask<Dictionary<string, ShopProduct>> CatalogueAsync(Player player, NpgsqlConnection db)
+    {
+        if (Volatile.Read(ref catalogue) is { } known)
+        {
+            return known;
+        }
+
+        await CatalogueGate.WaitAsync().ConfigureAwait(false);
+        try
+        {
+            if (catalogue is null)
+            {
+                var changes = await ShopStore.ChangesAsync(db).ConfigureAwait(false);
+                Volatile.Write(ref catalogue, ShopCatalogue.Build(player.GameContext.Configuration)
+                    .Select(p => changes.TryGetValue(p.Id, out var c) ? p with { Price = c.Price, Daily = c.Daily, Tag = c.Tag, OnSale = c.OnSale } : p).ToDictionary(p => p.Id));
+            }
+
+            return catalogue!;
+        }
+        finally
+        {
+            CatalogueGate.Release();
+        }
+    }
+
+    private static async ValueTask<string?> SendCatalogueAsync(Player player, NpgsqlConnection db)
+    {
+        var owner = MdxOwner.Is(player);
+        var products = (await CatalogueAsync(player, db).ConfigureAwait(false)).Values.Where(p => p.OnSale || owner).ToList();
+        var parts = products.Chunk(RowsPerPacket).ToList();
+        for (var part = 0; part < parts.Count; part++)
+        {
+            await AnswerAsync(player, new { op = "catalogue", part, parts = parts.Count, rows = parts[part].Select(Row) }).ConfigureAwait(false);
+        }
+
+        await AnswerAsync(player, new { op = "packages", rows = Packages.Select(p => new[] { p.Coins, p.Bonus, p.Cents }), pix = BitFlow.IsReady }).ConfigureAwait(false);
+        return string.Empty;
+    }
+
+    private static object[] Row(ShopProduct p) =>
+        [p.Id, p.Category, p.Price, p.Daily, p.Classes, p.Tag, p.Featured ? 1 : 0, p.Item?.Width ?? 0, p.Item?.Height ?? 0, p.OnSale ? 1 : 0];
+
+    private static async ValueTask SendWalletAsync(Player player, Guid account, NpgsqlConnection db)
+    {
+        var until = await ShopStore.VipUntilAsync(db, account).ConfigureAwait(false);
+        var owner = MdxOwner.Is(player);
+        await AnswerAsync(player, new
+        {
+            op = "wallet",
+            coins = await ShopStore.CoinsAsync(db, account).ConfigureAwait(false),
+            infinite = owner,
+            owner,
+            vip = until == default ? 0 : new DateTimeOffset(until).ToUnixTimeMilliseconds(),
+            taken = await ShopStore.TakenTodayAsync(db, account).ConfigureAwait(false),
+        }).ConfigureAwait(false);
+    }
+
+    private static async ValueTask<string?> SendHistoryAsync(Player player, Guid account, NpgsqlConnection db)
+    {
+        var rows = (await ShopStore.PurchasesAsync(db, account).ConfigureAwait(false)).Select(p => new
+        {
+            id = p.Id,
+            product = p.Product,
+            price = p.Price,
+            at = new DateTimeOffset(p.At).ToUnixTimeMilliseconds(),
+            delivered = p.Delivered,
+            until = p.Until is { } until ? new DateTimeOffset(until).ToUnixTimeMilliseconds() : 0,
+        });
+        await AnswerAsync(player, new { op = "history", rows }).ConfigureAwait(false);
+        return string.Empty;
+    }
+
+    private static async ValueTask<string?> SendCoinsAsync(Player player, Guid account, NpgsqlConnection db, JsonElement ask)
+    {
+        var amount = Number(ask, "amount");
+        if (amount is < 1 or > MaxTransfer || Text(ask, "to") is not { Length: > 0 and <= 10 } name)
+        {
+            return "amount";
+        }
+
+        if (await ShopStore.FindAsync(db, name).ConfigureAwait(false) is not { } target)
+        {
+            return "nobody";
+        }
+
+        if (target.Account == account)
+        {
+            return "self";
+        }
+
+        if (!await ShopStore.SendAsync(db, account, player.Name, target.Account, target.Name, amount, MdxOwner.Is(player)).ConfigureAwait(false))
+        {
+            return "coins";
+        }
+
+        player.Logger.LogInformation("MD Shop: {From} sent {Amount} MD Coins to {To}.", player.Name, amount, target.Name);
+        foreach (var receiver in (await player.GameContext.GetPlayersAsync().ConfigureAwait(false)).Where(p => p is not OfflinePlayer && p.Account is IIdentifiable a && a.Id == target.Account))
+        {
+            await using var own = await ShopStore.OpenAsync().ConfigureAwait(false);
+            await SendWalletAsync(receiver, target.Account, own).ConfigureAwait(false);
+            await receiver.ShowBlueMessageAsync($"{player.Name} enviou {amount} MD Coins para voce.").ConfigureAwait(false);
+        }
+
+        return string.Empty;
+    }
+
+    private static async ValueTask<string?> ChargeAsync(Player player, Guid account, NpgsqlConnection db, Visitor visitor, long pack)
+    {
+        if (!BitFlow.IsReady)
+        {
+            return "nopix";
+        }
+
+        if (pack < 0 || pack >= Packages.Length)
+        {
+            return "failed";
+        }
+
+        if (DateTime.UtcNow < visitor.NextChargeUtc || await ShopStore.OrdersTodayAsync(db, account).ConfigureAwait(false) >= MaxOpenOrders)
+        {
+            return "slow";
+        }
+
+        visitor.NextChargeUtc = DateTime.UtcNow.AddSeconds(5);
+        var (coins, _, cents) = Packages[pack];
+        try
+        {
+            var (id, code) = await BitFlow.ChargeAsync(cents, $"MU MDx - {coins} MD Coins").ConfigureAwait(false);
+            await ShopStore.OrderAsync(db, id, account, coins, cents).ConfigureAwait(false);
+            await AnswerAsync(player, new { op = "pix", id, code, cents, coins }).ConfigureAwait(false);
+            return string.Empty;
+        }
+        catch (Exception ex) when (ex is HttpRequestException or InvalidOperationException or TaskCanceledException or JsonException)
+        {
+            player.Logger.LogError("MD Shop: no Pix for {Player}: {Reason}", player.Name, ex.Message);
+            return "pixfailed";
+        }
+    }
+
+    private static async ValueTask<string?> ChangeAsync(Player player, NpgsqlConnection db, JsonElement ask)
+    {
+        var products = await CatalogueAsync(player, db).ConfigureAwait(false);
+        if (!MdxOwner.Is(player) || Text(ask, "id") is not { } id || !products.TryGetValue(id, out var product))
+        {
+            return "denied";
+        }
+
+        var (price, daily, tag) = (Number(ask, "price"), Number(ask, "daily"), Text(ask, "tag") ?? string.Empty);
+        if (price is < 0 or > 1_000_000 || daily is < 0 or > 100 || !Tags.Contains(tag))
+        {
+            return "amount";
+        }
+
+        var change = new ShopChange((int)price, (int)daily, tag, Number(ask, "sale") != 0);
+        await ShopStore.ChangeAsync(db, id, change).ConfigureAwait(false);
+        product = product with { Price = change.Price, Daily = change.Daily, Tag = change.Tag, OnSale = change.OnSale };
+        await CatalogueGate.WaitAsync().ConfigureAwait(false);
+        try
+        {
+            Volatile.Write(ref catalogue, new Dictionary<string, ShopProduct>(catalogue!) { [id] = product });
+        }
+        finally
+        {
+            CatalogueGate.Release();
+        }
+
+        player.Logger.LogInformation("MD Shop: {Player} set {Product} to {Change}.", player.Name, id, change);
+        await AnswerAsync(player, new { op = "changed", row = Row(product) }).ConfigureAwait(false);
+        return string.Empty;
+    }
+
+    private static string? Text(JsonElement ask, string name) =>
+        ask.ValueKind == JsonValueKind.Object && ask.TryGetProperty(name, out var value) && value.ValueKind == JsonValueKind.String ? value.GetString()?.Trim() : null;
+
+    private static long Number(JsonElement ask, string name) =>
+        ask.TryGetProperty(name, out var value) && value.ValueKind == JsonValueKind.Number && value.TryGetInt64(out var number) ? number : -1;
+
+    private static ValueTask AnswerAsync(Player player, object answer)
+    {
+        var bytes = JsonSerializer.SerializeToUtf8Bytes(answer, Json);
+        return player.InvokeViewPlugInAsync<IModulePacketViewPlugIn>(p => p.SendModulePacketAsync("mdx_shop", bytes));
+    }
+
+    private static async ValueTask<string?> BuyAsync(Player player, Guid account, NpgsqlConnection db, JsonElement ask)
+    {
+        var count = Number(ask, "count");
+        if (count is < 1 or > MaxAtOnce || Text(ask, "id") is not { } id
+            || !(await CatalogueAsync(player, db).ConfigureAwait(false)).TryGetValue(id, out var product) || !product.OnSale)
+        {
+            return "gone";
+        }
+
+        // What the player saw is what he pays: a price changed meanwhile is shown first.
+        if (Number(ask, "price") != product.Price)
+        {
+            await AnswerAsync(player, new { op = "changed", row = Row(product) }).ConfigureAwait(false);
+            return "price";
+        }
+
+        var (purchases, error) = await ShopStore.BuyAsync(db, account, product, (int)count, MdxOwner.Is(player)).ConfigureAwait(false);
+        if (error.Length > 0)
+        {
+            return error;
+        }
+
+        player.Logger.LogInformation("MD Shop: {Player} bought {Count} x {Product} for {Price}.", player.Name, count, id, product.Price);
+        var kept = string.Empty;
+        foreach (var purchase in purchases)
+        {
+            if (await HandOverAsync(player, account, db, product, purchase).ConfigureAwait(false) is { Length: > 0 } reason)
+            {
+                kept = reason == "bag" ? "kept" : reason;
+            }
+        }
+
+        return kept;
+    }
+
+    private static async ValueTask<string?> CollectAsync(Player player, Guid account, NpgsqlConnection db, long purchase)
+    {
+        var id = await ShopStore.ProductOfAsync(db, account, purchase).ConfigureAwait(false);
+        if (id is null || !(await CatalogueAsync(player, db).ConfigureAwait(false)).TryGetValue(id, out var product))
+        {
+            return "gone";
+        }
+
+        var error = await HandOverAsync(player, account, db, product, purchase).ConfigureAwait(false);
+        await SendHistoryAsync(player, account, db).ConfigureAwait(false);
+        return error;
+    }
+
+    /// <summary>Puts a purchase into the bag, or leaves it waiting in "Minhas compras".</summary>
+    private static async ValueTask<string> HandOverAsync(Player player, Guid account, NpgsqlConnection db, ShopProduct product, long purchase)
+    {
+        if (product.Item is null)
+        {
+            if (!await ShopStore.ClaimAsync(db, account, purchase).ConfigureAwait(false))
+            {
+                return "gone";
+            }
+
+            await ShopStore.AddVipAsync(db, account, product.Days).ConfigureAwait(false);
+            await RefreshVipAsync(player, account).ConfigureAwait(false);
+            return string.Empty;
+        }
+
+        // This server's own definition: the catalogue may have been read by another one.
+        if (player.GameContext.Configuration.Items.FirstOrDefault(i => i.Group == product.Item.Group && i.Number == product.Item.Number) is not { } definition)
+        {
+            return "bag";
+        }
+
+        // Never while a trade, a vault or a crafting has the bag open.
+        if (player.Inventory is not { } inventory || player.PlayerState.CurrentState != PlayerState.EnteredWorld
+            || inventory.CheckInvSpace(new Item { Definition = definition, Durability = 1 }) is not { } slot)
+        {
+            return "bag";
+        }
+
+        if (definition.StorageLimitPerCharacter > 0
+            && inventory.Items.Count(i => Equals(i.Definition, definition) && i.Level == product.Level) >= definition.StorageLimitPerCharacter)
+        {
+            return "bag";
+        }
+
+        if (!await ShopStore.ClaimAsync(db, account, purchase).ConfigureAwait(false))
+        {
+            return "gone";
+        }
+
+        var item = NewItem(player, definition, product);
+        item.ItemSlot = slot;
+        if (!await inventory.AddItemAsync(slot, item).ConfigureAwait(false))
+        {
+            await player.PersistenceContext.DeleteAsync(item).ConfigureAwait(false);
+            await ShopStore.UnclaimAsync(db, purchase).ConfigureAwait(false);
+            return "bag";
+        }
+
+        if (product.Days > 0)
+        {
+            await ShopStore.RentAsync(db, purchase, ((IIdentifiable)item).Id, product.Days).ConfigureAwait(false);
+        }
+
+        if (!await player.SaveProgressAsync().ConfigureAwait(false))
+        {
+            await inventory.RemoveItemAsync(item).ConfigureAwait(false);
+            await player.PersistenceContext.DeleteAsync(item).ConfigureAwait(false);
+            await ShopStore.UnclaimAsync(db, purchase).ConfigureAwait(false);
+            return "bag";
+        }
+
+        await player.InvokeViewPlugInAsync<IItemAppearPlugIn>(p => p.ItemAppearAsync(item)).ConfigureAwait(false);
+        return string.Empty;
+    }
+
+    private static Item NewItem(Player player, ItemDefinition definition, ShopProduct product)
+    {
+        var item = player.PersistenceContext.CreateNew<Item>();
+        item.Definition = definition;
+        item.Level = product.Level;
+        item.HasSkill = definition.Skill is not null && definition.ItemSlot is not null;
+        var options = definition.PossibleItemOptions.SelectMany(o => o.PossibleOptions).ToList();
+        var wanted = product.Variant switch
+        {
+            "black" => options.Where(o => Equals(o.OptionType, ItemOptionTypes.BlackFenrir)),
+            "blue" => options.Where(o => Equals(o.OptionType, ItemOptionTypes.BlueFenrir)),
+            "gold" => options.Where(o => Equals(o.OptionType, ItemOptionTypes.GoldFenrir)),
+            "red" => [],
+            _ => options.Where(o => Equals(o.OptionType, ItemOptionTypes.DarkHorse)).Concat(options.Where(o => Equals(o.OptionType, ItemOptionTypes.Luck)).Take(1)),
+        };
+        foreach (var option in wanted)
+        {
+            var link = player.PersistenceContext.CreateNew<ItemOptionLink>();
+            link.ItemOption = option;
+            item.ItemOptions.Add(link);
+        }
+
+        item.Durability = definition.ItemSlot is null ? Math.Max((byte)1, definition.Durability) : item.GetMaximumDurabilityOfOnePiece();
+        return item;
+    }
+
+    private sealed class Visitor
+    {
+        public SemaphoreSlim Gate { get; } = new(1);
+
+        public SimpleElement? Experience { get; set; }
+
+        public DateTime NextChargeUtc { get; set; }
+    }
+}

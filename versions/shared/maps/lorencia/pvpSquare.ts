@@ -1,6 +1,6 @@
 import { ENUM_WORLD } from '@/core/types';
 import type { World } from '@/ecs/world';
-import { Color3, CreateBox, CreatePlane, StandardMaterial } from '@/controllers/render/babylon/exports';
+import { Color3, CreateBox, CreatePlane, StandardMaterial, Texture } from '@/controllers/render/babylon/exports';
 import { TW_NOMOVE, TW_SAFEZONE } from '@/controllers/terrain/consts';
 import { serverSetting } from '@/modules/servers/serverManifest';
 import { addNotification } from '@/modules/chat';
@@ -15,6 +15,9 @@ export const PVP_SQUARE = { x: 137, y: 124, size: 8 } as const;
 /** The curb, just inside the outer tiles' edge. */
 const CURB = { width: 0.22, height: 0.12 };
 const POST = { width: 0.36, height: 0.45 };
+
+/** "MDx - Arena PvP" on the floor, facing the camera (art: `tools/arena_lettering.html`). */
+const LETTERING = { file: '/backdrops/mdx-arena-pvp.webp', width: 7, height: 3.5, lift: 0.09 };
 
 export const hasPvpSquare = (): boolean => serverSetting('pvpSquare');
 
@@ -61,6 +64,22 @@ export function openPvpSquare(world: World): void {
   floor.isPickable = false;
   floor.position.set(middle.x, world.getTerrainHeight(middle.x, middle.y) + 0.06, middle.y);
   floor.rotation.x = Math.PI / 2;
+  const lettering = CreatePlane('mdxPvpLettering', { width: LETTERING.width, height: LETTERING.height }, scene);
+  const letteringMaterial = new StandardMaterial('mdxPvpLettering', scene);
+  const letteringTexture = new Texture(LETTERING.file, scene);
+  letteringTexture.hasAlpha = true;
+  letteringTexture.anisotropicFilteringLevel = 8;
+  letteringMaterial.disableLighting = true;
+  letteringMaterial.emissiveTexture = letteringTexture;
+  letteringMaterial.opacityTexture = letteringTexture;
+  letteringMaterial.specularColor = Color3.Black();
+  letteringMaterial.zOffset = -4;
+  lettering.material = letteringMaterial;
+  lettering.isPickable = false;
+  lettering.position.set(middle.x, world.getTerrainHeight(middle.x, middle.y) + LETTERING.lift, middle.y);
+  lettering.rotation.set(Math.PI / 2, -Math.PI / 4, 0);
+  lettering.freezeWorldMatrix();
+
   let wasInside = false;
   const noticeTimer = window.setInterval(() => {
     const position = world.playerEntity?.transform?.pos;
@@ -102,6 +121,7 @@ export function openPvpSquare(world: World): void {
       window.clearInterval(noticeTimer);
       floor.dispose();
       floorMaterial.dispose();
+      lettering.dispose(false, true);
       for (const mesh of meshes) mesh.dispose();
       stone.dispose();
       ember.dispose();

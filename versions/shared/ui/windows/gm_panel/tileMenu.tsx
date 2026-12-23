@@ -2,6 +2,7 @@ import { useMemo, useState } from 'react';
 import { observer } from 'mobx-react-lite';
 import { t } from '@/i18n';
 import { GmPanel } from '@/modules/gm/gmPanel';
+import { worldView } from '@/modules/gm/gmWorld';
 import { mapName } from '@/modules/gm/gmMaps';
 import { gmCommand } from '@/modules/gm/gmCommands';
 import {
@@ -46,6 +47,9 @@ const SHOWN = 7;
 /** The most spawned in one go. */
 const MAX_COUNT = 30;
 
+/** NPCs in sight offered to be moved, the nearest first. */
+const MOVABLE = 6;
+
 const clampTile = (v: number) => Math.max(0, Math.min(255, v));
 
 export const TileMenu = observer(
@@ -86,6 +90,16 @@ export const TileMenu = observer(
             ),
       [kind, query]
     );
+
+    // Only on the map the game master stands on: the server moves what is in his sight.
+    const npcs = useMemo(
+      () => (hero?.map === map ? worldView().nearby.filter(n => n.kind === 'npc').slice(0, MOVABLE) : []),
+      [hero?.map, map]
+    );
+    const moveNpc = (id: number, tx: number, ty: number) => {
+      GmPanel.run(gmCommand('/movenpc'), { id: String(id), x: String(tx), y: String(ty) });
+      onClose();
+    };
 
     const goTo = (tx: number, ty: number) => {
       if (hero) GmPanel.run(move, { target: hero.name, mapIdOrName: String(map), x: String(tx), y: String(ty) });
@@ -186,6 +200,22 @@ export const TileMenu = observer(
             <button type="button" className="gm-menu-item" onClick={uiClick(() => fireworks('/xmasfireworks'))}>
               {t('gm.cmd.xmasfireworks.label')}
             </button>
+
+            {npcs.length > 0 ? (
+              <>
+                <div className="gm-menu-sep" />
+                <span className="gm-menu-label gm-menu-label-pad">{t('gm.map.menu.moveNpc')}</span>
+                {npcs.map(npc => (
+                  <div key={npc.netId} className="gm-menu-npc">
+                    <button type="button" className="gm-menu-item" onClick={uiClick(() => moveNpc(npc.netId, x, y))}>
+                      <span className="gm-menu-name">{npc.name}</span>
+                      <small className="gm-mono">{}</small>
+                    </button>
+                    <button type="button" className="gm-menu-item" title={t('gm.map.menu.moveNpcBack')} onClick={uiClick(() => moveNpc(npc.netId, 0, 0))}>↺</button>
+                  </div>
+                ))}
+              </>
+            ) : null}
 
             <div className="gm-menu-sep" />
 

@@ -107,6 +107,8 @@ export default {
   'gm.map.menu.goHere': 'Ir aquí',
   'gm.map.menu.movesYou': 'Invocar aquí te lleva allí y te trae de vuelta.',
   'gm.map.menu.copy': 'Copiar coordenadas',
+  'gm.map.menu.moveNpc': 'Traer NPC aquí',
+  'gm.map.menu.moveNpcBack': 'Volver al original',
   'gm.map.menuHint': 'Clic derecho en una casilla o en un jugador para más.',
   'gm.macros.new': 'Nueva macro',
   'gm.macros.empty': 'Todavía no hay macros. Crea una para encadenar los comandos de un evento.',
