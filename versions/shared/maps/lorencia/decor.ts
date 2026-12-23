@@ -43,11 +43,11 @@ const decor = (file: string) =>
     static File = file;
   };
 
-function place(world: World, factory: typeof DecorObject, x: number, y: number, scale: number, turn: number): void {
+function place(world: World, factory: typeof DecorObject, x: number, y: number, scale: number, turn: number, lift = 0): void {
   world.add({
     worldIndex: world.mapIndex,
     transform: {
-      pos: new Vector3(x, world.getTerrainHeight(x, y), y),
+      pos: new Vector3(x, world.getTerrainHeight(x, y) + lift, y),
       rot: new Vector3(0, turn, 0),
       scale,
     },
@@ -78,6 +78,7 @@ function placeEmblem(world: World): void {
 }
 
 export function dressSquare(world: World): void {
+  if (hasPvpSquare()) place(world, decor('MDx/LorenciaPlaza.glb'), 141, 128, 1, 0, 0.025);
   if (isOn('lorenciaSquare') && !hasPvpSquare()) placeEmblem(world);
   if (!christmasSeason()) return;
 
