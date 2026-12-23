@@ -45,6 +45,7 @@ public class MdxBotsPlugIn : IPeriodicTaskPlugIn, IPlayerStateChangedPlugIn, ICh
 
     private readonly ConditionalWeakTable<BotPlayer, Mind> _minds = new();
     private readonly BotManager _manager = new();
+    private readonly Queue<string> _recent = new();
     private readonly DateTime _startUtc = DateTime.UtcNow + StartupDelay;
     private DateTime _nextRollCallUtc;
     private bool _created;
@@ -420,9 +421,10 @@ public class MdxBotsPlugIn : IPeriodicTaskPlugIn, IPlayerStateChangedPlugIn, ICh
         }
 
         string? line;
-        lock (mind.Recent)
+        lock (this._recent)
         {
-            line = BotTalk.Pick(mind.Role, cue, other, mind.Recent, Random.Shared);
+            // Shared by all of them, so two bots side by side do not say the same.
+            line = BotTalk.Pick(mind.Role, cue, other, this._recent, Random.Shared);
         }
 
         if (line is null)
@@ -439,7 +441,7 @@ public class MdxBotsPlugIn : IPeriodicTaskPlugIn, IPlayerStateChangedPlugIn, ICh
             {
                 await Task.Delay(Random.Shared.Next(fromMs, toMs + 1)).ConfigureAwait(false);
                 await bot.ForEachWorldObserverAsync<IChatViewPlugIn>(p => p.ChatMessageAsync(line, bot.Name, ChatMessageType.Normal), false).ConfigureAwait(false);
-                bot.Logger.LogInformation("MDx bots: {Name} says {Line}.", bot.Name, line);
+                bot.Logger.LogDebug("MDx bots: {Name} says {Line}.", bot.Name, line);
             }
             catch (Exception ex)
             {
@@ -457,8 +459,6 @@ public class MdxBotsPlugIn : IPeriodicTaskPlugIn, IPlayerStateChangedPlugIn, ICh
 
         /// <summary>Slows the levelling: at the server's rate the newbies would outgrow the starting maps in a day.</summary>
         public SimpleElement Pace { get; } = new(profile.Role == BotRole.Newbie ? 0.05f : 0.3f, AggregateType.Multiplicate);
-
-        public Queue<string> Recent { get; } = new();
 
         public DateTime LastLineUtc { get; set; }
 

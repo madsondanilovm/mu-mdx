@@ -125,7 +125,7 @@ public static partial class BotTalk
             : BotCue.Chatter;
     }
 
-    /// <summary>A line for the cue, not one of the last ones the bot said; null when this character has nothing to say to it.</summary>
+    /// <summary>A line for the cue, not one of the last ones said; null when this character has nothing to say to it.</summary>
     public static string? Pick(BotRole role, BotCue cue, string other, Queue<string> recent, Random random)
     {
         var all = cue == BotCue.AskedIfBot ? HonestLines : Lines.GetValueOrDefault((role, cue));
@@ -137,7 +137,7 @@ public static partial class BotTalk
         var fresh = all.Where(l => !recent.Contains(l) && (other.Length > 0 || !l.Contains("{0}", StringComparison.Ordinal))).ToArray();
         var line = (fresh.Length > 0 ? fresh : all)[random.Next(fresh.Length > 0 ? fresh.Length : all.Length)];
         recent.Enqueue(line);
-        while (recent.Count > 6)
+        while (recent.Count > 40)
         {
             recent.Dequeue();
         }
