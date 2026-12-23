@@ -48,10 +48,11 @@ import {
   isSwimWorld,
 } from '../../controllers/actors/locomotion';
 import { isWingItem } from '../../controllers/actors/wings';
-import { isRidingMount, mountKind, petSpec } from '@/controllers/pets';
+import { isRidingMount, mountKind, petSpec, petSpecOf } from '@/controllers/pets';
 import { Hero } from '../../modules/hero';
 import { heldWeapons } from '../../controllers/actors';
 import { isOn } from '../../controllers/fidelity';
+import { isGameMaster } from './gmMark';
 import { isSliding } from './positionSlideSystem';
 
 // Clip rates come from the original's PlaySpeed tables (controllers/anim/playSpeed.ts);
@@ -321,7 +322,7 @@ export const AnimationSystem: ISystemFactory = world => {
         // nobody flies in there.
         const wings =
           !chaosCastle && isWingItem(hands?.wings) ? hands!.wings : null;
-        const mount = petSpec(hands?.pet);
+        const mount = petSpecOf(hands?.pet, isGameMaster(entity));
         const riding = isRidingMount(hands?.pet);
         const ridingHorse = riding && mount?.riderClips === 'horse';
         const ridingFenrir = riding && mount?.riderClips === 'fenrir';

@@ -31,6 +31,7 @@ export default {
   'characterInfo.quest': 'Úkol (T)',
   'characterInfo.pet': 'Mazlíček',
   'characterInfo.masterTree': 'Strom mistrovských dovedností (A)',
+  'characterInfo.reset': 'Reset',
   'charInfo.attackRateBonus': 'Úspěšnost útoku: {value} (+{bonus})',
   'charInfo.attackSpeed': 'Rychlost útoku: {value}',
   'charInfo.defenseRatePvpBonus': 'Úspěšnost obrany: {value} (+{bonus})',

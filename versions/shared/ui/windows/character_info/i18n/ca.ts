@@ -31,6 +31,7 @@ export default {
   'characterInfo.quest': 'Missió (T)',
   'characterInfo.pet': 'Mascota',
   'characterInfo.masterTree': 'Arbre d\'habilitats mestres (A)',
+  'characterInfo.reset': 'Reset',
   'charInfo.attackRateBonus': 'Taxa d\'atac: {value} (+{bonus})',
   'charInfo.attackSpeed': 'Velocitat d\'atac: {value}',
   'charInfo.defenseRatePvpBonus': 'Taxa de defensa: {value} (+{bonus})',

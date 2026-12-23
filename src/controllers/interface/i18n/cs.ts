@@ -125,6 +125,7 @@ export default {
   'msgWin.confirmSell': 'Prodat předmět %s?',
   'msgWin.confirmDrop': 'Zahodit předmět %s?',
   'msgWin.confirmAddPoints': 'Přidat body ({count}) do atributu {stat}?',
+  'msgWin.confirmReset': 'Reset? Zpět na úroveň 1, atributy na nulu. Cena je v chatu. Nelze vrátit.',
   'keys.performanceReadout': 'Ukazatel výkonu',
   'keys.windowMenu': 'Menu',
   'item.questItem': 'Předmět úkolu',

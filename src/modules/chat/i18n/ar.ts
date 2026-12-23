@@ -56,6 +56,7 @@ export default {
   'cmd.language': 'تغيير لغة رسائل الخادم',
   'cmd.offlevel': 'رفع المستوى دون اتصال',
   'cmd.pkclear': 'مسح حالة PK',
+  'cmd.reset': 'إعادة تعيين الشخصية (المستوى 400)',
   'cmd.openware': 'فتح الخزنة',
   'cmd.npc': 'فتح متجر NPC',
   'cmd.get': 'قراءة خاصية',

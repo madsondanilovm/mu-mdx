@@ -7,7 +7,7 @@ vi.hoisted(() => {
 
 const { NullEngine } = await import('@babylonjs/core/Engines/nullEngine');
 const { Scene } = await import('@babylonjs/core/scene');
-const { petFactoryFor, petSpec } = await import('./pets');
+const { petFactoryFor, petSpec, petSpecOf } = await import('./pets');
 
 const engine = new NullEngine();
 const scene = new Scene(engine);
@@ -30,5 +30,23 @@ describe('the Classic shadow of a pet', () => {
     for (const flags of [0, 1, 2, 4]) expect(shadowOf(37, flags)).toEqual([true, null, false]);
     expect(shadowOf(5)).toEqual([true, null, true]);
     for (const num of [0, 1, 2, 3, 64, 65, 67, 80, 106, 123]) expect(shadowOf(num)[0]).toBe(false);
+  });
+});
+
+describe('the golden Fenrir of a game master', () => {
+  const horn = (excellentFlags: number) => ({ group: 13, num: 37, excellentFlags }) as Parameters<typeof petSpec>[0];
+
+  it('is bigger than the golden one everybody else rides, and lifts its rider to the saddle', () => {
+    const own = petSpecOf(horn(4), true)!;
+    const plain = petSpecOf(horn(4), false)!;
+    expect(own.king).toBe(true);
+    expect(own.scale).toBeGreaterThan(plain.scale);
+    expect(own.riderLift).toBeGreaterThan(0);
+    expect(plain).toBe(petSpec(horn(4)));
+    expect(petFactoryFor(own)).not.toBe(petFactoryFor(plain));
+  });
+
+  it('changes no other wolf', () => {
+    for (const flags of [0, 1, 2]) expect(petSpecOf(horn(flags), true)).toBe(petSpec(horn(flags)));
   });
 });

@@ -56,6 +56,7 @@ export default {
   'cmd.language': 'Sunucu mesajlarının dilini değiştir',
   'cmd.offlevel': 'Çevrimdışı seviye kasma',
   'cmd.pkclear': 'PK durumunu temizle',
+  'cmd.reset': 'Karakteri resetle (seviye 400)',
   'cmd.openware': 'Depoyu aç',
   'cmd.npc': 'Bir NPC dükkanı aç',
   'cmd.get': 'Bir niteliği oku',

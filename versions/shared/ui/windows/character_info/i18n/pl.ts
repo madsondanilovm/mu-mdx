@@ -35,4 +35,5 @@ export default {
   'characterInfo.quest': 'Zadanie (T)',
   'characterInfo.pet': 'Zwierzak',
   'characterInfo.masterTree': 'Drzewko mistrzowskie (A)',
+  'characterInfo.reset': 'Reset',
 } satisfies Partial<Record<keyof typeof en, string>>;

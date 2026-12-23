@@ -125,6 +125,7 @@ export default {
   'msgWin.confirmSell': '%s बेचें?',
   'msgWin.confirmDrop': '%s गिराएं?',
   'msgWin.confirmAddPoints': '{stat} में {count} पॉइंट जोड़ें?',
+  'msgWin.confirmReset': 'रीसेट? लेवल 1 और स्टैट शून्य। कीमत चैट में है। वापसी नहीं।',
   'keys.performanceReadout': 'परफ़ॉर्मेंस डिस्प्ले',
   'keys.windowMenu': 'मेनू',
   'item.questItem': 'क्वेस्ट आइटम',

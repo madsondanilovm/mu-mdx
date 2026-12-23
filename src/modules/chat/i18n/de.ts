@@ -61,6 +61,7 @@ export default {
   'cmd.language': 'Die Sprache der Servermeldungen wechseln',
   'cmd.offlevel': 'Offline-Leveln',
   'cmd.pkclear': 'Den PK-Status löschen',
+  'cmd.reset': 'Charakter zurücksetzen (Stufe 400)',
   'cmd.openware': 'Das Lager öffnen',
   'cmd.npc': 'Einen NPC-Laden öffnen',
   'cmd.get': 'Einen Wert auslesen',

@@ -142,6 +142,7 @@ export default {
   'msgWin.confirmSell': 'فروش %s؟',
   'msgWin.confirmDrop': 'انداختن %s؟',
   'msgWin.confirmAddPoints': 'افزودن {count} امتیاز به {stat}؟',
+  'msgWin.confirmReset': 'ریست؟ سطح ۱ و ویژگی‌ها صفر. هزینه در چت است. برگشت ندارد.',
   'keys.performanceReadout': 'نمایش کارایی',
   'item.setInfo': 'اطلاعات خاصیت ست',
   'item.setOpt.strength': 'افزایش قدرت +{value}',

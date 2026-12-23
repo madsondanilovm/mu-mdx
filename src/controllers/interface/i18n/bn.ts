@@ -125,6 +125,7 @@ export default {
   'msgWin.confirmSell': 'বিক্রি করবেন: %s?',
   'msgWin.confirmDrop': 'ফেলে দেবেন: %s?',
   'msgWin.confirmAddPoints': '{stat} স্ট্যাটে {count} পয়েন্ট যোগ করবেন?',
+  'msgWin.confirmReset': 'রিসেট? লেভেল 1 ও স্ট্যাট শূন্য। খরচ চ্যাটে আছে। ফেরানো যাবে না।',
   'keys.performanceReadout': 'পারফরম্যান্সের তথ্য',
   'keys.windowMenu': 'মেনু',
   'item.questItem': 'কোয়েস্ট আইটেম',

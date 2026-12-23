@@ -147,6 +147,7 @@ export default {
   'msgWin.confirmSell': '出售 %s？',
   'msgWin.confirmDrop': '丢弃 %s？',
   'msgWin.confirmAddPoints': '要为{stat}增加 {count} 点吗？',
+  'msgWin.confirmReset': '转生？回到等级 1，属性归零。费用见聊天。无法撤销。',
   'keys.performanceReadout': '性能信息',
   'item.setInfo': '套装选项信息',
   'item.setOpt.strength': '增加力量 +{value}',

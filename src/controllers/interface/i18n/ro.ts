@@ -148,6 +148,7 @@ export default {
   'msgWin.confirmSell': 'Vinzi %s?',
   'msgWin.confirmDrop': 'Arunci %s?',
   'msgWin.confirmAddPoints': 'Adaugi {count} puncte pe {stat}?',
+  'msgWin.confirmReset': 'Reset? Nivel 1, atribute la zero. Costul este în chat. Nu se poate anula.',
   'keys.performanceReadout': 'Date de performanță',
   'item.setInfo': 'Opțiunile setului',
   'item.setOpt.strength': 'Crește forța +{value}',

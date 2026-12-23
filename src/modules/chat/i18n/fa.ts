@@ -57,6 +57,7 @@ export default {
   'cmd.language': 'تغییر زبان پیام‌های سرور',
   'cmd.offlevel': 'ارتقای سطح آفلاین',
   'cmd.pkclear': 'پاک کردن وضعیت PK',
+  'cmd.reset': 'ریست شخصیت (سطح 400)',
   'cmd.openware': 'باز کردن انبار',
   'cmd.npc': 'باز کردن فروشگاه NPC',
   'cmd.get': 'خواندن یک ویژگی',

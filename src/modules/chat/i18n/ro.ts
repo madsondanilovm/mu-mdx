@@ -59,6 +59,7 @@ export default {
   'cmd.language': 'Schimbă limba mesajelor serverului',
   'cmd.offlevel': 'Creștere de nivel offline',
   'cmd.pkclear': 'Curăță starea de PK',
+  'cmd.reset': 'Resetează personajul (nivel 400)',
   'cmd.openware': 'Deschide depozitul',
   'cmd.npc': 'Deschide un magazin NPC',
   'cmd.get': 'Citește o caracteristică',

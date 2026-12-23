@@ -58,6 +58,7 @@ export default {
   'cmd.language': 'Changer la langue des messages du serveur',
   'cmd.offlevel': 'Montée de niveau hors ligne',
   'cmd.pkclear': 'Effacer l’état de PK',
+  'cmd.reset': 'Réinitialiser le personnage (niveau 400)',
   'cmd.openware': 'Ouvrir l’entrepôt',
   'cmd.npc': 'Ouvrir une boutique PNJ',
   'cmd.get': 'Lire une caractéristique',

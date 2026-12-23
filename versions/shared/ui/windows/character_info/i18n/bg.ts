@@ -37,4 +37,5 @@ export default {
   'characterInfo.quest': 'Мисия (T)',
   'characterInfo.pet': 'Питомец',
   'characterInfo.masterTree': 'Дърво на майсторството (A)',
+  'characterInfo.reset': 'Ресет',
 } satisfies Partial<Record<keyof typeof en, string>>;

@@ -35,4 +35,5 @@ export default {
   'characterInfo.quest': '任務（T）',
   'characterInfo.pet': '寵物',
   'characterInfo.masterTree': '大師技能樹（A）',
+  'characterInfo.reset': '轉生',
 } satisfies Partial<Record<keyof typeof en, string>>;

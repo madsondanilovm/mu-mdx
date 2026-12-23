@@ -138,6 +138,8 @@ export type PetSpec = {
    * place of the original's grey sphere map. See `fenrirShine`.
    */
   readonly improvedRim?: readonly [number, number, number];
+  /** Ours: the game master's golden wolf, with the mane of fire (`petSystem` `spawnKingFire`). */
+  readonly king?: boolean;
   /**
    * The Classic shadow `Draw_RenderObject` draws for it; none without (the horns, the angel, the imp and the
    * followers). `meshes`: the mesh range it takes; `fromGround`: `BodyOrigin` on the terrain first.
@@ -362,6 +364,25 @@ const FENRIRS: Readonly<Record<FenrirVariant, PetSpec>> = {
   gold: fenrirSpec('gold', [0.8, 0.8, 0.1], 4, 0, [1.0, 0.72, 0.18]),
 };
 
+/** How much bigger than every other wolf the game master's is, and the saddle height that has to follow. */
+const KING_SIZE = 1.35;
+const SADDLE_HEIGHT = 0.95;
+
+/** Ours: the golden wolf under a game master. */
+const KING_FENRIR: PetSpec = {
+  ...FENRIRS.gold,
+  king: true,
+  scale: FENRIRS.gold.scale * KING_SIZE,
+  riderLift: SADDLE_HEIGHT * (KING_SIZE - 1),
+  thunder: [1.0, 0.62, 0.12],
+};
+
+/** `petSpec` for its wearer: a game master's golden Fenrir is `KING_FENRIR`. */
+export function petSpecOf(item: Item | null | undefined, gameMaster: boolean): PetSpec | null {
+  const spec = petSpec(item);
+  return gameMaster && spec === FENRIRS.gold ? KING_FENRIR : spec;
+}
+
 /**
  * Improved sheen while the original's chrome pass is drawn as well ("Both"),
  * the same reduction the item tiers make for the same reason.
@@ -520,7 +541,8 @@ const factories = new Map<string, typeof ModelObject>();
  * angels in scope share one class (and the loader's container cache).
  */
 export function petFactoryFor(spec: PetSpec): typeof ModelObject {
-  const cached = factories.get(spec.model);
+  const key = `${spec.model}@${spec.scale}`;
+  const cached = factories.get(key);
   if (cached) return cached;
 
   class PetModel extends ModelObject {
@@ -558,7 +580,7 @@ export function petFactoryFor(spec: PetSpec): typeof ModelObject {
     value: spec.model.replace(/^.*\/|\.glb$/g, ''),
   });
 
-  factories.set(spec.model, PetModel);
+  factories.set(key, PetModel);
 
   return PetModel;
 }

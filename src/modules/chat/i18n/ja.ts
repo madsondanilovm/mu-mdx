@@ -57,6 +57,7 @@ export default {
   'cmd.language': 'サーバーメッセージの言語を変える',
   'cmd.offlevel': 'オフラインレベリング',
   'cmd.pkclear': 'PK 状態を消す',
+  'cmd.reset': 'キャラクターをリセット（レベル400）',
   'cmd.openware': '倉庫を開く',
   'cmd.npc': 'NPC ショップを開く',
   'cmd.get': 'ステータスを読む',

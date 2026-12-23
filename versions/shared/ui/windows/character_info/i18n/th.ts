@@ -37,4 +37,5 @@ export default {
   'characterInfo.quest': 'เควส (T)',
   'characterInfo.pet': 'สัตว์เลี้ยง',
   'characterInfo.masterTree': 'ผังสกิลมาสเตอร์ (A)',
+  'characterInfo.reset': 'รีเซ็ต',
 } satisfies Partial<Record<keyof typeof en, string>>;

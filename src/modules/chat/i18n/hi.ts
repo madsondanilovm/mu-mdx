@@ -56,6 +56,7 @@ export default {
   'cmd.language': 'सर्वर संदेशों की भाषा बदलें',
   'cmd.offlevel': 'ऑफ़लाइन लेवलिंग',
   'cmd.pkclear': 'PK स्थिति साफ़ करें',
+  'cmd.reset': 'पात्र रीसेट करें (लेवल 400)',
   'cmd.openware': 'तिजोरी खोलें',
   'cmd.npc': 'NPC की दुकान खोलें',
   'cmd.get': 'एक स्टैट पढ़ें',

@@ -33,6 +33,10 @@ internal class MdxResetCommand : IChatCommandPlugIn
 [System.Runtime.InteropServices.Guid("b3dbf14c-e526-4f86-b502-fb6d29895302")]
 internal class MdxResetNpc : IPlayerTalkToNpcPlugIn
 {
+    /// <summary>A reset cannot be undone and one click opens the NPC, so he resets on the second talk within this time.</summary>
+    private static readonly TimeSpan ConfirmTime = TimeSpan.FromSeconds(20);
+    private static readonly System.Runtime.CompilerServices.ConditionalWeakTable<Player, object> Asked = new();
+
     public async ValueTask PlayerTalksToNpcAsync(Player player, NonPlayerCharacter npc, NpcTalkEventArgs args)
     {
         if (npc.Definition.Number != ResetCharacterNpcPlugin.ResetNpcNumber) return;
@@ -43,6 +47,14 @@ internal class MdxResetNpc : IPlayerTalkToNpcPlugIn
             await player.ShowBlueMessageAsync("Limpe seu PK antes de resetar. Use /pkclear.").ConfigureAwait(false);
             return;
         }
+        if (player.GameContext.FeaturePlugIns.GetPlugIn<ResetFeaturePlugIn>()?.Configuration is { } rules && player.Level >= rules.RequiredLevel
+            && !(Asked.TryGetValue(player, out var at) && DateTime.UtcNow - (DateTime)at < ConfirmTime))
+        {
+            Asked.AddOrUpdate(player, DateTime.UtcNow);
+            await player.ShowBlueMessageAsync("O reset volta ao nivel 1 e zera os atributos. Fale comigo de novo em 20s para confirmar.").ConfigureAwait(false);
+            return;
+        }
+        Asked.Remove(player);
         await new ResetCharacterAction(player, npc).ResetCharacterAsync().ConfigureAwait(false);
     }
 }

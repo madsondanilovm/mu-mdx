@@ -31,6 +31,7 @@ export default {
   'characterInfo.quest': 'Zadatak (T)',
   'characterInfo.pet': 'Ljubimac',
   'characterInfo.masterTree': 'Master stablo veština (A)',
+  'characterInfo.reset': 'Reset',
   'charInfo.attackRateBonus': 'Preciznost napada: {value} (+{bonus})',
   'charInfo.attackSpeed': 'Brzina napada: {value}',
   'charInfo.defenseRatePvpBonus': 'Stopa odbrane: {value} (+{bonus})',

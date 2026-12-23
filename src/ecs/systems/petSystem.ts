@@ -10,6 +10,7 @@ import {
   fenrirShine,
   petFactoryFor,
   petSpec,
+  petSpecOf,
   type PetFollow,
   type PetSpec,
 } from '@/controllers/pets';
@@ -35,6 +36,7 @@ import { playSfx } from '../../controllers/sound/listener';
 import type { Entity, ISystemFactory, Item } from '../world';
 import { teleportMountAlpha } from './teleportSystem';
 import { petShown } from './othersShown';
+import { isGameMaster } from './gmMark';
 
 /**
  * `Mounts[]` and world pets: angel, horns, raven, followers, horse, Fenrir
@@ -191,6 +193,13 @@ const FENRIR_FRONT_PAWS = [22, 28] as const;
 const FENRIR_BACK_PAWS = [36, 44] as const;
 /** `RenderTerrainAlphaBitmap(…, 0.6f, 0.6f, …)`: the splash is 0.6 tiles across. */
 const FOOT_THUNDER_TILES = 0.6;
+
+/** Ours, the game master's wolf (`PetSpec.king`): the bones its fire stands on (neck, withers, tail), each flame's size and how far over the bone the armour ends. */
+const KING_FLAMES = [[7, 0.8, 0.55], [8, 0.9, 0.5], [9, 1.0, 0.5], [10, 0.9, 0.45], [50, 0.6, 0.25], [51, 0.7, 0.2], [52, 0.8, 0.15], [53, 0.9, 0.1]] as const;
+const KING_FLAMES_PER_TICK = 4;
+const KING_FIRE_RGB = [1.0, 0.6, 0.14] as const;
+const KING_EYE_RGB = [1.0, 0.72, 0.2] as const;
+const KING_GLOW_RGB = [0.14, 0.08, 0.015] as const;
 /** `m_iAnimation++` every 200 ms while `Alpha` falls 0.05 a tick. */
 const FOOT_THUNDER_FRAME_SECONDS = 0.2;
 const FOOT_THUNDER_FRAMES_SHOWN = 4;
@@ -217,7 +226,7 @@ function sameItem(a: Item | null, b: Item | null): boolean {
 }
 
 /** What an owner currently has an actor for in one slot, and where. */
-type Spawned = { item: Item; map: number };
+type Spawned = { item: Item; map: number; spec: PetSpec };
 
 /**
  * A slot has to be rebuilt when the item changed, and when its actor was left
@@ -332,7 +341,7 @@ export const PetSystem: ISystemFactory = world => {
       },
     });
 
-    (raven ? spawnedRaven : spawned).set(owner, { item, map });
+    (raven ? spawnedRaven : spawned).set(owner, { item, map, spec });
   }
 
   function updateAngel(actor: Entity, dt: number) {
@@ -916,6 +925,35 @@ export const PetSystem: ISystemFactory = world => {
     }
   }
 
+  /** Ours: the mane, back and tail of fire, the brighter eyes and the embers of the game master's wolf. */
+  function spawnKingFire(actor: Entity) {
+    const scene = world.scene!;
+    for (let i = 0; i < KING_FLAMES_PER_TICK; i++) {
+      const [bone, size, lift] = KING_FLAMES[rand(KING_FLAMES.length)];
+      bonePos(actor, bone, tmpGlow, 0);
+      tmpGlow.x += (Math.random() - 0.5) * 0.18;
+      tmpGlow.z += (Math.random() - 0.5) * 0.18;
+      tmpGlow.y += lift;
+      effects.spawn('sprite', scene, tmpGlow, {
+        texture: TEX.flame,
+        colour: KING_FIRE_RGB,
+        size: size * (0.8 + Math.random() * 0.4),
+        seconds: 0.42,
+        rise: 0.9,
+        fadeTail: 0.7,
+      });
+    }
+    for (const local of FENRIR_EYE_LOCALS) {
+      boneLocalPos(actor, FENRIR_HEAD_BONE, local, tmpGlow);
+      effects.spawn('sprite', scene, tmpGlow, { texture: TEX.flare, colour: KING_EYE_RGB, size: 0.6, seconds: 0.16, fadeTail: 0.6 });
+    }
+    // An ember off the back, and the light the whole wolf stands in.
+    bonePos(actor, KING_FLAMES[rand(KING_FLAMES.length)][0], tmpGlow, 0);
+    effects.spawn('sprite', scene, tmpGlow, { texture: TEX.spark2, colour: KING_EYE_RGB, size: 0.16, seconds: 0.9, rise: 1.3, fadeTail: 0.5 });
+    bonePos(actor, 6, tmpGlow, 0);
+    effects.spawn('sprite', scene, tmpGlow, { texture: TEX.flare, colour: KING_GLOW_RGB, size: 3.4, seconds: 0.18, fadeTail: 0.6 });
+  }
+
   /**
    * The per-frame eye / jaw sprites and the variant-coloured body lightning
    * of the original's Fenrir render branch (ZzzObject.cpp:793-940), as
@@ -971,6 +1009,7 @@ export const PetSystem: ISystemFactory = world => {
     }
 
     if (!othersShedFully(state.owner, performance.now())) {
+      if (state.fenrirSpec?.king) spawnKingFire(actor);
       for (let i = 0; i < FENRIR_BOLTS_PER_TICK; i++) spawnFenrirBolt(actor, state.fenrirThunder!);
     }
 
@@ -1083,11 +1122,13 @@ export const PetSystem: ISystemFactory = world => {
       for (const owner of owners) {
         const map = owner.worldIndex ?? world.mapIndex;
         const wanted = chaosCastle ? null : owner.charAppearance.pet;
-        const spec = petSpec(wanted);
+        const spec = petSpecOf(wanted, isGameMaster(owner));
         // The Imp is not a world object - PlayerObject.Pet carries it.
         const wantsActor = spec && spec.kind !== 'imp' && petShown(owner, spec.kind) ? wanted : null;
 
-        if (stale(spawned.get(owner), wantsActor, map)) {
+        // A game master is known as one a moment after he appears: his golden wolf is rebuilt as the bigger one.
+        const now = spawned.get(owner);
+        if (stale(now, wantsActor, map) || (now && now.spec.king !== spec?.king)) {
           despawn(owner, false);
           if (wantsActor && spec) spawn(owner, wantsActor, spec);
         }

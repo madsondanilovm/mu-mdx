@@ -60,6 +60,7 @@ export default {
   'cmd.language': 'Cambiare la lingua dei messaggi del server',
   'cmd.offlevel': 'Salita di livello offline',
   'cmd.pkclear': 'Azzerare lo stato di PK',
+  'cmd.reset': 'Resettare il personaggio (livello 400)',
   'cmd.openware': 'Aprire il magazzino',
   'cmd.npc': 'Aprire un negozio NPC',
   'cmd.get': 'Leggere una statistica',

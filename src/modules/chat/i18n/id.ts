@@ -56,6 +56,7 @@ export default {
   'cmd.language': 'Ganti bahasa pesan server',
   'cmd.offlevel': 'Naik level offline',
   'cmd.pkclear': 'Hapus status PK',
+  'cmd.reset': 'Reset karakter (level 400)',
   'cmd.openware': 'Buka gudang',
   'cmd.npc': 'Buka toko NPC',
   'cmd.get': 'Baca stat',

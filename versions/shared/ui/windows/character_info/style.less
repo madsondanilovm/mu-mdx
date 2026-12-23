@@ -68,6 +68,29 @@
     }
   }
 
+  // Ours: the free corner of the level table (server.json `resets`).
+  .reset-button {
+    position: absolute;
+    right: 17px;
+    top: 86px;
+    min-width: 50px;
+    height: 16px;
+    padding: 0 6px;
+    border: 1px solid #c79a4a;
+    border-radius: 2px;
+    background: linear-gradient(#7a2a1c, #3f120c);
+    color: #ffe2a6;
+    font-family: inherit;
+    font-size: 10px;
+    font-weight: bold;
+    line-height: 1;
+    text-shadow: 1px 1px 0 #000;
+    cursor: pointer;
+    pointer-events: auto;
+
+    &:hover { background: linear-gradient(#a03a26, #5c1b11); }
+  }
+
   // Both halves of a stat row are centred in the plate in both directions:
   // across their own half of it, which is why they are given a width rather
   // than being laid out as a pair, and down its 19 drawn pixels.

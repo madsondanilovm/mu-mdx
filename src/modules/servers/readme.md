@@ -209,6 +209,8 @@ connect server's own list (`Servers.serverList`) is filled by `session/net.ts`.
 - `pvpSquare`: Lorencia's fountain gives way to a square where players fight without PK
   (`versions/shared/maps/lorencia/pvpSquare.ts`). The tiles and the PK rule are the server's: the
   `Lorencia PvP Square` plugin (`openmu/plugins/GameLogic/PvpSquare/`) reads the same `MU_PVP_SQUARE`.
+- `resets`: the stats window shows a Reset button that asks first, then sends `/reset`; the rules are
+  OpenMU's (`openmu/sql/mdx_reset.sql`).
 - `liteAssets`: the client served beside this file was built with the lighter copies
   (`tools/liteAssets.ts`: WebP textures and icons, Opus music), so the player's `liteAssets`
   improvement may read them (`controllers/assets/liteAssets.ts`). Only the server knows what its

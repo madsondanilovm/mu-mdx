@@ -31,6 +31,7 @@ export default {
   'characterInfo.quest': 'क्वेस्ट (T)',
   'characterInfo.pet': 'पालतू',
   'characterInfo.masterTree': 'मास्टर स्किल ट्री (A)',
+  'characterInfo.reset': 'रीसेट',
   'charInfo.attackRateBonus': 'आक्रमण दर: {value} (+{bonus})',
   'charInfo.attackSpeed': 'हमले की गति: {value}',
   'charInfo.defenseRatePvpBonus': 'रक्षा दर: {value} (+{bonus})',

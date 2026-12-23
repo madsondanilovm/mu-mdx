@@ -37,4 +37,5 @@ export default {
   'characterInfo.quest': 'クエスト（T）',
   'characterInfo.pet': 'ペット',
   'characterInfo.masterTree': 'マスタースキルツリー（A）',
+  'characterInfo.reset': 'リセット',
 } satisfies Partial<Record<keyof typeof en, string>>;

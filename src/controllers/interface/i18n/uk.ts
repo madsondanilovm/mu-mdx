@@ -125,6 +125,7 @@ export default {
   'msgWin.confirmSell': 'Продати предмет %s?',
   'msgWin.confirmDrop': 'Викинути предмет %s?',
   'msgWin.confirmAddPoints': '{stat}: додати очки ({count})?',
+  'msgWin.confirmReset': 'Ресет? Рівень 1, характеристики обнуляться. Ціна в чаті. Скасувати не можна.',
   'keys.performanceReadout': 'Показники продуктивності',
   'keys.windowMenu': 'Меню',
   'item.questItem': 'Предмет завдання',

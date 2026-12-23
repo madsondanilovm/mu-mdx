@@ -56,6 +56,7 @@ export default {
   'cmd.language': 'Změnit jazyk zpráv serveru',
   'cmd.offlevel': 'Offline levelování',
   'cmd.pkclear': 'Vymazat stav PK',
+  'cmd.reset': 'Resetovat postavu (úroveň 400)',
   'cmd.openware': 'Otevřít sklad',
   'cmd.npc': 'Otevřít obchod NPC',
   'cmd.get': 'Zjistit atribut',

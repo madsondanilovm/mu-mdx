@@ -37,4 +37,5 @@ export default {
   'characterInfo.quest': 'Misión (T)',
   'characterInfo.pet': 'Mascota',
   'characterInfo.masterTree': 'Árbol de maestría (A)',
+  'characterInfo.reset': 'Resetear',
 } satisfies Partial<Record<keyof typeof en, string>>;

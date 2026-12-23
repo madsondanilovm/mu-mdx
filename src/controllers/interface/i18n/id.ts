@@ -125,6 +125,7 @@ export default {
   'msgWin.confirmSell': 'Jual %s?',
   'msgWin.confirmDrop': 'Buang %s?',
   'msgWin.confirmAddPoints': 'Tambah {count} poin ke {stat}?',
+  'msgWin.confirmReset': 'Reset? Kembali ke level 1, stat nol. Biaya ada di chat. Tidak bisa dibatalkan.',
   'keys.performanceReadout': 'Tampilan performa',
   'keys.windowMenu': 'Menu',
   'item.questItem': 'Item Misi',

@@ -30,6 +30,8 @@ type ServerSettings = {
   readonly jewelBundling: boolean;
   /** Lorencia's fountain gives way to a square where players fight without PK (ours); the server must run the plugin. */
   readonly pvpSquare: boolean;
+  /** The stats window has a Reset button (ours: the original has no reset); the server must have OpenMU's reset on. */
+  readonly resets: boolean;
   /** The client served here has lighter copies of its files (ours: WebP, Opus; `tools/liteAssets.ts`); the original reads the originals. */
   readonly liteAssets: boolean;
 };
@@ -79,6 +81,7 @@ export const ORIGINAL_SETTINGS: ServerSettings = {
   jewelryUpgrade: false,
   jewelBundling: false,
   pvpSquare: false,
+  resets: false,
   liteAssets: false,
 };
 
@@ -103,6 +106,7 @@ const SETTING_TYPES: { readonly [K in keyof ServerSettings]: 'boolean' } = {
   jewelryUpgrade: 'boolean',
   jewelBundling: 'boolean',
   pvpSquare: 'boolean',
+  resets: 'boolean',
   liteAssets: 'boolean',
 };
 

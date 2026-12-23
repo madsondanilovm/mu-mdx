@@ -56,6 +56,7 @@ export default {
   'cmd.language': 'সার্ভারের বার্তার ভাষা বদলান',
   'cmd.offlevel': 'অফলাইন লেভেলিং',
   'cmd.pkclear': 'PK অবস্থা মুছুন',
+  'cmd.reset': 'চরিত্র রিসেট করুন (লেভেল 400)',
   'cmd.openware': 'ভান্ডার খুলুন',
   'cmd.npc': 'একটি NPC দোকান খুলুন',
   'cmd.get': 'একটি স্ট্যাট পড়ুন',

@@ -65,6 +65,8 @@ export function serverManifest(c: Config, modules: readonly ModuleEntry[] = []):
       jewelryUpgrade: c.jewelryUpgrade,
       jewelBundling: c.jewelBundling,
       pvpSquare: c.pvpSquare,
+      // `mdxRules.ts` turns OpenMU's reset on in every install.
+      resets: true,
       liteAssets: c.liteAssets,
     },
     modulesOff: manifestModulesOff(c),

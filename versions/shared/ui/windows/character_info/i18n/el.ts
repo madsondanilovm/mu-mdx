@@ -31,6 +31,7 @@ export default {
   'characterInfo.quest': 'Αποστολή (T)',
   'characterInfo.pet': 'Κατοικίδιο',
   'characterInfo.masterTree': 'Δέντρο δεξιοτήτων Master (A)',
+  'characterInfo.reset': 'Reset',
   'charInfo.attackRateBonus': 'Ευστοχία: {value} (+{bonus})',
   'charInfo.attackSpeed': 'Ταχύτητα επίθεσης: {value}',
   'charInfo.defenseRatePvpBonus': 'Αποφυγή: {value} (+{bonus})',

@@ -56,6 +56,7 @@ export default {
   'cmd.language': 'Canvia l\'idioma dels missatges del servidor',
   'cmd.offlevel': 'Puja de nivell sense connexió',
   'cmd.pkclear': 'Esborra l\'estat de PK',
+  'cmd.reset': 'Fer reset del personatge (nivell 400)',
   'cmd.openware': 'Obre el magatzem',
   'cmd.npc': 'Obre la botiga d\'un PNJ',
   'cmd.get': 'Consulta un atribut',

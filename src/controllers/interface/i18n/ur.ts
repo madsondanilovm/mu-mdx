@@ -142,6 +142,7 @@ export default {
   'msgWin.confirmSell': 'آئٹم %s بیچیں؟',
   'msgWin.confirmDrop': 'آئٹم %s گرائیں؟',
   'msgWin.confirmAddPoints': '{stat} میں {count} پوائنٹس شامل کریں؟',
+  'msgWin.confirmReset': 'ری سیٹ؟ لیول 1 اور اوصاف صفر۔ قیمت چیٹ میں ہے۔ واپسی نہیں۔',
   'keys.performanceReadout': 'کارکردگی کی تفصیل',
   'item.setInfo': 'سیٹ آئٹم آپشن کی معلومات',
   'item.setOpt.strength': 'طاقت میں اضافہ +{value}',
