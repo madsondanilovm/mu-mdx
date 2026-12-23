@@ -49,6 +49,10 @@ export default {
   'options.cameraFov': 'Campo de visão',
   'options.wsadMovement': 'Mover com W A S D',
   'options.firstPersonLock': "Travar em primeira pessoa",
+  'options.cameraViewLocked': 'Travar ângulo e zoom',
+  'options.resetCamera': 'Restaurar câmera',
+  'options.help.resetCamera': 'Restaurar o ângulo e o zoom padrão do mapa.',
+  'options.help.cameraViewLocked': 'Impede ajustes manuais da câmera. O botão de restaurar câmera volta à visão do mapa.',
   'options.help.firstPersonLock': "Mantém a câmera na altura dos olhos e acompanha a direção do personagem. W A S D movimenta.",
   'options.firstPersonBob': 'Balanço da cabeça em primeira pessoa',
   'options.thirdPersonMouseLook':

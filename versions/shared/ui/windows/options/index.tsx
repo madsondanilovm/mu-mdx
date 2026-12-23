@@ -15,6 +15,7 @@ import {
   type GameOptions as GameOptionsType,
 } from '@/controllers/settings';
 import { invalidateShadowState } from '@/controllers/render/objectShadow';
+import { resetCamera } from '@/controllers/camera';
 import { installApp } from '@/modules/options/pwaInstall';
 import { clearCacheAndReload } from '@/controllers/assets/cacheReset';
 import { reloadMapObjects } from '@/controllers/terrain/loadMapIntoScene';
@@ -279,6 +280,11 @@ export const OptionsWindow = observer(() => {
 
   const press = (row: ButtonRow) => {
     setCapturing(null);
+
+    if (row.id === 'resetCamera') {
+      resetCamera();
+      return;
+    }
 
     if (row.id === 'resetWindows') {
       MuWindows.resetAll();

@@ -4,6 +4,7 @@ import { ENUM_WORLD } from '../../core/types';
 import { EventBus } from '../../core/eventBus';
 import { FIDELITY_CLASSIC, FIDELITY_DEFAULT, setFidelityChoice } from '@/controllers/fidelity';
 import { DEFAULT_HEADING_DEG, ROTATE_STEP_DEG } from './recipes';
+import { GameOptions } from '@/controllers/settings';
 
 // The wheel listener goes on `window`; no canvas, so no drag or pointer lock.
 vi.stubGlobal('window', { addEventListener: () => {} });
@@ -29,6 +30,7 @@ const TURNED = (DEFAULT_HEADING_DEG + ROTATE_STEP_DEG) * RAD;
 
 describe('the camera view across a warp', () => {
   afterEach(() => {
+    GameOptions.cameraViewLocked = false;
     setFidelityChoice(FIDELITY_DEFAULT, {});
     resetCamera();
     frame();
@@ -54,12 +56,24 @@ describe('the camera view across a warp', () => {
     expect(camera.alpha).toBeCloseTo(DEFAULT_HEADING_DEG * RAD);
   });
 
-  it('resets on every warp on Classic (WSclient.cpp:600) and offers no reset', () => {
+  it('resets on every warp on Classic (WSclient.cpp:600)', () => {
     setFidelityChoice(FIDELITY_CLASSIC, {});
     frame(['Insert']);
-    expect(cameraView.moved).toBe(false);
+    expect(cameraView.moved).toBe(true);
     EventBus.emit('warpCompleted', { map: ENUM_WORLD.WD_2DEVIAS });
     frame();
     expect(camera.alpha).toBeCloseTo(DEFAULT_HEADING_DEG * RAD);
+  });
+
+  it('ignores manual rotation while the camera is locked', () => {
+    GameOptions.cameraViewLocked = true;
+    frame();
+    const original = camera.alpha;
+    frame(['Insert', 'Delete']);
+    frame(['Insert']);
+    expect(camera.alpha).toBeCloseTo(original);
+    resetCamera();
+    frame();
+    expect(cameraView.moved).toBe(false);
   });
 });

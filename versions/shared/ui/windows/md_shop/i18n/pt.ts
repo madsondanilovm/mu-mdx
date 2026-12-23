@@ -1,5 +1,16 @@
 import type en from './en';
 export default {
+  'reward.title': "Recompensa online",
+  'reward.description': "Escolha uma joia após 60 minutos online.",
+  'reward.connecting': "Conectando ao servidor…",
+  'reward.available': "Recompensa disponível",
+  'reward.bless': "Bless",
+  'reward.chaos': "Chaos",
+  'reward.life': "Life",
+  'reward.feather': "Pena",
+  'reward.success': "Recompensa entregue.",
+  'reward.inventory': "Libere espaço no inventário.",
+  'reward.error': "Recompensa indisponível. Tente novamente.",
   'mdShop.title': "MD Shop",
   'mdShop.helpers': "Ajudantes",
   'mdShop.traps': "Armadilhas",

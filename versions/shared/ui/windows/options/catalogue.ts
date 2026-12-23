@@ -118,7 +118,7 @@ type KeyRow = { kind: 'key'; action: KeyAction; labelKey: TextKey };
 
 export type ButtonRow = RowBase & {
   kind: 'button';
-  id: 'install' | 'resetWindows' | 'clearCache';
+  id: 'install' | 'resetWindows' | 'clearCache' | 'resetCamera';
   buttonKey: TextKey;
 };
 
@@ -450,6 +450,14 @@ export const CATEGORIES: Category[] = [
               }),
               toggle('firstPersonBob', { needs: [needOn('cameraControl')] }),
               toggle('firstPersonLock', { needs: [needOn('cameraControl')] }),
+              toggle('cameraViewLocked', { needs: [needOn('cameraControl')] }),
+              {
+                kind: 'button',
+                id: 'resetCamera',
+                labelKey: 'options.resetCamera',
+                helpKey: 'options.help.resetCamera',
+                buttonKey: 'options.reset',
+              },
             ],
           },
           {

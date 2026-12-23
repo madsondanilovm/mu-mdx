@@ -93,7 +93,6 @@ function syncMoved(): void {
   const turn = Math.abs(((((headingDeg - DEFAULT_HEADING_DEG) % 360) + 540) % 360) - 180);
   const moved =
     GameOptions.cameraControl &&
-    isOn('cameraKeepsView') &&
     (level !== openingLevel || Math.abs(pitchOffsetDeg) > 0.5 || turn > 0.5);
   if (moved !== cameraView.moved) runInAction(() => (cameraView.moved = moved));
 }
@@ -188,7 +187,7 @@ export function isFirstPerson(): boolean {
  */
 function canMouseLook(): boolean {
   // Never on a phone: the pointer lock freezes the touch stick.
-  if (isMobileDevice()) return false;
+  if (isMobileDevice() || GameOptions.cameraViewLocked) return false;
   if (!GameOptions.wsadMovement && !GameOptions.firstPersonLock) return false;
 
   return GameOptions.thirdPersonMouseLook
@@ -242,7 +241,7 @@ export function installCameraControl(
   window.addEventListener(
     'wheel',
     ev => {
-      if (GameOptions.firstPersonLock || ev.target !== canvas || (!ev.ctrlKey && !isOn('cameraKeepsView'))) return;
+      if (GameOptions.cameraViewLocked || GameOptions.firstPersonLock || ev.target !== canvas || (!ev.ctrlKey && !isOn('cameraKeepsView'))) return;
       if (!GameOptions.cameraControl || !isActive()) return;
 
       if (ev.deltaY < 0) level--;
@@ -262,7 +261,7 @@ export function installCameraControl(
   if (canvas) {
     canvas.addEventListener('pointerdown', ev => {
       if (ev.button !== 1) return;
-      if (!GameOptions.cameraControl || !isActive()) return;
+      if (!GameOptions.cameraControl || GameOptions.cameraViewLocked || GameOptions.firstPersonLock || !isActive()) return;
 
       dragPointer = ev.pointerId;
       dragLastX = ev.clientX;
@@ -406,8 +405,10 @@ export function updateGameCamera(
   // :305-311), dt-scaled.
   const step = ROTATE_STEP_DEG * REFERENCE_FPS * dt;
 
-  if (pressedKeys.has('Insert')) headingDeg += step;
-  if (pressedKeys.has('Delete')) headingDeg -= step;
+  if (!GameOptions.cameraViewLocked && !GameOptions.firstPersonLock) {
+    if (pressedKeys.has('Insert')) headingDeg += step;
+    if (pressedKeys.has('Delete')) headingDeg -= step;
+  }
   headingDeg = ((headingDeg % 360) + 360) % 360 - 360;
   syncMoved();
 
