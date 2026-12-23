@@ -11,6 +11,7 @@
 !ops/server/**
 !discord/server/**
 !discord/news.json
+!discord/avatar.jpg
 !tools/sqliteMigrate.ts
 !tools/sqliteBackup.ts
 **/*.test.ts
