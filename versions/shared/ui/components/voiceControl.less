@@ -1,0 +1,14 @@
+.mdx-voice-control {
+  display: inline-flex; align-items: center; pointer-events: auto;
+  button { cursor: pointer; border: 1px solid #927044; background: #21191a; color: #e3bd80; border-radius: 5px; padding: 3px; }
+  button[aria-pressed=true] { color: #a5f0b8; border-color: #65a979; }
+  svg { width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; }
+}
+.name-tag > .mdx-voice-control { position: absolute; left: 100%; top: 0; margin-left: 4px; }
+.mdx-voice-overlay {
+  position: fixed; inset: 0; z-index: 10001; display: grid; place-items: center;
+  background: #0009; pointer-events: auto; color: #f4e4cb; font: 15px/1.5 sans-serif;
+  section { width: min(400px, calc(100vw - 40px)); padding: 24px; box-sizing: border-box; background: #19151b; border: 1px solid #a57d49; border-radius: 10px; }
+  h2 { font: 700 24px Georgia, serif; margin: 0; }
+  button { cursor: pointer; padding: 9px; margin-right: 8px; color: #f4e4cb; background: #402822; border: 1px solid #987148; border-radius: 5px; }
+}
