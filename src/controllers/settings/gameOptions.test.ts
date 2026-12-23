@@ -31,6 +31,16 @@ const oldBlob = (over: Record<string, unknown> = {}): Record<string, unknown> =>
 });
 
 describe('gameOptions migration', () => {
+  it('upgrades the old default material preset once and preserves custom settings', () => {
+    const defaults: Record<string, unknown> = { materialQuality: 1, materialDetail: 6 };
+    expect(migrate(defaults)).toBe(true);
+    expect(defaults).toMatchObject({ materialQuality: 2, materialDetail: 7, mdxVisualPresetVersion: 1 });
+    defaults.materialQuality = 1;
+    defaults.materialDetail = 6;
+    expect(migrate(defaults)).toBe(false);
+    const custom = { materialQuality: 0, materialDetail: 3 };
+    expect(migrate(custom)).toBe(false);
+  });
  afterEach(() => {
   vi.restoreAllMocks();
 });
