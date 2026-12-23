@@ -24,7 +24,6 @@
   $$('.js-cadastro').forEach((a) => (a.href = linkCadastro));
 
   // ---------- textos ----------
-  $('#pronuncia').textContent = C.pronuncia ? `“${C.pronuncia}”` : '';
   $('#slogan').textContent = C.slogan || '';
   $('#subtitulo').textContent = C.subtitulo || '';
   $('#ano').textContent = new Date().getFullYear();

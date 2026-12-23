@@ -3,6 +3,7 @@
 import type en from './en';
 
 export default {
+  'worlds.mdxTagline': 'El MU web pionero, con cámara en primera persona.',
   'preloader.playOffline': 'Jugar sin conexión',
   'server.list': 'Servidores',
   'server.name': 'Nombre',

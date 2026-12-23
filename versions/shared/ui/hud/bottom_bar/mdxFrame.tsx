@@ -98,6 +98,7 @@ export const MdxFrame = observer(({ items, slots }: { items: ReactNode; slots: R
       <div className="mdx-menu">
         {MENU.slice(0, 5).map(entry => <MenuButton key={entry.labelKey} entry={entry} />)}
         <MenuButton entry={{ labelKey: 'mdxHud.events', icon: 'M4 15V2m0 1h9l-2 3 2 3H4', toggle: () => setEventsOpen(!eventsOpen), open: () => eventsOpen }} />
+        <MenuButton entry={{ labelKey: 'mdShop.title', icon: 'M3 6h10v8H3zM2 6l2-4h8l2 4M6 14v-4h4v4', ...windowEntry('md_shop') }} />
         <MenuButton entry={MENU[5]} />
       </div>
       {eventsOpen && <EventMenu close={() => setEventsOpen(false)} />}

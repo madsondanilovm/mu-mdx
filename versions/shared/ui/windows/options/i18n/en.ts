@@ -49,6 +49,8 @@ const en = {
   'options.cameraControl': 'Camera control',
   'options.cameraFov': 'Field of view',
   'options.wsadMovement': 'Move with W A S D',
+  'options.firstPersonLock': "Lock first-person view",
+  'options.help.firstPersonLock': "Keep the camera at eye level and turn with the character. W A S D moves you.",
   'options.firstPersonBob': 'Head bob in first person',
   'options.thirdPersonMouseLook': 'Mouse look in third person too',
   'options.autoReconnect': 'Reconnect automatically',

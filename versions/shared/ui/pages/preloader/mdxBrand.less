@@ -65,3 +65,11 @@
   :is(#root, .app) .ws-brand .ws-brand-crest { width: 52px; }
   .ws-brand-name { font-size: 30px; }
 }
+
+.ws-page:not(.is-open) .ws-art { display: none; }
+.mdx-citadel-art {
+  position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(180deg, rgba(10,7,12,.25), rgba(10,7,12,.32) 55%, #100c10), url('/backdrops/mdx-citadel.webp') center / cover;
+}
+.ws-page.is-open .mdx-citadel-art { display: none; }
+.mdx-citadel-tagline { position: relative; z-index: 3; text-align: center; color: #f0d9b5; font: 500 clamp(13px, 2vw, 20px) Georgia, serif; text-shadow: 0 2px 8px #000; margin: 12px 0 0; }

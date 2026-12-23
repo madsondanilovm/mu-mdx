@@ -449,6 +449,7 @@ export const CATEGORIES: Category[] = [
                 needs: [needOn('cameraControl')],
               }),
               toggle('firstPersonBob', { needs: [needOn('cameraControl')] }),
+              toggle('firstPersonLock', { needs: [needOn('cameraControl')] }),
             ],
           },
           {

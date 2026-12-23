@@ -136,7 +136,7 @@ export const KeyboardInputSystem: ISystemFactory = world => {
     // The key still joins `pressedKeys` either way - that set is what the
     // walk polls.
     const walks =
-      GameOptions.wsadMovement && !e.ctrlKey && WALK_KEY_CODES.has(e.code);
+      (GameOptions.wsadMovement || GameOptions.firstPersonLock) && !e.ctrlKey && WALK_KEY_CODES.has(e.code);
 
     if (!walks && !pressedKeys.has(e.code)) {
       EventBus.emit('keyPressed', e.code);

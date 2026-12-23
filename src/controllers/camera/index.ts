@@ -189,7 +189,7 @@ export function isFirstPerson(): boolean {
 function canMouseLook(): boolean {
   // Never on a phone: the pointer lock freezes the touch stick.
   if (isMobileDevice()) return false;
-  if (!GameOptions.wsadMovement) return false;
+  if (!GameOptions.wsadMovement && !GameOptions.firstPersonLock) return false;
 
   return GameOptions.thirdPersonMouseLook
     ? GameOptions.cameraControl
@@ -242,7 +242,7 @@ export function installCameraControl(
   window.addEventListener(
     'wheel',
     ev => {
-      if (ev.target !== canvas || (!ev.ctrlKey && !isOn('cameraKeepsView'))) return;
+      if (GameOptions.firstPersonLock || ev.target !== canvas || (!ev.ctrlKey && !isOn('cameraKeepsView'))) return;
       if (!GameOptions.cameraControl || !isActive()) return;
 
       if (ev.deltaY < 0) level--;
@@ -373,8 +373,13 @@ export function updateGameCamera(
   world: ENUM_WORLD,
   pressedKeys: ReadonlySet<string>,
   heroModel: TransformNode | null,
-  dt: number
+  dt: number,
+  playerYaw?: number
 ): void {
+  if (GameOptions.firstPersonLock && GameOptions.cameraControl) {
+    level = 0;
+    if (!isMouseLookActive() && playerYaw !== undefined) headingDeg = playerYaw / RAD + 90;
+  }
   // Zoomed back out, or an option went off under the lock: hand the pointer
   // back. The World-state half of the gate is the wiring's, which releases
   // the lock itself on the way out. Reads last frame's distance, which is a
