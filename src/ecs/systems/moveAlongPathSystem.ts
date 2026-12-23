@@ -84,10 +84,10 @@ function runningMovementSpeed(entity: Entity, world: number): number {
 
 /** `PlayerMovement.GetClientMovementSpeed` for player entities. */
 function playerTilesPerSecond(entity: Entity, inSafeZone: boolean, world: number): number {
-  if (inSafeZone) return tilesPerSecond(WALK_MOVEMENT_SPEED);
-  return tilesPerSecond(
-    Math.max(WALK_MOVEMENT_SPEED, runningMovementSpeed(entity, world))
-  );
+  const speed = inSafeZone
+    ? WALK_MOVEMENT_SPEED
+    : Math.max(WALK_MOVEMENT_SPEED, runningMovementSpeed(entity, world));
+  return tilesPerSecond(speed) * (entity.isGm ? 2 : 1);
 }
 
 /**
