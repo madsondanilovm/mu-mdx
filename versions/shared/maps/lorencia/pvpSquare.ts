@@ -1,6 +1,6 @@
 import { ENUM_WORLD } from '@/core/types';
 import type { World } from '@/ecs/world';
-import { Color3, CreateBox, CreatePlane, StandardMaterial, Texture } from '@/controllers/render/babylon/exports';
+import { Color3, CreateBox, CreatePlane, StandardMaterial } from '@/controllers/render/babylon/exports';
 import { TW_NOMOVE, TW_SAFEZONE } from '@/controllers/terrain/consts';
 import { serverSetting } from '@/modules/servers/serverManifest';
 import { addNotification } from '@/modules/chat';
@@ -49,10 +49,12 @@ export function openPvpSquare(world: World): void {
   const middle = { x: x + size / 2, y: y + size / 2 };
   const floor = CreatePlane('mdxPvpFloor', { width: size, height: size }, scene);
   const floorMaterial = new StandardMaterial('mdxPvpFloorMaterial', scene);
-  const floorTexture = new Texture('/backdrops/mdx-pvp-floor.svg', scene);
-  floorTexture.hasAlpha = true;
-  floorMaterial.diffuseTexture = floorTexture;
-  floorMaterial.useAlphaFromDiffuseTexture = true;
+  // A solid translucent overlay keeps the terrain visible. A missing texture
+  // otherwise renders Babylon's red/black fallback checkerboard.
+  floorMaterial.disableLighting = true;
+  floorMaterial.emissiveColor = new Color3(0.65, 0.09, 0.055);
+  floorMaterial.alpha = 0.22;
+  floorMaterial.backFaceCulling = false;
   floorMaterial.specularColor = Color3.Black();
   floorMaterial.zOffset = -2;
   floor.material = floorMaterial;
@@ -100,7 +102,6 @@ export function openPvpSquare(world: World): void {
       window.clearInterval(noticeTimer);
       floor.dispose();
       floorMaterial.dispose();
-      floorTexture.dispose();
       for (const mesh of meshes) mesh.dispose();
       stone.dispose();
       ember.dispose();
