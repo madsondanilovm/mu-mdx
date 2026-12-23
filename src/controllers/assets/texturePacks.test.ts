@@ -95,15 +95,15 @@ describe('packsBase', () => {
 });
 
 describe('loadPackIndex', () => {
-  it('defaults to MDX artwork while respecting an explicit Original selection', async () => {
+  it('starts on the original art and keeps the pack a player picked', async () => {
     serve({ 'packs/index.json': { packs: [{ id: 'mdx-atelier', name: 'MDX Atelier' }] } });
     let m = await fresh();
     await m.loadPackIndex();
-    expect(m.texturePacks.activeId).toBe('mdx-atelier');
-    store.set('mu_texture_pack', '');
+    expect(m.texturePacks.activeId).toBe(m.ORIGINAL_PACK);
+    store.set('mu_texture_pack', 'mdx-atelier');
     m = await fresh();
     await m.loadPackIndex();
-    expect(m.texturePacks.activeId).toBe(m.ORIGINAL_PACK);
+    expect(m.texturePacks.activeId).toBe('mdx-atelier');
   });
 
   it('lists the packs the deployment ships', async () => {

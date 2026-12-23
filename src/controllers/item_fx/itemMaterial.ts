@@ -533,7 +533,9 @@ const COVERAGE_UNIFORM = 'muCoverage';
  * and exposed, so the passes are eased a little to land on the same look.
  */
 const LEGACY_GAIN = '0.65';
-/** Ours, on Classic: the weight of the passes climbs with the level, so +9, +11, +13 and +15 read apart. */
+/** Classic with the original look alone: the passes at full weight, `GL_ONE, GL_ONE` (ZzzBMD.cpp RenderMesh). */
+const ORIGINAL_GAIN = '1.0';
+/** Ours, on Classic under the improved look: the weight of the passes climbs with the level, so +9, +11, +13 and +15 read apart. */
 const HIGH_LEVEL_GAIN = 'mix(0.3, 0.85, float(fxLevel - 9) / 6.0)';
 
 /** Where the improved look starts to roll the brightest channel off, and how much it may still gain. */
@@ -694,7 +696,7 @@ const legacyPasses = ({ color, texel, bodyLight, flat, toned }: ShaderVars) => `
   #ifdef ${LINEAR_LIGHT_DEFINE}
       float fade = ${LEGACY_GAIN};
   #else
-      float fade = ${toned ? LEGACY_GAIN : `fxLevel >= 9 ? ${HIGH_LEVEL_GAIN} : ${LEGACY_GAIN}`};
+      float fade = ${toned ? LEGACY_GAIN : `itemGlow.r + itemGlow.g + itemGlow.b > 0.0 ? (fxLevel >= 9 ? ${HIGH_LEVEL_GAIN} : ${LEGACY_GAIN}) : ${ORIGINAL_GAIN}`};
   #endif
 
       if (fxLevel >= 3 && fxLevel < 5) {

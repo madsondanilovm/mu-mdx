@@ -84,11 +84,6 @@ export function loadPackIndex(): Promise<TexturePackInfo[]> {
       const packs: TexturePackInfo[] = (await res.json()).packs ?? [];
       runInAction(() => {
         texturePacks.available = packs;
-        // Use the MDX artwork on installations that ship it, unless the player
-        // has explicitly selected another pack (including Original).
-        if (LocalStorage.load(ACTIVE_KEY) === null && packs.some(p => p.id === 'mdx-atelier')) {
-          texturePacks.activeId = 'mdx-atelier';
-        }
         // A pack that was selected and has since been removed must not leave
         // the client asking for files that are not there.
         if (texturePacks.activeId && !packs.some(p => p.id === texturePacks.activeId)) {

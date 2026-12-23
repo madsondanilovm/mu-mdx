@@ -5,23 +5,8 @@ import { loadGLTF } from '@/controllers/assets/modelLoader';
 import { ModelObject } from '@/controllers/render/modelObject';
 import { Color3, CreatePlane, StandardMaterial, Texture, Vector3 } from '@/controllers/render/babylon/exports';
 import { hasPvpSquare } from './pvpSquare';
-import { christmasSeason } from './season';
 
-/** MU MDx's dressing of the square: the emblem on the floor, and the Christmas trees and gifts. */
-
-/** Santa Village's own models (`Object63`): the decorated fir and the three gift boxes. */
-const TREE = 'Object63/Object11.glb';
-const GIFTS = ['Object63/Object08.glb', 'Object63/Object09.glb', 'Object63/Object10.glb'];
-
-/** One in each planter round the fountain, off the walkable tiles. */
-const TREES: readonly (readonly [number, number])[] = [
-  [136, 133.5],
-  [136, 123.5],
-  [148, 131],
-  [148, 125],
-];
-const TREE_SCALE = 0.75;
-const GIFT_SCALE = 0.45;
+/** MU MDx's dressing of the square: the emblem on the floor. */
 
 /** The open paving between the fountain and the north planters. */
 const EMBLEM = { x: 141.5, y: 134.3, width: 1.8 };
@@ -80,12 +65,4 @@ function placeEmblem(world: World): void {
 export function dressSquare(world: World): void {
   if (hasPvpSquare()) place(world, decor('MDx/LorenciaPlaza.glb'), 141, 128, 1, 0, 0.025);
   if (isOn('lorenciaSquare') && !hasPvpSquare()) placeEmblem(world);
-  if (!christmasSeason()) return;
-
-  const tree = decor(TREE);
-  const gifts = GIFTS.map(decor);
-  TREES.forEach(([x, y], i) => {
-    place(world, tree, x, y, TREE_SCALE, i);
-    gifts.forEach((gift, g) => place(world, gift, x - 0.8 + g * 0.8, y - 0.6, GIFT_SCALE, g));
-  });
 }

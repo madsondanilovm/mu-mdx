@@ -47,7 +47,6 @@ asks `isOn('<id>')`. Classic turns them all off and runs the original.
 | `closeLineup` | Enhanced | `ecs/systems/loginSceneSystem.ts`, `ui/pages/character_select/` | the original's distant shot, one plate and its button art |
 | `betterBuffs` | Enhanced | `controllers/skills/visuals.ts` (`buffLook`), looks in `skills/betterBuffs.ts` | the original's ribbons and glows |
 | `brightMaps` | Enhanced | `controllers/lighting/director.ts` | every map at its own level |
-| `lorenciaChristmas` | Enhanced | `maps/lorencia/season.ts`, read by its `index.ts` and `decor.ts` | no snow, trees or gifts in December |
 
 - The file's comment cites the original and names the site; the site keeps the original path when
   `isOn` is false.

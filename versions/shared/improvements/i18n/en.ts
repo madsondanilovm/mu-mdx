@@ -98,8 +98,6 @@ const en = {
   'fidelity.betterBuffs.hint': 'Each buff is a turning ring of runes in its own colour. Classic: the original ribbons and glows.',
   'fidelity.brightMaps': 'Brighter maps',
   'fidelity.brightMaps.hint': 'Every map is a little lighter. Classic: the original level.',
-  'fidelity.lorenciaChristmas': 'Christmas in Lorencia',
-  'fidelity.lorenciaChristmas.hint': 'Snow, trees and gifts from December 1 to January 6; from the next map load. Classic: none.',
 };
 
 export default en;

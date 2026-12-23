@@ -52,8 +52,6 @@ export const lorenciaLayer: MapLayer = {
   spawn: SPAWN,
   outdoor: OUTDOOR,
   rain: RAIN,
-  // Keep the festive decorations without changing the ground or sky to snow.
-  snow: false,
   clearColor: CLEAR_COLOR,
   blendMeshes: LORENCIA_BLEND_MESHES,
   effectOnly: LORENCIA_EFFECT_ONLY_TYPES,

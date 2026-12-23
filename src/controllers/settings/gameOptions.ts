@@ -665,7 +665,8 @@ const DEFAULTS: GameOptions = {
   dropSoundOther: false,
   dropSoundZen: false,
   effectLevel: 4,
-  itemEffects: 2,
+  // Ours: the original's shine; the improved glow is a choice in the options.
+  itemEffects: 1,
   ambientParticles: true,
   clouds: true,
   weatherEffects: true,
@@ -821,7 +822,6 @@ export function optionsFrom(parsed: Record<string, unknown>): GameOptions {
 
 /** Ours: what a phone starts with; everything here can be turned on in the options. */
 const PHONE: Partial<GameOptions> = {
-  itemEffects: 1,
   msaa: 0,
   anisotropy: 0,
   bloom: 0,
@@ -833,7 +833,7 @@ const PHONE: Partial<GameOptions> = {
 };
 
 const LOOK_KEY = 'mdx_look';
-const LOOK = 'classic-2';
+const LOOK = 'original-3';
 
 /** Ours: every stored save takes the Classic look once; what the player picks after that stays. */
 export function resetLook(options: GameOptions, phone = isMobileDevice()): GameOptions {

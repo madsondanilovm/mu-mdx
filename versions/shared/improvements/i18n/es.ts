@@ -101,6 +101,4 @@ export default {
   'fidelity.betterBuffs.hint': 'Cada bono es un círculo de runas que gira, con su propio color. Clásico: las cintas y brillos originales.',
   'fidelity.brightMaps': 'Mapas más claros',
   'fidelity.brightMaps.hint': 'Todos los mapas son más claros. Clásico: el nivel original.',
-  'fidelity.lorenciaChristmas': 'Navidad en Lorencia',
-  'fidelity.lorenciaChristmas.hint': 'Nieve, árboles y regalos del 1 de diciembre al 6 de enero; desde la próxima carga del mapa. Clásico: nada.',
 } satisfies Partial<Record<keyof typeof en, string>>;

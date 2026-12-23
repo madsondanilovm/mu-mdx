@@ -101,6 +101,4 @@ export default {
   'fidelity.betterBuffs.hint': 'Cada bônus é um círculo de runas girando, com sua própria cor. Clássico: as fitas e brilhos originais.',
   'fidelity.brightMaps': 'Mapas mais claros',
   'fidelity.brightMaps.hint': 'Todos os mapas ficam mais claros. Clássico: o nível original.',
-  'fidelity.lorenciaChristmas': 'Natal em Lorencia',
-  'fidelity.lorenciaChristmas.hint': 'Neve, árvores e presentes de 1 de dezembro a 6 de janeiro; vale no próximo carregamento do mapa. Clássico: nada disso.',
 } satisfies Partial<Record<keyof typeof en, string>>;

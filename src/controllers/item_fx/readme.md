@@ -151,6 +151,9 @@ original client's item passes, the item glow tiers and the weapon swing trails.
 
 ## Levels that read apart (ours)
 
+The default is Legacy (1) on every device: on Classic with nothing else on, the passes are added at full weight as
+the original does (`ORIGINAL_GAIN`).
+
 On Classic with the improved look the original's added passes climb in weight from +9 to +15, the set's
 own colour lights its silhouette from +9 and a band of light climbs it from +11. The sum keeps the art's
 dark lines and the set's hue and rolls off under white (`KEEP_COLOUR`, `ROLL_FROM`, `ROLL_ROOM`).
