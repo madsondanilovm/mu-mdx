@@ -431,6 +431,8 @@ function place(g: LiveGlow): void {
   const swell = g.glow.swellAmount ? Math.sin(seconds * (g.glow.swellSpeed ?? 0) * 1000) * g.glow.swellAmount : 0;
 
   for (const s of g.sprites) {
+    // Additive sprites otherwise overwhelm the model and nearby terrain.
+    const gain = s.blend === 'add' ? 0.35 : 1;
     let sprite = s.sprite;
 
     if (!sprite) {
@@ -442,7 +444,7 @@ function place(g: LiveGlow): void {
       sprite.isPickable = false;
       sprite.width = (px[0] * s.scale) / TILE_CM;
       sprite.height = (px[1] * s.scale) / TILE_CM;
-      sprite.color = spriteLevel(g.scene, new Color4(r, gr, b, 1));
+      sprite.color = spriteLevel(g.scene, new Color4(r * gain, gr * gain, b * gain, 1));
       s.sprite = sprite;
     }
 
@@ -461,7 +463,7 @@ function place(g: LiveGlow): void {
     tmpLocal.set(lx, ly, lz);
     boneLocalPos(g.entity, s.bone, tmpLocal, tmpWorld);
     sprite.position.copyFrom(tmpWorld);
-    spriteLevel(g.scene, sprite.color.set(r, gr, b, 1));
+    spriteLevel(g.scene, sprite.color.set(r * gain, gr * gain, b * gain, 1));
   }
 }
 

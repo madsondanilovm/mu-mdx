@@ -253,16 +253,15 @@ export function installCameraControl(
     { passive: true }
   );
 
-  // Ctrl + middle-button drag: left/right rotates the heading, up/down
-  // pitches. Ctrl is only needed to start the drag; pointer capture keeps
-  // it alive off-canvas until release.
+  // Middle-button drag turns and pitches the view. Pointer capture keeps
+  // the drag alive until release.
   let dragPointer: number | null = null;
   let dragLastX = 0;
   let dragLastY = 0;
 
   if (canvas) {
     canvas.addEventListener('pointerdown', ev => {
-      if (ev.button !== 1 || !ev.ctrlKey) return;
+      if (ev.button !== 1) return;
       if (!GameOptions.cameraControl || !isActive()) return;
 
       dragPointer = ev.pointerId;
@@ -291,6 +290,7 @@ export function installCameraControl(
     };
     canvas.addEventListener('pointerup', endDrag);
     canvas.addEventListener('pointercancel', endDrag);
+    canvas.addEventListener('lostpointercapture', endDrag);
   }
 
   installMouseLook(

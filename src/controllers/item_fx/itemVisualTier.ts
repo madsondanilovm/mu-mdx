@@ -10,6 +10,10 @@ import { itemDrawLevel } from './itemDrawLevel';
 
 /** Improved emissive scale while the legacy passes are also drawn ("Both"). */
 const BOTH_SCALE = 0.65;
+// Keep the item colour visible without washing out the underlying textures.
+const SURFACE_GAIN = 0.3;
+const HALO_GAIN = 0.25;
+const LIGHT_GAIN = 0.45;
 
 /**
  * Item visual identity: a pure `(item) → ItemVisualTier` lookup every renderer reads.
@@ -340,7 +344,7 @@ export function itemEmissiveAt<T extends ColorOut & { a?: number }>(
   }
 
   // With the legacy wash underneath, the halo in the same colour doubles up.
-  const k = legacyItemEffectsOn() ? BOTH_SCALE : 1;
+  const k = (legacyItemEffectsOn() ? BOTH_SCALE : 1) * SURFACE_GAIN;
 
   out.r = r * k;
   out.g = g * k;
@@ -407,7 +411,7 @@ export function itemHaloAt<T extends ColorOut & { a?: number }>(
     b += SOCKET[2] * k;
   }
 
-  const k = legacyItemEffectsOn() ? BOTH_SCALE : 1;
+  const k = (legacyItemEffectsOn() ? BOTH_SCALE : 1) * HALO_GAIN;
 
   out.r = r * k;
   out.g = g * k;
@@ -433,7 +437,7 @@ export function itemLightColorAt(
 
   const breath =
     1 - tier.pulse * 0.6 * (0.5 - 0.5 * Math.sin(t * tier.pulseRate));
-  const k = tier.lightGain * breath;
+  const k = tier.lightGain * breath * LIGHT_GAIN;
 
   out.r = tier.lightColor[0] * k;
   out.g = tier.lightColor[1] * k;
@@ -441,7 +445,7 @@ export function itemLightColorAt(
 
   if (tier.isExcellent && legacyRenderLevel() > 0) {
     const m = 0.5 + 0.5 * Math.sin(t * EXC_RATE);
-    const e = 0.15 * tier.lightGain;
+    const e = 0.15 * tier.lightGain * LIGHT_GAIN;
 
     out.r += (EXC_A[0] + (EXC_B[0] - EXC_A[0]) * m) * e;
     out.g += (EXC_A[1] + (EXC_B[1] - EXC_A[1]) * m) * e;

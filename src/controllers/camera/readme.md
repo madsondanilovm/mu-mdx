@@ -29,7 +29,7 @@ per-map overrides and this client's extra zoom steps, drag and first-person mous
 - `cameraKeepsView` (an Enhanced improvement, `versions/shared/improvements/`): a warp keeps the
   level, heading and tilt, except onto a map that pins its distance (`layers.ts`). `cameraView.moved`
   is true while the view is off the opening frame, and `resetCamera()` goes back to it.
-- Ctrl + middle drag is this client's addition: left / right turns the heading, up / down pitches.
+- Middle-button drag turns the heading left / right and pitches the view up / down.
 - The ladder keeps the original's five distances (1000-1400) and adds steps on both sides: below
   1000 it blends toward an eye-level shot, the innermost step is first person (the hero's body is
   hidden, `heroBody.ts`), and above it goes out to 2900. In first person the eye bobs with the
