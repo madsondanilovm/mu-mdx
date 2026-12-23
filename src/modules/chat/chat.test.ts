@@ -4,7 +4,6 @@ import {
   MAX_CHAT_LENGTH,
   chatEndIndex,
   chatInputBudget,
-  chatPkClass,
   chatRowsSpaced,
   chatScrollFloor,
   chatSenderPrefix,
@@ -100,30 +99,6 @@ describe('chatSenderPrefix', () => {
 
   it('leaves the tag out when the speaker has no guild', () => {
     expect(chatSenderPrefix({ sender: 'Elfita' })).toBe('Elfita : ');
-  });
-});
-
-describe('chatPkClass', () => {
-  it('does not read a new character as an outlaw', () => {
-    expect(chatPkClass(0)).toBe('pk-new');
-  });
-
-  it('has a class for every hero and outlaw level', () => {
-    expect(chatPkClass(1)).toBe('pk-hero2');
-    expect(chatPkClass(2)).toBe('pk-hero1');
-    expect(chatPkClass(3)).toBe('pk-neutral');
-    expect(chatPkClass(4)).toBe('pk-caution');
-    expect(chatPkClass(5)).toBe('pk-murderer1');
-    expect(chatPkClass(6)).toBe('pk-murderer2');
-  });
-
-  it('keeps the murderer colour above the last level, as the original does', () => {
-    expect(chatPkClass(7)).toBe('pk-murderer2');
-    expect(chatPkClass(9)).toBe('pk-murderer2');
-  });
-
-  it('says nothing for a speaker whose state never arrived', () => {
-    expect(chatPkClass(undefined)).toBe('');
   });
 });
 

@@ -51,7 +51,6 @@ import {
   chatEndIndex,
   chatInputBudget,
   CHAT_LINE_HEIGHT,
-  chatPkClass,
   CHAT_FILTERS,
   CHAT_INPUT_MODES,
   CHAT_INPUT_PREFIX,
@@ -479,13 +478,7 @@ const ChatLog = observer(() => {
                 {line.senderGuild ? (
                   <span className="chat-line-guild">{`[${line.senderGuild}] `}</span>
                 ) : null}
-                <span
-                  className={`chat-line-name ${chatPkClass(line.senderPk)}${
-                    line.senderGm ? ' is-gm' : ''
-                  }`}
-                >
-                  {line.sender}
-                </span>
+                <span className="chat-line-name">{line.sender}</span>
                 {' : '}
                 <EmojiText text={line.text} size={emojiSize} onHover={onEmojiHover} />
               </>

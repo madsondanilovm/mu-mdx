@@ -41,6 +41,7 @@ describe('the per-mesh texture bind', () => {
 describe('the legacy item passes', () => {
   it('roll the brightest channel off so a +13 set keeps its hue', () => {
     expect(passes(false)).toContain('fxLegacy && fxLevel >= 7 && itemGlow.r');
+    expect(passes(false)).toContain('mix(0.3, 0.85, float(fxLevel - 9) / 6.0)');
   });
 
   it('redraw an excellent item by the vertex light of a lit body', () => {

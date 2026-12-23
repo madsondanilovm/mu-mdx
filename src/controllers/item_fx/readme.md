@@ -148,3 +148,9 @@ original client's item passes, the item glow tiers and the weapon swing trails.
 - `itemMaterial.test.ts`: the excellent redraw takes the lit body's vertex light, and BodyLight alone
   on a flat-lit material (a bag item, `LightEnable` off, ZzzInventory.cpp:9682); the scroll materials' METAL and
   CHROME2 look-ups.
+
+## Levels that read apart (ours)
+
+On Classic with the improved look the original's added passes climb in weight from +9 to +15, the set's
+own colour lights its silhouette from +9 and a band of light climbs it from +11. The sum keeps the art's
+dark lines and the set's hue and rolls off under white (`KEEP_COLOUR`, `ROLL_FROM`, `ROLL_ROOM`).

@@ -9,7 +9,7 @@ import { legacyItemColours, type LegacyItemColours } from './itemLegacyEffects';
 import { itemDrawLevel } from './itemDrawLevel';
 
 /** Improved emissive scale while the legacy passes are also drawn ("Both"). */
-const BOTH_SCALE = 0.65;
+const BOTH_SCALE = 0.9;
 
 /**
  * Item visual identity: a pure `(item) → ItemVisualTier` lookup every renderer reads.

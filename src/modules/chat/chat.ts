@@ -172,29 +172,6 @@ export function chatRowsSpaced(text: string, rows: readonly string[]): boolean[]
 }
 
 /**
- * The class the log tints a name with, by the `HeroState` byte the sender
- * carried. The colours are `SetPlayerColor`'s (nameTags.ts); the hero and
- * outlaw ones are animated in the stylesheet, a commoner is left plain.
- */
-const CHAT_PK_CLASS: Readonly<Record<number, string>> = {
-  // `New`: OpenMU leaves every character on it until they first turn outlaw,
-  // so this is the state almost every name in the log carries.
-  0: 'pk-new',
-  1: 'pk-hero2',
-  2: 'pk-hero1',
-  3: 'pk-neutral',
-  4: 'pk-caution',
-  5: 'pk-murderer1',
-  6: 'pk-murderer2',
-};
-
-/** Above `PVP_MURDERER2` the original keeps the same red. */
-export function chatPkClass(pk: number | undefined): string {
-  if (pk === undefined) return '';
-  return CHAT_PK_CLASS[pk] ?? CHAT_PK_CLASS[6];
-}
-
-/**
  * What is printed before a line's text: the guild tag, the name, the
  * separator. One function so the width the line is split on and the width it
  * is drawn at cannot drift apart.

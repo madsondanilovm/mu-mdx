@@ -533,10 +533,14 @@ const COVERAGE_UNIFORM = 'muCoverage';
  * and exposed, so the passes are eased a little to land on the same look.
  */
 const LEGACY_GAIN = '0.65';
+/** Ours, on Classic: the weight of the passes climbs with the level, so +9, +11, +13 and +15 read apart. */
+const HIGH_LEVEL_GAIN = 'mix(0.3, 0.85, float(fxLevel - 9) / 6.0)';
 
 /** Where the improved look starts to roll the brightest channel off, and how much it may still gain. */
-const ROLL_FROM = '0.7';
-const ROLL_ROOM = '0.6';
+const ROLL_FROM = '0.6';
+const ROLL_ROOM = '0.42';
+/** The passes are pale: how much of the set's own colour is put back under them. */
+const KEEP_COLOUR = '1.45';
 
 /**
  * A blend mesh is the texel times `BodyLight * BlendMeshLight` (`RenderMesh`, ZzzBMD.cpp:1580-1596),
@@ -597,6 +601,8 @@ type ShaderVars = {
   bodyLight: string;
   /** Flat lit (`LightEnable` off, a bag item): the vertex light is BodyLight alone, not the scene's. */
   flat?: boolean;
+  /** Always under a tone map (the PBR variant). */
+  toned?: boolean;
 };
 
 const STANDARD_VARS: ShaderVars = {
@@ -609,9 +615,10 @@ const PBR_VARS: ShaderVars = {
   color: 'finalColor',
   texel: 'albedoTexture',
   bodyLight: BODY_LIGHT_UNIFORM,
+  toned: true,
 };
 
-const legacyPasses = ({ color, texel, bodyLight, flat }: ShaderVars) => `
+const legacyPasses = ({ color, texel, bodyLight, flat, toned }: ShaderVars) => `
     int fx = int(${ITEM_FX_UNIFORM});
     int fxLevel = fx & ${FX_LEVEL_MASK};
     bool fxExc = (fx & ${FX_EXCELLENT}) != 0;
@@ -684,7 +691,11 @@ const legacyPasses = ({ color, texel, bodyLight, flat }: ShaderVars) => `
       // RENDER_TEXTURE passes are vertex lit (BodyLight × IntensityTransform,
       // 0.2…1.2); the chrome passes are not - glColor3fv(BodyLight) only.
       vec3 lit = ${flat ? `${bodyLight}.rgb` : 'clamp(diffuseBase, vec3(0.2), vec3(1.2))'};
+  #ifdef ${LINEAR_LIGHT_DEFINE}
       float fade = ${LEGACY_GAIN};
+  #else
+      float fade = ${toned ? LEGACY_GAIN : `fxLevel >= 9 ? ${HIGH_LEVEL_GAIN} : ${LEGACY_GAIN}`};
+  #endif
 
       if (fxLevel >= 3 && fxLevel < 5) {
         // +3 / +4: g_Luminosity tint, red (SceneManager.cpp:961, ZzzObject.cpp:10213)
@@ -745,9 +756,29 @@ const legacyPasses = ({ color, texel, bodyLight, flat }: ShaderVars) => `
       }
     }
 
+    // Ours (improved look): each step reads from the camera's distance. The set's own colour lights the
+    // silhouette from +9, a band of light climbs it from +11, and both grow to +15.
+    if (fxLegacy && fxLevel >= 9 && itemGlow.r + itemGlow.g + itemGlow.b > 0.0) {
+      float step9 = float(fxLevel - 8) / 7.0;
+      vec3 hue = itemGlow / max(max(itemGlow.r, itemGlow.g), max(itemGlow.b, 0.001));
+      float edge = 1.0 - clamp(abs(dot(normalize(viewDirectionW), normalW)), 0.0, 1.0);
+      ${color}.rgb += hue * edge * edge * mix(0.2, 0.9, step9);
+      if (fxLevel >= 11) {
+        float climb = fract(vPositionW.y * 0.45 - time * 0.55);
+        float band = smoothstep(0.72, 0.9, climb) * (1.0 - smoothstep(0.9, 1.0, climb));
+        float art = dot(${texel}.rgb, vec3(0.299, 0.587, 0.114));
+        ${color}.rgb += mix(hue, vec3(1.0), 0.2) * band * (0.2 + art) * mix(0.3, 0.9, step9);
+      }
+    }
+
     // Ours (improved look): the added passes clip channel by channel, which turned a +13 set white.
     // The brightest channel rolls off instead and the other two follow it, so the set keeps its hue.
     if (fxLegacy && fxLevel >= 7 && itemGlow.r + itemGlow.g + itemGlow.b > 0.0) {
+      // The art's own dark lines stay dark under the light, or the armour reads as plastic.
+      float line = dot(${texel}.rgb, vec3(0.299, 0.587, 0.114));
+      ${color}.rgb *= mix(0.55, 1.25, smoothstep(0.03, 0.45, line));
+      float grey = dot(${color}.rgb, vec3(0.299, 0.587, 0.114));
+      ${color}.rgb = max(mix(vec3(grey), ${color}.rgb, ${KEEP_COLOUR}), vec3(0.0));
       float peak = max(max(${color}.r, ${color}.g), ${color}.b);
       if (peak > ${ROLL_FROM}) {
         ${color}.rgb *= (${ROLL_FROM} + ${ROLL_ROOM} * (1.0 - exp((${ROLL_FROM} - peak) / ${ROLL_ROOM}))) / peak;
