@@ -5,6 +5,7 @@ const en = {
   'mobile.walk': 'Walk',
   'mobile.rotate': 'Rotate your phone to landscape to play.',
   'mobile.fullscreen': 'Enable landscape fullscreen',
+  'mobile.playUpright': 'Play upright anyway',
   'mobile.attack': 'Attack the nearest monster',
   'loading.word': 'Now loading...',
   'common.ok': 'OK',

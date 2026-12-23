@@ -7,6 +7,7 @@ export default {
   'mobile.walk': 'Caminar',
   'mobile.rotate': 'Gira el teléfono para jugar en horizontal.',
   'mobile.fullscreen': 'Activar pantalla completa horizontal',
+  'mobile.playUpright': 'Jugar en vertical igualmente',
   'mobile.attack': 'Atacar al monstruo más cercano',
   'loading.word': 'Cargando...',
   'common.ok': 'Aceptar',

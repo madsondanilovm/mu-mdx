@@ -2,7 +2,7 @@ import './style.less';
 import { observer } from 'mobx-react-lite';
 import { AppState, UIState } from '@/controllers/interface/uiState';
 import { useIsMobile } from '@/controllers/interface/mobile';
-import { useSyncExternalStore } from 'react';
+import { useState, useSyncExternalStore } from 'react';
 import { t } from '@/i18n';
 import { AttackButton } from './attackButton';
 import { MoveStick } from './moveStick';
@@ -20,16 +20,19 @@ import { SkillPad } from './skillPad';
  */
 export const MobileControls = observer(() => {
   const portrait = useSyncExternalStore(subscribeOrientation, isPortrait, () => false);
+  // An iPhone lets no page turn the screen: with its rotation locked this was a dead end.
+  const [upright, setUpright] = useState(false);
   if (!useIsMobile()) return null;
   // Not over the loading screen: `playerEntity` is plain per-frame state and
   // would not re-render this when it arrives, so the observable state is what
   // gates the pad.
   if (AppState.uiState !== UIState.World) return null;
-  if (portrait) return (
+  if (portrait && !upright) return (
     <div className="mobile-rotate-screen" role="dialog" aria-modal="true">
       <span aria-hidden="true">↻</span>
       <p>{t('mobile.rotate')}</p>
       <button type="button" onClick={enableLandscape}>{t('mobile.fullscreen')}</button>
+      <button type="button" onClick={() => setUpright(true)}>{t('mobile.playUpright')}</button>
     </div>
   );
 
