@@ -84,7 +84,10 @@ services:
   discord:
     <<: *service
     command: ["bun", "discord/server/main.ts"]
-    env_file: ${MU_STATE}/env/discord.env
+    # Not there yet on the update that brings this service in: the updater running is the one before it.
+    env_file:
+      - path: ${MU_STATE}/env/discord.env
+        required: false
     depends_on:
       database: { condition: service_healthy }
       proxy: { condition: service_started }
