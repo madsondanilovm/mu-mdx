@@ -20,7 +20,7 @@ import {
 const SIZE = 256;
 
 /** Wraps of the grain per world tile. */
-const DETAIL_SCALE = 0.75;
+const DETAIL_SCALE = 0.32;
 
 /**
  * View depth the grain fades over, in tiles. The ported camera sits twelve
@@ -28,11 +28,11 @@ const DETAIL_SCALE = 0.75;
  * whole effect is already gone at every ported zoom level; this is the eye's
  * own.
  */
-const DETAIL_NEAR = 4;
-const DETAIL_FAR = 14;
+const DETAIL_NEAR = 18;
+const DETAIL_FAR = 48;
 
 /** The most the grain moves the art, at the top of the detail slider. */
-const DETAIL_STRENGTH = 0.4;
+const DETAIL_STRENGTH = 0.65;
 
 /**
  * Mip bias on the fetch.
@@ -134,8 +134,12 @@ function grainTexture(scene: Scene): RawTexture {
   for (let i = 0; i < acc.length; i++) {
     const v = Math.round(((acc[i] - lo) / span) * 255);
     bytes[i * 4] = v;
-    bytes[i * 4 + 1] = v;
-    bytes[i * 4 + 2] = v;
+    const x = i % SIZE;
+    const y = Math.floor(i / SIZE);
+    const dx = acc[y * SIZE + ((x + 1) % SIZE)] - acc[y * SIZE + ((x + SIZE - 1) % SIZE)];
+    const dy = acc[((y + 1) % SIZE) * SIZE + x] - acc[((y + SIZE - 1) % SIZE) * SIZE + x];
+    bytes[i * 4 + 1] = Math.round(127.5 + Math.max(-1, Math.min(1, dx / span * 5)) * 127.5);
+    bytes[i * 4 + 2] = Math.round(127.5 + Math.max(-1, Math.min(1, dy / span * 5)) * 127.5);
     bytes[i * 4 + 3] = 255;
   }
 
@@ -192,13 +196,15 @@ export function terrainDetailGlsl(): string {
 
     if (w <= 0.0) return 1.0;
 
-    float n = texture2D(
+    vec3 grain = texture2D(
       ${TERRAIN_DETAIL_SAMPLER},
       worldXZ * ${DETAIL_SCALE},
       ${DETAIL_LOD_BIAS.toFixed(1)}
-    ).r;
+    ).rgb;
+    float broad = texture2D(${TERRAIN_DETAIL_SAMPLER}, worldXZ * 0.047).r;
+    float relief = dot(grain.gb * 2.0 - 1.0, vec2(0.65, 0.35));
 
-    return 1.0 + (n - 0.5) * w;
+    return 1.0 + ((grain.r - 0.5) * 0.65 + (broad - 0.5) * 0.6 + relief * 0.45) * w;
   }
 `;
 }

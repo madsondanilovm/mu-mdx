@@ -24,6 +24,7 @@ const FPS_LIMIT_TOP = 6;
 const LOW_VITAL = { min: 10, max: 50, default: 30 } as const;
 
 export type GameOptions = {
+  mdxVisualPresetVersion: number;
   shadows: boolean;
   postProcessing: boolean;
   /**
@@ -592,6 +593,7 @@ const RANGES: Partial<Record<keyof GameOptions, readonly [number, number]>> = {
 };
 
 const DEFAULTS: GameOptions = {
+  mdxVisualPresetVersion: 1,
   shadows: true,
   postProcessing: true,
   toneMapper: 1,
@@ -613,8 +615,8 @@ const DEFAULTS: GameOptions = {
   sunShafts: 3,
   dynamicLights: true,
   lightingQuality: 1,
-  materialQuality: 1,
-  materialDetail: 6,
+  materialQuality: 2,
+  materialDetail: 7,
   materialMetal: 8,
   materialPlate: 8,
   materialRoughness: 3,
@@ -755,9 +757,17 @@ const listeners = new Set<Listener>();
  * Classic, the new default reaches fresh installs only.
  */
 export function migrate(stored: Record<string, unknown>): boolean {
+  // Upgrade the previous default once, while retaining custom quality settings.
+  const visualUpgrade = stored.mdxVisualPresetVersion === undefined &&
+    stored.materialQuality === 1 && stored.materialDetail === 6;
+  if (visualUpgrade) {
+    stored.materialQuality = 2;
+    stored.materialDetail = 7;
+    stored.mdxVisualPresetVersion = 1;
+  }
   const present = DROPPED_KEYS.filter(key => key in stored);
 
-  if (present.length === 0) return false;
+  if (present.length === 0) return visualUpgrade;
 
   if ('toneMapping' in stored && !('toneMapper' in stored)) {
     stored.toneMapper = stored.toneMapping ? 1 : 0;
