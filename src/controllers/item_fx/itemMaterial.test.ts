@@ -39,6 +39,11 @@ describe('the per-mesh texture bind', () => {
 });
 
 describe('the legacy item passes', () => {
+  it('adds a level-dependent silver reflection to the improved item shader', () => {
+    expect(passes(false)).toContain('float upgrade = clamp(float(fxLevel - 7) / 8.0');
+    expect(passes(true)).toContain('vec3 reflection = reflect(-v, n)');
+  });
+
   it('redraw an excellent item by the vertex light of a lit body', () => {
     expect(passes(false)).toContain('vec3 lit = clamp(diffuseBase, vec3(0.2), vec3(1.2));');
   });
