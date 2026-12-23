@@ -5,6 +5,9 @@ import type en from './en';
 export default {
   'login.enterCredentials': '請輸入帳號與密碼',
   'login.createAccount': '建立帳號',
+  'login.enter': '登入',
+  'login.createFree': '免費建立帳號',
+  'login.back': '返回',
   'login.rememberMe': '記住我？',
   'register.id': '帳號',
   'register.password': '密碼',

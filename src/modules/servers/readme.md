@@ -216,3 +216,5 @@ connect server's own list (`Servers.serverList`) is filled by `session/net.ts`.
   `liteAssets.ts` (`liteAssetsAllowed`; `liteAssetsReady`, the same once the file answered, for the
   first-run download; `liteAssets.test.ts`) is that check; `module.ts` installs it
   as the assets gate.
+- `AccountTabs.tsx`: the "Sign in | Create account" tabs on the login card and on `AccountForms`, shared with the
+  standalone page (`register/`), which sends the player to `play.<domain>` once the account exists.

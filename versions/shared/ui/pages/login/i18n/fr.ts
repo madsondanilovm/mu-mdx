@@ -5,6 +5,9 @@ import type en from './en';
 export default {
   'login.enterCredentials': 'Saisissez votre compte et votre mot de passe',
   'login.createAccount': 'Inscription',
+  'login.enter': 'Connexion',
+  'login.createFree': 'Créer un compte gratuit',
+  'login.back': 'Retour',
   'login.rememberMe': 'Se souvenir de moi ?',
 
   'register.id': 'ID',

@@ -5,6 +5,9 @@ import type en from './en';
 export default {
   'login.enterCredentials': 'กรอกชื่อบัญชีและรหัสผ่าน',
   'login.createAccount': 'สร้างบัญชี',
+  'login.enter': 'เข้าสู่ระบบ',
+  'login.createFree': 'สร้างบัญชีฟรี',
+  'login.back': 'กลับ',
   'login.rememberMe': 'จำฉันไว้ไหม',
 
   'register.id': 'ID',

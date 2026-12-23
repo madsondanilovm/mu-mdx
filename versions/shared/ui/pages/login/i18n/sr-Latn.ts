@@ -5,6 +5,9 @@ import type en from './en';
 export default {
   'login.enterCredentials': 'Unesi ime naloga i lozinku',
   'login.createAccount': 'Napravi nalog',
+  'login.enter': 'Prijava',
+  'login.createFree': 'Napravi besplatan nalog',
+  'login.back': 'Nazad',
   'login.rememberMe': 'Zapamti me?',
   'register.id': 'ID',
   'register.password': 'Lozinka',

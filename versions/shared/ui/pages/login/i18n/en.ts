@@ -5,6 +5,9 @@ const en = {
   'login.disconnectPrevious': 'Yes, disconnect',
   'login.enterCredentials': 'Enter your account name and password',
   'login.createAccount': 'Create account',
+  'login.enter': 'Sign in',
+  'login.createFree': 'Create free account',
+  'login.back': 'Back',
   'login.rememberMe': 'Remember me?',
 
   // The register window, which takes the login window's place on the same

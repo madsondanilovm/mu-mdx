@@ -5,6 +5,9 @@ import type en from './en';
 export default {
   'login.enterCredentials': 'Εισαγάγετε όνομα λογαριασμού και κωδικό',
   'login.createAccount': 'Δημιουργία λογαριασμού',
+  'login.enter': 'Είσοδος',
+  'login.createFree': 'Δωρεάν εγγραφή',
+  'login.back': 'Πίσω',
   'login.rememberMe': 'Να με θυμάσαι;',
   'register.id': 'ID',
   'register.password': 'Κωδικός',

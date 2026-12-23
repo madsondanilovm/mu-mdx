@@ -5,6 +5,9 @@ import type en from './en';
 export default {
   'login.enterCredentials': '请输入账号和密码',
   'login.createAccount': '创建账号',
+  'login.enter': '登录',
+  'login.createFree': '免费创建账号',
+  'login.back': '返回',
   'login.rememberMe': '记住我？',
 
   'register.id': '账号',

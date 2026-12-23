@@ -2,15 +2,16 @@ import { useState } from 'react';
 import { validateSignup } from './registerRules';
 import { SecurityFields } from './SecurityFields';
 import { validSecurityAnswer } from './securityQuestions';
+import { AccountTabs } from './AccountTabs';
 import './accountForms.css';
 
 export function AccountForms({ api, lang = 'pt', onCancel, onCreated, initialMode = 'register' }: {
   api: string; lang?: 'pt' | 'en' | 'es'; onCancel?: () => void; onCreated?: (name: string) => void; initialMode?: 'register' | 'recover';
 }) {
   const labels = {
-    pt: ['Criar conta', 'Recuperar senha', 'Conta', 'Senha', 'Confirmar senha', 'Código de recuperação', 'Salvar', 'Continuar', 'Cancelar', 'Guarde este código em local seguro. Ele será necessário para recuperar a conta.', 'Fale com o suporte no Discord se perder os dados.'],
-    en: ['Create account', 'Recover password', 'Account', 'Password', 'Confirm password', 'Recovery code', 'Save', 'Continue', 'Cancel', 'Keep this code safe. You will need it to recover your account.', 'Contact Discord support if you lose your details.'],
-    es: ['Crear cuenta', 'Recuperar contraseña', 'Cuenta', 'Contraseña', 'Confirmar contraseña', 'Código de recuperación', 'Guardar', 'Continuar', 'Cancelar', 'Guarda este código en un lugar seguro para recuperar tu cuenta.', 'Contacta con soporte en Discord si pierdes tus datos.'],
+    pt: ['Criar conta', 'Recuperar senha', 'Conta', 'Senha', 'Confirmar senha', 'Código de recuperação', 'Salvar', 'Continuar', 'Cancelar', 'Guarde este código em local seguro. Ele será necessário para recuperar a conta.', 'Fale com o suporte no Discord se perder os dados.', 'Entrar', 'Criar minha conta', '4 a 10 letras ou números, sem espaço', '4 a 10 caracteres, sem acento'],
+    en: ['Create account', 'Recover password', 'Account', 'Password', 'Confirm password', 'Recovery code', 'Save', 'Continue', 'Cancel', 'Keep this code safe. You will need it to recover your account.', 'Contact Discord support if you lose your details.', 'Sign in', 'Create my account', '4 to 10 letters or numbers, no spaces', '4 to 10 characters, no accents'],
+    es: ['Crear cuenta', 'Recuperar contraseña', 'Cuenta', 'Contraseña', 'Confirmar contraseña', 'Código de recuperación', 'Guardar', 'Continuar', 'Cancelar', 'Guarda este código en un lugar seguro para recuperar tu cuenta.', 'Contacta con soporte en Discord si pierdes tus datos.', 'Entrar', 'Crear mi cuenta', '4 a 10 letras o números, sin espacios', '4 a 10 caracteres, sin acentos'],
   }[lang];
   const [mode, setMode] = useState<'register' | 'recover'>(initialMode);
   const [username, setUsername] = useState('');
@@ -61,14 +62,15 @@ export function AccountForms({ api, lang = 'pt', onCancel, onCreated, initialMod
         setIssued(''); setCreated(false); setMode('register'); onCancel?.();
       }}>{labels[7]}</button>
     </> : <form onSubmit={e => { e.preventDefault(); void submit(); }}>
-      <h2>{labels[mode === 'register' ? 0 : 1]}</h2>
-      <label>{labels[2]}<input required autoComplete="username" minLength={4} maxLength={10} value={username} onChange={e => setUsername(e.target.value)} /></label>
+      {mode === 'register' && onCancel ? <AccountTabs current="create" enter={labels[11]} create={labels[0]} onEnter={onCancel} />
+        : <h2>{labels[mode === 'register' ? 0 : 1]}</h2>}
+      <label>{labels[2]}<input required autoComplete="username" minLength={4} maxLength={10} placeholder={mode === 'register' ? labels[13] : undefined} value={username} onChange={e => setUsername(e.target.value)} /></label>
       {mode === 'recover' && <label>{labels[5]}<input required autoComplete="off" maxLength={32} value={code} onChange={e => setCode(e.target.value)} /></label>}
-      <label>{labels[3]}<input required type="password" autoComplete="new-password" minLength={4} maxLength={10} value={password} onChange={e => setPassword(e.target.value)} /></label>
+      <label>{labels[3]}<input required type="password" autoComplete="new-password" minLength={4} maxLength={10} placeholder={labels[14]} value={password} onChange={e => setPassword(e.target.value)} /></label>
       <label>{labels[4]}<input required type="password" autoComplete="new-password" maxLength={10} value={confirm} onChange={e => setConfirm(e.target.value)} /></label>
       <SecurityFields question={question} answer={answer} onQuestion={setQuestion} onAnswer={setAnswer} lang={lang} />
       {error && <p role="alert">{error}</p>}
-      <button type="submit" disabled={busy}>{labels[6]}</button>
+      <button className="mdx-account-submit" type="submit" disabled={busy}>{labels[mode === 'register' ? 12 : 6]}</button>
       <button type="button" onClick={changeMode}>{labels[mode === 'register' ? 1 : 0]}</button>
       {onCancel && <button type="button" onClick={onCancel}>{labels[8]}</button>}
       {mode === 'recover' && <small>{labels[10]}</small>}

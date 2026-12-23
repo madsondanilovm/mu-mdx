@@ -254,3 +254,28 @@ img { max-width: 100%; display: block; }
   .hero { min-height: 75vh; }
   .hero-bg { background-position: 65% center; }
 }
+
+/* sign-up: always in sight, on the phone too */
+.btn-red { color: #fff2df; background: linear-gradient(180deg, #c4513b, #8f2f22); border-color: #d98b60; }
+.btn-red:hover { box-shadow: 0 8px 28px rgba(196, 81, 59, .4); }
+.top-signup { display: none; }
+.signup {
+  display: flex; align-items: center; justify-content: space-between; gap: 28px; padding: 32px 36px;
+  background: linear-gradient(100deg, rgba(212,168,83,.2), rgba(140,40,30,.22)), var(--panel);
+  border: 1px solid var(--gold); border-radius: 14px;
+}
+.signup h2 { margin: 6px 0; font-family: var(--display); font-size: clamp(24px, 3.4vw, 36px); }
+.signup p { margin: 0; max-width: 520px; color: #d6cebd; }
+.signup-go { display: grid; gap: 12px; text-align: center; flex: none; }
+.cta-row { display: flex; gap: 12px; flex-wrap: wrap; }
+@media (max-width: 860px) {
+  .top-signup { display: inline-flex; padding: 8px 12px; white-space: nowrap; }
+  .topbar { gap: 8px; }
+  .topbar .top-signup { order: 1; margin-left: auto; }
+  .topbar .site-language { order: 2; }
+  .topbar .menu-btn { order: 3; }
+  .nav .js-cadastro { display: none; }
+  .signup { flex-direction: column; align-items: stretch; padding: 24px 20px; }
+  .hero .cta .btn { flex: 1 1 100%; }
+}
+@media (max-width: 420px) { .topbar { padding: 0 12px; } .topbar .brand { font-size: 20px; white-space: nowrap; } .site-language select { width: 62px; } }

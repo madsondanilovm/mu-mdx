@@ -5,6 +5,9 @@ import type en from './en';
 export default {
   'login.enterCredentials': 'Masukkan nama akun dan kata sandimu',
   'login.createAccount': 'Buat akun',
+  'login.enter': 'Masuk',
+  'login.createFree': 'Buat akun gratis',
+  'login.back': 'Kembali',
   'login.rememberMe': 'Ingat akun?',
   'register.id': 'ID',
   'register.password': 'Kata sandi',

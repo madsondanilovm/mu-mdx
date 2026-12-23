@@ -5,6 +5,9 @@ import type en from './en';
 export default {
   'login.enterCredentials': 'Hesap adını ve şifreni gir',
   'login.createAccount': 'Hesap oluştur',
+  'login.enter': 'Giriş',
+  'login.createFree': 'Ücretsiz hesap oluştur',
+  'login.back': 'Geri',
   'login.rememberMe': 'Beni hatırla',
   'register.id': 'ID',
   'register.password': 'Şifre',

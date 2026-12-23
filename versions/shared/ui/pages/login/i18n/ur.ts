@@ -5,6 +5,9 @@ import type en from './en';
 export default {
   'login.enterCredentials': 'اپنا اکاؤنٹ نام اور پاس ورڈ درج کریں',
   'login.createAccount': 'اکاؤنٹ بنائیں',
+  'login.enter': 'داخل ہوں',
+  'login.createFree': 'مفت اکاؤنٹ بنائیں',
+  'login.back': 'واپس',
   'login.rememberMe': 'مجھے یاد رکھیں؟',
   'register.id': 'ID',
   'register.password': 'پاس ورڈ',

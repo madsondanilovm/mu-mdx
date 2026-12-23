@@ -5,6 +5,9 @@ import type en from './en';
 export default {
   'login.enterCredentials': 'Add meg a fióknevedet és a jelszavadat',
   'login.createAccount': 'Fiók létrehozása',
+  'login.enter': 'Belépés',
+  'login.createFree': 'Ingyenes fiók létrehozása',
+  'login.back': 'Vissza',
   'login.rememberMe': 'Emlékezz rám?',
   'register.id': 'ID',
   'register.password': 'Jelszó',

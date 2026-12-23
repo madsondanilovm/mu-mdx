@@ -5,6 +5,9 @@ import type en from './en';
 export default {
   'login.enterCredentials': 'Introdu contul și parola',
   'login.createAccount': 'Creează cont',
+  'login.enter': 'Autentificare',
+  'login.createFree': 'Creează cont gratuit',
+  'login.back': 'Înapoi',
   'login.rememberMe': 'Ține-mă minte?',
 
   'register.id': 'ID',

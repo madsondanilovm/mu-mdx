@@ -7,6 +7,9 @@ export default {
   'login.disconnectPrevious': 'Sim, desconectar',
   'login.enterCredentials': 'Digite sua conta e sua senha',
   'login.createAccount': 'Criar conta',
+  'login.enter': 'Entrar',
+  'login.createFree': 'Criar conta grátis',
+  'login.back': 'Voltar',
   'login.rememberMe': 'Lembrar de mim?',
 
   'register.id': 'Conta',

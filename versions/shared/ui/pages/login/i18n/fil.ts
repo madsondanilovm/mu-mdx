@@ -5,6 +5,9 @@ import type en from './en';
 export default {
   'login.enterCredentials': 'Ilagay ang pangalan ng iyong account at password',
   'login.createAccount': 'Gumawa ng account',
+  'login.enter': 'Mag-login',
+  'login.createFree': 'Gumawa ng libreng account',
+  'login.back': 'Bumalik',
   'login.rememberMe': 'Tandaan ako?',
   'register.id': 'ID',
   'register.password': 'Password',

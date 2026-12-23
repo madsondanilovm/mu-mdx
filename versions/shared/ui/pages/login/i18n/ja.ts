@@ -5,6 +5,9 @@ import type en from './en';
 export default {
   'login.enterCredentials': 'アカウント名とパスワードを入力してください',
   'login.createAccount': 'アカウント作成',
+  'login.enter': 'ログイン',
+  'login.createFree': '無料アカウント作成',
+  'login.back': '戻る',
   'login.rememberMe': 'ログイン情報を保存しますか？',
 
   'register.id': 'ID',

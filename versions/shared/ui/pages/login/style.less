@@ -175,6 +175,9 @@
   form .mdx-login-remember { display: flex; align-items: center; gap: 8px; font-weight: 400; }
   form button, form a { padding: 10px; border: 1px solid #70543b; border-radius: 7px; background: #282027; color: #f5e6ce; cursor: pointer; text-align: center; }
   form .mdx-login-submit { background: linear-gradient(#a74632,#70271e); border-color: #d98b60; font-weight: 700; }
+  form .mdx-login-register { background: linear-gradient(#f3d98b, #d4a853 60%, #b4862f); border-color: #f6e2a3; color: #1b1307; font: 700 15px sans-serif; text-decoration: none; box-shadow: 0 4px 18px #d4a85340; }
+  form .mdx-login-more { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 10px; }
+  form .mdx-login-more button { font-size: 13px; background: transparent; color: #c8b39c; }
   form [role=alert] { color: #ffb1a3; }
   form p { margin: 0; font-size: 13px; }
 
@@ -184,10 +187,12 @@
     .mdx-login-brand small { display: none; }
     .mdx-login-server { margin: 2px 0 8px; }
     form { grid-template-columns: 1fr 1fr; gap: 8px 12px; }
-    form .mdx-login-remember, form p, form .mdx-login-conflict { grid-column: 1 / -1; }
+    form .mdx-login-remember, form p, form .mdx-login-conflict, form .mdx-login-more { grid-column: 1 / -1; }
   }
 }
 
 .mdx-account-position {
   position: absolute; inset: 0; display: grid; place-items: center; z-index: 5;
 }
+
+.mdx-register-back { background: url('/backdrops/mdx-citadel.webp') center / cover; }

@@ -9,6 +9,7 @@ import { MAX_PASSWORD_LENGTH, MAX_USERNAME_LENGTH } from '@/modules/servers/serv
 import { registerApiUrl, registerUrl } from '@/modules/servers/serverServices';
 import { MuLogo } from '@/controllers/interface/components/mu_logo';
 import { playUiSound } from '@/controllers/sound/sfx';
+import { AccountTabs } from '@/modules/servers/AccountTabs';
 import { RegisterWindow } from './registerWindow';
 import './style.less';
 
@@ -32,6 +33,12 @@ export const LoginPage = observer(() => {
     Session.submitLogin();
   };
 
+  const register = () => {
+    setNotice('');
+    Session.loginError = undefined;
+    setRegistering(true);
+  };
+
   useEffect(() => {
     if (registering || recovering) return;
     const onKey = (e: KeyboardEvent) => {
@@ -49,7 +56,7 @@ export const LoginPage = observer(() => {
   }, [registering, recovering]);
 
   if (registering || recovering) return (
-    <div className="login-page">
+    <div className="login-page mdx-register-back">
       <MuLogo />
       <RegisterWindow recovery={recovering} onCreated={username => {
         Session.username = username;
@@ -68,6 +75,7 @@ export const LoginPage = observer(() => {
         <p className="mdx-login-server">{Servers.selectedServer
           ? `${Servers.selectedServer.name} · ${Servers.selectedServer.channelName || `Ch. ${Servers.selectedServer.channel}`}`
           : 'MU MDx Online'}</p>
+        {signupApi && <AccountTabs current="enter" enter={t('login.enter')} create={t('login.createAccount')} onCreate={register} />}
         <form ref={form} onSubmit={e => { e.preventDefault(); submit(); }}>
           <label>{t('login.id')}
             <input autoFocus={!Session.username} autoComplete="username" value={Session.username}
@@ -90,15 +98,15 @@ export const LoginPage = observer(() => {
             </div>
           ) : !!Session.loginError && <p role="alert">{Session.loginError}</p>}
           {!Session.loginError && notice && <p role="status">{notice}</p>}
-          <button className="mdx-login-submit" type="submit" disabled={Session.loginProcessing || Session.loginConflict}>{t('login.id') || 'Login'} · OK</button>
-          <button className="mdx-login-cancel" type="button" onClick={() => Session.cancelLogin()}>Esc</button>
-          {signupApi && <button className="mdx-login-register" type="button" onClick={() => {
-            setNotice(''); Session.loginError = undefined; setRegistering(true);
-          }}>{t('login.createAccount')}</button>}
-          {signupApi && <button type="button" onClick={() => setRecovering(true)}>
-            {i18n.current.code.startsWith('pt') ? 'Recuperar senha' : i18n.current.code.startsWith('es') ? 'Recuperar contraseña' : 'Recover password'}
-          </button>}
-          {signupPage && <a className="mdx-login-register" href={signupPage} target="_blank" rel="noopener noreferrer">{t('login.createAccount')}</a>}
+          <button className="mdx-login-submit" type="submit" disabled={Session.loginProcessing || Session.loginConflict}>{t('login.enter')}</button>
+          {signupApi && <button className="mdx-login-register" type="button" onClick={register}>{t('login.createFree')}</button>}
+          {signupPage && <a className="mdx-login-register" href={signupPage} target="_blank" rel="noopener noreferrer">{t('login.createFree')}</a>}
+          <div className="mdx-login-more">
+            {signupApi && <button type="button" onClick={() => setRecovering(true)}>
+              {i18n.current.code.startsWith('pt') ? 'Recuperar senha' : i18n.current.code.startsWith('es') ? 'Recuperar contraseña' : 'Recover password'}
+            </button>}
+            <button type="button" onClick={() => Session.cancelLogin()}>{t('login.back')}</button>
+          </div>
         </form>
       </section>
     </div>

@@ -13,7 +13,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="styles.css?v=3" />
 </head>
 <body>
   <header class="topbar" id="topo">
@@ -26,6 +26,7 @@
         <option value="pt">Português</option><option value="en">English</option><option value="es">Español</option>
       </select>
     </label>
+    <a class="btn btn-gold top-signup js-cadastro" href="#">Criar conta</a>
     <nav class="nav">
       <details class="nav-group"><summary>Menu</summary><div>
         <a href="#inicio">Início</a><a href="#noticias">Notícias</a>
@@ -36,8 +37,8 @@
       <details class="nav-group"><summary>Ranking</summary><div>
         <a href="#ranking">Jogadores e Guilds</a>
       </div></details>
-      <a class="btn btn-ghost js-cadastro" href="#">Criar conta</a>
-      <a class="btn btn-gold js-jogar" href="#">Jogar agora</a>
+      <a class="btn btn-gold js-cadastro" href="#">Criar conta</a>
+      <a class="btn btn-red js-jogar" href="#">Jogar agora</a>
     </nav>
   </header>
 
@@ -49,8 +50,8 @@
       <p class="slogan" id="slogan"></p>
       <p class="sub" id="subtitulo"></p>
       <div class="cta">
-        <a class="btn btn-gold btn-lg js-jogar" href="#">▶ Jogar agora</a>
-        <a class="btn btn-ghost btn-lg js-cadastro" href="#">Criar conta grátis</a>
+        <a class="btn btn-gold btn-lg js-cadastro" href="#">Criar conta grátis</a>
+        <a class="btn btn-red btn-lg js-jogar" href="#">▶ Jogar agora</a>
       </div>
       <details class="launcher-download">
         <summary id="launcher-title">Instalar launcher</summary>
@@ -72,6 +73,20 @@
     <div class="feature"><div class="ico">🪽</div><h3>Asas de 3º nível</h3><p>Tormenta, Ilusão, Ruína e outras asas lendárias.</p></div>
     <div class="feature"><div class="ico">⚖️</div><h3>Loren Market</h3><p>Mapa de comércio para negociar com outros jogadores.</p></div>
     <div class="feature"><div class="ico">🛡️</div><h3>Anti-hack</h3><p>Servidor autoritativo: o que vale é o que o servidor decide.</p></div>
+  </section>
+
+  <section class="section" id="criar-conta">
+    <div class="signup">
+      <div>
+        <span class="kicker">Novo por aqui?</span>
+        <h2>Crie sua conta grátis</h2>
+        <p>Escolha um login e uma senha, sem e-mail. Depois é só entrar e criar seu personagem.</p>
+      </div>
+      <div class="signup-go">
+        <a class="btn btn-gold btn-lg js-cadastro" href="#">Criar conta grátis</a>
+        <a class="js-jogar" href="#">Já tenho conta, quero entrar</a>
+      </div>
+    </div>
   </section>
 
   <section class="section" id="noticias">
@@ -105,7 +120,10 @@
           <li><strong>Crie seu personagem</strong> — Dark Knight, Dark Wizard, Elf, MG, Dark Lord, Summoner ou Rage Fighter.</li>
           <li><strong>Divirta-se!</strong> — primeira vez carrega os gráficos; depois é bem mais rápido.</li>
         </ol>
-        <a class="btn btn-gold js-jogar" href="#">▶ Jogar agora</a>
+        <div class="cta-row">
+          <a class="btn btn-gold js-cadastro" href="#">Criar conta grátis</a>
+          <a class="btn btn-red js-jogar" href="#">▶ Jogar agora</a>
+        </div>
       </div>
     </div>
   </section>
@@ -159,6 +177,6 @@
   <div class="toast" id="toast" role="status"></div>
   <script src="config.js?v=2"></script>
   <script src="app.js?v=2"></script>
-  <script src="languages.js"></script>
+  <script src="languages.js?v=3"></script>
 </body>
 </html>

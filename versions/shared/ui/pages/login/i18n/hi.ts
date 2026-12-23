@@ -5,6 +5,9 @@ import type en from './en';
 export default {
   'login.enterCredentials': 'अपना अकाउंट नाम और पासवर्ड डालें',
   'login.createAccount': 'अकाउंट बनाएं',
+  'login.enter': 'लॉग इन',
+  'login.createFree': 'मुफ़्त खाता बनाएँ',
+  'login.back': 'वापस',
   'login.rememberMe': 'मुझे याद रखें?',
   'register.id': 'ID',
   'register.password': 'पासवर्ड',

@@ -5,6 +5,9 @@ import type en from './en';
 export default {
   'login.enterCredentials': 'Введіть назву акаунта та пароль',
   'login.createAccount': 'Створити акаунт',
+  'login.enter': 'Увійти',
+  'login.createFree': 'Створити акаунт безкоштовно',
+  'login.back': 'Назад',
   'login.rememberMe': 'Запам’ятати мене?',
   'register.id': 'ID',
   'register.password': 'Пароль',

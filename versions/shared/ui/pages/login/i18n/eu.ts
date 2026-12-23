@@ -5,6 +5,9 @@ import type en from './en';
 export default {
   'login.enterCredentials': 'Idatzi zure kontuaren izena eta pasahitza',
   'login.createAccount': 'Sortu kontua',
+  'login.enter': 'Sartu',
+  'login.createFree': 'Sortu doako kontua',
+  'login.back': 'Atzera',
   'login.rememberMe': 'Gogoratu datuak?',
   'register.id': 'ID',
   'register.password': 'Pasahitza',

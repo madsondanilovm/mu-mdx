@@ -5,6 +5,9 @@ import type en from './en';
 export default {
   'login.enterCredentials': 'Zadej název účtu a heslo',
   'login.createAccount': 'Vytvořit účet',
+  'login.enter': 'Přihlásit',
+  'login.createFree': 'Vytvořit účet zdarma',
+  'login.back': 'Zpět',
   'login.rememberMe': 'Zapamatovat si mě?',
   'register.id': 'ID',
   'register.password': 'Heslo',

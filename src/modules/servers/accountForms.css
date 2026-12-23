@@ -16,6 +16,7 @@
 .mdx-account-card input, .mdx-account-card select {
   box-sizing: border-box; width: 100%; min-width: 0; padding: 9px;
   color: #fff2df; background: #121116; border: 1px solid #645343; border-radius: 6px;
+  font: 16px sans-serif; /* under 16px an iPhone zooms the page in */
 }
 .mdx-account-card button {
   padding: 9px; border: 1px solid #87603e; border-radius: 6px;
@@ -23,3 +24,18 @@
 }
 .mdx-account-card [role=alert] { color: #ffb1a3; }
 .mdx-recovery-code { display: block; overflow-wrap: anywhere; padding: 12px; background: #121116; user-select: all; }
+.mdx-account-card .mdx-account-submit {
+  padding: 12px; font: 700 15px sans-serif; color: #1b1307; border-color: #f6e2a3;
+  background: linear-gradient(#f3d98b, #d4a853 60%, #b4862f); box-shadow: 0 4px 18px #d4a85340;
+}
+.mdx-account-card ::placeholder { color: #8d8172; }
+.mdx-account-tabs { display: grid; grid-template-columns: 1fr 1fr; margin-bottom: 16px; border-bottom: 1px solid #70543b; pointer-events: auto; }
+.mdx-account-card .mdx-account-tabs { margin-bottom: 4px; }
+.mdx-account-tabs button, .mdx-account-card .mdx-account-tabs button {
+  padding: 11px 4px; border: 0; border-bottom: 3px solid transparent; border-radius: 0;
+  background: none; color: #f3d98b; font: 700 15px sans-serif; cursor: pointer;
+}
+.mdx-account-tabs button[aria-pressed=true] { border-bottom-color: #e35a45; color: #fff2df; background: #ffffff0a; }
+.mdx-account-tabs button:focus-visible { outline: 2px solid #e0aa66; }
+/* A phone on its side has no height to spare; the gold button sits beside "Sign in" there. */
+@media (max-height: 480px) { .login-page .mdx-login-card .mdx-account-tabs { display: none; } }

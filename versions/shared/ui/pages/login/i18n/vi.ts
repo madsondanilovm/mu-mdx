@@ -5,6 +5,9 @@ import type en from './en';
 export default {
   'login.enterCredentials': 'Nhập tên tài khoản và mật khẩu',
   'login.createAccount': 'Tạo tài khoản',
+  'login.enter': 'Đăng nhập',
+  'login.createFree': 'Tạo tài khoản miễn phí',
+  'login.back': 'Quay lại',
   'login.rememberMe': 'Ghi nhớ?',
   'register.id': 'ID',
   'register.password': 'Mật khẩu',
