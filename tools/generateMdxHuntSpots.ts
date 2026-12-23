@@ -11,20 +11,20 @@ WITH spots(map_number, monster_number, x, y) AS (
 ), templates AS (
   SELECT DISTINCT ON (m."Id", p.x, p.y)
     m."Id" AS map_id, s."MonsterDefinitionId" AS monster_id,
-    s."Direction" AS direction, s."RespawnDelayOverride" AS delay,
+    s."Direction" AS direction,
     p.x, p.y
   FROM spots p
   JOIN config."GameMapDefinition" m ON m."Number" = p.map_number
   JOIN config."MonsterSpawnArea" s ON s."GameMapId" = m."Id" AND s."SpawnTrigger" = 0
   JOIN config."MonsterDefinition" d ON d."Id" = s."MonsterDefinitionId"
-    AND d."Number" = p.monster_number AND d."ObjectKind" = 0 AND d."IsActive"
+    AND d."Number" = p.monster_number AND d."ObjectKind" = 0
   ORDER BY m."Id", p.x, p.y, s."Id"
 )
 INSERT INTO config."MonsterSpawnArea"
   ("Id", "GameMapId", "MonsterDefinitionId", "Direction", "Quantity", "SpawnTrigger",
-   "WaveNumber", "X1", "X2", "Y1", "Y2", "RespawnDelayOverride")
+   "WaveNumber", "X1", "X2", "Y1", "Y2")
 SELECT md5('mdx-hunt-v1:' || map_id::text || ':' || x::text || ':' || y::text)::uuid,
-  map_id, monster_id, direction, 5, 0, 0, x-1, x+1, y-1, y+1, delay
+  map_id, monster_id, direction, 5, 0, 0, x-1, x+1, y-1, y+1
 FROM templates
 ON CONFLICT ("Id") DO NOTHING;
 COMMIT;
