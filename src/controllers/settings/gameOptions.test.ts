@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { migrate, optionsFrom } from './gameOptions';
+import { migrate, optionsFrom, resetLook } from './gameOptions';
 
 const DROPPED = [
   'darkness',
@@ -139,5 +139,17 @@ describe('fidelity in a stored blob', () => {
     expect(optionsFrom({ fidelity: 7 }).fidelity).toBe(2);
     expect(optionsFrom({ fidelityOverrides: 'x' }).fidelityOverrides).toEqual({});
     expect(optionsFrom({ fidelityOverrides: { a: 1, b: false } }).fidelityOverrides).toEqual({ b: false });
+  });
+});
+
+describe('resetLook', () => {
+  it('puts a stored save on the Classic look and keeps the rest', () => {
+    const out = resetLook(optionsFrom({ lightingQuality: 2, materialQuality: 1, brightness: 9, volume: 1 }), false);
+    expect([out.lightingQuality, out.materialQuality, out.brightness, out.volume]).toEqual([0, 0, 0, 1]);
+  });
+
+  it('starts a phone lighter', () => {
+    const out = resetLook(optionsFrom({}), true);
+    expect([out.msaa, out.bloom, out.postProcessing]).toEqual([0, 0, false]);
   });
 });

@@ -30,6 +30,13 @@
       -ms-user-select: none;
       user-select: none;
     }
+
+    /* Safari types nothing into a field that cannot be selected. */
+    input,
+    textarea {
+      -webkit-user-select: text;
+      user-select: text;
+    }
   </style>
   <style>
     @font-face {

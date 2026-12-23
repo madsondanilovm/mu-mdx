@@ -481,7 +481,7 @@ export function createLookDirector(
     const emitterGain = shaped ? (candlesDev ?? shown.candles) * roomShare : 1;
     // The event dim rides on the light, not the grade, so every lit path takes
     // it and the emissive art does not.
-    const sceneGain = keyGain * dim * (room ? 1 : brazilDaylight() * 1.08);
+    const sceneGain = keyGain * dim * (room || !shaped ? 1 : brazilDaylight() * 1.08);
     const sunShare = shaped ? profile.sun.share : 0;
     const skyIntensity = shaped ? 1 - sunShare : 1;
 

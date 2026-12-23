@@ -150,6 +150,11 @@
   place-items: center;
   background: linear-gradient(90deg, rgba(9,8,12,.25), rgba(9,8,12,.35)), url('/backdrops/mdx-citadel.webp') center / cover;
   color: #f5e6ce;
+  // A phone on its side, or with its keyboard up, is shorter than the card.
+  overflow: auto;
+  padding: 12px 0;
+  box-sizing: border-box;
+  pointer-events: auto;
   .mdx-login-card {
     width: min(390px, calc(100% - 32px));
     padding: clamp(22px, 4vw, 40px);
@@ -165,13 +170,22 @@
   .mdx-login-server { color: #c8b39c; font-size: 13px; margin: 12px 0 22px; }
   form { position: static; pointer-events: auto; display: grid; gap: 13px; }
   form label { display: grid; gap: 6px; font: 600 13px sans-serif; }
-  form input:not([type=checkbox]) { min-width: 0; padding: 12px; border: 1px solid #645343; border-radius: 7px; background: #121116; color: #fff2df; font: 15px sans-serif; }
+  form input:not([type=checkbox]) { min-width: 0; padding: 12px; border: 1px solid #645343; border-radius: 7px; background: #121116; color: #fff2df; font: 16px sans-serif; }
   form input:focus-visible, form button:focus-visible, form a:focus-visible { outline: 2px solid #e0aa66; outline-offset: 2px; }
   form .mdx-login-remember { display: flex; align-items: center; gap: 8px; font-weight: 400; }
   form button, form a { padding: 10px; border: 1px solid #70543b; border-radius: 7px; background: #282027; color: #f5e6ce; cursor: pointer; text-align: center; }
   form .mdx-login-submit { background: linear-gradient(#a74632,#70271e); border-color: #d98b60; font-weight: 700; }
   form [role=alert] { color: #ffb1a3; }
   form p { margin: 0; font-size: 13px; }
+
+  @media (max-height: 480px) {
+    .mdx-login-card { width: min(620px, calc(100% - 32px)); padding: 14px 22px; }
+    .mdx-login-brand { font-size: 24px; }
+    .mdx-login-brand small { display: none; }
+    .mdx-login-server { margin: 2px 0 8px; }
+    form { grid-template-columns: 1fr 1fr; gap: 8px 12px; }
+    form .mdx-login-remember, form p, form .mdx-login-conflict { grid-column: 1 / -1; }
+  }
 }
 
 .mdx-account-position {

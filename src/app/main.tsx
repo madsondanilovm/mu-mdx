@@ -27,5 +27,13 @@ async function bootstrap() {
 
 bootstrap().catch(e => {
   console.error('boot failed:', e);
+  // Before any page or language is up: say something instead of leaving a white screen.
+  const root = document.getElementById('root');
+  if (root && !root.childElementCount) {
+    root.style.cssText = 'place-items:center;padding:24px;text-align:center;background:#0d0b0a;color:#f5e6ce;font:16px sans-serif';
+    root.textContent = /WebGL/i.test(String(e))
+      ? 'O jogo precisa de aceleração 3D (WebGL). Abra no Chrome ou no Safari atualizado. / This game needs WebGL: use an up to date Chrome or Safari.'
+      : 'O jogo não abriu. Atualize a página. / The game could not start. Reload the page.';
+  }
   throw e;
 });

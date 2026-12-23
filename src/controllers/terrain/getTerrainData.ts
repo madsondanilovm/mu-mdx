@@ -36,7 +36,8 @@ import {
 } from '../assets/download';
 import { consumeTerrainFile, terrainFilesFor } from '../assets/prefetchWorld';
 import { reportLoadFailure } from '../assets';
-import { unpackTerrainLight } from './unpackTerrainLight';
+import { isOn } from '../fidelity';
+import { liftDarkLight, unpackTerrainLight } from './unpackTerrainLight';
 import {
   parseTerrainBulk,
   parseTerrainLightJpegOffThread,
@@ -155,7 +156,7 @@ export async function prepareTerrain(scene: Scene, map: ENUM_WORLD) {
 
   try {
     const lightPacked = await lightReady;
-    const terrainLight = unpackTerrainLight(lightPacked);
+    const terrainLight = unpackTerrainLight(isOn('brightMaps') ? liftDarkLight(lightPacked) : lightPacked);
 
     // The ground's vertex arrays, built in the worker while the tiles pack
     // and the water frames load; `getTerrainData` only uploads them.

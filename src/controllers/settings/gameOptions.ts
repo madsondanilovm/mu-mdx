@@ -1,3 +1,4 @@
+import { isMobileDevice } from '../interface/mobile';
 import { makeAutoObservable, runInAction } from 'mobx';
 import { LocalStorage } from '../../core/localStorage';
 import {
@@ -614,8 +615,8 @@ const DEFAULTS: GameOptions = {
   vignette: 0,
   sunShafts: 3,
   dynamicLights: true,
-  lightingQuality: 1,
-  materialQuality: 1,
+  lightingQuality: 0,
+  materialQuality: 0,
   materialDetail: 7,
   materialMetal: 8,
   materialPlate: 8,
@@ -818,17 +819,40 @@ export function optionsFrom(parsed: Record<string, unknown>): GameOptions {
   return loaded;
 }
 
+/** Ours: what a phone starts with; everything here can be turned on in the options. */
+const PHONE: Partial<GameOptions> = {
+  msaa: 0,
+  anisotropy: 0,
+  bloom: 0,
+  sunShafts: 0,
+  sharpness: 0,
+  postProcessing: false,
+  grassDensity: 2,
+  clouds: false,
+};
+
+const LOOK_KEY = 'mdx_look';
+const LOOK = 'classic';
+
+/** Ours: every stored save takes the Classic look once; what the player picks after that stays. */
+export function resetLook(options: GameOptions, phone = isMobileDevice()): GameOptions {
+  const { lightingQuality, materialQuality, itemEffects, brightness } = DEFAULTS;
+  return { ...options, lightingQuality, materialQuality, itemEffects, brightness, ...(phone ? PHONE : {}) };
+}
+
 function load(): GameOptions {
   const stored = LocalStorage.load(OPTIONS_KEY);
+  const reset = LocalStorage.load(LOOK_KEY) !== LOOK;
+  if (reset) LocalStorage.save(LOOK_KEY, LOOK);
 
-  if (!stored) return { ...DEFAULTS };
+  if (!stored) return resetLook({ ...DEFAULTS });
 
   try {
     const parsed = JSON.parse(stored) as Record<string, unknown>;
     const migrated = migrate(parsed);
-    const loaded = optionsFrom(parsed);
+    const loaded = reset ? resetLook(optionsFrom(parsed)) : optionsFrom(parsed);
 
-    if (migrated) LocalStorage.save(OPTIONS_KEY, JSON.stringify(loaded));
+    if (migrated || reset) LocalStorage.save(OPTIONS_KEY, JSON.stringify(loaded));
 
     return loaded;
   } catch {
