@@ -682,7 +682,7 @@ const DEFAULTS: GameOptions = {
   npcAnimations: true,
   skillVisualBudget: false,
   dropDrawCap: false,
-  effectShedding: false,
+  effectShedding: true,
   autoAttack: false,
   statPointAmounts: true,
   whisperBeep: true,
@@ -821,6 +821,7 @@ export function optionsFrom(parsed: Record<string, unknown>): GameOptions {
 
 /** Ours: what a phone starts with; everything here can be turned on in the options. */
 const PHONE: Partial<GameOptions> = {
+  itemEffects: 1,
   msaa: 0,
   anisotropy: 0,
   bloom: 0,
@@ -832,12 +833,12 @@ const PHONE: Partial<GameOptions> = {
 };
 
 const LOOK_KEY = 'mdx_look';
-const LOOK = 'classic';
+const LOOK = 'classic-2';
 
 /** Ours: every stored save takes the Classic look once; what the player picks after that stays. */
 export function resetLook(options: GameOptions, phone = isMobileDevice()): GameOptions {
-  const { lightingQuality, materialQuality, itemEffects, brightness } = DEFAULTS;
-  return { ...options, lightingQuality, materialQuality, itemEffects, brightness, ...(phone ? PHONE : {}) };
+  const { lightingQuality, materialQuality, itemEffects, brightness, effectShedding } = DEFAULTS;
+  return { ...options, lightingQuality, materialQuality, itemEffects, brightness, effectShedding, ...(phone ? PHONE : {}) };
 }
 
 function load(): GameOptions {
