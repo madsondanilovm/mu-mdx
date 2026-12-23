@@ -56,6 +56,7 @@ export default {
   'cmd.language': 'A szerverüzenetek nyelvének váltása',
   'cmd.offlevel': 'Offline fejlődés',
   'cmd.pkclear': 'A PK állapot törlése',
+  'cmd.reset': 'Karakter resetelése (400. szint)',
   'cmd.openware': 'A raktár megnyitása',
   'cmd.npc': 'NPC-bolt megnyitása',
   'cmd.get': 'Érték lekérdezése',

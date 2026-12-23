@@ -56,6 +56,7 @@ export default {
   'cmd.language': 'Aldatu zerbitzariaren mezuen hizkuntza',
   'cmd.offlevel': 'Lineaz kanpoko maila-igoera',
   'cmd.pkclear': 'Garbitu PK egoera',
+  'cmd.reset': 'Pertsonaia berrezarri (400. maila)',
   'cmd.openware': 'Ireki biltegia',
   'cmd.npc': 'Ireki NPC denda bat',
   'cmd.get': 'Irakurri ezaugarri bat',

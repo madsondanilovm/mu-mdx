@@ -33,8 +33,8 @@ import { playerPlaySpeed } from '../anim/playSpeed';
 import type { ShatterDeath } from '../fx/deathVisuals';
 import { ClothSet, type ClothBody } from '../cloth';
 
-/** `MODEL_WEBZEN_MARK`: `Data\Skill\MuSign` (ZzzOpenData.cpp:4343). */
-const GM_MARK_MODEL = 'Skill/MDXGmInsignia.glb';
+/** `MODEL_WEBZEN_MARK`: `Data\Skill\MuSign` (ZzzOpenData.cpp:4343), its small texture made sharper (`tools/sharpenGmMark.py`). */
+const GM_MARK_MODEL = 'Skill/musign_hd.glb';
 /** `CSParts(MODEL_WEBZEN_MARK, 20, false, 70, -5, 0)` (CSParts.cpp:46): head bone 20, cm as metres. */
 const GM_MARK_BONE = 20;
 const GM_MARK_OFFSET = new Vector3(0.7, -0.05, 0);
@@ -137,6 +137,9 @@ export class PlayerObject extends ModelObject {
     this.GmMark.CastsShadow = false;
     this.GmMark.FixedLight = true;
     this.GmMark.AnimationSpeed = GM_MARK_SPEED;
+    // ZzzObject.cpp:1558-1564: the lit model, then RENDER_BRIGHT | RENDER_CHROME in (1, 0.5, 0).
+    this.GmMark.BodyShine.tint.set(1, 0.5, 0);
+    this.GmMark.BodyShine.chromeOnly = true;
     this.Cloth = new ClothSet(scene, this);
     this.PantsCloth = new ClothSet(scene, pantsBody(this));
     this.Cloth.partner = this.PantsCloth;

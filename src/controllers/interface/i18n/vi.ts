@@ -142,6 +142,7 @@ export default {
   'msgWin.confirmSell': 'Bán %s?',
   'msgWin.confirmDrop': 'Vứt %s?',
   'msgWin.confirmAddPoints': 'Cộng {count} điểm vào {stat}?',
+  'msgWin.confirmReset': 'Reset? Về cấp 1, chỉ số về 0. Chi phí ở khung chat. Không thể hoàn tác.',
   'keys.performanceReadout': 'Chỉ số hiệu năng',
   'item.setInfo': 'Tùy chọn bộ đồ',
   'item.setOpt.strength': 'Tăng sức mạnh +{value}',

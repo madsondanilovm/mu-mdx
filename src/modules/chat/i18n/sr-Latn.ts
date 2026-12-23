@@ -56,6 +56,7 @@ export default {
   'cmd.language': 'Promeni jezik poruka servera',
   'cmd.offlevel': 'Podizanje nivoa van mreže',
   'cmd.pkclear': 'Obriši PK status',
+  'cmd.reset': 'Resetuj lika (nivo 400)',
   'cmd.openware': 'Otvori skladište',
   'cmd.npc': 'Otvori prodavnicu NPC lika',
   'cmd.get': 'Pročitaj atribut',

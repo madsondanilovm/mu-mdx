@@ -149,6 +149,7 @@ const en = {
   'msgWin.confirmSell': 'Sell %s?',
   'msgWin.confirmDrop': 'Drop %s?',
   'msgWin.confirmAddPoints': 'Add {count} points to {stat}?',
+  'msgWin.confirmReset': 'Reset? Back to level 1, stats to zero. The cost is in the chat. This cannot be undone.',
   'keys.performanceReadout': 'Performance readout',
   'item.setInfo': 'Set Item option info',
   'item.setOpt.strength': 'Increase strength +{value}',

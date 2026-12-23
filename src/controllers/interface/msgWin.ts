@@ -22,6 +22,7 @@ export enum MsgWinCode {
   ConfirmSellItem = 'MESSAGE_CONFIRM_SELL_ITEM',
   ConfirmDropItem = 'MESSAGE_CONFIRM_DROP_ITEM',
   ConfirmAddPoints = 'MESSAGE_CONFIRM_ADD_POINTS',
+  ConfirmReset = 'MESSAGE_CONFIRM_RESET',
   ConfirmMix = 'MESSAGE_CONFIRM_MIX',
   GameEndCountdown = 'MESSAGE_GAME_END_COUNTDOWN',
   ConfirmModule = 'MESSAGE_CONFIRM_MODULE',
@@ -92,6 +93,11 @@ export const MSG_WIN_MESSAGES: Record<MsgWinCode, MsgWinMessage> = {
     type: MsgWinType.Both,
     textId: -1,
     textKey: 'msgWin.confirmAddPoints',
+  },
+  [MsgWinCode.ConfirmReset]: {
+    type: MsgWinType.Both,
+    textId: -1,
+    textKey: 'msgWin.confirmReset',
   },
   // `CMixCheckMsgBox`: the recipe's name, then GlobalText[539] (NewUICommonMessageBox.cpp:1895-1925).
   [MsgWinCode.ConfirmMix]: {

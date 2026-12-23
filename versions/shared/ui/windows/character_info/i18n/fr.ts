@@ -37,4 +37,5 @@ export default {
   'characterInfo.quest': 'Quête (T)',
   'characterInfo.pet': 'Familier',
   'characterInfo.masterTree': 'Arbre de maîtrise (A)',
+  'characterInfo.reset': 'Reset',
 } satisfies Partial<Record<keyof typeof en, string>>;

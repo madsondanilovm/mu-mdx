@@ -24,7 +24,7 @@ window.MDX = {
     drop: '40%',
     levelMaximo: '400',
     masterLevel: 'Sim',
-    reset: 'Não',
+    reset: 'Nível 400, até 50 resets, 500 pontos por reset',
     pvp: 'Liberado (com sistema de PK)',
     navegadores: 'Chrome, Edge, Firefox e Opera',
   },

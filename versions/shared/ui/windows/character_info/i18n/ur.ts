@@ -35,4 +35,5 @@ export default {
   'characterInfo.quest': 'مہم (T)',
   'characterInfo.pet': 'پالتو',
   'characterInfo.masterTree': 'ماسٹر سکل درخت (A)',
+  'characterInfo.reset': 'ری سیٹ',
 } satisfies Partial<Record<keyof typeof en, string>>;

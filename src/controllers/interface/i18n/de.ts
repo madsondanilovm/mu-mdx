@@ -148,6 +148,7 @@ export default {
   'msgWin.confirmSell': '%s verkaufen?',
   'msgWin.confirmDrop': '%s wegwerfen?',
   'msgWin.confirmAddPoints': '{count} Punkte auf {stat} verteilen?',
+  'msgWin.confirmReset': 'Zurücksetzen? Stufe 1, Werte auf null. Die Kosten stehen im Chat. Endgültig.',
   'keys.performanceReadout': 'Leistungsanzeige',
   'item.setInfo': 'Set-Optionen',
   'item.setOpt.strength': 'Stärke +{value}',

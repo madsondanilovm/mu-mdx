@@ -31,6 +31,7 @@ export default {
   'characterInfo.quest': 'Küldetés (T)',
   'characterInfo.pet': 'Kísérő',
   'characterInfo.masterTree': 'Mester képességfa (A)',
+  'characterInfo.reset': 'Reset',
   'charInfo.attackRateBonus': 'Találati arány: {value} (+{bonus})',
   'charInfo.attackSpeed': 'Támadási sebesség: {value}',
   'charInfo.defenseRatePvpBonus': 'Védési arány: {value} (+{bonus})',

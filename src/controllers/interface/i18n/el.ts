@@ -125,6 +125,7 @@ export default {
   'msgWin.confirmSell': 'Πώληση: %s;',
   'msgWin.confirmDrop': 'Ρίψη: %s;',
   'msgWin.confirmAddPoints': 'Προσθήκη πόντων ({count}) στο χαρακτηριστικό {stat};',
+  'msgWin.confirmReset': 'Reset; Επίπεδο 1 και μηδενικά στατιστικά. Το κόστος είναι στη συνομιλία. Δεν αναιρείται.',
   'keys.performanceReadout': 'Ένδειξη επιδόσεων',
   'keys.windowMenu': 'Μενού',
   'item.questItem': 'Αντικείμενο αποστολής',

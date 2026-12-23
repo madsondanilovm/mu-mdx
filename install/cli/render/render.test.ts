@@ -100,7 +100,7 @@ describe('client build', () => {
 
 describe('server.json', () => {
   it('holds the original behaviour by default, and offers login tokens: the plugin is in every image', () => {
-    expect(JSON.parse(serverManifest(domain))).toEqual({ version: 1, settings: ORIGINAL_SETTINGS, modulesOff: [], loginTokens: true, directLogin: false, modules: [] });
+    expect(JSON.parse(serverManifest(domain))).toEqual({ version: 1, settings: { ...ORIGINAL_SETTINGS, resets: true }, modulesOff: [], loginTokens: true, directLogin: false, modules: [] });
     expect(parseServerManifest(JSON.parse(serverManifest(domain)))?.loginTokens).toBe(true);
   });
 
@@ -131,7 +131,7 @@ describe('server.json', () => {
   it('is what the client accepts', () => {
     for (const on of [false, true]) {
       const settings = { heldHitRequest: on, retryLoginWhenConnected: on, muHelperAfterReconnect: on, autoManaPotion: on, autoQuiver: on, restAnyWall: on, jewelryUpgrade: on, jewelBundling: on, pvpSquare: on, liteAssets: on };
-      expect(parseServerManifest(JSON.parse(serverManifest({ ...domain, ...settings })))?.settings).toEqual(settings);
+      expect(parseServerManifest(JSON.parse(serverManifest({ ...domain, ...settings })))?.settings).toEqual({ ...settings, resets: true });
     }
   });
 

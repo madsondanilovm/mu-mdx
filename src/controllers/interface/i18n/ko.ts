@@ -147,6 +147,7 @@ export default {
   'msgWin.confirmSell': '%s 을(를) 판매할까요?',
   'msgWin.confirmDrop': '%s 을(를) 버릴까요?',
   'msgWin.confirmAddPoints': '포인트 {count}을(를) {stat}에 올릴까요?',
+  'msgWin.confirmReset': '리셋할까요? 레벨 1, 스탯 초기화. 비용은 채팅에 표시. 되돌릴 수 없습니다.',
   'keys.performanceReadout': '성능 표시',
   'item.setInfo': '세트 아이템 옵션 정보',
   'item.setOpt.strength': '힘 증가 +{value}',

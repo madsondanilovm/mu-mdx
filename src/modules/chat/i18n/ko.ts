@@ -57,6 +57,7 @@ export default {
   'cmd.language': '서버 메시지 언어 변경',
   'cmd.offlevel': '오프라인 레벨업',
   'cmd.pkclear': 'PK 상태 초기화',
+  'cmd.reset': '캐릭터 리셋 (레벨 400)',
   'cmd.openware': '창고 열기',
   'cmd.npc': 'NPC 상점 열기',
   'cmd.get': '능력치 확인',

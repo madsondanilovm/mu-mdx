@@ -35,4 +35,5 @@ export default {
   'characterInfo.quest': 'مأموریت(T)',
   'characterInfo.pet': 'همراه',
   'characterInfo.masterTree': 'درخت مهارت استادی (A)',
+  'characterInfo.reset': 'ریست',
 } satisfies Partial<Record<keyof typeof en, string>>;

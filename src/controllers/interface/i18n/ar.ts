@@ -125,6 +125,7 @@ export default {
   'msgWin.confirmSell': 'بيع الغرض %s؟',
   'msgWin.confirmDrop': 'إسقاط الغرض %s؟',
   'msgWin.confirmAddPoints': 'إضافة {count} نقطة إلى {stat}؟',
+  'msgWin.confirmReset': 'إعادة تعيين؟ العودة إلى المستوى 1 وتصفير السمات. التكلفة في الدردشة. لا تراجع.',
   'keys.performanceReadout': 'مؤشرات الأداء',
   'keys.windowMenu': 'القائمة',
   'item.questItem': 'غرض مهمة',

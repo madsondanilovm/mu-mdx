@@ -57,6 +57,7 @@ export default {
   'cmd.language': 'เปลี่ยนภาษาของข้อความจากเซิร์ฟเวอร์',
   'cmd.offlevel': 'เก็บเลเวลแบบออฟไลน์',
   'cmd.pkclear': 'ล้างสถานะ PK',
+  'cmd.reset': 'รีเซ็ตตัวละคร (เลเวล 400)',
   'cmd.openware': 'เปิดคลังเก็บของ',
   'cmd.npc': 'เปิดร้าน NPC',
   'cmd.get': 'อ่านค่าสถานะ',

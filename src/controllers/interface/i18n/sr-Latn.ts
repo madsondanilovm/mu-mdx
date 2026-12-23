@@ -125,6 +125,7 @@ export default {
   'msgWin.confirmSell': 'Prodati predmet %s?',
   'msgWin.confirmDrop': 'Baciti predmet %s?',
   'msgWin.confirmAddPoints': 'Dodati poene ({count}) u atribut {stat}?',
+  'msgWin.confirmReset': 'Reset? Nivo 1, atributi na nulu. Cena je u četu. Ne može se poništiti.',
   'keys.performanceReadout': 'Prikaz performansi',
   'keys.windowMenu': 'Meni',
   'item.questItem': 'Predmet zadatka',

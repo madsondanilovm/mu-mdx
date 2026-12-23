@@ -142,6 +142,7 @@ export default {
   'msgWin.confirmSell': 'Sprzedać %s?',
   'msgWin.confirmDrop': 'Wyrzucić %s?',
   'msgWin.confirmAddPoints': 'Dodać punkty ({count}) do {stat}?',
+  'msgWin.confirmReset': 'Reset? Poziom 1, statystyki od zera. Koszt jest na czacie. Nie można cofnąć.',
   'keys.performanceReadout': 'Wskaźnik wydajności',
   'item.setInfo': 'Opcje zestawu',
   'item.setOpt.strength': 'Zwiększa siłę +{value}',

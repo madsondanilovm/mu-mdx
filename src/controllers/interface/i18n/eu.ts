@@ -125,6 +125,7 @@ export default {
   'msgWin.confirmSell': '%s saldu?',
   'msgWin.confirmDrop': '%s bota?',
   'msgWin.confirmAddPoints': 'Gehitu {count} puntu ezaugarri honi: {stat}?',
+  'msgWin.confirmReset': 'Berrezarri? 1. maila eta ezaugarriak zeroan. Kostua txatean dago. Ezin da desegin.',
   'keys.performanceReadout': 'Errendimendu-adierazlea',
   'keys.windowMenu': 'Menua',
   'item.questItem': 'Misio-objektua',

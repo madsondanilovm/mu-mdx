@@ -34,6 +34,7 @@ const en = {
   'characterInfo.quest': 'Quest(T)',
   'characterInfo.pet': 'Pet',
   'characterInfo.masterTree': 'Master skill tree (A)',
+  'characterInfo.reset': 'Reset',
 };
 
 export default en;

@@ -148,6 +148,7 @@ export default {
   'msgWin.confirmSell': 'Продать %s?',
   'msgWin.confirmDrop': 'Выбросить %s?',
   'msgWin.confirmAddPoints': 'Добавить {count} очков на {stat}?',
+  'msgWin.confirmReset': 'Ресет? Уровень 1, характеристики обнулятся. Цена в чате. Отменить нельзя.',
   'keys.performanceReadout': 'Показатели работы',
   'item.setInfo': 'Опции комплекта',
   'item.setOpt.strength': 'Увеличение силы +{value}',

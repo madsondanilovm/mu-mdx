@@ -16,6 +16,7 @@ import { MsgBox } from '@/controllers/interface';
 import { GameOptions } from '@/controllers/settings';
 import { StatAllocation } from '@/modules/hero/statAllocation';
 import { clampAmount, needsConfirm } from '@/modules/hero/statAmounts';
+import { serverSetting } from '@/modules/servers/serverManifest';
 import { MsgWinCode } from '@/controllers/interface/msgWin';
 import { devQueryNumber } from '@/core/devSeams';
 import { MuSpriteFrame } from '@/controllers/interface/components/mu_sprite';
@@ -149,6 +150,12 @@ function askToAdd(stat: StatType, wanted: number): void {
     { count: wanted, stat: getStatName(stat) },
     () => StatAllocation.start(stat, wanted)
   );
+}
+
+/** Ours: the next reset's cost goes to the chat while the question is up; the server has the last word. */
+function askToReset(): void {
+  Social.sendChat('/resetinfo');
+  MsgBox.popUpMsgWin(MsgWinCode.ConfirmReset, undefined, () => Social.sendChat('/reset'));
 }
 
 const StatRow = observer(
@@ -718,6 +725,12 @@ export const CharacterInfo = observer(() => {
           minusMax: playerData.maxNegativeFruitPoints,
         })}
       </div>
+
+      {serverSetting('resets') && (
+        <button className="reset-button" data-no-drag="true" type="button" onClick={askToReset}>
+          {t('characterInfo.reset')}
+        </button>
+      )}
 
       <StatRow
         label={t('stat.short.strength')}

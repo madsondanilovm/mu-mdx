@@ -13,9 +13,13 @@ const CLOAKING = 18;
  * while cloaked (`RenderParts`, CSParts.cpp:131-134).
  */
 export function wantsGmMark(e: Entity, heroIsGm: boolean): boolean {
-  if (e.buffs?.has(CLOAKING)) return false;
-  return !!e.buffs?.has(GM_EFFECT) || (!!e.localPlayer && heroIsGm);
+  return !e.buffs?.has(CLOAKING) && isGm(e, heroIsGm);
 }
+
+const isGm = (e: Entity, heroIsGm: boolean): boolean => !!e.buffs?.has(GM_EFFECT) || (!!e.localPlayer && heroIsGm);
+
+/** A game master, cloaked or not: who the bigger golden Fenrir is for. */
+export const isGameMaster = (e: Entity): boolean => isGm(e, Hero.isGameMaster);
 
 /**
  * The Webzen mark over a game master's head (`CreatePartsFactory` / `RenderParts`,

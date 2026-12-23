@@ -57,6 +57,7 @@ export default {
   'cmd.language': 'Đổi ngôn ngữ tin nhắn máy chủ',
   'cmd.offlevel': 'Luyện cấp ngoại tuyến',
   'cmd.pkclear': 'Xóa trạng thái PK',
+  'cmd.reset': 'Reset nhân vật (cấp 400)',
   'cmd.openware': 'Mở nhà kho',
   'cmd.npc': 'Mở cửa hàng NPC',
   'cmd.get': 'Xem chỉ số',

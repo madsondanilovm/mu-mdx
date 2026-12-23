@@ -31,6 +31,7 @@ export default {
   'characterInfo.quest': 'Завдання (T)',
   'characterInfo.pet': 'Вихованець',
   'characterInfo.masterTree': 'Дерево майстерності (A)',
+  'characterInfo.reset': 'Скид',
   'charInfo.attackRateBonus': 'Влучність: {value} (+{bonus})',
   'charInfo.attackSpeed': 'Швидкість атаки: {value}',
   'charInfo.defenseRatePvpBonus': 'Шанс захисту: {value} (+{bonus})',

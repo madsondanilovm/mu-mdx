@@ -125,6 +125,7 @@ export default {
   'msgWin.confirmSell': 'Eladod ezt: %s?',
   'msgWin.confirmDrop': 'Eldobod ezt: %s?',
   'msgWin.confirmAddPoints': 'Kiosztasz {count} pontot erre: {stat}?',
+  'msgWin.confirmReset': 'Reset? 1. szint, nullázott statok. Az ára a chatben van. Nem vonható vissza.',
   'keys.performanceReadout': 'Teljesítménykijelző',
   'keys.windowMenu': 'Menü',
   'item.questItem': 'Küldetéstárgy',

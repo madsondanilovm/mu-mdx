@@ -55,6 +55,7 @@ const en = {
   'cmd.language': 'Change the server message language',
   'cmd.offlevel': 'Offline levelling',
   'cmd.pkclear': 'Clear the PK state',
+  'cmd.reset': 'Reset the character (level 400)',
   'cmd.openware': 'Open the warehouse',
   'cmd.npc': 'Open an NPC store',
   'cmd.get': 'Read a stat',

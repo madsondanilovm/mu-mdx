@@ -125,6 +125,7 @@ export default {
   'msgWin.confirmSell': 'Vols vendre %s?',
   'msgWin.confirmDrop': 'Vols deixar caure %s?',
   'msgWin.confirmAddPoints': 'Vols afegir {count} punts a {stat}?',
+  'msgWin.confirmReset': 'Reset? Torna al nivell 1 i atributs a zero. El cost és al xat. No es pot desfer.',
   'keys.performanceReadout': 'Indicador de rendiment',
   'keys.windowMenu': 'Menú',
   'item.questItem': 'Objecte de missió',

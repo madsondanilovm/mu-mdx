@@ -125,6 +125,7 @@ export default {
   'msgWin.confirmSell': '%s satılsın mı?',
   'msgWin.confirmDrop': '%s yere atılsın mı?',
   'msgWin.confirmAddPoints': '{stat} niteliğine {count} puan eklensin mi?',
+  'msgWin.confirmReset': 'Reset? 1. seviye, nitelikler sıfır. Bedeli sohbette. Geri alınamaz.',
   'keys.performanceReadout': 'Performans göstergesi',
   'keys.windowMenu': 'Menü',
   'item.questItem': 'Görev Eşyası',

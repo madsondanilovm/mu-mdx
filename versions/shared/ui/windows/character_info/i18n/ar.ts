@@ -31,6 +31,7 @@ export default {
   'characterInfo.quest': 'المهمة (T)',
   'characterInfo.pet': 'الحيوان الأليف',
   'characterInfo.masterTree': 'شجرة مهارات الإتقان (A)',
+  'characterInfo.reset': 'إعادة',
   'charInfo.attackRateBonus': 'نسبة نجاح الهجوم: {value} (+{bonus})',
   'charInfo.attackSpeed': 'سرعة الهجوم: {value}',
   'charInfo.defenseRatePvpBonus': 'نسبة نجاح الدفاع: {value} (+{bonus})',

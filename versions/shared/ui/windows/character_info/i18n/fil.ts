@@ -35,4 +35,5 @@ export default {
   'characterInfo.quest': 'Quest(T)',
   'characterInfo.pet': 'Pet',
   'characterInfo.masterTree': 'Puno ng Master Skill (A)',
+  'characterInfo.reset': 'Reset',
 } satisfies Partial<Record<keyof typeof en, string>>;

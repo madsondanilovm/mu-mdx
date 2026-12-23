@@ -147,6 +147,7 @@ export default {
   'msgWin.confirmSell': 'ขาย %s หรือไม่?',
   'msgWin.confirmDrop': 'ทิ้ง %s หรือไม่?',
   'msgWin.confirmAddPoints': 'เพิ่มแต้ม {count} แต้มให้ {stat} ไหม',
+  'msgWin.confirmReset': 'รีเซ็ต? กลับเลเวล 1 ค่าสถานะเป็นศูนย์ ค่าใช้จ่ายอยู่ในแชท ย้อนกลับไม่ได้',
   'keys.performanceReadout': 'ข้อมูลประสิทธิภาพ',
   'item.setInfo': 'ออปชันเซ็ตไอเทม',
   'item.setOpt.strength': 'เพิ่มพลัง +{value}',

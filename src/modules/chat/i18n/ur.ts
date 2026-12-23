@@ -57,6 +57,7 @@ export default {
   'cmd.language': 'سرور پیغامات کی زبان بدلیں',
   'cmd.offlevel': 'آف لائن لیولنگ',
   'cmd.pkclear': 'PK حالت صاف کریں',
+  'cmd.reset': 'کردار ری سیٹ کریں (لیول 400)',
   'cmd.openware': 'تجوری کھولیں',
   'cmd.npc': 'NPC کی دکان کھولیں',
   'cmd.get': 'صفت پڑھیں',

@@ -57,6 +57,7 @@ export default {
   'cmd.language': '更改服务器消息的语言',
   'cmd.offlevel': '离线挂机升级',
   'cmd.pkclear': '清除 PK 状态',
+  'cmd.reset': '角色转生（等级 400）',
   'cmd.openware': '打开仓库',
   'cmd.npc': '打开 NPC 商店',
   'cmd.get': '查看某项属性',

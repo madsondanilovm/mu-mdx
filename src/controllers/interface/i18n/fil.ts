@@ -142,6 +142,7 @@ export default {
   'msgWin.confirmSell': 'Ibenta ang %s?',
   'msgWin.confirmDrop': 'Ihulog ang %s?',
   'msgWin.confirmAddPoints': 'Magdagdag ng {count} puntos sa {stat}?',
+  'msgWin.confirmReset': 'I-reset? Balik sa level 1, zero ang stats. Nasa chat ang halaga. Hindi mababawi.',
   'keys.performanceReadout': 'Ulat ng performance',
   'item.setInfo': 'Impormasyon ng opsyon ng Set Item',
   'item.setOpt.strength': 'Dagdag na lakas +{value}',

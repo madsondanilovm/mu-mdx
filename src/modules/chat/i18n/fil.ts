@@ -57,6 +57,7 @@ export default {
   'cmd.language': 'Palitan ang wika ng mga mensahe ng server',
   'cmd.offlevel': 'Pag-level habang offline',
   'cmd.pkclear': 'Burahin ang estado ng PK',
+  'cmd.reset': 'I-reset ang karakter (level 400)',
   'cmd.openware': 'Buksan ang bodega',
   'cmd.npc': 'Buksan ang tindahan ng NPC',
   'cmd.get': 'Basahin ang isang stat',

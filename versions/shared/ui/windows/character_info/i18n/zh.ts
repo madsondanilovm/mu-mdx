@@ -37,4 +37,5 @@ export default {
   'characterInfo.quest': '任务（T）',
   'characterInfo.pet': '宠物',
   'characterInfo.masterTree': '大师技能树（A）',
+  'characterInfo.reset': '转生',
 } satisfies Partial<Record<keyof typeof en, string>>;

@@ -148,6 +148,7 @@ export default {
   'msgWin.confirmSell': 'Да продам ли %s?',
   'msgWin.confirmDrop': 'Да изхвърля ли %s?',
   'msgWin.confirmAddPoints': 'Да добавиш ли {count} точки за {stat}?',
+  'msgWin.confirmReset': 'Ресет? Ниво 1 и нулирани статове. Цената е в чата. Няма връщане.',
   'keys.performanceReadout': 'Показатели на работата',
   'item.setInfo': 'Опции на комплекта',
   'item.setOpt.strength': 'Увеличава силата +{value}',

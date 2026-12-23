@@ -147,6 +147,7 @@ export default {
   'msgWin.confirmSell': '%s を売りますか？',
   'msgWin.confirmDrop': '%s を捨てますか？',
   'msgWin.confirmAddPoints': 'ポイント {count} を{stat}に振りますか？',
+  'msgWin.confirmReset': 'リセットしますか？レベル1、ステータス初期化。費用はチャットに表示。元に戻せません。',
   'keys.performanceReadout': 'パフォーマンス表示',
   'item.setInfo': 'セットアイテムオプション情報',
   'item.setOpt.strength': '力 +{value}',
