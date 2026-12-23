@@ -9,6 +9,8 @@ import { GameOptions, uiScaleFactor } from '@/controllers/settings';
 import { Ecs } from '@/ecs/current';
 import { Hero } from '@/modules/hero';
 import { getClassName } from '@/modules/hero/characterStats';
+import { MuWindows } from '@/controllers/interface/windowManager';
+import { t } from '@/i18n';
 
 /** The hero plate (`mdxHud`): level, name, class, the four pools, FPS and ping. */
 
@@ -73,6 +75,10 @@ export const HeroPlate = observer(() => {
         </div>
         <Readout />
       </div>
+      <button type="button" className="hero-reward-button" title={t('reward.title')}
+        aria-label={t('reward.title')} onClick={() => MuWindows.setOpen('md_reward', true)}>
+        <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 8h14v9H3zM2 5h16v3H2zM10 5v12M10 5C4 5 5 1 7 2c2 0 3 3 3 3zm0 0c6 0 5-4 3-3-2 0-3 3-3 3z" /></svg>
+      </button>
     </div>
   );
 });

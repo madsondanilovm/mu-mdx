@@ -628,8 +628,12 @@ const legacyPasses = ({ color, texel, bodyLight, flat }: ShaderVars) => `
       float streak = pow(band, 5.0);
       float rim = pow(1.0 - clamp(abs(dot(n, v)), 0.0, 1.0), 3.0);
       float detail = clamp(dot(${texel}.rgb, vec3(0.299, 0.587, 0.114)), 0.0, 1.0);
-      float sheen = upgrade * (0.10 + 0.42 * streak + 0.20 * rim) * (0.4 + 0.6 * detail);
-      ${color}.rgb += vec3(0.88, 0.93, 1.0) * sheen;
+      float sheen = upgrade * (0.20 + 0.80 * streak + 0.38 * rim) * (0.50 + 0.50 * detail);
+      float peak = max(max(${texel}.r, ${texel}.g), ${texel}.b);
+      float low = min(min(${texel}.r, ${texel}.g), ${texel}.b);
+      float saturation = (peak - low) / max(peak, 0.001);
+      vec3 metalTint = mix(vec3(0.91, 0.95, 1.0), ${texel}.rgb / max(peak, 0.001), saturation * 0.65);
+      ${color}.rgb += metalTint * sheen;
     }
 
     // Improved look: the GlowLayer draws a soft capped halo (itemHaloAt);
@@ -696,7 +700,9 @@ const legacyPasses = ({ color, texel, bodyLight, flat }: ShaderVars) => `
       // RENDER_TEXTURE passes are vertex lit (BodyLight × IntensityTransform,
       // 0.2…1.2); the chrome passes are not - glColor3fv(BodyLight) only.
       vec3 lit = ${flat ? `${bodyLight}.rgb` : 'clamp(diffuseBase, vec3(0.2), vec3(1.2))'};
-      float fade = ${LEGACY_GAIN};
+      // The original chrome passes are additive. Keep them visible alongside
+      // the silver reflection, particularly on +13 to +15 equipment.
+      float fade = 0.30;
 
       if (fxLevel >= 3 && fxLevel < 5) {
         // +3 / +4: g_Luminosity tint, red (SceneManager.cpp:961, ZzzObject.cpp:10213)

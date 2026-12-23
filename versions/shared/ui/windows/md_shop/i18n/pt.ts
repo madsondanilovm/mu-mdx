@@ -1,5 +1,13 @@
 import type en from './en';
 export default {
+  'reward.daily': 'Recompensas por tempo online',
+  'reward.today': 'Hoje',
+  'reward.week': 'Esta semana · Pena',
+  'reward.weekClaim': 'Receber pena semanal',
+  'reward.claimed': 'Recebida nesta semana',
+  'reward.choose': 'Escolha sua recompensa de uma hora',
+  'reward.next': 'Próxima recompensa em',
+  'reward.receive': 'Receber recompensa',
   'reward.title': "Recompensa online",
   'reward.description': "Escolha uma joia após 60 minutos online.",
   'reward.connecting': "Conectando ao servidor…",

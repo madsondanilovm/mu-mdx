@@ -72,11 +72,34 @@ public sealed class OnlineRewardPlugIn : IModulePacketPlugIn
                     await credit.ExecuteNonQueryAsync().ConfigureAwait(false);
                 }
 
-                string result = "";
-                if (op.GetString() == "claim")
+                // Calendar periods use Brazilian time and survive reconnects.
+                await using (var periods = new NpgsqlCommand("""
+                    INSERT INTO mu_plugins.online_reward_period(account_id, day, week, day_seconds, week_seconds, week_claimed)
+                    VALUES (@id, (now() AT TIME ZONE 'America/Sao_Paulo')::date,
+                        date_trunc('week', now() AT TIME ZONE 'America/Sao_Paulo')::date, @seconds, @seconds, false)
+                    ON CONFLICT(account_id) DO UPDATE SET
+                        day_seconds = CASE WHEN online_reward_period.day = EXCLUDED.day
+                            THEN online_reward_period.day_seconds + EXCLUDED.day_seconds ELSE EXCLUDED.day_seconds END,
+                        week_seconds = CASE WHEN online_reward_period.week = EXCLUDED.week
+                            THEN online_reward_period.week_seconds + EXCLUDED.week_seconds ELSE EXCLUDED.week_seconds END,
+                        week_claimed = CASE WHEN online_reward_period.week = EXCLUDED.week
+                            THEN online_reward_period.week_claimed ELSE false END,
+                        day = EXCLUDED.day, week = EXCLUDED.week
+                    """, db))
                 {
-                    if (!root.TryGetProperty("choice", out var choice) || choice.ValueKind != JsonValueKind.String) return;
-                    var definition = choice.GetString() switch
+                    periods.Parameters.AddWithValue("id", account.Id);
+                    periods.Parameters.AddWithValue("seconds", seconds);
+                    await periods.ExecuteNonQueryAsync().ConfigureAwait(false);
+                }
+
+                string result = "";
+                bool weekly = op.GetString() == "claimWeekly";
+                if (op.GetString() == "claim" || weekly)
+                {
+                    string? selected = weekly ? "feather" :
+                        root.TryGetProperty("choice", out var choice) && choice.ValueKind == JsonValueKind.String
+                            ? choice.GetString() : null;
+                    var definition = selected switch
                     {
                         "bless" => player.GameContext.Configuration.Items.FirstOrDefault(i => i.Group == 14 && i.Number == 13),
                         "chaos" => player.GameContext.Configuration.Items.FirstOrDefault(i => i.Group == 12 && i.Number == 15),
@@ -92,7 +115,11 @@ public sealed class OnlineRewardPlugIn : IModulePacketPlugIn
                         if (slot is null) result = "inventory";
                         else
                         {
-                            await using var debit = new NpgsqlCommand("""
+                            await using var debit = new NpgsqlCommand(weekly ? """
+                                UPDATE mu_plugins.online_reward_period SET week_claimed = true
+                                WHERE account_id = @id AND week_seconds >= 36000 AND NOT week_claimed
+                                RETURNING week_seconds
+                                """ : """
                                 UPDATE mu_plugins.online_reward SET seconds = seconds - 3600
                                 WHERE account_id = @id AND seconds >= 3600 RETURNING seconds
                                 """, db);
@@ -124,7 +151,20 @@ public sealed class OnlineRewardPlugIn : IModulePacketPlugIn
                 await using var read = new NpgsqlCommand("SELECT seconds FROM mu_plugins.online_reward WHERE account_id=@id", db);
                 read.Parameters.AddWithValue("id", account.Id);
                 var balance = (int)(await read.ExecuteScalarAsync().ConfigureAwait(false) ?? 0);
-                var answer = JsonSerializer.SerializeToUtf8Bytes(new { seconds = balance, result });
+                await using var periodRead = new NpgsqlCommand("""
+                    SELECT day_seconds, week_seconds, week_claimed FROM mu_plugins.online_reward_period WHERE account_id=@id
+                    """, db);
+                periodRead.Parameters.AddWithValue("id", account.Id);
+                await using var reader = await periodRead.ExecuteReaderAsync().ConfigureAwait(false);
+                int daySeconds = 0, weekSeconds = 0;
+                bool weekClaimed = false;
+                if (await reader.ReadAsync().ConfigureAwait(false))
+                {
+                    daySeconds = reader.GetInt32(0);
+                    weekSeconds = reader.GetInt32(1);
+                    weekClaimed = reader.GetBoolean(2);
+                }
+                var answer = JsonSerializer.SerializeToUtf8Bytes(new { seconds = balance, daySeconds, weekSeconds, weekClaimed, result });
                 await player.InvokeViewPlugInAsync<IModulePacketViewPlugIn>(p => p.SendModulePacketAsync(Key, answer)).ConfigureAwait(false);
             }
             finally { session.Lock.Release(); }
@@ -146,6 +186,10 @@ public sealed class OnlineRewardPlugIn : IModulePacketPlugIn
                 CREATE SCHEMA IF NOT EXISTS mu_plugins;
                 CREATE TABLE IF NOT EXISTS mu_plugins.online_reward (
                     account_id uuid PRIMARY KEY, seconds integer NOT NULL CHECK (seconds BETWEEN 0 AND 3600));
+                CREATE TABLE IF NOT EXISTS mu_plugins.online_reward_period (
+                    account_id uuid PRIMARY KEY, day date NOT NULL, week date NOT NULL,
+                    day_seconds integer NOT NULL DEFAULT 0, week_seconds integer NOT NULL DEFAULT 0,
+                    week_claimed boolean NOT NULL DEFAULT false);
                 """, db, tx);
             await cmd.ExecuteNonQueryAsync().ConfigureAwait(false);
             await tx.CommitAsync().ConfigureAwait(false);
