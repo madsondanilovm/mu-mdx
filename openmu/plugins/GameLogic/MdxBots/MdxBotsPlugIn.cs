@@ -18,19 +18,21 @@ using MUnique.OpenMU.GameLogic.Views.Character;
 using MUnique.OpenMU.PlugIns;
 
 /// <summary>
-/// Gives OpenMU's bots a character: ten newbies on the starting maps, five outlaws who pick fights and five
-/// good ones who hunt the outlaws. OpenMU's bots do the hunting; this says who they are, where they go, whom they
+/// Gives OpenMU's bots a character: ten newbies on the starting maps, five outlaws who pick fights, five
+/// good ones who hunt the outlaws and twenty who only level; and shop keepers in the towns (<see cref="ShopKeepers"/>). OpenMU's bots do the hunting; this says who they are, where they go, whom they
 /// fight and what they say. Runs only with MU_BOTS=on, beside OpenMU's own bot feature, which stays off:
 /// that one would spread them over all game servers. See ../../../readme.md.
 /// </summary>
 [PlugIn]
-[Display(Name = "MDx Bots", Description = "The server's twenty bots: names, maps, chat and fights (MU_BOTS).")]
+[Display(Name = "MDx Bots", Description = "The server's bots and their shops: names, maps, chat, fights and goods (MU_BOTS).")]
 [Guid("c1f2a6de-54b7-4b0e-9c39-0a7e6d2f8b15")]
 public class MdxBotsPlugIn : IPeriodicTaskPlugIn, IPlayerStateChangedPlugIn, IChatMessageReceivedPlugIn, IAttackableGotKilledPlugIn
 {
     /// <summary>Players below this level only get talked to, never attacked first.</summary>
     private const int MinVictimLevel = 60;
     private const int NewbieLevelCap = 60;
+    /// <summary>Who is this many levels below a leveling bot keeps the spot.</summary>
+    private const int BeginnerGap = 20;
     private const int TalkRange = 9;
     private const int WarnRange = 5;
     private const int FightRange = 12;
@@ -45,6 +47,7 @@ public class MdxBotsPlugIn : IPeriodicTaskPlugIn, IPlayerStateChangedPlugIn, ICh
 
     private readonly ConditionalWeakTable<BotPlayer, Mind> _minds = new();
     private readonly BotManager _manager = new();
+    private readonly ShopKeepers _shops = new();
     private readonly Queue<string> _recent = new();
     private readonly DateTime _startUtc = DateTime.UtcNow + StartupDelay;
     private DateTime _nextRollCallUtc;
@@ -66,6 +69,7 @@ public class MdxBotsPlugIn : IPeriodicTaskPlugIn, IPlayerStateChangedPlugIn, ICh
         {
             await this.CallRollAsync(gameContext, logger).ConfigureAwait(false);
             var players = await gameContext.GetPlayersAsync().ConfigureAwait(false);
+            await this._shops.TickAsync(gameContext, players, logger).ConfigureAwait(false);
             foreach (var bot in players.OfType<BotPlayer>())
             {
                 if (this.MindOf(bot) is { } mind && bot.IsAlive && bot.CurrentMap is not null && bot.PlayerState.CurrentState == PlayerState.EnteredWorld)
@@ -272,6 +276,14 @@ public class MdxBotsPlugIn : IPeriodicTaskPlugIn, IPlayerStateChangedPlugIn, ICh
             this.SayLater(bot, mind, BotCue.Rival, outlaw.Name, 500, 2500);
         }
 
+        if (BotRoster.Levels(mind.Role) && near.FirstOrDefault(p => p is not OfflinePlayer && p.Level + BeginnerGap < bot.Level && !p.IsAtSafezone()) is { } beginner
+            && mind.IsDone("yield", TimeSpan.FromMinutes(2)))
+        {
+            // The spot belongs to the beginner: say so and hunt elsewhere.
+            this.SayLater(bot, mind, BotCue.Yield, beginner.Name, 0, 800);
+            mind.NextMoveUtc = DateTime.UtcNow.AddSeconds(3);
+        }
+
         // Nobody talks to an empty map.
         if (DateTime.UtcNow >= mind.NextIdleUtc)
         {
@@ -370,6 +382,9 @@ public class MdxBotsPlugIn : IPeriodicTaskPlugIn, IPlayerStateChangedPlugIn, ICh
         }
     }
 
+    /// <summary>The hardest few of the grounds the level allows, so a bot moves up as it grows.</summary>
+    private static List<BotGround> LevelingGrounds(int level) => BotRoster.LevelingGrounds.Where(g => g.MinLevel <= Math.Max(level, 1)).TakeLast(4).ToList();
+
     private void MoveOn(BotPlayer bot, Mind mind, IList<Player> players)
     {
         var barren = DateTime.UtcNow - BotInternals.LastAttackUtc(bot) > Barren;
@@ -381,7 +396,8 @@ public class MdxBotsPlugIn : IPeriodicTaskPlugIn, IPlayerStateChangedPlugIn, ICh
 
         var level = bot.Level;
         var here = bot.CurrentMap!.Definition;
-        var grounds = (mind.Role == BotRole.Newbie ? BotRoster.NewbieGrounds : barren ? BotRoster.EasierGrounds : BotRoster.StrongGrounds).Where(g => g.MinLevel <= level).ToList();
+        var grounds = BotRoster.Levels(mind.Role) ? LevelingGrounds(barren ? level - 40 : level)
+            : (mind.Role == BotRole.Newbie ? BotRoster.NewbieGrounds : barren ? BotRoster.EasierGrounds : BotRoster.StrongGrounds).Where(g => g.MinLevel <= level).ToList();
         var warps = bot.GameContext.Configuration.WarpList;
         ExitGate? GateOf(BotGround ground) => warps.FirstOrDefault(w => string.Equals(w.Name.ToString(), ground.Warp, StringComparison.OrdinalIgnoreCase))?.Gate;
 
@@ -394,7 +410,7 @@ public class MdxBotsPlugIn : IPeriodicTaskPlugIn, IPlayerStateChangedPlugIn, ICh
         var others = gates.Where(g => !Equals(g.Map, here)).ToList();
         var choice = wanted.Count > 0 ? wanted : others.Count > 0 ? others : gates;
         mind.LastMoveUtc = DateTime.UtcNow;
-        mind.NextMoveUtc = DateTime.UtcNow.AddMinutes(mind.Role == BotRole.Newbie ? Random.Shared.Next(20, 45) : Random.Shared.Next(6, 13));
+        mind.NextMoveUtc = DateTime.UtcNow.AddMinutes(mind.Role is BotRole.Killer or BotRole.Guardian ? Random.Shared.Next(6, 13) : Random.Shared.Next(20, 45));
         BotInternals.ResetLastAttack(bot);
         if (choice.Count == 0)
         {

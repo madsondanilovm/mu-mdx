@@ -7,7 +7,7 @@ public sealed record BotProfile(string Name, byte Class, int Level, BotRole Role
 /// <summary>A warp list entry a bot may hunt at, from the level it can live there.</summary>
 public sealed record BotGround(string Warp, int MinLevel);
 
-/// <summary>The twenty bots: four of OpenMU's bot accounts with five characters each, in this order.</summary>
+/// <summary>The forty bots: eight of OpenMU's bot accounts with five characters each, in this order.</summary>
 public static class BotRoster
 {
     public const int PerAccount = 5;
@@ -41,6 +41,26 @@ public static class BotRoster
         new("PaladinoBR", DarkLord, 235, BotRole.Guardian),
         new("LariSM", DarkWizard, 228, BotRole.Guardian),
         new("TioRafa", MagicGladiator, 232, BotRole.Guardian),
+        new("thiaguin", DarkKnight, 62, BotRole.Regular),
+        new("pedrinhoo", DarkWizard, 74, BotRole.Regular),
+        new("aninhaelf", FairyElf, 85, BotRole.Regular),
+        new("juaozin", DarkKnight, 96, BotRole.Regular),
+        new("bielzinho", MagicGladiator, 118, BotRole.Regular),
+        new("carol123", Summoner, 104, BotRole.Regular),
+        new("nandinho", DarkWizard, 127, BotRole.Regular),
+        new("matheusdk", DarkKnight, 139, BotRole.Regular),
+        new("leozera", FairyElf, 146, BotRole.Regular),
+        new("duduzera", DarkLord, 158, BotRole.Regular),
+        new("jake", DarkKnight, 66, BotRole.Foreigner),
+        new("emma", FairyElf, 79, BotRole.Foreigner),
+        new("dylan", DarkWizard, 91, BotRole.Foreigner),
+        new("kowalski", DarkKnight, 102, BotRole.Foreigner),
+        new("ivan", MagicGladiator, 113, BotRole.Foreigner),
+        new("oliver", DarkWizard, 121, BotRole.Foreigner),
+        new("sofia", Summoner, 132, BotRole.Foreigner),
+        new("liam", DarkKnight, 143, BotRole.Foreigner),
+        new("noah", FairyElf, 152, BotRole.Foreigner),
+        new("viktor", DarkLord, 164, BotRole.Foreigner),
     ];
 
     /// <summary>The starting maps, where the newbies stay for good.</summary>
@@ -53,6 +73,11 @@ public static class BotRoster
 
     /// <summary>Where a strong one goes when it could not land a hit on its map.</summary>
     public static readonly BotGround[] EasierGrounds = [new("Atlans3", 90), new("LostTower5", 60), new("Atlans", 70), new("Devias3", 20)];
+
+    /// <summary>The way up of those who only level: each hunts at one of the best few its level allows.</summary>
+    public static readonly BotGround[] LevelingGrounds =
+        [new("Devias2", 1), new("Devias3", 1), new("Dungeon", 50), new("Dungeon2", 60), new("LostTower", 65), new("LostTower3", 80), new("Atlans", 90), new("LostTower5", 105), new("Atlans2", 115), new("Atlans3", 130),
+         new("LostTower7", 150), new("Tarkan", 180), new("Aida1", 190), new("Tarkan2", 205), new("Karutan1", 220), new("Aida2", 230), new("KanturuRuins1", 250), new("KanturuRuins2", 270)];
 
     public static int Accounts => All.Length / PerAccount;
 
@@ -67,6 +92,9 @@ public static class BotRoster
         var index = ((account - 1) * PerAccount) + slot;
         return slot < PerAccount && index >= 0 && index < All.Length ? All[index] : null;
     }
+
+    /// <summary>The ones who only level: they start average, attack nobody and grow for good.</summary>
+    public static bool Levels(BotRole role) => role is BotRole.Regular or BotRole.Foreigner;
 
     public static string LoginName(int account) => $"bot{account + 1:D4}";
 }

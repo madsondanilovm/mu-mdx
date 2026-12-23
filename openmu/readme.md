@@ -80,16 +80,22 @@ web client's saved login, so no password is kept in a browser.
 - The client offers tokens only on a world whose `server.json` says `loginTokens: true`; the
   installer writes that, since this DLL is in every image it builds.
 
-Bots (`GameLogic/MdxBots/`, `MU_BOTS=on`): twenty characters on the first game server, driven by OpenMU's
+Bots (`GameLogic/MdxBots/`, `MU_BOTS=on`): forty characters on the first game server, driven by OpenMU's
 own bot code (`BotPlayer`: hunting, looting, shopping), whose own feature stays off because it would spread
 them over all game servers.
 
 - `BotRoster` says who they are: ten newbies who stay on the starting maps (they level at a twentieth of the
-  rate and stop at 60), five outlaws and five good ones who rotate over Aida, Lorencia, Devias and others.
-- `BotCreator` makes the accounts `bot0001`..`bot0004` once, flagged `IsBot`; the website leaves them out.
+  rate and stop at 60), five outlaws and five good ones who rotate over Aida, Lorencia, Devias and others, and twenty who only
+  level (ten speak Portuguese, ten English): average gear at first, then OpenMU's own upgrades and wings
+  as they grow, harder maps with their level, and they leave a spot to a player 20 levels below them.
+- `BotCreator` makes the accounts `bot0001`..`bot0008` once, flagged `IsBot`; the website leaves them out.
 - `MdxBotsPlugIn` runs their life each second. OpenMU never lets a bot attack first; an outlaw's victim is
   entered as its aggressor for the length of the fight, so the kill gives no PK count. An outlaw warns
   first, spares players below level 60, and leaves the same player alone for ten minutes after a kill.
+- `ShopKeepers` opens twelve ordinary player stores in Lorencia, Devias and the Loren Market (accounts
+  `loja001`..`loja003`): excellent pieces, jewels, feathers and first wings, for zen only since OpenMU's
+  stores know no other price. Titles, places, goods and prices are the tables at its top. What sold comes
+  back after six hours, while nobody is near; the zen a shop took leaves the game.
 - `BotTalk` has every line; edit them there. Asked if it is a bot, a bot says yes.
 - `BotInternals` is the list of OpenMU's internal members we use, looked up by reflection: a renamed one
   stops the bots with an error in the log, not the server.
