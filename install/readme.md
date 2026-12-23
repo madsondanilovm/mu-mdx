@@ -27,7 +27,7 @@ checked out at the release tag) with `stack/compose.yml` layered over it.
 |---|---|---|
 | database | OpenMU's compose, `postgres:18` | our password; not published |
 | openmu-startup | `munique/openmu:<release>` + `../openmu` (our plugins) | not published; advertises loopback |
-| proxy | `stack/services.Dockerfile` | shares OpenMU's network namespace; band, ping, weather, presence, tracker |
+| proxy | `stack/services.Dockerfile` | shares OpenMU's network namespace (leaves and restarts by itself when OpenMU was restarted alone); band, ping, weather, presence, tracker |
 | register, cashshop, marketplace, ops | same image, other command | |
 | web | `stack/web.Dockerfile` (client + register site) on Caddy | the only published ports |
 | mailserver, webmail | `mailserver/docker-mailserver:16.0.1`, `roundcube/roundcubemail:1.7.4-apache` | optional, profile `mail` ([Mail server](#mail-server)) |

@@ -1,6 +1,7 @@
 import type { Server, ServerWebSocket, Socket } from "bun";
 import { CLEAR, currentWeather, weatherForced, weatherPacket, weatherSlotSeconds, type WeatherState } from "./weather";
 import { ConnectionPresence, PRESENCE_HOST, PRESENCE_PORT, startPresenceServer } from "./presence";
+import { leaveWhenNetworkGoes } from "./sharedNetwork";
 import { parseAllowTargets, targetAllowed, type ReservedTarget } from "./allowTargets";
 import { SESSION_NONCE_RE } from "../src/controllers/net/sessionNonce";
 import { ADMIN_STREAM_PATH, type RefusalReason } from "../src/controllers/net/protocols/adminProtocol";
@@ -553,5 +554,7 @@ Bun.serve<WebSocketData>({
     },
   },
 });
+
+if (process.env.SHARED_NETWORK === "on") leaveWhenNetworkGoes();
 
 console.log(`Listening...`);

@@ -49,6 +49,7 @@ export function serviceEnv(c: Config): Partial<Record<Service, Env>> {
       ADMIN_ORIGINS: origin,
       PRESENCE_HOST: '0.0.0.0',
       PRESENCE_PORT: String(PORTS.presence),
+      SHARED_NETWORK: 'on',
     },
     register: {
       PORT: String(PORTS.register),

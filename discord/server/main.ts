@@ -109,7 +109,9 @@ async function run(): Promise<void> {
         readTablesAt = tick + (read ? TABLES_EVERY : 4);
         tables = read ?? tables;
       }
-      const up = (await Promise.all(GAME_PORTS.map(answers))).some(Boolean);
+      // Players come in through the proxy: without it the game is down for them, even with OpenMU running.
+      const players = await playersOnline();
+      const up = players !== null && (await Promise.all(GAME_PORTS.map(answers))).some(Boolean);
       const moment = watch.look(up);
       const now = Date.now();
 
@@ -129,7 +131,7 @@ async function run(): Promise<void> {
           await post(EVENTS_HOOK, { embeds: [{ title, description: `${text}\n${PLAY_URL}`, color: colour }] });
         }
         if (tick % STATUS_EVERY === 0) {
-          const message = statusMessage(watch.up, up ? await playersOnline() : null, tables, now);
+          const message = statusMessage(watch.up, up ? players : null, tables, now);
           if (!state.status || !(await edit(EVENTS_HOOK, state.status, message))) {
             state.status = await post(EVENTS_HOOK, message);
             saveState(state);
