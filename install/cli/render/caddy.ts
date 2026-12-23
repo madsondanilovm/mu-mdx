@@ -48,6 +48,8 @@ function clientSite(registerOrigin: string): string {
     manifestRoute(),
     apiRoutes(),
     startLog(),
+    // The game's code is 12 MB plain and the page is blank until it is in: a phone waited on it.
+    '\tencode zstd gzip',
     // The page is asked for each time: a kept copy names files the next update removes.
     `\thandle {\n\t\troot * ${CLIENT_ROOT}\n\t\t@page path / /index.html /boot-watch.js /sw.js /build.json\n\t\theader @page Cache-Control no-cache\n\t\theader /Data/* Access-Control-Allow-Origin ${registerOrigin}\n\t\tfile_server\n\t}`,
   ].join('\n');

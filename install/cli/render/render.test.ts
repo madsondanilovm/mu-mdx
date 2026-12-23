@@ -207,6 +207,7 @@ describe('caddyfile', () => {
     for (const c of [domain, ip]) {
       expect(caddyfile(c)).toContain('header @page Cache-Control no-cache');
       expect(caddyfile(c)).toContain('@quiet not path / /diag');
+      expect(caddyfile(c)).toContain('encode zstd gzip');
     }
   });
 
