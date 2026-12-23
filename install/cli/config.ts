@@ -44,7 +44,7 @@ export type Config = {
   /** `server.json`: players may bundle and unbundle jewels with a right click, no Lahap (off = the original; the server must support it). */
   jewelBundling: boolean;
   pvpSquare: boolean;
-  /** The server's twenty bots (openmu/plugins/GameLogic/MdxBots). */
+  /** The server's bots (openmu/plugins/GameLogic/MdxBots). */
   bots: boolean;
   /** The client build also writes lighter copies (WebP, Opus) beside the originals, and `server.json` tells players to read them (off = the originals only). */
   liteAssets: boolean;
@@ -55,6 +55,12 @@ export type Config = {
   /** Webhooks of the Discord channels for events and for news; empty: not connected (`mu discord`). */
   discordEvents: string;
   discordNews: string;
+  /** BitFlow Pay, for the MD Shop's Pix (`mu bitflow`); empty: coins cannot be bought. The document is the receiver's CPF. */
+  bitflowId: string;
+  bitflowSecret: string;
+  bitflowDocument: string;
+  /** The game master character that owns the server: endless MD Coins, the shop's prices, moving NPCs. */
+  owner: string;
   /** Host a mail server and webmail at mail.<domain> (domain mode only); its admin mailbox is the certificate e-mail. */
   mail: boolean;
   /** bcrypt of the admin@<domain> mailbox password; the password itself is never stored. */
@@ -100,6 +106,10 @@ const KEYS: Record<keyof Config, string> = {
   moduleSigningKey: 'MU_MODULE_SIGNING_KEY',
   discordEvents: 'MU_DISCORD_EVENTS',
   discordNews: 'MU_DISCORD_NEWS',
+  bitflowId: 'MU_BITFLOW_ID',
+  bitflowSecret: 'MU_BITFLOW_SECRET',
+  bitflowDocument: 'MU_BITFLOW_DOCUMENT',
+  owner: 'MU_OWNER',
   mail: 'MU_MAIL',
   mailAdminHash: 'MU_MAIL_ADMIN_HASH',
 };
@@ -143,6 +153,10 @@ export const DEFAULTS: Config = {
   moduleSigningKey: '',
   discordEvents: '',
   discordNews: '',
+  bitflowId: '',
+  bitflowSecret: '',
+  bitflowDocument: '',
+  owner: 'MD',
   mail: false,
   mailAdminHash: '',
 };

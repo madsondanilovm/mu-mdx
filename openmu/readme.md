@@ -82,25 +82,40 @@ web client's saved login, so no password is kept in a browser.
 - The client offers tokens only on a world whose `server.json` says `loginTokens: true`; the
   installer writes that, since this DLL is in every image it builds.
 
-Bots (`GameLogic/MdxBots/`, `MU_BOTS=on`): forty characters on the first game server, driven by OpenMU's
+Bots (`GameLogic/MdxBots/`, `MU_BOTS=on`): sixty characters on the first game server, driven by OpenMU's
 own bot code (`BotPlayer`: hunting, looting, shopping), whose own feature stays off because it would spread
 them over all game servers.
 
 - `BotRoster` says who they are: ten newbies who stay on the starting maps (they level at a twentieth of the
-  rate and stop at 60), five outlaws and five good ones who rotate over Aida, Lorencia, Devias and others, and twenty who only
-  level (ten speak Portuguese, ten English): average gear at first, then OpenMU's own upgrades and wings
-  as they grow, harder maps with their level, and they leave a spot to a player 20 levels below them.
-- `BotCreator` makes the accounts `bot0001`..`bot0008` once, flagged `IsBot`; the website leaves them out.
-- `MdxBotsPlugIn` runs their life each second. OpenMU never lets a bot attack first; an outlaw's victim is
-  entered as its aggressor for the length of the fight, so the kill gives no PK count. An outlaw warns
-  first, spares players below level 60, and leaves the same player alone for ten minutes after a kill.
-- `ShopKeepers` opens twelve ordinary player stores in Lorencia, Devias and the Loren Market (accounts
-  `loja001`..`loja003`): excellent pieces, jewels, feathers and first wings, for zen only since OpenMU's
-  stores know no other price. Titles, places, goods and prices are the tables at its top. What sold comes
-  back after six hours, while nobody is near; the zen a shop took leaves the game.
-- `BotTalk` has every line; edit them there. Asked if it is a bot, a bot says yes.
+  rate and stop at 60), fifteen veterans on the hard maps and thirty-five who only level: average gear at
+  first, then OpenMU's own upgrades and wings as they grow, harder maps with their level, and they leave a
+  spot to a player 20 levels below them.
+- `BotCreator` makes the accounts `bot0001`..`bot0012` once, flagged `IsBot`; the website leaves them out.
+  New bots go at the end of the list, five to an account.
+- `MdxBotsPlugIn` runs their life each second. They never speak and never attack first; who attacks one is
+  hit back by OpenMU's own self defense and revenge plug-ins, and hitting back never makes a bot an outlaw.
+- `ShopKeepers` opens twenty-four ordinary player stores in Lorencia, Devias, Noria, Elveland and the Loren
+  Market (accounts `loja001`..`loja006`): excellent pieces, jewels, pets, feathers and first wings, for zen
+  only since OpenMU's stores know no other price. Titles, places, goods and prices are the tables at its
+  top. What sold comes back after six hours, while nobody is near; the zen a shop took leaves the game.
 - `BotInternals` is the list of OpenMU's internal members we use, looked up by reflection: a renamed one
   stops the bots with an error in the log, not the server.
+
+MD Shop (`GameLogic/MdxShop/`, client half `src/modules/mdx_shop`): items for MD Coins, over module packets.
+
+- `ShopCatalogue` builds the list from the game's item table: everything but what needs level 380 or more.
+  The ten class quest items (five a day) and the spells (one a day) are free. The owner changes price,
+  daily limit, tag and whether a thing is for sale in the shop itself; that is kept in `mu_plugins.shop_price`.
+- `ShopStore` keeps the books in `mu_plugins`: `coin_wallet` and `coin_log` (every coin that moves has a
+  line), `shop_purchase`, `vip`, `pix_order`. Coins are taken first; what does not fit into the bag waits in
+  "Minhas compras". Days are Brazilian ones. Rented items are taken back from the bag when their days are over.
+- `BitFlow` makes the Pix charges and asks how they stand every few seconds; there is no webhook, so nobody
+  can claim a payment. The keys come from `mu bitflow`. Without them the shop works, only coins cannot be bought.
+- VIP adds 0.5 to `BonusExperienceRate`: 50% more experience.
+- `MdxOwner`: the account with the game master character `MU_OWNER` (default `MD`) pays nothing and sets prices.
+
+`/movenpc id x y` (`MoveNpcCommand`): only the owner's character may; the place is kept in
+`mu_plugins.npc_place` and taken again at every start. `0 0` puts the NPC back.
 
 ## Change it
 

@@ -3,6 +3,7 @@ import { files, paths } from './paths';
 import { loadConfig } from './state';
 import { ui, pc } from './ui';
 import { install } from './commands/install';
+import { bitflow } from './commands/bitflow';
 import { adopt } from './commands/adopt';
 import { discord } from './commands/discord';
 import { mail } from './commands/mail';
@@ -21,6 +22,7 @@ const HELP = `mu [command]
   backup       back up the database, all service data and the mail server
   restore [d]  put a backup back
   discord      connect the Discord channels (events, news)
+  bitflow      connect BitFlow Pay (the MD Shop's Pix)
   mail [...]   the mail server: add, remove or passwd <address>, list, dns
   uninstall    remove the server (data kept unless you say otherwise)`;
 
@@ -47,6 +49,7 @@ async function menu(): Promise<string> {
     { value: 'update', label: 'Update from GitHub' },
     { value: 'config', label: 'Change settings' },
     { value: 'discord', label: 'Discord', hint: 'events and news channels' },
+    { value: 'bitflow', label: 'BitFlow', hint: 'Pix for MD Coins' },
     { value: 'logs', label: 'Logs' },
     { value: 'backup', label: 'Back up now' },
     { value: 'restore', label: 'Restore a backup' },
@@ -92,6 +95,9 @@ try {
       break;
     case 'discord':
       await discord(await needsConfig(), p);
+      break;
+    case 'bitflow':
+      await bitflow(await needsConfig(), p);
       break;
     case 'mail':
       await mail(await needsConfig(), p, arg, arg2);
