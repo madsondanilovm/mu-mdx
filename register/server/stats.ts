@@ -41,7 +41,7 @@ export async function ranking(sql: Sql, limit = 50): Promise<unknown> {
       left join data."StatAttribute" rs on rs."CharacterId" = c."Id" and rs."DefinitionId" = ${RESETS_ID}
       left join guild."GuildMember" gm on gm."Id" = c."Id"
       left join guild."Guild" g on g."Id" = gm."GuildId"
-      where a."State" <> all(${HIDDEN_STATES})
+      where a."State" <> all(${HIDDEN_STATES}) and not a."IsBot"
       order by resets desc, level desc, master_level desc, c."Experience" desc
       limit ${limit}`;
     return { updatedAt: Date.now(), players: rows };
@@ -76,8 +76,8 @@ async function onlineCount(): Promise<number | null> {
 export async function status(sql: Sql): Promise<unknown> {
   return cached('status', async () => {
     const [counts] = await sql`
-      select (select count(*) from data."Account")::int as accounts,
-             (select count(*) from data."Character")::int as characters,
+      select (select count(*) from data."Account" where not "IsBot")::int as accounts,
+             (select count(*) from data."Character" c join data."Account" a on a."Id" = c."AccountId" where not a."IsBot")::int as characters,
              (select count(*) from guild."Guild")::int as guilds`;
     const online = await onlineCount();
     return { updatedAt: Date.now(), online: online ?? 0, serverUp: online !== null, ...counts };

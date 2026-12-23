@@ -33,6 +33,7 @@ export function serviceEnv(c: Config): Partial<Record<Service, Env>> {
       RESOLVE_IP: 'loopback',
       MARKETPLACE_ESCROW_SECRET: c.escrowSecret,
       MU_PVP_SQUARE: onOff(c.pvpSquare),
+      MU_BOTS: onOff(c.bots),
     },
     proxy: {
       PORT: String(PORTS.proxy),

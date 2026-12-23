@@ -80,6 +80,20 @@ web client's saved login, so no password is kept in a browser.
 - The client offers tokens only on a world whose `server.json` says `loginTokens: true`; the
   installer writes that, since this DLL is in every image it builds.
 
+Bots (`GameLogic/MdxBots/`, `MU_BOTS=on`): twenty characters on the first game server, driven by OpenMU's
+own bot code (`BotPlayer`: hunting, looting, shopping), whose own feature stays off because it would spread
+them over all game servers.
+
+- `BotRoster` says who they are: ten newbies who stay on the starting maps (they level at a twentieth of the
+  rate and stop at 60), five outlaws and five good ones who rotate over Aida, Lorencia, Devias and others.
+- `BotCreator` makes the accounts `bot0001`..`bot0004` once, flagged `IsBot`; the website leaves them out.
+- `MdxBotsPlugIn` runs their life each second. OpenMU never lets a bot attack first; an outlaw's victim is
+  entered as its aggressor for the length of the fight, so the kill gives no PK count. An outlaw warns
+  first, spares players below level 60, and leaves the same player alone for ten minutes after a kill.
+- `BotTalk` has every line; edit them there. Asked if it is a bot, a bot says yes.
+- `BotInternals` is the list of OpenMU's internal members we use, looked up by reflection: a renamed one
+  stops the bots with an error in the log, not the server.
+
 ## Change it
 
 - add a plugin: a new `[PlugIn]` class under `plugins/`, public OpenMU types only. Rebuild with

@@ -44,6 +44,8 @@ export type Config = {
   /** `server.json`: players may bundle and unbundle jewels with a right click, no Lahap (off = the original; the server must support it). */
   jewelBundling: boolean;
   pvpSquare: boolean;
+  /** The server's twenty bots (openmu/plugins/GameLogic/MdxBots). */
+  bots: boolean;
   /** The client build also writes lighter copies (WebP, Opus) beside the originals, and `server.json` tells players to read them (off = the originals only). */
   liteAssets: boolean;
   /** Optional client modules this world turns off, comma separated (`server.json` `modulesOff`). */
@@ -92,6 +94,7 @@ const KEYS: Record<keyof Config, string> = {
   jewelryUpgrade: 'MU_JEWELRY_UPGRADE',
   jewelBundling: 'MU_JEWEL_BUNDLING',
   pvpSquare: 'MU_PVP_SQUARE',
+  bots: 'MU_BOTS',
   liteAssets: 'MU_LITE_ASSETS',
   modulesOff: 'MU_MODULES_OFF',
   moduleSigningKey: 'MU_MODULE_SIGNING_KEY',
@@ -134,6 +137,7 @@ export const DEFAULTS: Config = {
   jewelryUpgrade: false,
   jewelBundling: false,
   pvpSquare: false,
+  bots: false,
   liteAssets: false,
   modulesOff: '',
   moduleSigningKey: '',
