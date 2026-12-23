@@ -86,9 +86,8 @@ const DEFAULTS: KeyBindings = {
   // The retail client's Home key; this C++ port only has the Start / Stop
   // button on `CNewUIHeroPositionInfo`.
   muHelper: 'Home',
-  // The original opens the config from the position panel's button; a key
-  // stands in for the panel here.
-  muHelperConfig: 'End',
+  // Open the bot configuration without starting the helper.
+  muHelperConfig: 'KeyZ',
   // No original analog: the arrange run is this client's own.
   hideUi: 'KeyH',
   // Ours: F6, a key no handler of the original reads (NewUIHotKey.cpp, ZzzInterface.cpp).
@@ -169,7 +168,7 @@ function readStored(name: string): Partial<KeyBindings> | null {
 }
 
 /** Defaults that moved: a saved profile still holding the old one takes the new (the session panel left U). */
-const MOVED_DEFAULTS: Partial<KeyBindings> = { sessionStats: 'KeyU' };
+const MOVED_DEFAULTS: Partial<KeyBindings> = { sessionStats: 'KeyU', muHelperConfig: 'End' };
 
 function load(): KeyBindings {
   // The character's own set if it has one, else the shared one.

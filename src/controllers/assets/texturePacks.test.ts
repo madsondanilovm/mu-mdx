@@ -95,6 +95,17 @@ describe('packsBase', () => {
 });
 
 describe('loadPackIndex', () => {
+  it('defaults to MDX artwork while respecting an explicit Original selection', async () => {
+    serve({ 'packs/index.json': { packs: [{ id: 'mdx-atelier', name: 'MDX Atelier' }] } });
+    let m = await fresh();
+    await m.loadPackIndex();
+    expect(m.texturePacks.activeId).toBe('mdx-atelier');
+    store.set('mu_texture_pack', '');
+    m = await fresh();
+    await m.loadPackIndex();
+    expect(m.texturePacks.activeId).toBe(m.ORIGINAL_PACK);
+  });
+
   it('lists the packs the deployment ships', async () => {
     serve({ 'packs/index.json': INDEX });
     const m = await fresh();

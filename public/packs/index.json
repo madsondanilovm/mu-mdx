@@ -1,6 +1,12 @@
 {
   "packs": [
     {
+      "id": "mdx-atelier",
+      "name": "MDX Atelier",
+      "textures": 2001,
+      "bytes": 23424418
+    },
+    {
       "id": "upscaled-1024",
       "name": "Upscaled 1024",
       "textures": 4488,

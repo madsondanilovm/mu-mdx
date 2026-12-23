@@ -14,6 +14,8 @@ const NAME_SIZE = 100;
 export const MinimapMarkerKind = {
   Npc: 1,
   Portal: 2,
+  Monster: 4,
+  HuntSpot: 5,
 } as const;
 
 export type MinimapMarker = {

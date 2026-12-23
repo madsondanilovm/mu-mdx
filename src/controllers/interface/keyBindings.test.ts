@@ -5,7 +5,7 @@ const store = vi.hoisted(() => {
   const g = globalThis as Record<string, unknown>;
   g.localStorage = { getItem: (k: string) => data.get(k) ?? null, setItem: (k: string, v: string) => void data.set(k, v), removeItem: (k: string) => void data.delete(k) };
   // A profile saved before the window menu took U: every action written out, the session panel on U.
-  data.set('mu_keys:Saved', JSON.stringify({ sessionStats: 'KeyU', inventory: 'KeyI' }));
+  data.set('mu_keys:Saved', JSON.stringify({ sessionStats: 'KeyU', inventory: 'KeyI', muHelperConfig: 'End' }));
   return data;
 });
 
@@ -26,5 +26,12 @@ describe('the window menu key', () => {
     expect(KeyBindings.inventory).toBe('KeyI');
     setKeyProfile('');
     expect(store.size).toBe(1);
+  });
+
+  it('opens the helper configuration with Z by default', () => {
+    expect(KeyBindings.muHelperConfig).toBe('KeyZ');
+    setKeyProfile('Saved');
+    expect(KeyBindings.muHelperConfig).toBe('KeyZ');
+    setKeyProfile('');
   });
 });
