@@ -1,9 +1,9 @@
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import newsFile from '../news.json';
 import { newsMessage, unannounced } from './news';
 import { EVENTS, nextOpenings, openedBetween, readTimetable } from './schedule';
 import { DOWN_AFTER, ServerWatch } from './watch';
-import { isWebhook } from './webhook';
+import { dress, isWebhook } from './webhook';
 
 const CASTLE = '95E68C14-AD87-4B3C-AF46-45B8F1C3BC2A';
 const row = (config: unknown, IsActive = true) => ({ TypeId: CASTLE, IsActive, CustomConfiguration: JSON.stringify(config) });
@@ -60,4 +60,13 @@ it('takes only Discord\'s own webhook addresses', () => {
   expect(isWebhook('https://discord.com/api/webhooks/123/abc-DEF_9')).toBe(true);
   expect(isWebhook('https://discord.com.evil.io/api/webhooks/123/abc')).toBe(false);
   expect(Object.keys(EVENTS).every(k => k === k.toLowerCase())).toBe(true);
+});
+
+it('gives a webhook its name and picture, and says when Discord refuses', async () => {
+  const sent = vi.spyOn(globalThis, 'fetch').mockResolvedValueOnce(new Response('{}')).mockResolvedValueOnce(new Response('', { status: 400 }));
+  expect(await dress('https://discord.com/api/webhooks/1/a', new Uint8Array([255, 216]))).toBe(true);
+  expect(sent.mock.calls[0][1]?.method).toBe('PATCH');
+  expect(JSON.parse(String(sent.mock.calls[0][1]?.body))).toEqual({ name: 'MU MDx', avatar: 'data:image/jpeg;base64,/9g=' });
+  expect(await dress('https://discord.com/api/webhooks/1/a', new Uint8Array())).toBe(false);
+  sent.mockRestore();
 });

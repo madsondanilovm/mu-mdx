@@ -1,3 +1,4 @@
+import { createHash } from 'node:crypto';
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { connect } from 'node:net';
 import { dirname, join } from 'node:path';
@@ -5,7 +6,7 @@ import postgres from 'postgres';
 import { newsMessage, unannounced, type News } from './news';
 import { EVENTS, nextOpenings, openedBetween, readTimetable, type Timetable } from './schedule';
 import { ServerWatch } from './watch';
-import { edit, isWebhook, post, type Message } from './webhook';
+import { dress, edit, isWebhook, post, remove, type Message } from './webhook';
 
 /**
  * Tells the Discord server what happens in the game: events as they open, updates, the game going down and
@@ -26,13 +27,13 @@ const TICK_MS = 15_000;
 const STATUS_EVERY = 8;
 const TABLES_EVERY = 40;
 
-type State = { news: string | null; status: string | null };
+type State = { news: string | null; status: string | null; picture: string | null };
 
 function readState(): State {
   try {
-    return { news: null, status: null, ...(JSON.parse(readFileSync(STATE, 'utf8')) as Partial<State>) };
+    return { news: null, status: null, picture: null, ...(JSON.parse(readFileSync(STATE, 'utf8')) as Partial<State>) };
   } catch {
-    return { news: null, status: null };
+    return { news: null, status: null, picture: null };
   }
 }
 
@@ -92,9 +93,22 @@ async function readTables(sql: postgres.Sql): Promise<Timetable[] | null> {
   }
 }
 
+/** A new `avatar.jpg` goes to both webhooks once; the status is posted again, since a message keeps the picture it had. */
+async function wearPicture(state: State): Promise<void> {
+  const jpeg = new Uint8Array(readFileSync(join(import.meta.dir, '../avatar.jpg')));
+  const picture = createHash('sha256').update(jpeg).digest('hex');
+  if (state.picture === picture) return;
+  for (const hook of [EVENTS_HOOK, NEWS_HOOK]) if (hook && !(await dress(hook, jpeg))) return;
+  if (EVENTS_HOOK && state.status) await remove(EVENTS_HOOK, state.status);
+  state.status = null;
+  state.picture = picture;
+  saveState(state);
+}
+
 async function run(): Promise<void> {
   const sql = postgres(env.DATABASE_URL || 'postgres://postgres:admin@127.0.0.1:5432/openmu', { max: 1 });
   const state = readState();
+  await wearPicture(state).catch(e => console.warn(`discord: ${(e as Error).name}`));
   const watch = new ServerWatch();
   const news = JSON.parse(readFileSync(join(import.meta.dir, '../news.json'), 'utf8')) as News[];
   let tables: Timetable[] = [];
