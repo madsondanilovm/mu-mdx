@@ -3,8 +3,8 @@ import { t } from '@/i18n';
 import { Ecs } from '@/ecs/current';
 
 /** Pixels the knob travels, and the share of it that is still standing. */
-const TRAVEL = 40;
-const DEAD_ZONE = 0.25;
+const TRAVEL = 48;
+const DEAD_ZONE = 0.16;
 
 /**
  * The thumb stick, bottom left. It writes `world.touchStick`, which the walk keys' own code reads
@@ -32,7 +32,11 @@ export const MoveStick = () => {
       y /= length;
     }
     if (knob.current) knob.current.style.transform = `translate(${x * TRAVEL}px, ${y * TRAVEL}px)`;
-    Ecs.world.touchStick = length < DEAD_ZONE ? null : { forward: -y, strafe: x };
+    const strength = length < DEAD_ZONE ? 0 : (Math.min(length, 1) - DEAD_ZONE) / (1 - DEAD_ZONE);
+    Ecs.world.touchStick = strength === 0 ? null : {
+      forward: -y / Math.min(length, 1) * strength,
+      strafe: x / Math.min(length, 1) * strength,
+    };
   };
 
   // Hidden mid-walk (a map change, a call coming in): the hero must not walk on by himself.
@@ -65,6 +69,7 @@ export const MoveStick = () => {
         if (finger.current === e.pointerId) release();
       }}
       onPointerCancel={release}
+      onLostPointerCapture={release}
       onContextMenu={e => e.preventDefault()}
     >
       <div ref={knob} className="mobile-stick-knob" />

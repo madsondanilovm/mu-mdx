@@ -34,6 +34,7 @@ export const LoginPage = observer(() => {
   useEffect(() => {
     if (registering) return;
     const onKey = (e: KeyboardEvent) => {
+      if (Session.loginConflict) return;
       if ((e.key !== 'Enter' && e.key !== 'Escape') || e.isComposing ||
           MsgBox.msgWin || MuWindows.isOpen('options') || e.target instanceof HTMLAnchorElement) return;
       e.preventDefault();
@@ -80,9 +81,15 @@ export const LoginPage = observer(() => {
             <input type="checkbox" checked={Session.rememberLogin}
               onChange={e => { Session.rememberLogin = e.target.checked; }} />{t('login.rememberMe')}
           </label>
-          {!!Session.loginError && <p role="alert">{Session.loginError}</p>}
+          {Session.loginConflict ? (
+            <div className="mdx-login-conflict" role="alertdialog" aria-label={t('login.alreadyConnected')}>
+              <p>{t('login.alreadyConnected')}</p>
+              <button type="button" onClick={() => Session.confirmTakeover()}>{t('login.disconnectPrevious')}</button>
+              <button type="button" onClick={() => { Session.loginConflict = false; Session.loginError = undefined; }}>{t('common.off')}</button>
+            </div>
+          ) : !!Session.loginError && <p role="alert">{Session.loginError}</p>}
           {!Session.loginError && notice && <p role="status">{notice}</p>}
-          <button className="mdx-login-submit" type="submit" disabled={Session.loginProcessing}>{t('login.id') || 'Login'} · OK</button>
+          <button className="mdx-login-submit" type="submit" disabled={Session.loginProcessing || Session.loginConflict}>{t('login.id') || 'Login'} · OK</button>
           <button className="mdx-login-cancel" type="button" onClick={() => Session.cancelLogin()}>Esc</button>
           {signupApi && <button className="mdx-login-register" type="button" onClick={() => {
             setNotice(''); Session.loginError = undefined; setRegistering(true);

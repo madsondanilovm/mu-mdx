@@ -366,7 +366,8 @@ export class ConnectionPresence {
     if (packet.length < codeIndex + 2) return null;
     const code = packet[codeIndex];
     const sub = packet[codeIndex + 1];
-    const isLogin = (code === LOGIN_CODE && sub === LOGIN_SUB_CODE) || (code === TOKEN_LOGIN_CODE && sub === TOKEN_LOGIN_SUB_CODE);
+    const isLogin = (code === LOGIN_CODE && sub === LOGIN_SUB_CODE) ||
+      (code === TOKEN_LOGIN_CODE && (sub === TOKEN_LOGIN_SUB_CODE || sub === 0x06 || sub === 0x07));
     if (!isLogin) return null;
     if (packet.length < NAME_OFFSET + NAME_LENGTH) return null;
 

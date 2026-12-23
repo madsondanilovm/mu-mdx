@@ -2584,3 +2584,12 @@
     animation: none;
   }
 }
+
+.ws-page .ws-runner {
+  width: calc(var(--runner-h) * .52);
+  transform: translateX(-50%);
+}
+.ws-page .ws-loader { --runner-h: clamp(90px, 15vh, 150px); }
+.ws-page .ws-loader-track { height: 5px; background: rgba(224, 194, 161, .2); }
+.ws-page .ws-loader-fill { background: linear-gradient(90deg, #96362a, #e5a971); }
+.ws-page .ws-card { border-radius: 16px; }

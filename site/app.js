@@ -73,7 +73,18 @@
   // ---------- menu mobile ----------
   const nav = $('.nav'), btn = $('.menu-btn');
   btn.addEventListener('click', () => { const o = nav.classList.toggle('open'); btn.setAttribute('aria-expanded', o); });
-  $$('.nav a').forEach((a) => a.addEventListener('click', () => nav.classList.remove('open')));
+  const groups = $$('.nav-group');
+  groups.forEach(group => group.addEventListener('toggle', () => {
+    if (group.open) groups.filter(other => other !== group).forEach(other => { other.open = false; });
+  }));
+  $$('.nav a').forEach((a) => a.addEventListener('click', () => {
+    nav.classList.remove('open');
+    btn.setAttribute('aria-expanded', 'false');
+    groups.forEach(group => { group.open = false; });
+  }));
+  document.addEventListener('click', e => {
+    if (!nav.contains(e.target)) groups.forEach(group => { group.open = false; });
+  });
 
   // ---------- toast ----------
   let tt;

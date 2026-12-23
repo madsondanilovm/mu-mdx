@@ -218,3 +218,39 @@ img { max-width: 100%; display: block; }
 .launcher-download { margin: 0 auto 22px; max-width: 420px; color: #ddc9b2; font-size: 14px; }
 .launcher-download summary { cursor: pointer; color: #f3c68a; }
 .launcher-download p { margin: 8px 0; }
+
+/* MDx navigation and cinematic landing */
+.nav-group { position: relative; }
+.nav-group summary {
+  color: var(--text); cursor: pointer; list-style: none; font-weight: 600;
+  padding: 10px 3px;
+}
+.nav-group summary::-webkit-details-marker { display: none; }
+.nav-group summary::after { content: '⌄'; color: var(--gold); margin-left: 7px; }
+.nav-group > div {
+  position: absolute; top: 100%; left: -12px; min-width: 180px; display: grid;
+  padding: 8px; background: #17131a; border: 1px solid var(--line);
+  border-radius: 10px; box-shadow: 0 12px 32px #0008;
+}
+.nav-group:not([open]) > div { display: none; }
+.nav-group > div a { padding: 8px 12px; border-radius: 6px; white-space: nowrap; }
+.nav-group > div a:hover { background: #ffffff0d; }
+.hero { text-align: left; place-items: center start; min-height: min(850px, 100vh); padding: 100px max(6vw, 24px) 70px; }
+.hero-bg {
+  background: linear-gradient(90deg, rgba(11,10,15,.5), transparent 70%),
+    linear-gradient(0deg, var(--bg), transparent 28%),
+    url('assets/citadel-v2.webp') center / cover no-repeat;
+  animation: none; transform: none;
+}
+.hero-inner { width: min(640px, 100%); }
+.hero .slogan, .hero .sub { margin-left: 0; }
+.hero .cta { justify-content: flex-start; }
+.hero .stats { margin-left: 0; }
+.hero .launcher-download { margin-left: 0; }
+.section-head { text-align: left; }
+.section-head h2::after { margin-left: 0; }
+@media (max-width: 860px) {
+  .nav-group > div { position: static; box-shadow: none; }
+  .hero { min-height: 75vh; }
+  .hero-bg { background-position: 65% center; }
+}

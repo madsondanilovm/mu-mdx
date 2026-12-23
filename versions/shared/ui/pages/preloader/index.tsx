@@ -30,7 +30,6 @@ import { DownloadView } from './downloadView';
 import { LoadingRunner } from './loadingRunner';
 import { openDiscord } from '../../discord';
 import { MdxBrand } from './mdxBrand';
-import { LightningLine } from './lightningLine';
 import { Hellfire } from './hellfire';
 import { FooterStrike } from './footerStrike';
 import { MuFrame } from '@/controllers/interface/components/mu_frame';
@@ -309,6 +308,10 @@ export const PreloaderPage = observer(({ onPlayOffline }: { onPlayOffline: () =>
     if (!leaving) leave(() => onPlayOffline());
   };
 
+  useEffect(() => {
+    if (phase === 'ready') start();
+  }, [phase]);
+
   // Enter enters from the grid or the search box. Anywhere else it belongs to
   // what has the focus: Enter in a server address or a password is not a
   // request to connect, and on a button it presses that button. Escape leaves
@@ -401,24 +404,12 @@ export const PreloaderPage = observer(({ onPlayOffline }: { onPlayOffline: () =>
         {!open && <p className="mdx-citadel-tagline">{t('worlds.mdxTagline')}</p>}
 
         <div className="ws-stage">
-          <LightningLine phase={phase} />
-
-          {phase === 'loading' ? (
+          {phase !== 'open' ? (
             <LoadingRunner
               progress={load.progress}
               done={load.done}
               label={loadText}
             />
-          ) : phase === 'ready' ? (
-            <button
-              type="button"
-              className="ws-start anim-host"
-              autoFocus
-              onClick={uiClick(start)}
-            >
-              <Icon name="play" />
-              {t('worlds.start')}
-            </button>
           ) : (
             <>
               {/* A line spread out from where Start was, then split in two:

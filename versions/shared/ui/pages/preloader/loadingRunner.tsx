@@ -1,8 +1,5 @@
 import { useRef } from 'react';
-import { LightningBar } from './lightningBar';
 import { useBarMotion } from '@/controllers/loading/creep';
-
-const PART = (name: string) => `/ui/world_select/runner_${name}.webp`;
 
 /**
  * The background load as a bar with a hunter running along it, the way
@@ -30,7 +27,6 @@ export const LoadingRunner = ({
   const at = done ? 1 : peak.current;
   // Creeps past the report with `loadBarCreep` (`controllers/loading/creep.ts`).
   const { shown, transition } = useBarMotion(at);
-  const runner = useRef<HTMLDivElement>(null);
 
   return (
     <div
@@ -43,35 +39,8 @@ export const LoadingRunner = ({
       <div className="ws-loader-track">
         <div className="ws-loader-fill" style={{ transform: `scaleX(${shown})`, transition }} />
       </div>
-      <LightningBar runner={runner} />
-      {/* Transforms, which keep animating while the scene build holds the main thread. */}
       <div className="ws-runner-track" style={{ transform: `translateX(${shown * 100}%)`, transition }}>
-        <div ref={runner} className="ws-runner">
-          <span className="ws-runner-dust">
-            <i />
-            <i />
-          </span>
-          <span className="ws-runner-rig">
-            <img
-              className="ws-runner-part ws-runner-left"
-              src={PART('left_leg')}
-              alt=""
-              draggable={false}
-            />
-            <img
-              className="ws-runner-part ws-runner-right"
-              src={PART('right_leg')}
-              alt=""
-              draggable={false}
-            />
-            <img
-              className="ws-runner-part ws-runner-body"
-              src={PART('body')}
-              alt=""
-              draggable={false}
-            />
-          </span>
-        </div>
+        <div className="ws-runner"><span className="mdx-knight-walk" aria-hidden="true" /></div>
       </div>
       <p className="ws-loader-label ws-mono">{label}</p>
     </div>

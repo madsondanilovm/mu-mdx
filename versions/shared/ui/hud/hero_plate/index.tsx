@@ -62,7 +62,7 @@ export const HeroPlate = observer(() => {
       </div>
       <div className="hero-body">
         <div className="hero-title">
-          <strong>{Hero.name}</strong>
+          <strong>{Hero.isGameMaster ? 'GM' : Hero.name}</strong>
           <span>{getClassName(Hero.charClass)}</span>
         </div>
         <Pool kind="hp" label="HP" read={hp} />

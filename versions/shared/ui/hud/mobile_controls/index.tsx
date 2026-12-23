@@ -2,6 +2,8 @@ import './style.less';
 import { observer } from 'mobx-react-lite';
 import { AppState, UIState } from '@/controllers/interface/uiState';
 import { useIsMobile } from '@/controllers/interface/mobile';
+import { useSyncExternalStore } from 'react';
+import { t } from '@/i18n';
 import { AttackButton } from './attackButton';
 import { MoveStick } from './moveStick';
 import { MoveButton } from './moveButton';
@@ -17,11 +19,19 @@ import { SkillPad } from './skillPad';
  * opts itself back in - the pattern every other widget here follows.
  */
 export const MobileControls = observer(() => {
+  const portrait = useSyncExternalStore(subscribeOrientation, isPortrait, () => false);
   if (!useIsMobile()) return null;
   // Not over the loading screen: `playerEntity` is plain per-frame state and
   // would not re-render this when it arrives, so the observable state is what
   // gates the pad.
   if (AppState.uiState !== UIState.World) return null;
+  if (portrait) return (
+    <div className="mobile-rotate-screen" role="dialog" aria-modal="true">
+      <span aria-hidden="true">↻</span>
+      <p>{t('mobile.rotate')}</p>
+      <button type="button" onClick={enableLandscape}>{t('mobile.fullscreen')}</button>
+    </div>
+  );
 
   return (
     <div className="mobile-controls">
@@ -33,3 +43,26 @@ export const MobileControls = observer(() => {
     </div>
   );
 });
+
+function isPortrait() {
+  return typeof window !== 'undefined' && window.innerHeight > window.innerWidth;
+}
+
+function subscribeOrientation(callback: () => void) {
+  window.addEventListener('resize', callback);
+  window.addEventListener('orientationchange', callback);
+  return () => {
+    window.removeEventListener('resize', callback);
+    window.removeEventListener('orientationchange', callback);
+  };
+}
+
+async function enableLandscape() {
+  try {
+    await document.documentElement.requestFullscreen?.();
+    const orientation = screen.orientation as ScreenOrientation & { lock?: (mode: string) => Promise<void> };
+    await orientation?.lock?.('landscape');
+  } catch {
+    // Some mobile browsers require the user to rotate the device manually.
+  }
+}

@@ -3,7 +3,10 @@
 import type en from './en';
 
 export default {
+  'pvp.enterNotice': 'Área PvP: al matar aquí no recibirás PK.',
   'mobile.walk': 'Caminar',
+  'mobile.rotate': 'Gira el teléfono para jugar en horizontal.',
+  'mobile.fullscreen': 'Activar pantalla completa horizontal',
   'mobile.attack': 'Atacar al monstruo más cercano',
   'loading.word': 'Cargando...',
   'common.ok': 'Aceptar',

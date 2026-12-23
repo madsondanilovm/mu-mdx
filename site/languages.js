@@ -1,6 +1,8 @@
 (function () {
   const select = document.querySelector('#site-language');
   const translations = {
+    'Menu': ['Menu', 'Menú'], 'Informações': ['Information', 'Información'],
+    'Jogadores e Guilds': ['Players and guilds', 'Jugadores y gremios'],
     'Início': ['Home', 'Inicio'], 'Notícias': ['News', 'Noticias'], 'Servidor': ['Server', 'Servidor'],
     'Doação': ['Donate', 'Donación'], 'Regras': ['Rules', 'Reglas'], 'Criar conta': ['Create account', 'Crear cuenta'],
     'Jogar agora': ['Play now', 'Jugar ahora'], '▶ Jogar agora': ['▶ Play now', '▶ Jugar ahora'],

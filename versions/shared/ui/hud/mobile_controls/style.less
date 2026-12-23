@@ -249,3 +249,31 @@
     bottom: @bar-clearance + @attack-size + @button-gap;
   }
 }
+
+.mobile-rotate-screen {
+  position: absolute;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  background: #151018;
+  color: #f1ddc1;
+  pointer-events: auto;
+  touch-action: none;
+  text-align: center;
+  font: 600 17px system-ui, sans-serif;
+  span { font-size: 56px; color: #e1a66f; }
+  button {
+    padding: 12px 18px;
+    border: 1px solid #a66d48;
+    border-radius: 10px;
+    background: #38201e;
+    color: inherit;
+    font: inherit;
+  }
+}
+.mobile-stick { width: 136px; height: 136px; }
+.mobile-stick-knob { width: 56px; height: 56px; margin: -28px 0 0 -28px; }
