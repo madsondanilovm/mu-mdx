@@ -56,7 +56,7 @@ import { installLoginMusic } from '../controllers/sound/loginMusic';
 import { setKeyProfile } from '../controllers/interface/keyBindings';
 import { installBrowserHotkeyGuard } from '../controllers/interface/browserHotkeys';
 import { SessionResume } from '../modules/session/sessionResume';
-import { reaction } from 'mobx';
+import { autorun, reaction } from 'mobx';
 import { watchStateWarnings } from '../modules/hero/stateWarnings';
 import { watchPageTitle } from '../modules/servers/pageTitle';
 import {
@@ -426,6 +426,15 @@ ReactDOM.createRoot(document.getElementById('root')!).render(
     <App />
   </React.StrictMode>
 );
+
+// The start watch (public/boot-watch.js): the first drawn frame ends it, the page names where a phone died after it.
+const stage = (window as { __mdxStage?: (name: string) => void }).__mdxStage;
+if (stage) {
+  engine.onEndFrameObservable.addOnce(() => {
+    stage('ready');
+    autorun(() => stage(`page ${UIState[AppState.uiState]}`));
+  });
+}
 
 if (Session.isOffline) {
   playOffline();

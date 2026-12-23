@@ -17,6 +17,9 @@ the interface controller's (`AppState`, `controllers/interface/uiState.ts`).
   tab; on another build it clears the cache and reloads (`controllers/assets/cacheReset.ts`) at once
   while there is no game session (the server list, where a disconnect lands too), else once the
   session ends; never from the login, the characters or the world. A session flag stops a reload loop.
+- Start watch (`public/boot-watch.js`, ours): a plain script before the game that follows the start
+  (`__mdxStage`), shows the error on the page when it stops, reloads once when an old copy of the page
+  asks for removed files, and reports to `/diag`, which only the web service's log reads.
 - `warpScreen.ts`: `warpShowsScreen(...)`, whether a warp covers the scene with the loading screen: not for
   a warp within the map up in the world (`ReceiveTeleport` loads no world for it, WSclient.cpp:2201-2204).
 - `offline.ts`: `playOffline()`, the offline test scene (`/offline`, the preloader's Play Offline):

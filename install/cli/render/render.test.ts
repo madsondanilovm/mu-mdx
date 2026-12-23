@@ -203,6 +203,13 @@ describe('caddyfile', () => {
     expect(text).not.toContain('auto_https off');
   });
 
+  it('never lets a browser keep the page, and logs only who opened it', () => {
+    for (const c of [domain, ip]) {
+      expect(caddyfile(c)).toContain('header @page Cache-Control no-cache');
+      expect(caddyfile(c)).toContain('@quiet not path / /diag');
+    }
+  });
+
   it('leaves the e-mail block out when no e-mail was given', () => {
     const text = caddyfile({ ...domain, email: '' });
     expect(text).not.toContain('email');

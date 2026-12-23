@@ -32,12 +32,24 @@ function proxySite(): string {
   return [manifestRoute(), `\thandle {\n\t${proxyTo(PORTS.proxy)}\n\t}`].join('\n');
 }
 
+/** Who opened the page and where its start stopped (public/boot-watch.js), and nothing else, in the web service's log. */
+function startLog(): string {
+  return [
+    '\tlog',
+    '\t@quiet not path / /diag',
+    '\tlog_skip @quiet',
+    '\thandle /diag {\n\t\theader Cache-Control no-store\n\t\trespond 204\n\t}',
+  ].join('\n');
+}
+
 /** A missing `.gz` sidecar must 404, never fall back to index.html (see compressedAssets.ts). */
 function clientSite(registerOrigin: string): string {
   return [
     manifestRoute(),
     apiRoutes(),
-    `\thandle {\n\t\troot * ${CLIENT_ROOT}\n\t\theader /Data/* Access-Control-Allow-Origin ${registerOrigin}\n\t\tfile_server\n\t}`,
+    startLog(),
+    // The page is asked for each time: a kept copy names files the next update removes.
+    `\thandle {\n\t\troot * ${CLIENT_ROOT}\n\t\t@page path / /index.html /boot-watch.js /sw.js /build.json\n\t\theader @page Cache-Control no-cache\n\t\theader /Data/* Access-Control-Allow-Origin ${registerOrigin}\n\t\tfile_server\n\t}`,
   ].join('\n');
 }
 
