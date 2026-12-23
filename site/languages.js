@@ -63,9 +63,11 @@
     }[lang];
     const url = window.MDX?.launchers?.[platform];
     document.querySelector('#launcher-title').textContent = labels[0];
-    document.querySelector('#launcher-help').textContent = url ? platform : labels[2];
+    document.querySelector('#launcher-help').textContent = url
+      ? ({ pt: 'Launcher nativo para Windows. O jogo abre no navegador.', en: 'Native Windows launcher. The game opens in your browser.', es: 'Launcher nativo para Windows. El juego se abre en el navegador.' }[lang])
+      : labels[2];
     const link = document.querySelector('#launcher-link');
-    link.textContent = url ? 'Download' : labels[1];
+    link.textContent = url ? ({ pt: 'Baixar launcher', en: 'Download launcher', es: 'Descargar launcher' }[lang]) : labels[1];
     link.href = url || (window.MDX?.linkJogar || document.querySelector('.js-jogar').href);
   }
   function apply() {
