@@ -1,8 +1,6 @@
 // Licensed under the MIT License. See LICENSE in the project root for full license information.
 namespace MUnique.OpenMU.GameLogic.MdxBots;
 
-using System.Globalization;
-using System.Text;
 using System.Text.RegularExpressions;
 
 /// <summary>The three characters a bot of ours can have.</summary>
@@ -33,6 +31,9 @@ public enum BotCue
 /// <summary>The bots' lines: typed like players type, never insulting anything but the way someone plays. `{0}` is the other player's name.</summary>
 public static partial class BotTalk
 {
+    private const string Accented = "áàâãéêíóôõúüç";
+    private const string Unaccented = "aaaaeeiooouuc";
+
     private static readonly Dictionary<(BotRole, BotCue), string[]> Lines = new()
     {
         [(BotRole.Newbie, BotCue.Idle)] =
@@ -144,19 +145,16 @@ public static partial class BotTalk
         return line.Replace("{0}", other, StringComparison.Ordinal);
     }
 
-    private static string Plain(string message)
+    /// <summary>Lower case without accents, by hand: the image runs .NET without culture data, which cannot take them apart.</summary>
+    private static string Plain(string message) => string.Create(message.Length, message, (plain, source) =>
     {
-        var plain = new StringBuilder();
-        foreach (var c in message.ToLowerInvariant().Normalize(NormalizationForm.FormD))
+        for (var i = 0; i < plain.Length; i++)
         {
-            if (CharUnicodeInfo.GetUnicodeCategory(c) != UnicodeCategory.NonSpacingMark)
-            {
-                plain.Append(c);
-            }
+            var c = char.ToLowerInvariant(source[i]);
+            var accent = Accented.IndexOf(c, StringComparison.Ordinal);
+            plain[i] = accent < 0 ? c : Unaccented[accent];
         }
-
-        return plain.ToString();
-    }
+    });
 
     [GeneratedRegex(@"\b(bots?|robo|npc|humano|pessoa de verdade)\b")]
     private static partial Regex AboutBots();
