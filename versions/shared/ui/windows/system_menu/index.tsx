@@ -10,6 +10,7 @@ import { UI_STAGE_HEIGHT, UI_STAGE_WIDTH, useUiViewport } from '@/controllers/in
 import { playUiSound } from '@/controllers/sound/sfx';
 import { isTypingInField } from '@/ecs/systems/keyboardInputSystem';
 import { SessionExit, type ExitKind } from '@/modules/session/sessionExit';
+import { openDiscord } from '../../discord';
 import { menuLabelStyle } from './labelFit';
 
 /**
@@ -18,26 +19,31 @@ import { menuLabelStyle } from './labelFit';
  * stage; the three ways out log out at once, Option opens the Options window. Reads `SessionExit`.
  */
 
-const LINES = 5;
+const LINES = 7;
 const TOP = 100;
 const BUTTON = { width: 108, height: 29 };
 const FIRST_BUTTON_Y = 23;
 const BUTTON_STEP = 30;
 const BUTTON_SPRITE = 'newui_btn_empty.OZT';
 
-const BUTTONS: { key: TextKey; exit?: ExitKind }[] = [
+/** `discord` is ours; the rest are the original's five. */
+const BUTTONS: { key: TextKey | 'discord'; exit?: ExitKind }[] = [
   { key: 'options.exitGame', exit: 'quit' },
   { key: 'options.selectServer', exit: 'servers' },
   { key: 'options.switchCharacter', exit: 'characters' },
   { key: 'options.title' },
+  { key: 'discord' },
   { key: 'common.cancel' },
 ];
 
+const labelOf = (key: TextKey | 'discord'): string => (key === 'discord' ? 'Discord' : t(key));
+
 function choose(index: number): void {
-  const { exit } = BUTTONS[index];
+  const { exit, key } = BUTTONS[index];
   SessionExit.closeMenu();
   if (exit) SessionExit.request(exit);
   // `OptionBtnDown`: the fourth button.
+  else if (key === 'discord') openDiscord();
   else if (index === 3) runInAction(() => MuWindows.setOpen('options', true));
 }
 
@@ -77,8 +83,8 @@ export const SystemMenuWindow = observer(() => {
             height={BUTTON.height}
             frames={{ up: 0, active: 1, down: 2 }}
             color="#ffffff"
-            label={t(key)}
-            labelStyle={menuLabelStyle(t(key))}
+            label={labelOf(key)}
+            labelStyle={menuLabelStyle(labelOf(key))}
             onClick={() => choose(i)}
             style={{
               position: 'absolute',

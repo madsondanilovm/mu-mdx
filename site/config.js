@@ -59,7 +59,7 @@ window.MDX = {
   // Contatos (deixe '' para esconder)
   contato: {
     whatsapp: '5582982328152',
-    discord: '',
+    discord: 'https://discord.gg/rsatM3p2C',
     instagram: '',
   },
 

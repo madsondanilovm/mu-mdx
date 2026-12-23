@@ -28,6 +28,7 @@ import { WorldsView } from './worldsView';
 import { SetupView } from './setupView';
 import { DownloadView } from './downloadView';
 import { LoadingRunner } from './loadingRunner';
+import { openDiscord } from '../../discord';
 import { MdxBrand } from './mdxBrand';
 import { LightningLine } from './lightningLine';
 import { Hellfire } from './hellfire';
@@ -378,6 +379,9 @@ export const PreloaderPage = observer(({ onPlayOffline }: { onPlayOffline: () =>
             {t(panelHidden ? 'worlds.showPanel' : 'worlds.hidePanel')}
           </Button>
         )}
+        <Button icon="discord" variant="ghost" small onClick={openDiscord}>
+          Discord
+        </Button>
         <LanguagePicker />
         <Button
           icon="gearFill"

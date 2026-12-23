@@ -36,6 +36,13 @@ const ICONS = {
       <path fill="currentColor" stroke="none" fillRule="evenodd" d="M19.26 9.75 22 9.97v4.06l-2.74.22-.54 1.3 1.78 2.09-2.86 2.86-2.09-1.78-1.3.54-.22 2.74H9.97l-.22-2.74-1.3-.54-2.09 1.78-2.86-2.86 1.78-2.09-.54-1.3L2 14.03V9.97l2.74-.22.54-1.3L3.5 6.36 6.36 3.5l2.09 1.78 1.3-.54.22-2.74h4.06l.22 2.74 1.3.54 2.09-1.78 2.86 2.86-1.78 2.09.54 1.3ZM15.1 12a3.1 3.1 0 1 0-6.2 0 3.1 3.1 0 1 0 6.2 0Z" />
     </g>
   ),
+  // A speech bubble with a face: our own drawing for the way to the community.
+  discord: (
+    <>
+      <path d="M5 5.5h14a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-5l-4 3v-3H5a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2Z" />
+      <path d="M9 10.2v1.8M15 10.2v1.8" />
+    </>
+  ),
   play: <path className="draw" d="M8 5.5v13l10-6.5-10-6.5Z" />,
   world: (
     <>
