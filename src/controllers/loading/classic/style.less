@@ -163,3 +163,64 @@
     animation: none;
   }
 }
+
+// Shared MDx loading artwork and the eight-frame walking knight.
+.mdx-knight-walk {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: url('/ui/mdx/knight-walk.webp') 0 0 / 800% 100% no-repeat;
+  animation: mdx-knight-walk 1.05s steps(8, end) infinite;
+}
+@keyframes mdx-knight-walk {
+  to { background-position: 114.285714% 0; }
+}
+.mdx-world-loading {
+  position: absolute;
+  inset: 0;
+  z-index: 100;
+  overflow: hidden;
+  background: linear-gradient(180deg, rgba(12, 9, 12, .15), rgba(12, 9, 12, .5)),
+    url('/ui/mdx/citadel-v2.webp') center / cover;
+  pointer-events: auto;
+  color: #f3dfbf;
+}
+.mdx-world-loading-brand {
+  position: absolute;
+  top: 20%;
+  left: 8%;
+  font: 800 clamp(36px, 6vw, 88px) Georgia, serif;
+  letter-spacing: .03em;
+  text-shadow: 0 3px 18px #140b0a;
+  strong { color: #d6a36d; }
+  small { font: 600 12px system-ui, sans-serif; letter-spacing: .3em; }
+}
+.mdx-world-loading-progress {
+  position: absolute;
+  bottom: 18%;
+  left: 12%;
+  width: 76%;
+  height: 5px;
+  border-radius: 8px;
+  background: rgba(232, 197, 160, .2);
+  p { margin: 16px 0 0; text-align: center; font: 500 14px system-ui, sans-serif; }
+}
+.mdx-world-loading-fill {
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+  transform-origin: left;
+  background: linear-gradient(90deg, #97362c, #e1a16b);
+  transition: transform .35s ease;
+}
+.mdx-world-loading-knight {
+  position: absolute;
+  bottom: 3px;
+  width: clamp(44px, 6vw, 86px);
+  aspect-ratio: 272 / 525;
+  transform: translateX(-50%);
+  transition: left .35s ease;
+}
+@media (prefers-reduced-motion: reduce) {
+  .mdx-knight-walk { animation: none; }
+}

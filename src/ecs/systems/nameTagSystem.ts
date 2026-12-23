@@ -112,8 +112,8 @@ export const NameTagSystem: ISystemFactory = world => {
       for (const entity of tags) {
         const tag = entity.nameTag!;
         if (tag.idLife > 0) tag.idLife -= ticks;
-        if (tag.life[0] > 0) tag.life[0] -= ticks;
-        if (tag.life[1] > 0) tag.life[1] -= ticks;
+        if (tag.life[0] > 0) tag.life[0] -= dt * TICKS_PER_SECOND;
+        if (tag.life[1] > 0) tag.life[1] -= dt * TICKS_PER_SECOND;
 
         // `MoveChat`: the owner is gone (out of scope or another map).
         const gone =

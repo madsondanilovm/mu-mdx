@@ -91,6 +91,8 @@ export const Session = new (class {
 
   loginProcessing = false;
 
+  loginConflict = false;
+
   loginError?: string;
 
   rememberLogin = true;
@@ -510,6 +512,28 @@ export const Session = new (class {
     this.sendTokenLogin(username, token);
   }
 
+  /** Retry only after the player explicitly agrees to close the old session. */
+  confirmTakeover(): void {
+    const { username, password, token } = this.lastLogin;
+    const name = stringToBytes(username, MAX_USERNAME_LENGTH);
+    Xor3Byte(name);
+    const secret = token ? new Uint8Array(token) : new Uint8Array(32);
+    if (!token) {
+      const encoded = stringToBytes(password, MAX_PASSWORD_LENGTH);
+      Xor3Byte(encoded);
+      secret.set(encoded);
+    }
+    const packet = TokenLoginPacket.createPacket();
+    packet.buffer.setUint8(3, token ? 0x07 : 0x06);
+    packet.setUsername(name, name.length);
+    packet.setToken(secret, secret.length);
+    packet.setClientVersion(gameVersion.clientVersionBytes);
+    this.loginConflict = false;
+    this.loginError = undefined;
+    this.loginProcessing = true;
+    this.sendToGS(packet.buffer);
+  }
+
   /**
    * "Account already connected" where the world asks for it (`retryLoginWhenConnected`): the same
    * login again in 2.5 s, up to 3 times, as a server that drops the old session then lets it in.
@@ -591,6 +615,7 @@ export const Session = new (class {
       connectionLost: observable,
       loginError: observable,
       loginProcessing: observable,
+      loginConflict: observable,
       rememberLogin: observable,
       playOnline: action,
       cancelLogin: action,

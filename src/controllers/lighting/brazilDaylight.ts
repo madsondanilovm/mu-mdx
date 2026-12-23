@@ -15,6 +15,6 @@ export function brazilDaylight(now = Date.now()): number {
   const time = hour + min / 60;
   const daylight = Math.min(1, Math.max(0, Math.min((time - 5) / 2, (19 - time) / 2)));
   const smooth = daylight * daylight * (3 - 2 * daylight);
-  gain = 0.58 + 0.42 * smooth;
+  gain = 0.88 + 0.18 * smooth;
   return gain;
 }

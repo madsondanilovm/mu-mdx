@@ -1,8 +1,10 @@
 import { ENUM_WORLD } from '@/core/types';
 import type { World } from '@/ecs/world';
-import { Color3, CreateBox, StandardMaterial } from '@/controllers/render/babylon/exports';
+import { Color3, CreateBox, CreatePlane, StandardMaterial, Texture } from '@/controllers/render/babylon/exports';
 import { TW_NOMOVE, TW_SAFEZONE } from '@/controllers/terrain/consts';
 import { serverSetting } from '@/modules/servers/serverManifest';
+import { addNotification } from '@/modules/chat';
+import { t } from '@/i18n';
 
 /**
  * MU MDx's PvP square where Lorencia's fountain stood (`pvpSquare` of the world's `server.json`).
@@ -45,6 +47,25 @@ export function openPvpSquare(world: World): void {
   };
 
   const middle = { x: x + size / 2, y: y + size / 2 };
+  const floor = CreatePlane('mdxPvpFloor', { width: size, height: size }, scene);
+  const floorMaterial = new StandardMaterial('mdxPvpFloorMaterial', scene);
+  const floorTexture = new Texture('/backdrops/mdx-pvp-floor.svg', scene);
+  floorTexture.hasAlpha = true;
+  floorMaterial.diffuseTexture = floorTexture;
+  floorMaterial.useAlphaFromDiffuseTexture = true;
+  floorMaterial.specularColor = Color3.Black();
+  floorMaterial.zOffset = -2;
+  floor.material = floorMaterial;
+  floor.isPickable = false;
+  floor.position.set(middle.x, world.getTerrainHeight(middle.x, middle.y) + 0.06, middle.y);
+  floor.rotation.x = Math.PI / 2;
+  let wasInside = false;
+  const noticeTimer = window.setInterval(() => {
+    const position = world.playerEntity?.transform?.pos;
+    const inside = !!position && inPvpSquare(position.x, position.z);
+    if (inside && !wasInside) addNotification(t('pvp.enterNotice'));
+    wasInside = inside;
+  }, 200);
   const meshes = [y, y + size].flatMap(edge => [
     box(middle.x, edge, size, CURB.width, CURB.height, 0, stone),
     box(middle.x, edge, size, CURB.width / 4, 0.02, CURB.height, ember),
@@ -76,6 +97,10 @@ export function openPvpSquare(world: World): void {
   world.add({
     worldIndex: ENUM_WORLD.WD_0LORENCIA,
     onDispose: () => {
+      window.clearInterval(noticeTimer);
+      floor.dispose();
+      floorMaterial.dispose();
+      floorTexture.dispose();
       for (const mesh of meshes) mesh.dispose();
       stone.dispose();
       ember.dispose();

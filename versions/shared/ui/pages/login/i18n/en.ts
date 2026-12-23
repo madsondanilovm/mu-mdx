@@ -1,6 +1,8 @@
 /** English text of the `login` page. See src/i18n/readme.md. */
 
 const en = {
+  'login.alreadyConnected': 'This account is already connected. Disconnect the previous session?',
+  'login.disconnectPrevious': 'Yes, disconnect',
   'login.enterCredentials': 'Enter your account name and password',
   'login.createAccount': 'Create account',
   'login.rememberMe': 'Remember me?',

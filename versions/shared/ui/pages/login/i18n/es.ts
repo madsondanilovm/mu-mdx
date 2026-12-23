@@ -3,6 +3,8 @@
 import type en from './en';
 
 export default {
+  'login.alreadyConnected': 'La cuenta ya está conectada. ¿Deseas desconectar la sesión anterior?',
+  'login.disconnectPrevious': 'Sí, desconectar',
   'login.enterCredentials': 'Escribe tu cuenta y tu contraseña',
   'login.createAccount': 'Crear cuenta',
   'login.rememberMe': '¿Recordarme?',

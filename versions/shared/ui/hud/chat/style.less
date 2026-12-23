@@ -516,3 +516,22 @@ html:not(.mu-mobile) .chat-line {
 }
 .chat-line { border-radius: 4px; text-shadow: 0 1px 2px #000; }
 .chat-filter-tabs, .chat-input { border-radius: 5px; }
+.chat-log.framed {
+  background: linear-gradient(145deg, rgba(24, 22, 29, .88), rgba(10, 12, 19, .76));
+  border-radius: 7px;
+  box-shadow: inset 0 0 0 1px rgba(188, 152, 96, .38), 0 3px 12px #0007;
+}
+.chat-line {
+  font-family: 'Trebuchet MS', sans-serif;
+  letter-spacing: .01em;
+  text-shadow: 0 1px 2px #000, 0 0 3px #000;
+}
+.chat-filter-all {
+  border-radius: 4px;
+  background: rgba(26, 24, 32, .9);
+  &.active { color: #ffe0a4; box-shadow: inset 0 -2px #c69654; }
+}
+.chat-input .chat-field:focus {
+  background: rgba(30, 26, 34, .65);
+  border-radius: 3px;
+}

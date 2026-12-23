@@ -78,7 +78,7 @@ function placeEmblem(world: World): void {
 }
 
 export function dressSquare(world: World): void {
-  if (isOn('lorenciaSquare')) placeEmblem(world);
+  if (isOn('lorenciaSquare') && !hasPvpSquare()) placeEmblem(world);
   if (!christmasSeason()) return;
 
   const tree = decor(TREE);

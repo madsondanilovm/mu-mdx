@@ -17,7 +17,7 @@ import { Servers } from '@/modules/servers';
 import { Session } from './state';
 import { AppState, UIState } from '@/controllers/interface/uiState';
 import { gameServerTarget } from '../servers/serverConfig';
-import { serverSetting } from '../servers/serverManifest';
+import { serverOffersLoginTokens } from '../servers/serverManifest';
 import { DirectLogin, directChannel } from '../servers/directLogin';
 import { ServerConfig } from '../servers/serverConfig';
 import { quests } from '../quests';
@@ -132,16 +132,14 @@ export function installNet(): void {
       return;
     }
 
-    // A world whose server drops the old session on this refusal asks for the login again.
-    if (
-      p.Success === LoginResponseLoginResultEnum.AccountAlreadyConnected &&
-      serverSetting('retryLoginWhenConnected') &&
-      Session.retryLogin()
-    ) {
+    if (p.Success === LoginResponseLoginResultEnum.AccountAlreadyConnected) {
       runInAction(() => {
-        Session.loginProcessing = true;
-        Session.loginError = t('login.closingOldSession');
+        Session.loginProcessing = false;
+        Session.loginConflict = serverOffersLoginTokens();
+        Session.loginError = t('login.alreadyConnected');
+        AppState.uiState = UIState.Login;
       });
+      SessionResume.onLoginFailed();
       return;
     }
 

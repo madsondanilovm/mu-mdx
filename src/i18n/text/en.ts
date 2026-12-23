@@ -1,7 +1,10 @@
 /** English text of no single owner: shared by many (`common.*`, language names). See src/i18n/readme.md. */
 
 const en = {
+  'pvp.enterNotice': 'You entered the PvP area. Killing here does not give PK.',
   'mobile.walk': 'Walk',
+  'mobile.rotate': 'Rotate your phone to landscape to play.',
+  'mobile.fullscreen': 'Enable landscape fullscreen',
   'mobile.attack': 'Attack the nearest monster',
   'loading.word': 'Now loading...',
   'common.ok': 'OK',

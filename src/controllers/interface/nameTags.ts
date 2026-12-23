@@ -23,12 +23,11 @@ export const ID_LIFE_CREATE = 100;
 /** ...and every later hover refreshes it to 10 (ZzzInterface.cpp:1114/1141). */
 export const ID_LIFE_REFRESH = 10;
 
-/** `AddChat` flag 0: speech bubbles (ObjectMessage) last `len * 2 + 160` ticks. */
-export function bubbleLifetime(text: string): number {
-  return text.length * 2 + 160;
+/** Speech remains visible for three seconds. */
+export function bubbleLifetime(_text: string): number {
+  return 3 * TICKS_PER_SECOND;
 }
-/** `AddChat` flag 1: player chat lasts 1000 ticks. */
-export const CHAT_LIFETIME = 1000;
+export const CHAT_LIFETIME = 3 * TICKS_PER_SECOND;
 /** Lines of 20+ characters are split in two (`CutText`). */
 export const CUT_TEXT_LENGTH = 20;
 

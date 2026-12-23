@@ -27,12 +27,15 @@
       </select>
     </label>
     <nav class="nav">
-      <a href="#inicio">Início</a>
-      <a href="#noticias">Notícias</a>
-      <a href="#servidor">Servidor</a>
-      <a href="#ranking">Ranking</a>
-      <a href="#doacao" data-if="doacao">Doação</a>
-      <a href="#regras">Regras</a>
+      <details class="nav-group"><summary>Menu</summary><div>
+        <a href="#inicio">Início</a><a href="#noticias">Notícias</a>
+      </div></details>
+      <details class="nav-group"><summary>Informações</summary><div>
+        <a href="#servidor">Servidor</a><a href="#regras">Regras</a><a href="#doacao" data-if="doacao">Doação</a>
+      </div></details>
+      <details class="nav-group"><summary>Ranking</summary><div>
+        <a href="#ranking">Jogadores e Guilds</a>
+      </div></details>
       <a class="btn btn-ghost js-cadastro" href="#">Criar conta</a>
       <a class="btn btn-gold js-jogar" href="#">Jogar agora</a>
     </nav>
