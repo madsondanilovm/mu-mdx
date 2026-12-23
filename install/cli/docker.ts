@@ -30,6 +30,13 @@ export class Stack {
     if (r.code !== 0) throw new Error(r.err || r.out);
   }
 
+  /** Starts what changed, then the proxy again: OpenMU restarted on its own leaves it in a network that is gone. */
+  async upAndRejoin(): Promise<void> {
+    await this.up();
+    const r = await this.compose(['restart', 'proxy']);
+    if (r.code !== 0) throw new Error(r.err || r.out);
+  }
+
   async stop(...services: string[]): Promise<void> {
     await this.compose(['stop', ...services]);
   }

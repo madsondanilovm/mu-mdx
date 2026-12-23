@@ -67,7 +67,7 @@ export async function update(c: Config, p: Paths): Promise<void> {
     await git('merge', '--ff-only', '-q', `origin/${c.branch}`);
     saveState(c, p);
     await buildAll(stack, logFile(p, 'update'));
-    await ui.task('Restarting', () => stack.up());
+    await ui.task('Restarting', () => stack.upAndRejoin());
     const failed = (await ui.task('Waiting for every service to answer', () => settledChecks(() => checks(stack)))).filter(r => !r.ok);
     if (failed.length) throw new Error(`Not answering after the update: ${failed.map(f => f.name).join(', ')}`);
     ui.outro('Updated.');
@@ -77,7 +77,7 @@ export async function update(c: Config, p: Paths): Promise<void> {
     await git('reset', '--hard', '-q', before);
     saveState(c, p);
     await buildAll(stack, logFile(p, 'rollback'));
-    await stack.up();
+    await stack.upAndRejoin();
     ui.note(`If the data needs to go back too: ${pc.bold(`mu restore ${saved}`)}`, 'Rolled back');
     process.exit(1);
   }
