@@ -344,6 +344,7 @@ export type GameOptions = {
    * zoom step reads it.
    */
   firstPersonBob: boolean;
+  firstPersonLock: boolean;
   /**
    * Run the latched ALT drop names through `lootFilter.ts` instead of naming
    * every pile on the ground. ALT held still shows all of them.
@@ -686,6 +687,7 @@ const DEFAULTS: GameOptions = {
   wsadMovement: false,
   thirdPersonMouseLook: false,
   firstPersonBob: true,
+  firstPersonLock: false,
   autoReconnect: true,
   lootFilter: false,
   dropTooltips: true,

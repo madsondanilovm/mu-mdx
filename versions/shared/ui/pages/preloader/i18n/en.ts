@@ -1,6 +1,7 @@
 /** English text of the `preloader` page. See src/i18n/readme.md. */
 
 const en = {
+  'worlds.mdxTagline': 'The pioneering web MU, with a first-person camera.',
   'preloader.playOffline': 'Play Offline',
 
   'server.list': 'Servers',

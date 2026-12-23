@@ -1,8 +1,11 @@
 import { Vector3, type ArcRotateCamera } from '../../controllers/render/babylon/exports';
 import type { ISystemFactory } from '../world';
 import { AppState, UIState } from '../../controllers/interface/uiState';
+import { GameOptions } from '@/controllers/settings';
+import { PlayerAction } from '@versions/shared/objects/enum';
 import {
   installCameraControl,
+  isMouseLookActive,
   releaseMouseLook,
   showHeroBody,
   updateGameCamera,
@@ -55,8 +58,17 @@ export const CameraFollowSystem: ISystemFactory = world => {
         world.mapIndex,
         world.keyboardInput.pressedKeys,
         playerEntity.modelObject?.node ?? null,
-        dt
+        dt,
+        playerEntity.transform.rot.y
       );
+      // In first person the local idle pose turns with the view. Combat and
+      // movement animations retain their own facing.
+      const action = playerEntity.playerAnimation?.action;
+      if (GameOptions.firstPersonLock && GameOptions.cameraControl && isMouseLookActive()
+          && action !== undefined && action >= PlayerAction.PLAYER_STOP_MALE
+          && action <= PlayerAction.PLAYER_STOP_RIDE_WEAPON) {
+        playerEntity.transform.rot.y = camera.alpha - Math.PI / 2;
+      }
     },
   };
 };

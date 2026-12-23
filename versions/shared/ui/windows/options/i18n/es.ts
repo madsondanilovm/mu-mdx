@@ -48,6 +48,8 @@ export default {
   'options.cameraControl': 'Control de cámara',
   'options.cameraFov': 'Campo de visión',
   'options.wsadMovement': 'Moverse con W A S D',
+  'options.firstPersonLock': "Bloquear vista en primera persona",
+  'options.help.firstPersonLock': "Mantiene la cámara a la altura de los ojos y sigue la dirección del personaje. W A S D permite moverse.",
   'options.firstPersonBob': 'Balanceo de la cabeza en primera persona',
   'options.thirdPersonMouseLook':
     'Vista con el ratón también en tercera persona',

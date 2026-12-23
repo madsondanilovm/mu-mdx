@@ -2,6 +2,8 @@ import {
   UniversalCamera,
   Vector3,
   Viewport,
+  SceneLoader,
+  type AssetContainer,
   type Camera,
   type CustomMaterial,
 } from '@/controllers/render/babylon/exports';
@@ -79,6 +81,20 @@ export function createClassPreview(
 
   let model: ModelObject | null = null;
   let currentClass = -1;
+  let pedestal: AssetContainer | null = null;
+  let disposed = false;
+  void SceneLoader.LoadAssetContainerAsync('/backdrops/', 'mdx-pedestal.glb', scene)
+    .then(container => {
+      if (disposed) { container.dispose(); return; }
+      pedestal = container;
+      for (const mesh of container.meshes) {
+        mesh.layerMask = PREVIEW_LAYER_MASK;
+        mesh.isPickable = false;
+      }
+      if (container.meshes[0]) container.meshes[0].position.copyFrom(PREVIEW_ORIGIN);
+      container.addAllToScene();
+    })
+    .catch(error => console.warn('Could not load character pedestal', error));
 
   const applyParameters = (object: ModelObject, classType: number) => {
     const params = parametersFor(classType);
@@ -218,6 +234,8 @@ export function createClassPreview(
     setClass,
 
     dispose: () => {
+      disposed = true;
+      pedestal?.dispose();
       scene.onBeforeRenderObservable.remove(beforeRender);
       scene.onAfterRenderObservable.remove(afterRender);
       scene.onBeforeCameraRenderObservable.remove(beforeCamera);

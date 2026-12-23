@@ -9,6 +9,9 @@ import {
   Mesh,
   PointerEventTypes,
   Scene,
+  SceneLoader,
+  type AssetContainer,
+  type TransformNode,
   StandardMaterial,
   Vector3,
 } from '../../controllers/render/babylon/exports';
@@ -185,7 +188,15 @@ export const CharacterSelectSystem: ISystemFactory = world => {
 
   /** Visual ground circle for each spawned character. */
   const circleVisuals = new Map<Entity, CircleVisual>();
-  const podiums = new Map<Entity, Mesh[]>();
+  const podiums = new Map<Entity, TransformNode[]>();
+  let podiumAsset: AssetContainer | null = null;
+  void SceneLoader.LoadAssetContainerAsync('/backdrops/', 'mdx-pedestal.glb', world.scene)
+    .then(asset => {
+      if (world.scene.isDisposed) { asset.dispose(); return; }
+      podiumAsset = asset;
+      world.scene.onDisposeObservable.addOnce(() => asset.dispose());
+    })
+    .catch(error => console.warn('Could not load lineup pedestal', error));
   let podiumStone: StandardMaterial | null = null;
   let podiumTrim: StandardMaterial | null = null;
 
@@ -318,8 +329,8 @@ export const CharacterSelectSystem: ISystemFactory = world => {
           const podium = podiums.get(entity);
           vis.mesh.position.set(pos.x, pos.y + (podium ? 0.065 : RING_LIFT), pos.z);
           if (podium) {
-            podium[0].position.set(pos.x, pos.y + 0.015, pos.z);
-            podium[1].position.set(pos.x, pos.y + 0.045, pos.z);
+            podium[0].position.set(pos.x, pos.y + (podium.length === 1 ? 0.045 : 0.015), pos.z);
+            podium[1]?.position.set(pos.x, pos.y + 0.045, pos.z);
           }
       }
 
@@ -495,7 +506,17 @@ export const CharacterSelectSystem: ISystemFactory = world => {
         alpha: 0,
       });
 
-      if (isOn('closeLineup')) {
+      if (isOn('closeLineup') && podiumAsset) {
+        const instance = podiumAsset.instantiateModelsToScene(name => `mdx_${character.Name}_${name}`);
+        const root = instance.rootNodes[0] as TransformNode | undefined;
+        if (root) {
+          root.scaling.scaleInPlace(3.04);
+          root.position.set(position.x, position.y + 0.045, position.z);
+          for (const mesh of root.getChildMeshes()) mesh.isPickable = false;
+          podiums.set(entity, [root]);
+          circleMesh.position.y = position.y + 0.065;
+        }
+      } else if (isOn('closeLineup')) {
         if (!podiumStone) {
           podiumStone = new StandardMaterial('lineupStone', world.scene);
           podiumStone.diffuseColor = new Color3(0.12, 0.09, 0.10);

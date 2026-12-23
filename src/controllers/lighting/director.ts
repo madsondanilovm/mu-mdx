@@ -1,4 +1,5 @@
 import { isOn } from '../fidelity';
+import { brazilDaylight } from './brazilDaylight';
 import {
   Observable,
   type ArcRotateCamera,
@@ -480,7 +481,7 @@ export function createLookDirector(
     const emitterGain = shaped ? (candlesDev ?? shown.candles) * roomShare : 1;
     // The event dim rides on the light, not the grade, so every lit path takes
     // it and the emissive art does not.
-    const sceneGain = keyGain * dim;
+    const sceneGain = keyGain * dim * (room ? 1 : brazilDaylight());
     const sunShare = shaped ? profile.sun.share : 0;
     const skyIntensity = shaped ? 1 - sunShare : 1;
 

@@ -110,7 +110,12 @@ export const LORENCIA_LIGHTS: Partial<Record<number, readonly LightEmitter[]>> =
 
   55: [createFire([-150, -150, 140]), createFire([150, -150, 140])],
 
-  80: [createFire([90, -200, 30]), createFire([90, 200, 30])],
+  80: [createFire([90, -200, 30]), createFire([90, 200, 30])].map(fire => ({
+    ...fire,
+    pointGain: 0.35,
+    pointRange: 3,
+    terrain: { range: 2, color: [0.55, 0.45, 0.35] as const, flicker: { min: 0.3, max: 0.5, steps: 5 } },
+  })),
 
   90: [
     {

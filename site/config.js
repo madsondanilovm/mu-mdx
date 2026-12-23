@@ -5,14 +5,15 @@
 // =====================================================================
 window.MDX = {
   nome: 'MU MDx',
-  pronuncia: 'emi-dê-équis',
-  slogan: 'O MU Online clássico, direto no seu navegador.',
+  slogan: 'O Mu web pioneiro, com câmera em primeira pessoa.',
   subtitulo: 'Sem download, sem instalação. Crie sua conta e entre em Lorencia em segundos.',
 
   // Links do jogo. Deixe vazio ('') para o site descobrir sozinho pelo domínio:
   //   mumdx.com.br  ->  https://play.mumdx.com.br  e  https://register.mumdx.com.br
   linkJogar: '',
   linkCadastro: '',
+  // URLs de instaladores nativos, quando disponíveis.
+  launchers: { windows: '', android: '', ios: '' },
 
   // Informações do servidor (aparecem na seção "Servidor")
   servidor: {

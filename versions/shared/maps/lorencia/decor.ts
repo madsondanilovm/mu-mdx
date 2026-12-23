@@ -26,7 +26,7 @@ const GIFT_SCALE = 0.45;
 /** The open paving between the fountain and the north planters. */
 const EMBLEM = { x: 141.5, y: 134.3, width: 1.8 };
 /** The same in the middle of the PvP square, which has the room. */
-const SQUARE_EMBLEM = { x: 141, y: 128, width: 2.6 };
+const SQUARE_EMBLEM = { x: 141, y: 128, width: 5.2 };
 const EMBLEM_RATIO = 1.5;
 
 class DecorObject extends ModelObject {
@@ -61,7 +61,7 @@ function placeEmblem(world: World): void {
   const { scene } = world;
   const mesh = CreatePlane('mdxEmblem', { width, height: width / EMBLEM_RATIO }, scene);
   const material = new StandardMaterial('mdxEmblem', scene);
-  const texture = new Texture('/ui/world_select/logo.webp', scene);
+  const texture = new Texture('/backdrops/mdx-arena.svg', scene);
   texture.hasAlpha = true;
   material.diffuseTexture = texture;
   material.useAlphaFromDiffuseTexture = true;

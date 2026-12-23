@@ -9,6 +9,7 @@ import { setSceneCovered } from '@/controllers/render/sceneCover';
 import { liteAssetsReady } from '@/modules/servers/liteAssets';
 import { Session } from '@/modules/session';
 import { t } from '@/i18n';
+import { MdxBrand } from './mdxBrand';
 
 /**
  * Ours, from gonzaPollini/mu-season1-client: the preloader page for `?direct` (`DirectLogin.auto`).
@@ -17,8 +18,7 @@ import { t } from '@/i18n';
  * preloader (`fallback`). A download that stops short offers "Enter anyway". See pages/readme.md.
  */
 
-const ART = '/backdrops/character-select.jpeg';
-const LOGO = '/ui/world_select/logo.webp';
+const ART = '/backdrops/mdx-citadel.webp';
 /** After the download, how long the login scene behind may still take before the page leaves anyway. */
 const SCENE_WAIT_MS = 15000;
 
@@ -76,7 +76,8 @@ export const DirectLoadPage = observer(({ fallback }: { fallback: ReactNode }) =
   return (
     <div className="dl-screen" style={{ backgroundImage: `url(${ART})` }}>
       <div className="dl-main">
-        <img className="dl-logo" src={LOGO} alt="" draggable={false} />
+          <MdxBrand />
+          <p className="mdx-citadel-tagline">{t('worlds.mdxTagline')}</p>
         <div className="dl-percent">{percent}%</div>
         <div className="dl-bar">
           <div className="dl-fill" style={{ transform: `scaleX(${shown})`, transition }} />

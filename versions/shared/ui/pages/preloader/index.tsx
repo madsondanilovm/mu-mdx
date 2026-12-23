@@ -366,6 +366,7 @@ export const PreloaderPage = observer(({ onPlayOffline }: { onPlayOffline: () =>
       className={`ws-page${loaded ? ' is-loaded' : ''}${open ? ' is-open' : ''}${open && panelHidden ? ' is-panel-hidden' : ''}${leaving ? ' is-leaving' : ''}`}
     >
       <Backdrop />
+      <div className="mdx-citadel-art" aria-hidden="true" />
       {open && <Hellfire />}
 
       <header className="ws-top">
@@ -397,6 +398,7 @@ export const PreloaderPage = observer(({ onPlayOffline }: { onPlayOffline: () =>
 
       <main className="ws-main">
         <MdxBrand />
+        {!open && <p className="mdx-citadel-tagline">{t('worlds.mdxTagline')}</p>}
 
         <div className="ws-stage">
           <LightningLine phase={phase} />

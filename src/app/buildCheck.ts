@@ -1,8 +1,7 @@
-import { reaction } from 'mobx';
-import { t } from '@/i18n';
+import { observable, runInAction } from 'mobx';
 import { AppState, UIState } from '@/controllers/interface/uiState';
 import { clearCacheAndReload } from '@/controllers/assets/cacheReset';
-import { addNotification } from '@/modules/chat';
+export const updateNotice = observable({ build: '', notes: {} as Record<string, string[]>, dismissed: '' });
 
 /**
  * A tab left open across a deploy keeps running the old build. Every build ships `build.json`
@@ -55,28 +54,25 @@ function reloadFor(build: string): void {
 /** A game server session is up: from the login screen on. The server list has none. */
 export const inGameSession = (state: UIState) => state !== UIState.Preloader && state !== UIState.Servers;
 
-let waiting = false;
-
 async function check(): Promise<void> {
   const served = await servedBuild();
   const own = typeof BUILD_ID === 'string' ? BUILD_ID : 'dev';
   const action = buildAction(own, served, inGameSession(AppState.uiState), reloadedFor());
-  if (!served || action === 'none') return;
-  if (action === 'reload') {
-    reloadFor(served);
-    return;
-  }
-  if (waiting) return;
-  waiting = true;
-  addNotification(t('notify.updateAvailable'), 'info');
-  const stop = reaction(
-    () => inGameSession(AppState.uiState),
-    still => {
-      if (still) return;
-      stop();
-      reloadFor(served);
+  if (!served || action === 'none' || updateNotice.build === served) return;
+  const notes: Record<string, string[]> = {};
+  try {
+    const response = await fetch('./release-notes.json', { cache: 'no-store' });
+    const data = await response.json() as Record<string, unknown>;
+    for (const [lang, list] of Object.entries(data)) {
+      if (Array.isArray(list)) notes[lang] = list.filter((x): x is string => typeof x === 'string').slice(0, 20);
     }
-  );
+  } catch { /* Release notes are optional. */ }
+  runInAction(() => { updateNotice.build = served; updateNotice.notes = notes; });
+}
+
+/** Only an explicit player action may reload an active session. */
+export function applyUpdate(): void {
+  if (updateNotice.build) reloadFor(updateNotice.build);
 }
 
 /** Started once by `boot.tsx`. */

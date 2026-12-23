@@ -186,7 +186,7 @@ export const PlayerControllerSystem: ISystemFactory = world => {
     let strafe = 0;
 
     if (
-      GameOptions.wsadMovement &&
+      (GameOptions.wsadMovement || GameOptions.firstPersonLock) &&
       playerEntity &&
       camera &&
       // Dead until the server respawns us, the same gate the click walk has.

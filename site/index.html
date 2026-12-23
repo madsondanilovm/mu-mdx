@@ -21,6 +21,11 @@
       <span class="brand-mu">MU</span><span class="brand-mdx">MDx</span>
     </a>
     <button class="menu-btn" aria-label="Abrir menu" aria-expanded="false">☰</button>
+    <label class="site-language"><span class="sr-only">Idioma</span>
+      <select id="site-language" aria-label="Idioma">
+        <option value="pt">Português</option><option value="en">English</option><option value="es">Español</option>
+      </select>
+    </label>
     <nav class="nav">
       <a href="#inicio">Início</a>
       <a href="#noticias">Notícias</a>
@@ -38,13 +43,17 @@
     <div class="hero-inner">
       <div class="status-pill" id="status-pill"><span class="dot"></span><span id="status-text">Verificando servidor…</span></div>
       <h1 class="logo"><span class="logo-mu">MU</span><span class="logo-mdx">MDx</span></h1>
-      <p class="pron" id="pronuncia"></p>
       <p class="slogan" id="slogan"></p>
       <p class="sub" id="subtitulo"></p>
       <div class="cta">
         <a class="btn btn-gold btn-lg js-jogar" href="#">▶ Jogar agora</a>
         <a class="btn btn-ghost btn-lg js-cadastro" href="#">Criar conta grátis</a>
       </div>
+      <details class="launcher-download">
+        <summary id="launcher-title">Instalar launcher</summary>
+        <p id="launcher-help"></p>
+        <a class="btn btn-ghost" id="launcher-link" href="#">Abrir jogo</a>
+      </details>
       <div class="stats">
         <div><strong id="st-online">–</strong><span>Online agora</span></div>
         <div><strong id="st-contas">–</strong><span>Contas</span></div>
@@ -147,5 +156,6 @@
   <div class="toast" id="toast" role="status"></div>
   <script src="config.js"></script>
   <script src="app.js"></script>
+  <script src="languages.js"></script>
 </body>
 </html>

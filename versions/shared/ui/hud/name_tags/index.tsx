@@ -30,6 +30,7 @@ import {
   shopTitleSummary,
   unionLine,
 } from '@/controllers/interface/nameTags';
+import { Hero } from '@/modules/hero';
 import { Social } from '@/modules/social/social';
 import { guildMarkDataUrl, isEmptyGuildMark } from '@/core/guildMark';
 import { Economy } from '@/modules/economy/economy';
@@ -92,7 +93,7 @@ function buildLines(entity: TagEntity): Line[] {
   const tag = entity.nameTag;
   const hero = Ecs.world?.playerEntity;
   const isHero = entity === hero;
-  const isGm = !!entity.isGm;
+  const isGm = !!entity.isGm || (isHero && Hero.isGameMaster);
 
   const relation = isHero
     ? GuildRelation.Union
@@ -212,7 +213,7 @@ onLanguageChanged(() => languageEpoch++);
 function readTagInputs(entity: TagEntity, out: TagInputs): void {
   const tag = entity.nameTag;
   const isHero = entity === Ecs.world?.playerEntity;
-  const isGm = !!entity.isGm;
+  const isGm = !!entity.isGm || (isHero && Hero.isGameMaster);
   const guildId = entity.guild?.id;
   const guild = guildId !== undefined ? GuildMarks.get(guildId) : undefined;
 
@@ -336,9 +337,10 @@ const NameTag = ({
           {line.gm && (
             <span className="gm-insignia" aria-label="Game Master">
               <svg viewBox="0 0 24 26" aria-hidden="true">
-                <path d="M12 1 22 5v10c0 5-5 8-10 10C7 23 2 20 2 15V5z" fill="#392313" stroke="#e9bd68" strokeWidth="1.5" />
-                <path d="m6 9 3 3 3-5 3 5 3-3-2 8H8z" fill="#f7d388" />
+                <path d="M13 1c2 7 8 8 8 15a9 9 0 0 1-18 0c0-4 3-8 6-11 0 5 2 6 3 7 2-4 2-7 1-11z" fill="#e66026" stroke="#ffbf58" strokeWidth="1.2" />
+                <path d="M12 10c1 4 5 5 5 9a5 5 0 0 1-10 0c0-3 3-5 5-9z" fill="#ffdc82" />
               </svg>
+              <b>GM</b>
             </span>
           )}
           {line.mark && (
@@ -354,7 +356,7 @@ const NameTag = ({
           {line.prefix && (
             <span style={{ color: line.prefix.colour }}>{line.prefix.text}</span>
           )}
-          {line.isName ? line.text : <EmojiText text={line.text} size={BALLOON_EMOJI_PX} />}
+          {line.isName ? (line.gm ? <span className="gm-fire-text">{line.text}</span> : line.text) : <EmojiText text={line.text} size={BALLOON_EMOJI_PX} />}
         </div>
       ))}
     </div>
