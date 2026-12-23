@@ -31,6 +31,7 @@ import {
   unionLine,
 } from '@/controllers/interface/nameTags';
 import { Hero } from '@/modules/hero';
+import { VoiceControl } from '../../components/VoiceControl';
 import { Social } from '@/modules/social/social';
 import { guildMarkDataUrl, isEmptyGuildMark } from '@/core/guildMark';
 import { Economy } from '@/modules/economy/economy';
@@ -359,6 +360,7 @@ const NameTag = ({
           {line.isName ? (line.gm ? <span className="gm-fire-text">{line.text}</span> : line.text) : <EmojiText text={line.text} size={BALLOON_EMOJI_PX} />}
         </div>
       ))}
+      {entity === Ecs.world?.playerEntity && <VoiceControl />}
     </div>
   );
 };
