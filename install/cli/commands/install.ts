@@ -3,6 +3,7 @@ import { mkdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { DEFAULTS, clientOrigin, type Config } from '../config';
 import { Stack, dockerProblem } from '../docker';
+import { applyMdxRules } from '../mdxRules';
 import { checks, waitForOpenMu } from '../health';
 import { installLauncher } from '../launcher';
 import { openFirewall } from '../firewall';
@@ -75,6 +76,7 @@ export async function finish(stack: Stack): Promise<void> {
     }
     return r;
   });
+  if (results.every(r => r.ok)) await ui.task('Applying MDx game rules', () => applyMdxRules(stack));
   ui.note(results.map(r => `${r.ok ? pc.green('ok  ') : pc.red('DOWN')}  ${r.name}`).join('\n'), 'Health');
 
   if (await ui.confirm('Open the firewall for the web ports (and keep SSH open)?', true)) await openFirewall(c);

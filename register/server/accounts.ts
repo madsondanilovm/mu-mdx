@@ -2,6 +2,7 @@
 import type { Sql } from 'postgres';
 import bcrypt from 'bcryptjs';
 import { isReservedName } from '../../src/modules/servers/reservedNames';
+import { normalizeSecurityAnswer } from '../../src/modules/servers/securityQuestions';
 
 /** OpenMU's `AccountState` (DataModel/Entities/Account.cs). */
 export const AccountState = { Normal: 0, GameMaster: 2, Banned: 4 } as const;
@@ -92,7 +93,7 @@ const BCRYPT_VARIANT = '$2a$';
  * and the sync call would stall every other request in the process for that
  * long. `bcryptjs` chunks the async path so the loop keeps turning.
  */
-async function hashPassword(password: string): Promise<string> {
+export async function hashPassword(password: string): Promise<string> {
   const hash = await bcrypt.hash(password, BCRYPT_COST);
 
   if (hash.startsWith(BCRYPT_VARIANT)) return hash;
@@ -113,7 +114,8 @@ export async function createAccount(
   sql: Sql,
   username: string,
   password: string,
-  state: AccountState = AccountState.Normal
+  state: AccountState = AccountState.Normal,
+  recovery?: { question: string; answer: string; codeHash: string }
 ): Promise<string | null> {
   const existing = await sql`
     SELECT 1 FROM data."Account" WHERE lower("LoginName") = lower(${username}) LIMIT 1
@@ -129,15 +131,22 @@ export async function createAccount(
     // first use, and inventing one here would mean writing `ItemStorage` too.
     // `EMail` is NOT NULL but the form does not ask for one, so it takes the
     // empty string.
-    await sql`
+    const answerHash = recovery ? await bcrypt.hash(normalizeSecurityAnswer(recovery.answer), BCRYPT_COST) : null;
+    await sql.begin(async tx => {
+      const [account] = await tx<{ Id: string }[]>`
       INSERT INTO data."Account" (
         "Id", "LoginName", "PasswordHash", "SecurityCode", "EMail",
         "RegistrationDate", "State", "TimeZone", "VaultPassword", "IsVaultExtended"
       ) VALUES (
         gen_random_uuid(), ${username}, ${passwordHash}, '', '',
         now(), ${state}, 0, '', false
-      )
-    `;
+      ) RETURNING "Id"
+      `;
+      if (recovery && account) {
+        await tx`INSERT INTO mu_plugins.account_recovery (account_id, question, answer_hash, code_hash)
+          VALUES (${account.Id}, ${recovery.question}, ${answerHash!}, ${recovery.codeHash})`;
+      }
+    });
   } catch (err) {
     // The unique index on `LoginName` is what actually prevents duplicates: the
     // check above races, and loses to two submissions of the same name landing

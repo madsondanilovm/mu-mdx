@@ -20,3 +20,6 @@ body.mu-cursor-hidden * {
   image-rendering: pixelated;
   will-change: transform;
 }
+
+// The browser cursor is used over the update notice.
+body:has(.mdx-update:hover) .mu-cursor { visibility: hidden; }

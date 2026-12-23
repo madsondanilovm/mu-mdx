@@ -1,5 +1,7 @@
 .mdx-update {
-  position: fixed; right: 16px; top: 64px; z-index: 10000;
+  &, * { cursor: auto !important; }
+  button, button:hover { cursor: pointer !important; }
+  position: fixed; right: 16px; top: 64px; z-index: 10000; pointer-events: auto;
   width: min(340px, calc(100vw - 32px)); box-sizing: border-box;
   padding: 18px; border: 1px solid #b48850; border-radius: 10px;
   background: #17141a; color: #f4e4cb; box-shadow: 0 8px 30px #0009;

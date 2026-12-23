@@ -5,6 +5,7 @@ import { createPortal } from 'react-dom';
 import type { Item } from '@/ecs/world';
 import { Hero } from '@/modules/hero';
 import { Merchant } from '@/modules/npc_shop';
+import { npcPrice } from '@/modules/mdx_npcprice/prices';
 import { Pets } from '@/modules/pets';
 import { buildItemTooltip, ItemLinkHover, type TooltipLine } from '@/controllers/interface';
 import {
@@ -96,11 +97,12 @@ function priceLines(
   }
 
   if (context === 'shop' && shop) {
-    const price = itemValue(item, 0);
+    const customPrice = npcPrice(item.group, item.num);
+    const price = customPrice ?? itemValue(item, 0);
     const taxed = withTax(price, shop.taxRate);
     lines.push({
       text:
-        shop.taxRate > 0
+        shop.taxRate > 0 && customPrice === undefined
           ? t('shop.priceTaxed', { taxed: zen(taxed), base: zen(price) })
           : t('shop.price', { amount: zen(price) }),
       color,

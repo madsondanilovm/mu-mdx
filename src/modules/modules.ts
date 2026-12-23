@@ -35,6 +35,7 @@ import gm from './gm/module';
 import credits from './credits/module';
 import voice from './mdx_voice/module';
 import rewards from './mdx_rewards/module';
+import npcPrices from './mdx_npcprice/module';
 
 export const MODULES: readonly ModuleDef[] = [
   servers,
@@ -71,4 +72,5 @@ export const MODULES: readonly ModuleDef[] = [
   credits,
   voice,
   rewards,
+  npcPrices,
 ];

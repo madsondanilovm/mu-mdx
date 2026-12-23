@@ -1,0 +1,13 @@
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
+import type { Stack } from './docker';
+
+/** Apply the versioned MDx rules after OpenMU has initialized its database. */
+export async function applyMdxRules(stack: Stack): Promise<void> {
+  for (const file of ['mdx_travel_prices.sql', 'mdx_drop_balance.sql']) {
+    const sql = readFileSync(join(stack.paths.repo, 'openmu', 'sql', file), 'utf8');
+    const result = await stack.exec('database', ['psql', '-U', 'postgres', '-d', 'openmu', '-v', 'ON_ERROR_STOP=1'], sql);
+    if (result.code !== 0) throw new Error(`${file}: ${result.err || result.out}`);
+  }
+  await stack.restartGame();
+}

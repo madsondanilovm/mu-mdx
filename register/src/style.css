@@ -46,6 +46,7 @@ body {
   background:
     radial-gradient(ellipse at 50% 40%, #2a2118 0%, #0b0907 70%, #000 100%);
 }
+.mdx-register-page { display: grid; place-items: center; }
 
 /*
  * `UIMng.cpp:226` centres the window horizontally and puts it two thirds of the

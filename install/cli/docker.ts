@@ -37,6 +37,14 @@ export class Stack {
     if (r.code !== 0) throw new Error(r.err || r.out);
   }
 
+  /** Rejoin the proxy immediately after restarting the game network. */
+  async restartGame(): Promise<void> {
+    const game = await this.compose(['restart', 'openmu-startup']);
+    if (game.code !== 0) throw new Error(game.err || game.out);
+    const proxy = await this.compose(['restart', 'proxy']);
+    if (proxy.code !== 0) throw new Error(proxy.err || proxy.out);
+  }
+
   async stop(...services: string[]): Promise<void> {
     await this.compose(['stop', ...services]);
   }
