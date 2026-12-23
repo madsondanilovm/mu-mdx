@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <defs>
+    <pattern id="grid" width="128" height="128" patternUnits="userSpaceOnUse">
+      <path d="M0 0H128V128" fill="none" stroke="#ff7970" stroke-opacity=".28" stroke-width="3"/>
+      <path d="M64 55l9 9-9 9-9-9z" fill="#ff9a82" fill-opacity=".28"/>
+    </pattern>
+  </defs>
+  <path d="M0 0h1024v1024H0z" fill="#b52a26" fill-opacity=".30"/>
+  <path d="M0 0h1024v1024H0z" fill="url(#grid)"/>
+  <path d="M18 18h988v988H18z" fill="none" stroke="#ff684f" stroke-opacity=".8" stroke-width="9"/>
+  <path d="M35 35h954v954H35z" fill="none" stroke="#f2b26e" stroke-opacity=".65" stroke-width="3"/>
+  <g transform="rotate(45 512 512)" text-anchor="middle" font-family="Georgia,serif" paint-order="stroke" stroke="#351217" stroke-width="9" stroke-linejoin="round">
+    <text x="512" y="506" font-size="67" font-weight="bold" fill="#ffe2a4">MDx Online</text>
+    <text x="512" y="559" font-size="35" fill="#ffe0ba">(área PvP)</text>
+  </g>
+</svg>
