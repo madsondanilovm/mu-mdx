@@ -10,10 +10,6 @@ import { itemDrawLevel } from './itemDrawLevel';
 
 /** Improved emissive scale while the legacy passes are also drawn ("Both"). */
 const BOTH_SCALE = 0.65;
-// Keep the item colour visible without washing out the underlying textures.
-const SURFACE_GAIN = 0.65;
-const HALO_GAIN = 0.15;
-const LIGHT_GAIN = 0.15;
 
 /**
  * Item visual identity: a pure `(item) → ItemVisualTier` lookup every renderer reads.
@@ -73,11 +69,19 @@ const NONE: RGB = [0, 0, 0];
  * Improved-look colour of an item: the original's chrome colour for it
  * (PartObjectColor - gold for most, blue for Legendary / Lightning, white for
  * Silver Bow…), so the halo, the motes and the floor light all agree with the
- * legacy passes. Normalised so the brightest channel is 1;
+ * legacy passes. From +11 the PartObjectColor2 tint is mixed in, as the
+ * original adds that pass on top. Normalised so the brightest channel is 1;
  * `intensity` carries the level.
  */
-function improvedColour(legacy: LegacyItemColours): RGB {
-  const [r, g, b] = legacy.chrome;
+function improvedColour(legacy: LegacyItemColours, level: number): RGB {
+  let [r, g, b] = legacy.chrome;
+
+  if (level >= 11 && legacy.chrome2) {
+    const [r2, g2, b2] = legacy.chrome2;
+    r = r * 0.6 + r2 * 0.4;
+    g = g * 0.6 + g2 * 0.4;
+    b = b * 0.6 + b2 * 0.4;
+  }
 
   const peak = Math.max(r, g, b, 0.001);
 
@@ -128,7 +132,7 @@ export function itemVisualTier(item: Item | null | undefined, ground = false): I
 
   const glow = glowTierOf(level);
   const legacy = legacyItemColours(group, num);
-  const colour = improvedColour(legacy);
+  const colour = improvedColour(legacy, level);
 
   let emissive: RGB = NONE;
   let intensity = 0;
@@ -150,32 +154,32 @@ export function itemVisualTier(item: Item | null | undefined, ground = false): I
     case 2:
       // +9 / +10: the first "real" tier - clearly more than a sheen, with
       // a visible step between the two so the level reads at a glance.
-      emissive = [0.82 + colour[0] * 0.18, 0.84 + colour[1] * 0.16, 0.88 + colour[2] * 0.12];
-      intensity = level === 9 ? 0.48 : 0.62;
-      halo = 0.12;
-      pulse = 0.15;
+      emissive = colour;
+      intensity = level === 9 ? 1.1 : 1.3;
+      halo = level === 9 ? 0.32 : 0.38;
+      pulse = 0.45;
       pulseRate = 3;
       auraRate = level === 9 ? 18 : 24;
       crackleRate = level === 9 ? 4 : 5.5;
       break;
     case 3:
       // +11 / +12: dense motes, sparks, forked arcs and an orbit ring.
-      emissive = [0.88 + colour[0] * 0.12, 0.90 + colour[1] * 0.10, 0.94 + colour[2] * 0.06];
-      intensity = level === 11 ? 0.76 : 0.88;
-      halo = 0.15;
-      pulse = 0.15;
+      emissive = colour;
+      intensity = level === 11 ? 1.6 : 1.8;
+      halo = level === 11 ? 0.48 : 0.54;
+      pulse = 0.45;
       pulseRate = 3.5;
       auraRate = level === 11 ? 34 : 42;
       crackleRate = level === 11 ? 8 : 10;
       break;
     case 4:
-      emissive = [0.94 + colour[0] * 0.06, 0.96 + colour[1] * 0.04, 0.98 + colour[2] * 0.02];
-      intensity = 1.02 + (level - 13) * 0.12;
-      halo = 0.18 + (level - 13) * 0.015;
-      pulse = 0.12;
+      emissive = colour;
+      intensity = 2.1 + (level - 13) * 0.3;
+      halo = 0.62 + (level - 13) * 0.08;
+      pulse = 0.4;
       pulseRate = 4;
-      auraRate = 6 + (level - 13) * 2;
-      crackleRate = 1 + (level - 13) * 0.5;
+      auraRate = 52 + (level - 13) * 8;
+      crackleRate = 12 + (level - 13) * 2;
       break;
   }
 
@@ -266,13 +270,10 @@ export function itemGlowClock(): number {
 
 // --- animated colours (improved look) ----------------------------------------
 
-const EXC_GAIN = 0.08;
+const EXC_A: RGB = [0.2, 0.9, 1]; // cyan
+const EXC_B: RGB = [0.3, 1, 0.45]; // green
+const EXC_GAIN = 0.4;
 const EXC_RATE = 2.4;
-
-// A small neutral glint retains the set's own colour.
-function excellentTint(tier: ItemVisualTier, channel: number, phase: number): number {
-  return tier.legacy.chrome[channel] * (0.8 + 0.15 * phase) + 0.05 * phase;
-}
 
 const ANCIENT: RGB = [0.12, 0.65, 0.28];
 const ANCIENT_BASE = 0.25;
@@ -310,11 +311,12 @@ export function itemEmissiveAt<T extends ColorOut & { a?: number }>(
   const specials = legacyRenderLevel() > 0;
 
   if (tier.isExcellent && specials) {
+    // The classic exc colour sweep: cyan ↔ green on the shared clock.
     const m = 0.5 + 0.5 * Math.sin(t * EXC_RATE);
 
-    r += excellentTint(tier, 0, m) * EXC_GAIN;
-    g += excellentTint(tier, 1, m) * EXC_GAIN;
-    b += excellentTint(tier, 2, m) * EXC_GAIN;
+    r += (EXC_A[0] + (EXC_B[0] - EXC_A[0]) * m) * EXC_GAIN;
+    g += (EXC_A[1] + (EXC_B[1] - EXC_A[1]) * m) * EXC_GAIN;
+    b += (EXC_A[2] + (EXC_B[2] - EXC_A[2]) * m) * EXC_GAIN;
   }
 
   if (tier.isAncient && specials) {
@@ -338,7 +340,7 @@ export function itemEmissiveAt<T extends ColorOut & { a?: number }>(
   }
 
   // With the legacy wash underneath, the halo in the same colour doubles up.
-  const k = (legacyItemEffectsOn() ? BOTH_SCALE : 1) * SURFACE_GAIN;
+  const k = legacyItemEffectsOn() ? BOTH_SCALE : 1;
 
   out.r = r * k;
   out.g = g * k;
@@ -380,9 +382,9 @@ export function itemHaloAt<T extends ColorOut & { a?: number }>(
     const m = 0.5 + 0.5 * Math.sin(t * EXC_RATE);
     const e = EXC_GAIN * 0.5;
 
-    r += excellentTint(tier, 0, m) * e;
-    g += excellentTint(tier, 1, m) * e;
-    b += excellentTint(tier, 2, m) * e;
+    r += (EXC_A[0] + (EXC_B[0] - EXC_A[0]) * m) * e;
+    g += (EXC_A[1] + (EXC_B[1] - EXC_A[1]) * m) * e;
+    b += (EXC_A[2] + (EXC_B[2] - EXC_A[2]) * m) * e;
   }
 
   if (tier.isAncient && specials) {
@@ -405,7 +407,7 @@ export function itemHaloAt<T extends ColorOut & { a?: number }>(
     b += SOCKET[2] * k;
   }
 
-  const k = (legacyItemEffectsOn() ? BOTH_SCALE : 1) * HALO_GAIN;
+  const k = legacyItemEffectsOn() ? BOTH_SCALE : 1;
 
   out.r = r * k;
   out.g = g * k;
@@ -431,7 +433,7 @@ export function itemLightColorAt(
 
   const breath =
     1 - tier.pulse * 0.6 * (0.5 - 0.5 * Math.sin(t * tier.pulseRate));
-  const k = tier.lightGain * breath * LIGHT_GAIN;
+  const k = tier.lightGain * breath;
 
   out.r = tier.lightColor[0] * k;
   out.g = tier.lightColor[1] * k;
@@ -439,11 +441,11 @@ export function itemLightColorAt(
 
   if (tier.isExcellent && legacyRenderLevel() > 0) {
     const m = 0.5 + 0.5 * Math.sin(t * EXC_RATE);
-    const e = 0.15 * tier.lightGain * LIGHT_GAIN;
+    const e = 0.15 * tier.lightGain;
 
-    out.r += excellentTint(tier, 0, m) * e;
-    out.g += excellentTint(tier, 1, m) * e;
-    out.b += excellentTint(tier, 2, m) * e;
+    out.r += (EXC_A[0] + (EXC_B[0] - EXC_A[0]) * m) * e;
+    out.g += (EXC_A[1] + (EXC_B[1] - EXC_A[1]) * m) * e;
+    out.b += (EXC_A[2] + (EXC_B[2] - EXC_A[2]) * m) * e;
   }
 
   return out;

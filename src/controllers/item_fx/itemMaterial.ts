@@ -516,7 +516,6 @@ const FX_BODY_SHINE_CHROME = 0x800; // ...or Chrome01 alone (a Fenrir's one mesh
 const FX_AURA = 0x1000; // Ultra's outlaw: black body, itemGlow on the edge and brightest art only
 const FX_AURA_WING = 0x2000; // ...a wing: the membrane's own pattern is the vein
 const FX_AURA_BONE = 0x4000; // ...a wing's bone frame: lit red from its art
-const FX_UPGRADE_SHEEN = 0x8000; // Improved metal highlights for upgraded equipment
 
 /** Tint of the body shine passes, per mesh (`ModelObject.BodyShine`). */
 const BODY_SHINE_UNIFORM = 'muBodyShine';
@@ -533,7 +532,11 @@ const COVERAGE_UNIFORM = 'muCoverage';
  * exactly; the original's framebuffer clips at 1 while ours is tone mapped
  * and exposed, so the passes are eased a little to land on the same look.
  */
-const LEGACY_GAIN = '0.08';
+const LEGACY_GAIN = '0.65';
+
+/** Where the improved look starts to roll the brightest channel off, and how much it may still gain. */
+const ROLL_FROM = '0.7';
+const ROLL_ROOM = '0.6';
 
 /**
  * A blend mesh is the texel times `BodyLight * BlendMeshLight` (`RenderMesh`, ZzzBMD.cpp:1580-1596),
@@ -617,25 +620,6 @@ const legacyPasses = ({ color, texel, bodyLight, flat }: ShaderVars) => `
     bool fxSpecials = (fx & ${FX_SPECIALS}) != 0;
     bool fxChrome2Light = (fx & ${FX_CHROME2_FROM_LIGHT}) != 0;
 
-    // A restrained silver reflection follows the surface normals and camera.
-    // Keep the underlying albedo visible between the moving highlights.
-    if ((fx & ${FX_UPGRADE_SHEEN}) != 0 && fxLevel >= 9) {
-      float upgrade = clamp(float(fxLevel - 7) / 8.0, 0.0, 1.0);
-      vec3 n = normalize(normalW);
-      vec3 v = normalize(viewDirectionW);
-      vec3 reflection = reflect(-v, n);
-      float band = 1.0 - abs(fract(reflection.y * 1.8 + time * 0.09) * 2.0 - 1.0);
-      float streak = pow(band, 5.0);
-      float rim = pow(1.0 - clamp(abs(dot(n, v)), 0.0, 1.0), 3.0);
-      float detail = clamp(dot(${texel}.rgb, vec3(0.299, 0.587, 0.114)), 0.0, 1.0);
-      float sheen = upgrade * (0.20 + 0.80 * streak + 0.38 * rim) * (0.50 + 0.50 * detail);
-      float peak = max(max(${texel}.r, ${texel}.g), ${texel}.b);
-      float low = min(min(${texel}.r, ${texel}.g), ${texel}.b);
-      float saturation = (peak - low) / max(peak, 0.001);
-      vec3 metalTint = mix(vec3(0.91, 0.95, 1.0), ${texel}.rgb / max(peak, 0.001), saturation * 0.65);
-      ${color}.rgb += metalTint * sheen;
-    }
-
     // Improved look: the GlowLayer draws a soft capped halo (itemHaloAt);
     // this is the in-surface part. Two rules keep the armor readable at high
     // levels: the sheen rides the texel's own brightness squared, so the
@@ -700,9 +684,7 @@ const legacyPasses = ({ color, texel, bodyLight, flat }: ShaderVars) => `
       // RENDER_TEXTURE passes are vertex lit (BodyLight × IntensityTransform,
       // 0.2…1.2); the chrome passes are not - glColor3fv(BodyLight) only.
       vec3 lit = ${flat ? `${bodyLight}.rgb` : 'clamp(diffuseBase, vec3(0.2), vec3(1.2))'};
-      // The original chrome passes are additive. Keep them visible alongside
-      // the silver reflection, particularly on +13 to +15 equipment.
-      float fade = 0.30;
+      float fade = ${LEGACY_GAIN};
 
       if (fxLevel >= 3 && fxLevel < 5) {
         // +3 / +4: g_Luminosity tint, red (SceneManager.cpp:961, ZzzObject.cpp:10213)
@@ -750,7 +732,7 @@ const legacyPasses = ({ color, texel, bodyLight, flat }: ShaderVars) => `
           // Excellent: the item's own texture re-drawn additively, tinted
           // (L, 0.3L, 1-L) with L = sin(t*0.002)*0.5+0.5 (ZzzObject.cpp:10322)
           float L = sin(tms * 0.002) * 0.5 + 0.5;
-          ${color}.rgb += ${texel}.rgb * vec3(L, L * 0.3, 1.0 - L) * lit * fade;
+          ${color}.rgb += ${texel}.rgb * vec3(L, L * 0.3, 1.0 - L) * lit;
         } else if (fxAnc) {
           // Ancient: RENDER_CHROME3 at alpha sin(t*0.001)*0.5+0.4 (:10374)
           float a = sin(tms * 0.001) * 0.5 + 0.4;
@@ -760,6 +742,15 @@ const legacyPasses = ({ color, texel, bodyLight, flat }: ShaderVars) => `
             ${color}.rgb += texture2D(chrome2Sampler, vec2(d, 1.0 - d)).rgb * ancientColor * a * fade;
           }
         }
+      }
+    }
+
+    // Ours (improved look): the added passes clip channel by channel, which turned a +13 set white.
+    // The brightest channel rolls off instead and the other two follow it, so the set keeps its hue.
+    if (fxLegacy && fxLevel >= 7 && itemGlow.r + itemGlow.g + itemGlow.b > 0.0) {
+      float peak = max(max(${color}.r, ${color}.g), ${color}.b);
+      if (peak > ${ROLL_FROM}) {
+        ${color}.rgb *= (${ROLL_FROM} + ${ROLL_ROOM} * (1.0 - exp((${ROLL_FROM} - peak) / ${ROLL_ROOM}))) / peak;
       }
     }
 
@@ -882,10 +873,6 @@ function bindItemEffect(
 
   let fx = 0;
 
-  if (tier && tier.level >= 9 && improvedItemEffectsOn() && !auraOn && !mesh.metadata?.brightMesh) {
-    fx |= (tier.level & FX_LEVEL_MASK) | FX_UPGRADE_SHEEN;
-  }
-
   // Blend (bright) meshes are additive glow cards already; the original
   // skips NoneBlendMesh meshes in its chrome passes the same way.
   if (
@@ -895,7 +882,7 @@ function bindItemEffect(
     legacyItemEffectsOn() &&
     !mesh.metadata?.brightMesh
   ) {
-    fx |= (tier.level & FX_LEVEL_MASK) | FX_LEGACY;
+    fx = (tier.level & FX_LEVEL_MASK) | FX_LEGACY;
     if (tier.isExcellent) fx |= FX_EXCELLENT;
     if (tier.isAncient) fx |= FX_ANCIENT;
     if (legacyRenderLevel() > 0) fx |= FX_SPECIALS;

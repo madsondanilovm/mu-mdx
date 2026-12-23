@@ -6,13 +6,12 @@ vi.mock('@/controllers/settings', () => ({ GameOptions: { itemEffects: 3, effect
 import { itemEmissiveAt, itemHaloAt, itemVisualTier } from './itemVisualTier';
 
 describe('excellent item lighting', () => {
-  it('adds a silver sheen progressively while retaining the set tint', () => {
+  it('keeps the set tint in the light and the halo', () => {
     const tier = itemVisualTier({ group: 8, num: 21, lvl: 15, isExcellent: true } as never);
     const surface = itemEmissiveAt(tier, 1, { r: 0, g: 0, b: 0 });
     const halo = itemHaloAt(tier, 1, { r: 0, g: 0, b: 0 });
     expect(surface.r).toBeGreaterThanOrEqual(surface.g);
     expect(surface.g).toBeGreaterThanOrEqual(surface.b);
-    expect(surface.b / surface.r).toBeGreaterThan(0.9);
     expect(halo.r).toBeGreaterThan(halo.b);
   });
 
