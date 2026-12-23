@@ -55,7 +55,8 @@ const Orb = observer(({ kind, fill, value, sub }: { kind: 'hp' | 'mp'; fill: num
     <div className="mdx-orb-glass">
       <div className="mdx-orb-fill" style={{ transform: `translateY(${(1 - Math.max(0, Math.min(1, fill))) * 100}%)` }} />
     </div>
-    <strong>{value}</strong><span>{sub}</span>
+    <small className="mdx-orb-label">{kind.toUpperCase()}</small>
+    <strong>{value.toLocaleString()}</strong><span>{sub}</span>
   </div>
 ));
 
