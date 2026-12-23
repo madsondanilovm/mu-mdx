@@ -532,7 +532,7 @@ const COVERAGE_UNIFORM = 'muCoverage';
  * exactly; the original's framebuffer clips at 1 while ours is tone mapped
  * and exposed, so the passes are eased a little to land on the same look.
  */
-const LEGACY_GAIN = '0.65';
+const LEGACY_GAIN = '0.22';
 
 /**
  * A blend mesh is the texel times `BodyLight * BlendMeshLight` (`RenderMesh`, ZzzBMD.cpp:1580-1596),
