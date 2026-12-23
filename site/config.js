@@ -13,12 +13,12 @@ window.MDX = {
   linkJogar: '',
   linkCadastro: '',
   // URLs de instaladores nativos, quando disponíveis.
-  launchers: { windows: '', android: '', ios: '' },
+  launchers: { windows: '/downloads/MU-MDx-Launcher.exe', android: '', ios: '' },
 
   // Informações do servidor (aparecem na seção "Servidor")
   servidor: {
     versao: 'Season 6 Episódio 3',
-    experiencia: '100x',
+    experiencia: '50x',
     drop: '40%',
     levelMaximo: '400',
     masterLevel: 'Sim',

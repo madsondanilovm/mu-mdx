@@ -166,6 +166,7 @@ function targetSquareAt(
 const POTION_GROUP = 14;
 
 function isConsumable(item: Item): boolean {
+  if (item.group === 15 && item.num === 120) return true; // MDx Energético
   if (item.group !== POTION_GROUP) return false;
 
   const n = item.num;
@@ -732,3 +733,4 @@ export const Inventory = observer(() => {
     </MuItemWindow>
   );
 });
+
