@@ -273,7 +273,8 @@ internal sealed class ShopKeepers
     {
         if (keeper.Profile.Goods is ShopGoods.Jewels or ShopGoods.Wings)
         {
-            foreach (var (group, number, price, count) in keeper.Profile.Goods == ShopGoods.Jewels ? JewelGoods : WingGoods)
+            // Two pairs of wings fill a shop: which ones, and the feathers beside them, changes from stock to stock.
+            foreach (var (group, number, price, count) in keeper.Profile.Goods == ShopGoods.Jewels ? JewelGoods : [WingGoods[^1], .. WingGoods[..^1].OrderBy(_ => Random.Shared.Next())])
             {
                 var definition = keeper.GameContext.Configuration.Items.FirstOrDefault(d => d.Group == group && d.Number == number);
                 for (var n = there.Count(i => Equals(i.Definition, definition)); definition is not null && n < count; n++)
