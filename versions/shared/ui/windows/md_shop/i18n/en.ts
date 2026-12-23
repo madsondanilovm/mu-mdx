@@ -1,4 +1,12 @@
 const en = {
+  'reward.daily': 'Online rewards',
+  'reward.today': 'Today',
+  'reward.week': 'This week · Feather',
+  'reward.weekClaim': 'Claim weekly feather',
+  'reward.claimed': 'Claimed this week',
+  'reward.choose': 'Choose your hourly reward',
+  'reward.next': 'Next reward in',
+  'reward.receive': 'Receive reward',
   'reward.title': "Online reward",
   'reward.description': "Choose one jewel after 60 minutes online.",
   'reward.connecting': "Connecting to server…",
