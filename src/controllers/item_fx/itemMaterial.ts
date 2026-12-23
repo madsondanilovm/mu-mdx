@@ -516,6 +516,7 @@ const FX_BODY_SHINE_CHROME = 0x800; // ...or Chrome01 alone (a Fenrir's one mesh
 const FX_AURA = 0x1000; // Ultra's outlaw: black body, itemGlow on the edge and brightest art only
 const FX_AURA_WING = 0x2000; // ...a wing: the membrane's own pattern is the vein
 const FX_AURA_BONE = 0x4000; // ...a wing's bone frame: lit red from its art
+const FX_UPGRADE_SHEEN = 0x8000; // Improved metal highlights for upgraded equipment
 
 /** Tint of the body shine passes, per mesh (`ModelObject.BodyShine`). */
 const BODY_SHINE_UNIFORM = 'muBodyShine';
@@ -615,6 +616,21 @@ const legacyPasses = ({ color, texel, bodyLight, flat }: ShaderVars) => `
     bool fxLegacy = (fx & ${FX_LEGACY}) != 0;
     bool fxSpecials = (fx & ${FX_SPECIALS}) != 0;
     bool fxChrome2Light = (fx & ${FX_CHROME2_FROM_LIGHT}) != 0;
+
+    // A restrained silver reflection follows the surface normals and camera.
+    // Keep the underlying albedo visible between the moving highlights.
+    if ((fx & ${FX_UPGRADE_SHEEN}) != 0 && fxLevel >= 9) {
+      float upgrade = clamp(float(fxLevel - 7) / 8.0, 0.0, 1.0);
+      vec3 n = normalize(normalW);
+      vec3 v = normalize(viewDirectionW);
+      vec3 reflection = reflect(-v, n);
+      float band = 1.0 - abs(fract(reflection.y * 1.8 + time * 0.09) * 2.0 - 1.0);
+      float streak = pow(band, 5.0);
+      float rim = pow(1.0 - clamp(abs(dot(n, v)), 0.0, 1.0), 3.0);
+      float detail = clamp(dot(${texel}.rgb, vec3(0.299, 0.587, 0.114)), 0.0, 1.0);
+      float sheen = upgrade * (0.10 + 0.42 * streak + 0.20 * rim) * (0.4 + 0.6 * detail);
+      ${color}.rgb += vec3(0.88, 0.93, 1.0) * sheen;
+    }
 
     // Improved look: the GlowLayer draws a soft capped halo (itemHaloAt);
     // this is the in-surface part. Two rules keep the armor readable at high
@@ -860,6 +876,10 @@ function bindItemEffect(
 
   let fx = 0;
 
+  if (tier && tier.level >= 9 && improvedItemEffectsOn() && !auraOn && !mesh.metadata?.brightMesh) {
+    fx |= (tier.level & FX_LEVEL_MASK) | FX_UPGRADE_SHEEN;
+  }
+
   // Blend (bright) meshes are additive glow cards already; the original
   // skips NoneBlendMesh meshes in its chrome passes the same way.
   if (
@@ -869,7 +889,7 @@ function bindItemEffect(
     legacyItemEffectsOn() &&
     !mesh.metadata?.brightMesh
   ) {
-    fx = (tier.level & FX_LEVEL_MASK) | FX_LEGACY;
+    fx |= (tier.level & FX_LEVEL_MASK) | FX_LEGACY;
     if (tier.isExcellent) fx |= FX_EXCELLENT;
     if (tier.isAncient) fx |= FX_ANCIENT;
     if (legacyRenderLevel() > 0) fx |= FX_SPECIALS;
