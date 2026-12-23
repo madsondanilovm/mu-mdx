@@ -13,15 +13,15 @@ import {
   HERO_SPRITE,
   isPanned,
   MARKER_SIZE,
-  MARKER_SPRITE,
+  MarkerGlyph,
   NO_PAN,
   NPC_SIZE,
-  NPC_SPRITE,
   Sprite,
   TERRAIN_SIZE,
   useMapDrag,
   useMapRotation,
   usePartyMarkers,
+  useHuntMarkers,
   useWorldMinimap,
   type MapPan,
 } from './shared';
@@ -86,8 +86,8 @@ const MapMarker = ({
       onMouseEnter={() => setHovered(true)}
       onMouseLeave={() => setHovered(false)}
     >
-      <Sprite
-        file={MARKER_SPRITE[marker.kind] ?? NPC_SPRITE}
+      <MarkerGlyph
+        marker={marker}
         size={size}
         style={{ transform: `rotate(${markerTurn(marker.rotation, rotation)}deg)` }}
       />
@@ -110,6 +110,7 @@ export const MinimapCorner = observer(() => {
   const [map, setMap] = useState<number | undefined>(undefined);
   const minimap = useWorldMinimap(shown ? map : undefined);
   const partyMarkers = usePartyMarkers(shown, map);
+  const huntMarkers = useHuntMarkers(shown, map);
   const [zoom, setZoom] = useState(DEFAULT_ZOOM);
   const [pan, setPan] = useState<MapPan>(NO_PAN);
   const pictureRef = useRef<HTMLDivElement>(null);
@@ -200,6 +201,9 @@ export const MinimapCorner = observer(() => {
             ))}
             {partyMarkers.map((marker, i) => (
               <MapMarker key={`party-${i}`} marker={marker} mapSize={mapSize} rotation={rotation} />
+            ))}
+            {huntMarkers.map((marker, i) => (
+              <MapMarker key={`hunt-${i}`} marker={marker} mapSize={mapSize} rotation={rotation} />
             ))}
             <div
               ref={heroRef}

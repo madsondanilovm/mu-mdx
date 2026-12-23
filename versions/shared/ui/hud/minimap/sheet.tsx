@@ -20,16 +20,16 @@ import {
   HERO_SPRITE,
   isPanned,
   MARKER_SIZE,
-  MARKER_SPRITE,
+  MarkerGlyph,
   NO_PAN,
   NPC_SIZE,
-  NPC_SPRITE,
   Sprite,
   TERRAIN_SIZE,
   useHeroTile,
   useMapDrag,
   useMapRotation,
   usePartyMarkers,
+  useHuntMarkers,
   useWorldMinimap,
   type MapPan,
   type MapPoint,
@@ -96,8 +96,8 @@ const Marker = ({
   const dy = ((marker.x - center.x) / TERRAIN_SIZE) * mapSize;
 
   return (
-    <Sprite
-      file={MARKER_SPRITE[marker.kind] ?? NPC_SPRITE}
+    <MarkerGlyph
+      marker={marker}
       size={size}
       style={{
         position: 'absolute',
@@ -112,7 +112,7 @@ const Marker = ({
         onMouseEnter={() => onHover(marker)}
         onMouseLeave={() => onHover(null)}
       />
-    </Sprite>
+    </MarkerGlyph>
   );
 };
 
@@ -197,6 +197,7 @@ const SheetView = ({
 }) => {
   const hero = useHeroTile(true);
   const partyMarkers = usePartyMarkers(true, map);
+  const huntMarkers = useHuntMarkers(true, map);
   const [hovered, setHovered] = useState<MinimapMarker | null>(null);
   const [pan, setPan] = useState<MapPan>(NO_PAN);
   const scale = useUiStageScale();
@@ -261,6 +262,10 @@ const SheetView = ({
               rotation={rotation}
               onHover={setHovered}
             />
+          ))}
+          {huntMarkers.map((marker, i) => (
+            <Marker key={`hunt-${i}`} marker={marker} center={center} mapSize={mapSize}
+              rotation={rotation} onHover={setHovered} />
           ))}
           <Sprite
             file={HERO_SPRITE}

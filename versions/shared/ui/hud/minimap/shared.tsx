@@ -5,6 +5,9 @@ import { Ecs } from '@/ecs/current';
 import { Social } from '@/modules/social/social';
 import { loadWorldMinimap, type WorldMinimap } from '@/controllers/terrain/minimap';
 import { MinimapMarkerKind, type MinimapMarker } from '@/controllers/terrain/minimapData';
+import { isNpcOrTrapType } from '@/ecs/systems/attackSystem';
+import { monsterRegistry } from '@/controllers/monsters';
+import { MDX_HUNT_SPOTS } from '@versions/shared/maps/mdxHuntSpots';
 import { useMuSprite } from '@/controllers/interface/components/mu_sprite';
 import { MuButton } from '@/controllers/interface/components/mu_button';
 import { mapRotation } from './rotation';
@@ -67,6 +70,54 @@ export const MARKER_SIZE: Record<number, number> = {
   [MinimapMarkerKind.Npc]: NPC_SIZE,
   [MinimapMarkerKind.Portal]: PORTAL_SIZE,
   [PARTY_KIND]: PARTY_SIZE,
+  [MinimapMarkerKind.Monster]: 10,
+  [MinimapMarkerKind.HuntSpot]: 16,
+};
+
+/** The client receives only monsters in scope. Fixed spots remain visible across the map. */
+export function useHuntMarkers(active: boolean, map: number | undefined): MinimapMarker[] {
+  const [live, setLive] = useState<MinimapMarker[]>(NO_MARKERS);
+  useEffect(() => {
+    if (!active || map === undefined) return;
+    const sample = () => {
+      const world = Ecs.world;
+      if (!world || world.mapIndex !== map) return;
+      const next: MinimapMarker[] = [];
+      for (const e of world.netObjsQuery.entities) {
+        if (e.npcType === undefined || isNpcOrTrapType(e.npcType) || e.objOutOfScope || e.dying) continue;
+        const pos = e.transform.pos;
+        next.push({
+          kind: MinimapMarkerKind.Monster, x: Math.round(pos.x), y: Math.round(pos.z), rotation: 0,
+          name: monsterRegistry.def(e.npcType)?.Name ?? `#${e.npcType}`,
+        });
+      }
+      setLive(prev => prev.length === next.length && prev.every((m, i) =>
+        m.x === next[i].x && m.y === next[i].y && m.name === next[i].name
+      ) ? prev : next);
+    };
+    sample();
+    const id = setInterval(sample, 500);
+    return () => clearInterval(id);
+  }, [active, map]);
+  if (!active || map === undefined) return NO_MARKERS;
+  return [
+    ...MDX_HUNT_SPOTS.filter(s => s.map === map).map(s => ({
+      kind: MinimapMarkerKind.HuntSpot, x: s.x, y: s.y, rotation: 0, name: 'Spot BK',
+    })),
+    ...live,
+  ];
+}
+
+export const MarkerGlyph = ({ marker, size, style, children }: {
+  marker: MinimapMarker; size: number; style?: CSSProperties; children?: React.ReactNode;
+}) => {
+  if (marker.kind === MinimapMarkerKind.Monster || marker.kind === MinimapMarkerKind.HuntSpot) {
+    return (
+      <div className={marker.kind === MinimapMarkerKind.Monster ? 'minimap-monster-dot' : 'minimap-spot-dot'}
+        style={{ width: size, height: size, ...style }}>{children}</div>
+    );
+  }
+  return <Sprite file={MARKER_SPRITE[marker.kind] ?? NPC_SPRITE} size={size} style={style}>{children}</Sprite>;
 };
 
 export const MARKER_SPRITE: Record<number, string> = {
