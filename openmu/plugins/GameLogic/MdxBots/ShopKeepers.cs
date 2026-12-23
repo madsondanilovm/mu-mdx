@@ -105,6 +105,7 @@ internal sealed class ShopKeepers
             await this.CallRollAsync(gameContext, players, logger).ConfigureAwait(false);
         }
 
+        await this.TestBuyAsync(players, logger).ConfigureAwait(false);
         foreach (var keeper in this._keepers.Values)
         {
             if (keeper.CurrentMap is not { } map || !players.Any(p => p is not OfflinePlayer && ReferenceEquals(p.CurrentMap, map) && p.GetDistanceTo(keeper) <= TalkRange)
@@ -118,6 +119,24 @@ internal sealed class ShopKeepers
             var line = lines[Random.Shared.Next(lines.Length)];
             await keeper.ForEachWorldObserverAsync<IChatViewPlugIn>(p => p.ChatMessageAsync(line, keeper.Name, ChatMessageType.Normal), false).ConfigureAwait(false);
         }
+    }
+
+    private int _bought;
+    private async ValueTask TestBuyAsync(IList<Player> players, ILogger logger)
+    {
+        if (this._bought >= this._keepers.Count || this._keepers.Values.Any(k => k.ShopStorage?.StoreOpen != true)) return;
+        var keeper = this._keepers.Values.ElementAt(this._bought++);
+        foreach (var i in keeper.ShopStorage!.Items) logger.LogInformation("TESTE vitrine {Shop}: {Item} por {Price}", keeper.Name, i, i.StorePrice);
+        var safe = keeper.IsAtSafezone();
+        var buyer = players.OfType<MUnique.OpenMU.GameLogic.Bots.BotPlayer>().Skip(this._bought).First();
+        buyer.TryAddMoney(500_000_000);
+        var (money, count) = (buyer.Money, buyer.Inventory!.Items.Count());
+        var item = keeper.ShopStorage.Items.First();
+        var price = item.StorePrice;
+        await new BuyRequestAction().BuyItemAsync(buyer, keeper, item.ItemSlot).ConfigureAwait(false);
+        logger.LogInformation("TESTE compra {Shop} segura={Safe} titulo={Title}: preco {Price}, pagou {Paid}, itens {A}->{B}, zen da loja {Zen}, aberta {Open}", keeper.Name, safe, keeper.SelectedCharacter?.StoreName, price, money - buyer.Money, count, buyer.Inventory.Items.Count(), keeper.Money, keeper.ShopStorage.StoreOpen);
+        var restored = await buyer.SaveProgressAsync().ConfigureAwait(false) && await keeper.SaveProgressAsync().ConfigureAwait(false);
+        logger.LogInformation("TESTE salvou {Ok}", restored);
     }
 
     private static string LoginName(int index) => $"{LoginPrefix}{(index / PerAccount) + 1:D3}";
