@@ -13,7 +13,8 @@ webhook, and it only reads (OpenMU's `PlugInConfiguration`, the proxy's `/presen
 
 - `server/main.ts` the loop; `schedule.ts` timetables; `webhook.ts` posting; `news.ts` updates; `watch.ts` up and down.
 - `news.json` newest first. To announce an update, add an entry with a new `id` on top; it is posted once.
-- State (last news, status message id): `/data/discord/state.json`.
+- `avatar.jpg` the picture of both webhooks, set at the start after it changes.
+- State (last news, status message id, picture): `/data/discord/state.json`.
 
 ## Connect
 
