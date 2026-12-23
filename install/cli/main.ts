@@ -16,6 +16,7 @@ const HELP = `mu [command]
   update       back up, pull from git, rebuild, restart (rolls back on failure)
   config       change address, passwords, features or the OpenMU version
   status       what is running and answering
+  restart-game restart OpenMU and its proxy, then check status
   logs [svc]   follow the logs (proxy, openmu-startup, cashshop, ...)
   backup       back up the database, all service data and the mail server
   restore [d]  put a backup back
@@ -73,6 +74,13 @@ try {
     case 'status':
       await status(await needsConfig(), p);
       break;
+    case 'restart-game': {
+      const c = await needsConfig();
+      const { Stack } = await import('./docker');
+      await new Stack(c, p).restartGame();
+      await status(c, p);
+      break;
+    }
     case 'logs':
       await logs(await needsConfig(), p, arg);
       break;

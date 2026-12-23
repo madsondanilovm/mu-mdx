@@ -92,6 +92,22 @@ web client's saved login, so no password is kept in a browser.
 
 ## Tests
 
+MDx adds the GM command `/npcprice grupo numero preço` to set the NPC purchase price
+in Zen for an item definition across merchants. Use `-1` for the original price.
+Prices persist in `mu_plugins.npc_price`. Reopen the shop to refresh its displayed prices.
+The server charges the configured amount directly.
+
+`mu restart-game` restarts OpenMU, then the proxy, and runs `mu status`.
+The updater applies the versioned drop and travel rules after taking a backup.
+Ordinary excellent drops use monster level for difficulty tiers, with item levels
+from +0 to +7 and one or two excellent options. Items requiring level 380 or
+above are excluded from the ordinary pool.
+
+The Blender pipeline in `tools/blender` refines surface normals and exports
+rigged GLBs. Its validator preserves animation order, skin joint counts and
+texture names. Incompatible exports remain unchanged. This process does not
+create new character geometry or hand-painted textures.
+
 Built and run by the installer's end-to-end run: the plugins appear active in
 `config."PlugInConfiguration"` and `logs/events-*.jsonl` is written. Its `check`
 (`install/cli/loginCheck.ts`) plays the game as the test GM: module frames dropped before the world

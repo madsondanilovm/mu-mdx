@@ -1,4 +1,6 @@
 import { observer } from 'mobx-react-lite';
+import { createPortal } from 'react-dom';
+import { useEffect } from 'react';
 import { runInAction } from 'mobx';
 import { i18n } from '@/i18n';
 import { applyUpdate, updateNotice } from './buildCheck';
@@ -14,12 +16,16 @@ export const UpdatePrompt = observer(() => {
   const lang = i18n.current.code.split('-')[0] as keyof typeof labels;
   const [title, intro, accept, later, warning] = labels[lang] ?? labels.en;
   const notes = updateNotice.notes[lang] ?? updateNotice.notes.en ?? [];
+  const showing = !!updateNotice.build && updateNotice.dismissed !== updateNotice.build;
+  useEffect(() => {
+    if (showing && document.pointerLockElement) document.exitPointerLock();
+  }, [showing]);
   if (!updateNotice.build || updateNotice.dismissed === updateNotice.build) return null;
-  return <aside className="mdx-update" role="region" aria-label={title}>
+  return createPortal(<aside className="mdx-update" role="region" aria-label={title}>
     <strong>{title}</strong><p>{intro}</p>
     {!!notes.length && <ul>{notes.map(note => <li key={note}>{note}</li>)}</ul>}
     <small>{warning}</small>
     <div><button type="button" onClick={applyUpdate}>{accept}</button>
       <button type="button" onClick={() => runInAction(() => { updateNotice.dismissed = updateNotice.build; })}>{later}</button></div>
-  </aside>;
+  </aside>, document.body);
 });

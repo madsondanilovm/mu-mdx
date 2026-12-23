@@ -11,7 +11,7 @@ import { itemDrawLevel } from './itemDrawLevel';
 /** Improved emissive scale while the legacy passes are also drawn ("Both"). */
 const BOTH_SCALE = 0.65;
 // Keep the item colour visible without washing out the underlying textures.
-const SURFACE_GAIN = 0.22;
+const SURFACE_GAIN = 0.65;
 const HALO_GAIN = 0.15;
 const LIGHT_GAIN = 0.15;
 
@@ -150,29 +150,29 @@ export function itemVisualTier(item: Item | null | undefined, ground = false): I
     case 2:
       // +9 / +10: the first "real" tier - clearly more than a sheen, with
       // a visible step between the two so the level reads at a glance.
-      emissive = colour;
-      intensity = level === 9 ? 1.1 : 1.3;
-      halo = level === 9 ? 0.32 : 0.38;
-      pulse = 0.45;
+      emissive = [0.82 + colour[0] * 0.18, 0.84 + colour[1] * 0.16, 0.88 + colour[2] * 0.12];
+      intensity = level === 9 ? 0.48 : 0.62;
+      halo = 0.12;
+      pulse = 0.15;
       pulseRate = 3;
       auraRate = level === 9 ? 18 : 24;
       crackleRate = level === 9 ? 4 : 5.5;
       break;
     case 3:
       // +11 / +12: dense motes, sparks, forked arcs and an orbit ring.
-      emissive = colour;
-      intensity = level === 11 ? 1.6 : 1.8;
-      halo = level === 11 ? 0.48 : 0.54;
-      pulse = 0.45;
+      emissive = [0.88 + colour[0] * 0.12, 0.90 + colour[1] * 0.10, 0.94 + colour[2] * 0.06];
+      intensity = level === 11 ? 0.76 : 0.88;
+      halo = 0.15;
+      pulse = 0.15;
       pulseRate = 3.5;
       auraRate = level === 11 ? 34 : 42;
       crackleRate = level === 11 ? 8 : 10;
       break;
     case 4:
-      emissive = colour;
-      intensity = 0.45 + (level - 13) * 0.06;
-      halo = 0.08 + (level - 13) * 0.01;
-      pulse = 0.15;
+      emissive = [0.94 + colour[0] * 0.06, 0.96 + colour[1] * 0.04, 0.98 + colour[2] * 0.02];
+      intensity = 1.02 + (level - 13) * 0.12;
+      halo = 0.18 + (level - 13) * 0.015;
+      pulse = 0.12;
       pulseRate = 4;
       auraRate = 6 + (level - 13) * 2;
       crackleRate = 1 + (level - 13) * 0.5;

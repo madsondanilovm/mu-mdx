@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { observer } from 'mobx-react-lite';
-import { t } from '@/i18n';
+import { i18n, t } from '@/i18n';
 import { Servers } from '@/modules/servers';
 import { Session } from '@/modules/session';
 import { MsgBox } from '@/controllers/interface';
@@ -14,6 +14,7 @@ import './style.less';
 
 export const LoginPage = observer(() => {
   const [registering, setRegistering] = useState(false);
+  const [recovering, setRecovering] = useState(false);
   const [notice, setNotice] = useState('');
   const form = useRef<HTMLFormElement>(null);
   const signupApi = registerApiUrl();
@@ -32,7 +33,7 @@ export const LoginPage = observer(() => {
   };
 
   useEffect(() => {
-    if (registering) return;
+    if (registering || recovering) return;
     const onKey = (e: KeyboardEvent) => {
       if (Session.loginConflict) return;
       if ((e.key !== 'Enter' && e.key !== 'Escape') || e.isComposing ||
@@ -45,18 +46,18 @@ export const LoginPage = observer(() => {
     };
     window.addEventListener('keydown', onKey, true);
     return () => window.removeEventListener('keydown', onKey, true);
-  }, [registering]);
+  }, [registering, recovering]);
 
-  if (registering) return (
+  if (registering || recovering) return (
     <div className="login-page">
       <MuLogo />
-      <RegisterWindow onCreated={username => {
+      <RegisterWindow recovery={recovering} onCreated={username => {
         Session.username = username;
         Session.password = '';
         Session.loginError = undefined;
         setNotice(t('register.created'));
-        setRegistering(false);
-      }} onCancel={() => setRegistering(false)} />
+        setRegistering(false); setRecovering(false);
+      }} onCancel={() => { setRegistering(false); setRecovering(false); }} />
     </div>
   );
 
@@ -94,6 +95,9 @@ export const LoginPage = observer(() => {
           {signupApi && <button className="mdx-login-register" type="button" onClick={() => {
             setNotice(''); Session.loginError = undefined; setRegistering(true);
           }}>{t('login.createAccount')}</button>}
+          {signupApi && <button type="button" onClick={() => setRecovering(true)}>
+            {i18n.current.code.startsWith('pt') ? 'Recuperar senha' : i18n.current.code.startsWith('es') ? 'Recuperar contraseña' : 'Recover password'}
+          </button>}
           {signupPage && <a className="mdx-login-register" href={signupPage} target="_blank" rel="noopener noreferrer">{t('login.createAccount')}</a>}
         </form>
       </section>

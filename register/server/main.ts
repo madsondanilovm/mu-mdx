@@ -1,7 +1,8 @@
 import postgres from 'postgres';
 import { forgetSignupsBefore, recordAccount, recordSignup, signupsSince } from './db';
 import { BurstLimit, bucketFor, clientIp } from '../../src/core/rateLimit';
-import { createAccount, validate } from './accounts';
+import { validate } from './accounts';
+import { registerWithRecovery, recoverAccount } from './recovery';
 import { guilds, ranking, status } from './stats';
 
 /**
@@ -113,6 +114,8 @@ function json(
   });
 }
 
+const recoveryBursts = new BurstLimit(BURST_LIMIT, BURST_WINDOW_MS);
+
 Bun.serve({
   port: PORT,
   hostname: HOSTNAME,
@@ -137,6 +140,17 @@ Bun.serve({
       }
     }
 
+    if (url.pathname === '/api/register/recover') {
+      if (req.method === 'OPTIONS') return new Response(null, { status: cors['Access-Control-Allow-Origin'] ? 204 : 403, headers: cors });
+      if (req.method !== 'POST' || (req.headers.has('Origin') && !cors['Access-Control-Allow-Origin'])) return json({ error: 'Forbidden' }, 403, cors);
+      if (recoveryBursts.hammering(bucketFor(clientIp(req, server)))) return json({ error: 'Too many requests.' }, 429, cors);
+      try {
+        const result = await recoverAccount(sql, await req.json() as Record<string, unknown>);
+        return json(result, 'error' in result ? 400 : 200, cors);
+      } catch {
+        return json({ error: 'Recovery failed. Contact Discord support.' }, 400, cors);
+      }
+    }
     if (url.pathname !== '/api/register') {
       return json({ error: 'Not found' }, 404, cors);
     }
@@ -185,20 +199,15 @@ Bun.serve({
     if (problem) return json({ error: problem }, 400, cors);
 
     try {
-      const rejection = await createAccount(
-        sql,
-        body.username as string,
-        body.password as string
-      );
-
-      if (rejection) return json({ error: rejection }, 409, cors);
+      const result = await registerWithRecovery(sql, body);
+      if ('error' in result) return json({ error: result.error }, 400, cors);
 
       recordSignup(bucket);
       // The account exists in OpenMU's database by now, so this log lists
       // accounts that were made rather than attempts that were tried.
       recordAccount(body.username as string, bucket);
       console.log(`registered ${body.username} from ${ip}`);
-      return json({ ok: true }, 200, cors);
+      return json({ ok: true, recoveryCode: result.code }, 200, cors);
     } catch (err) {
       // Never surface the database error itself: it would leak the schema, and
       // the player can do nothing with it either way.
