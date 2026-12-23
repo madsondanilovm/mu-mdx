@@ -728,7 +728,7 @@ const legacyPasses = ({ color, texel, bodyLight, flat }: ShaderVars) => `
           // Excellent: the item's own texture re-drawn additively, tinted
           // (L, 0.3L, 1-L) with L = sin(t*0.002)*0.5+0.5 (ZzzObject.cpp:10322)
           float L = sin(tms * 0.002) * 0.5 + 0.5;
-          ${color}.rgb += ${texel}.rgb * vec3(L, L * 0.3, 1.0 - L) * lit;
+          ${color}.rgb += ${texel}.rgb * vec3(L, L * 0.3, 1.0 - L) * lit * fade;
         } else if (fxAnc) {
           // Ancient: RENDER_CHROME3 at alpha sin(t*0.001)*0.5+0.4 (:10374)
           float a = sin(tms * 0.001) * 0.5 + 0.4;

@@ -266,10 +266,13 @@ export function itemGlowClock(): number {
 
 // --- animated colours (improved look) ----------------------------------------
 
-const EXC_A: RGB = [0.2, 0.9, 1]; // cyan
-const EXC_B: RGB = [0.3, 1, 0.45]; // green
 const EXC_GAIN = 0.08;
 const EXC_RATE = 2.4;
+
+// A small neutral glint retains the set's own colour.
+function excellentTint(tier: ItemVisualTier, channel: number, phase: number): number {
+  return tier.legacy.chrome[channel] * (0.8 + 0.15 * phase) + 0.05 * phase;
+}
 
 const ANCIENT: RGB = [0.12, 0.65, 0.28];
 const ANCIENT_BASE = 0.25;
@@ -307,12 +310,11 @@ export function itemEmissiveAt<T extends ColorOut & { a?: number }>(
   const specials = legacyRenderLevel() > 0;
 
   if (tier.isExcellent && specials) {
-    // The classic exc colour sweep: cyan ↔ green on the shared clock.
     const m = 0.5 + 0.5 * Math.sin(t * EXC_RATE);
 
-    r += (EXC_A[0] + (EXC_B[0] - EXC_A[0]) * m) * EXC_GAIN;
-    g += (EXC_A[1] + (EXC_B[1] - EXC_A[1]) * m) * EXC_GAIN;
-    b += (EXC_A[2] + (EXC_B[2] - EXC_A[2]) * m) * EXC_GAIN;
+    r += excellentTint(tier, 0, m) * EXC_GAIN;
+    g += excellentTint(tier, 1, m) * EXC_GAIN;
+    b += excellentTint(tier, 2, m) * EXC_GAIN;
   }
 
   if (tier.isAncient && specials) {
@@ -378,9 +380,9 @@ export function itemHaloAt<T extends ColorOut & { a?: number }>(
     const m = 0.5 + 0.5 * Math.sin(t * EXC_RATE);
     const e = EXC_GAIN * 0.5;
 
-    r += (EXC_A[0] + (EXC_B[0] - EXC_A[0]) * m) * e;
-    g += (EXC_A[1] + (EXC_B[1] - EXC_A[1]) * m) * e;
-    b += (EXC_A[2] + (EXC_B[2] - EXC_A[2]) * m) * e;
+    r += excellentTint(tier, 0, m) * e;
+    g += excellentTint(tier, 1, m) * e;
+    b += excellentTint(tier, 2, m) * e;
   }
 
   if (tier.isAncient && specials) {
@@ -439,9 +441,9 @@ export function itemLightColorAt(
     const m = 0.5 + 0.5 * Math.sin(t * EXC_RATE);
     const e = 0.15 * tier.lightGain * LIGHT_GAIN;
 
-    out.r += (EXC_A[0] + (EXC_B[0] - EXC_A[0]) * m) * e;
-    out.g += (EXC_A[1] + (EXC_B[1] - EXC_A[1]) * m) * e;
-    out.b += (EXC_A[2] + (EXC_B[2] - EXC_A[2]) * m) * e;
+    out.r += excellentTint(tier, 0, m) * e;
+    out.g += excellentTint(tier, 1, m) * e;
+    out.b += excellentTint(tier, 2, m) * e;
   }
 
   return out;
