@@ -18,7 +18,8 @@ plugins/            MuPlugins.csproj: one DLL with every plugin, compiled agains
   GameServer/       packet group 0xE7: the group handler, the escrow request handler, the result view,
                     the login token handlers (03, 05) and view (04);
                     the module packet 0xE8: ModulePacketHandlerPlugIn and ModulePacketViewPlugIn
-sql/                one-time changes to OpenMU's configuration, run by hand (crywolf_warp.sql)
+sql/                one-time changes to OpenMU's configuration, run by hand (crywolf_warp.sql); mdx_gm_sets.sql adds the
+                    game masters' second sets (7-11/100 Infernal, 7-11/101 Pesadelo)
 Dockerfile          FROM the OpenMU image, + plugins/ in /app/plugins, + the startup hook
 appsettings.Production.json   adds a compact JSON log (logs/events-*.jsonl) that ops/server reads
 ```

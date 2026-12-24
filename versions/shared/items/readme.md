@@ -43,6 +43,8 @@ petItems.ts           pet and mount item numbers in group 13 (PET_GROUP, DARK_HO
   12/101-129 kept that stand-in until they took their level's `s30_sphere0<level + 1>`
   (ZzzOpenData.cpp:871-875), the fireworks (14/63) until `GM01` and the compressed Bless and Soul
   (12/30, 12/31) until `Jewel01` / `Jewel02` (:957-958, :984).
+- `mdx_infernal_*` (index 100) and `mdx_pesadelo_*` (101) are ours: the game masters' second sets, the Brave and Eclipse
+  bodies with repainted textures (`Player/Mdx*.glb`), glow in `item_looks/mdx_sets.ts`, server side `openmu/sql/mdx_gm_sets.sql`.
 - `launcher_arrows.ts` is handed to the skills controller by `versions/shared/skills/index.ts`
   (`registerLauncherArrows`). A launcher with no row shoots the plain steel arrow.
 
