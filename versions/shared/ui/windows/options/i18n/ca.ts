@@ -450,4 +450,6 @@ export default {
   'options.modules.notAsked': 'Sense preguntar',
   'options.modules.notNeeded': 'No cal',
   'options.modules.forget': 'Oblida',
+  'options.chatTranslate': 'Traduir el xat automàticament',
+  'options.help.chatTranslate': 'Mostra en el teu idioma el que escriuen els altres, sota la línia original. Usa el traductor del navegador o, si no n\'hi ha, el servei en línia MyMemory. Els xiuxiuejos només es tradueixen si hi fas clic.',
 } satisfies Partial<Record<keyof typeof en, string>>;

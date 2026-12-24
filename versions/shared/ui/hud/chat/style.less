@@ -96,6 +96,40 @@
   cursor: default;
 }
 
+.chat-line.is-translated {
+  font-style: italic;
+  opacity: 0.85;
+}
+
+// At the end of the pointed line, over its text.
+.chat-line .chat-translate {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 19px;
+  height: 15px;
+  padding: 1px 3px;
+  color: #ffe6ad;
+  background: #2b2015;
+  border: 0;
+  border-left: 1px solid #a77d3f;
+  cursor: pointer;
+
+  svg {
+    display: block;
+    width: 13px;
+    height: 13px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.4;
+  }
+
+  &:hover {
+    color: #fff;
+    background: #5a3d1c;
+  }
+}
+
 // Log text can be selected and copied. index.html turns selection off on
 // every element, so the rows and all they hold opt back in. Not on touch,
 // where a long press on a row is the whisper.

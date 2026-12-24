@@ -15,4 +15,7 @@ export default {
   'chat.emoji.button': 'شکلک‌ها',
   'chat.emoji.recent': 'اخیراً استفاده‌شده',
   'chat.latest': 'بازگشت به تازه‌ترین پیام‌ها',
+  'chat.translate': 'ترجمه',
+  'chat.sameLanguage': 'این خط از قبل به زبان توست.',
+  'chat.translateFailed': 'ترجمه اکنون در دسترس نیست.',
 } satisfies Partial<Record<keyof typeof en, string>>;

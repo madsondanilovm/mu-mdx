@@ -432,4 +432,6 @@ export default {
   'options.modules.notAsked': 'Не запитано',
   'options.modules.notNeeded': 'Не потрібно',
   'options.modules.forget': 'Забути',
+  'options.chatTranslate': 'Перекладати чат автоматично',
+  'options.help.chatTranslate': 'Показує вашою мовою, що пишуть інші, під початковим рядком. Використовує перекладач браузера, а якщо його немає - онлайн-сервіс MyMemory. Приватні повідомлення перекладаються лише після натискання.',
 } satisfies Partial<Record<keyof typeof en, string>>;

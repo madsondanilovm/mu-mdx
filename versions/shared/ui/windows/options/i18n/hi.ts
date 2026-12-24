@@ -431,4 +431,6 @@ export default {
   'options.modules.notAsked': 'पूछा नहीं गया',
   'options.modules.notNeeded': 'ज़रूरत नहीं',
   'options.modules.forget': 'भूलें',
+  'options.chatTranslate': 'चैट का अपने आप अनुवाद',
+  'options.help.chatTranslate': 'दूसरों की लिखी बात मूल पंक्ति के नीचे आपकी भाषा में दिखाता है। ब्राउज़र का अनुवादक इस्तेमाल करता है, और न हो तो ऑनलाइन सेवा MyMemory। निजी संदेशों का अनुवाद केवल क्लिक करने पर होता है।',
 } satisfies Partial<Record<keyof typeof en, string>>;

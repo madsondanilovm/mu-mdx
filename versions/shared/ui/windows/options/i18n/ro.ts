@@ -452,4 +452,6 @@ export default {
   'options.modules.notAsked': 'Neîntrebat',
   'options.modules.notNeeded': 'Nu e nevoie',
   'options.modules.forget': 'Uită',
+  'options.chatTranslate': 'Tradu chatul automat',
+  'options.help.chatTranslate': 'Arată în limba ta ce scriu ceilalți, sub rândul original. Folosește traducătorul browserului sau, în lipsa lui, serviciul online MyMemory. Șoaptele se traduc doar când dai clic.',
 } satisfies Partial<Record<keyof typeof en, string>>;

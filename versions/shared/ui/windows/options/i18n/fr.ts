@@ -444,4 +444,6 @@ export default {
   'options.modules.notAsked': 'Non demandé',
   'options.modules.notNeeded': 'Inutile',
   'options.modules.forget': 'Oublier',
+  'options.chatTranslate': 'Traduire le chat automatiquement',
+  'options.help.chatTranslate': 'Affiche dans votre langue ce que les autres écrivent, sous la ligne d\'origine. Utilise le traducteur du navigateur ou, à défaut, le service en ligne MyMemory. Les murmures ne sont traduits que si vous cliquez.',
 } satisfies Partial<Record<keyof typeof en, string>>;

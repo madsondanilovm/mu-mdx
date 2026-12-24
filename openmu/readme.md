@@ -99,6 +99,7 @@ them over all game servers.
   Market (accounts `loja001`..`loja006`): excellent pieces, jewels, pets, feathers and first wings, for zen
   only since OpenMU's stores know no other price. Titles, places, goods and prices are the tables at its
   top. What sold comes back after six hours, while nobody is near; the zen a shop took leaves the game.
+- `Away` in `ShopKeepers` names the keepers that are not brought in (the ones round the MDx Arena looked like players).
 - `BotInternals` is the list of OpenMU's internal members we use, looked up by reflection: a renamed one
   stops the bots with an error in the log, not the server.
 
@@ -114,6 +115,14 @@ MD Shop (`GameLogic/MdxShop/`, client half `src/modules/mdx_shop`): items for MD
   can claim a payment. The keys come from `mu bitflow`. Without them the shop works, only coins cannot be bought.
 - VIP adds 0.5 to `BonusExperienceRate`: 50% more experience.
 - `MdxOwner`: the account with the game master character `MU_OWNER` (default `MD`) pays nothing and sets prices.
+
+Starter kit (`GameLogic/MdxStarter/`, client half `src/modules/mdx_starter`): one basic excellent +0 kit of the
+character's class for each new account, straight into its vault. `Kits` at the top of `StarterKitPlugIn` lists the pieces;
+every one has the single excellent option the player picked, no luck and no additional option.
+
+- A new account is one whose characters are all level 10 or less, without a reset, when one of them enters the
+  world: it then gets a row in `mu_plugins.starter_kit`, and the kit waits there until it is taken, at any level.
+- The row is marked claimed before the items are made, and freed again when they do not fit or cannot be saved.
 
 `/movenpc id x y` (`MoveNpcCommand`): only the owner's character may; the place is kept in
 `mu_plugins.npc_place` and taken again at every start. `0 0` puts the NPC back.

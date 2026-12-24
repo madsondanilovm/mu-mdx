@@ -439,4 +439,6 @@ export default {
   'options.modules.notAsked': 'Belum ditanya',
   'options.modules.notNeeded': 'Tidak perlu',
   'options.modules.forget': 'Lupakan',
+  'options.chatTranslate': 'Terjemahkan chat otomatis',
+  'options.help.chatTranslate': 'Menampilkan tulisan pemain lain dalam bahasamu di bawah baris aslinya. Memakai penerjemah browser atau, jika tidak ada, layanan online MyMemory. Bisikan hanya diterjemahkan saat kamu klik.',
 } satisfies Partial<Record<keyof typeof en, string>>;

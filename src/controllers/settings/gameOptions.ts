@@ -384,6 +384,8 @@ export type GameOptions = {
    * the codes as text.
    */
   chatEmojis: boolean;
+  /** Other players' chat lines also in the reader's language, by itself (ours, social/chatTranslation.ts). */
+  chatTranslate: boolean;
   /** Index into `CHAT_EMOJI_SIZES`: how big an emoji is drawn in the log. */
   chatEmojiSize: number;
   /**
@@ -710,6 +712,7 @@ const DEFAULTS: GameOptions = {
   chatTimestamps: false,
   chatSystemMessages: true,
   chatEmojis: true,
+  chatTranslate: false,
   chatEmojiSize: 2,
   uiScale: 3,
   lockWindows: false,

@@ -22,4 +22,7 @@ export default {
   'chat.invite': 'Pressione Enter para falar',
   'chat.send': 'Enviar',
   'chat.whisperTo': '@nick',
+  'chat.translate': 'Traduzir',
+  'chat.sameLanguage': 'Esta linha já está no seu idioma.',
+  'chat.translateFailed': 'A tradução não está disponível agora.',
 } satisfies Partial<Record<keyof typeof en, string>>;

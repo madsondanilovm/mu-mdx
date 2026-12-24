@@ -15,4 +15,7 @@ export default {
   'chat.emoji.button': 'Emojiler',
   'chat.emoji.recent': 'Son kullanılanlar',
   'chat.latest': 'En yeni mesajlara dön',
+  'chat.translate': 'Çevir',
+  'chat.sameLanguage': 'Bu satır zaten senin dilinde.',
+  'chat.translateFailed': 'Çeviri şu anda kullanılamıyor.',
 } satisfies Partial<Record<keyof typeof en, string>>;

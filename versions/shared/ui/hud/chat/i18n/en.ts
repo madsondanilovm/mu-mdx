@@ -20,6 +20,9 @@ const en = {
   'chat.invite': 'Press Enter to talk',
   'chat.send': 'Send',
   'chat.whisperTo': '@name',
+  'chat.translate': 'Translate',
+  'chat.sameLanguage': 'This line is already in your language.',
+  'chat.translateFailed': 'The translation is not available right now.',
 };
 
 export default en;

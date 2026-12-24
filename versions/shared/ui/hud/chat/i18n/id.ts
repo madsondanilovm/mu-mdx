@@ -15,4 +15,7 @@ export default {
   'chat.emoji.button': 'Emoji',
   'chat.emoji.recent': 'Terakhir dipakai',
   'chat.latest': 'Kembali ke pesan terbaru',
+  'chat.translate': 'Terjemahkan',
+  'chat.sameLanguage': 'Baris ini sudah dalam bahasamu.',
+  'chat.translateFailed': 'Terjemahan sedang tidak tersedia.',
 } satisfies Partial<Record<keyof typeof en, string>>;

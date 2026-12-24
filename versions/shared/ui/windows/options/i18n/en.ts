@@ -482,6 +482,8 @@ const en = {
   'options.modules.notAsked': 'Not asked',
   'options.modules.notNeeded': 'Not needed',
   'options.modules.forget': 'Forget',
+  'options.chatTranslate': 'Translate the chat automatically',
+  'options.help.chatTranslate': 'Shows what other players write in your language, below the original line. It uses the browser\'s translator or, without one, the online service MyMemory. Whispers are only translated when you click.',
 };
 
 export default en;

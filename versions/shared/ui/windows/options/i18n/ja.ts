@@ -376,4 +376,6 @@ export default {
   'options.modules.notAsked': '未確認',
   'options.modules.notNeeded': '不要',
   'options.modules.forget': '忘れる',
+  'options.chatTranslate': 'チャットを自動翻訳',
+  'options.help.chatTranslate': '他のプレイヤーの発言を、元の行の下にあなたの言語で表示します。ブラウザーの翻訳機能を使い、ない場合はオンラインサービス MyMemory を使います。ささやきはクリックしたときだけ翻訳します。',
 } satisfies Partial<Record<keyof typeof en, string>>;

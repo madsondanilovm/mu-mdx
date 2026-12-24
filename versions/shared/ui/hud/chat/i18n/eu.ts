@@ -15,4 +15,7 @@ export default {
   'chat.emoji.button': 'Emojiak',
   'chat.emoji.recent': 'Azken erabiliak',
   'chat.latest': 'Itzuli mezu berrienetara',
+  'chat.translate': 'Itzuli',
+  'chat.sameLanguage': 'Lerro hau zure hizkuntzan dago jada.',
+  'chat.translateFailed': 'Itzulpena ez dago erabilgarri orain.',
 } satisfies Partial<Record<keyof typeof en, string>>;

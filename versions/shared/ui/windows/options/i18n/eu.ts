@@ -447,4 +447,6 @@ export default {
   'options.modules.notAsked': 'Galdetu gabea',
   'options.modules.notNeeded': 'Ez da behar',
   'options.modules.forget': 'Ahaztu',
+  'options.chatTranslate': 'Itzuli txata automatikoki',
+  'options.help.chatTranslate': 'Besteek idatzitakoa zure hizkuntzan erakusten du, jatorrizko lerroaren azpian. Nabigatzailearen itzultzailea erabiltzen du edo, halakorik ezean, MyMemory lineako zerbitzua. Xuxurlak klik egitean bakarrik itzultzen dira.',
 } satisfies Partial<Record<keyof typeof en, string>>;

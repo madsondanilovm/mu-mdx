@@ -425,4 +425,6 @@ export default {
   'options.modules.notAsked': 'জিজ্ঞাসা করা হয়নি',
   'options.modules.notNeeded': 'প্রয়োজন নেই',
   'options.modules.forget': 'ভুলে যান',
+  'options.chatTranslate': 'চ্যাট নিজে থেকে অনুবাদ করুন',
+  'options.help.chatTranslate': 'অন্যরা যা লেখে তা মূল লাইনের নিচে আপনার ভাষায় দেখায়। ব্রাউজারের অনুবাদক ব্যবহার করে, না থাকলে অনলাইন সেবা MyMemory। ব্যক্তিগত বার্তা শুধু ক্লিক করলে অনুবাদ হয়।',
 } satisfies Partial<Record<keyof typeof en, string>>;

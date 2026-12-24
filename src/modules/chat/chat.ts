@@ -32,6 +32,8 @@ export type ChatLine = {
   continued?: boolean;
   /** The split before this carried row ate a space; a copy puts it back. */
   spaced?: boolean;
+  /** A translation of the message above it (social/chatTranslation.ts). */
+  translated?: boolean;
   /** The sender's guild, shown as a tag before the name. */
   senderGuild?: string;
   /** `HeroState` of the sender when they spoke, for the name colour. */

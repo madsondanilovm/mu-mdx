@@ -435,4 +435,6 @@ export default {
   'options.modules.notAsked': 'Nincs megkérdezve',
   'options.modules.notNeeded': 'Nem szükséges',
   'options.modules.forget': 'Elfelejtés',
+  'options.chatTranslate': 'A chat automatikus fordítása',
+  'options.help.chatTranslate': 'Az eredeti sor alatt a te nyelveden mutatja, mit írnak mások. A böngésző fordítóját használja, vagy ha nincs, a MyMemory online szolgáltatást. A suttogást csak kattintásra fordítja le.',
 } satisfies Partial<Record<keyof typeof en, string>>;

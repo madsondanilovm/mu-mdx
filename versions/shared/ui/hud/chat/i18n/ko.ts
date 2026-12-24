@@ -15,4 +15,7 @@ export default {
   'chat.emoji.button': '이모지',
   'chat.emoji.recent': '최근 사용',
   'chat.latest': '최신 메시지로 돌아가기',
+  'chat.translate': '번역',
+  'chat.sameLanguage': '이미 내 언어로 된 줄입니다.',
+  'chat.translateFailed': '지금은 번역할 수 없습니다.',
 } satisfies Partial<Record<keyof typeof en, string>>;

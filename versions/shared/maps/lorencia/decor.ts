@@ -1,7 +1,4 @@
-import { CharacterClassNumber, ENUM_WORLD, PlayerClass } from '@/core/types';
-import { createAttributeSystem } from '@/core/attributeSystem';
-import { gearedNpcFactory } from '@/controllers/actors/playerNpc';
-import { MonsterActionType } from '../../objects/enum';
+import { ENUM_WORLD } from '@/core/types';
 import type { World } from '@/ecs/world';
 import { isOn } from '@/controllers/fidelity';
 import { loadGLTF } from '@/controllers/assets/modelLoader';
@@ -16,38 +13,6 @@ const EMBLEM = { x: 141.5, y: 134.3, width: 1.8 };
 /** The same in the middle of the PvP square, which has the room. */
 const SQUARE_EMBLEM = { x: 141, y: 128, width: 5.2 };
 const EMBLEM_RATIO = 1.5;
-
-// A local arena herald, dressed as an elf rather than a glowing combat summon.
-const ArenaHerald = gearedNpcFactory({
-  charClass: CharacterClassNumber.FairyElf,
-  playerClass: PlayerClass.FairyElf,
-  set: 13,
-  level: 0,
-  noHelm: true,
-  scale: 1,
-});
-
-function placeArenaHerald(world: World): void {
-  const x = 136;
-  const y = 128;
-  const attributeSystem = createAttributeSystem();
-  attributeSystem.setValue('isFemale', 1);
-  attributeSystem.setValue('isFlying', 0);
-  world.add({
-    worldIndex: world.mapIndex,
-    transform: {
-      pos: new Vector3(x, world.getTerrainHeight(x, y), y),
-      rot: new Vector3(0, Math.PI / 4, 0),
-      scale: 1,
-    },
-    modelFactory: ArenaHerald,
-    monsterAnimation: { action: MonsterActionType.Stop1 },
-    attributeSystem,
-    visibility: { lastChecked: 0, state: 'hidden' },
-    screenPosition: { worldOffsetZ: 2.5, x: 0, y: 0 },
-    objectNameInWorld: 'Guardiã da MDx Arena',
-  });
-}
 
 class DecorObject extends ModelObject {
   static Batchable = true;
@@ -98,9 +63,6 @@ function placeEmblem(world: World): void {
 }
 
 export function dressSquare(world: World): void {
-  if (hasPvpSquare()) {
-    place(world, decor('MDx/LorenciaPlaza.glb'), 141, 128, 1, 0, 0.025);
-    placeArenaHerald(world);
-  }
+  if (hasPvpSquare()) place(world, decor('MDx/LorenciaPlaza.glb'), 141, 128, 1, 0, 0.025);
   if (isOn('lorenciaSquare') && !hasPvpSquare()) placeEmblem(world);
 }

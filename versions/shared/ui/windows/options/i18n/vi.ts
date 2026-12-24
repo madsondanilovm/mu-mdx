@@ -436,4 +436,6 @@ export default {
   'options.modules.notAsked': 'Chưa hỏi',
   'options.modules.notNeeded': 'Không cần',
   'options.modules.forget': 'Quên',
+  'options.chatTranslate': 'Tự động dịch chat',
+  'options.help.chatTranslate': 'Hiển thị bằng ngôn ngữ của bạn những gì người khác viết, dưới dòng gốc. Dùng trình dịch của trình duyệt hoặc, nếu không có, dịch vụ trực tuyến MyMemory. Tin nhắn riêng chỉ được dịch khi bạn bấm.',
 } satisfies Partial<Record<keyof typeof en, string>>;

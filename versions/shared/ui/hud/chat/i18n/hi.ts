@@ -15,4 +15,7 @@ export default {
   'chat.emoji.button': 'इमोजी',
   'chat.emoji.recent': 'हाल में इस्तेमाल',
   'chat.latest': 'नए संदेशों पर वापस जाएं',
+  'chat.translate': 'अनुवाद करें',
+  'chat.sameLanguage': 'यह पंक्ति पहले से आपकी भाषा में है।',
+  'chat.translateFailed': 'अनुवाद अभी उपलब्ध नहीं है।',
 } satisfies Partial<Record<keyof typeof en, string>>;

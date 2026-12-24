@@ -15,4 +15,7 @@ export default {
   'chat.emoji.button': 'Mga Emoji',
   'chat.emoji.recent': 'Kamakailang ginamit',
   'chat.latest': 'Bumalik sa pinakabagong mensahe',
+  'chat.translate': 'Isalin',
+  'chat.sameLanguage': 'Nasa wika mo na ang linyang ito.',
+  'chat.translateFailed': 'Hindi magagamit ang pagsasalin ngayon.',
 } satisfies Partial<Record<keyof typeof en, string>>;

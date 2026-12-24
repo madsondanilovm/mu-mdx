@@ -16,8 +16,8 @@ export const PVP_SQUARE = { x: 137, y: 124, size: 8 } as const;
 const CURB = { width: 0.16, height: 0.1 };
 const POST = { width: 0.34, height: 0.36 };
 
-/** Heraldic arena mark on the floor, facing the camera. */
-const LETTERING = { file: '/backdrops/mdx-arena-pvp.svg', width: 6.4, height: 3.2, lift: 0.085 };
+/** "MDx Arena" on the floor, facing the camera: a picture with alpha (a browser may refuse an SVG as a texture). */
+export const LETTERING = { file: '/backdrops/mdx-arena-pvp.webp', width: 6.4, height: 3.2, lift: 0.085 };
 
 export const hasPvpSquare = (): boolean => serverSetting('pvpSquare');
 
@@ -66,7 +66,9 @@ export function openPvpSquare(world: World): void {
   floor.rotation.x = Math.PI / 2;
   const lettering = CreatePlane('mdxPvpLettering', { width: LETTERING.width, height: LETTERING.height }, scene);
   const letteringMaterial = new StandardMaterial('mdxPvpLettering', scene);
-  const letteringTexture = new Texture(LETTERING.file, scene);
+  // Drawn once the picture is in: without it Babylon fills the plane with its red and black checkerboard.
+  lettering.setEnabled(false);
+  const letteringTexture = new Texture(LETTERING.file, scene, { onLoad: () => lettering.setEnabled(true) });
   letteringTexture.hasAlpha = true;
   letteringTexture.anisotropicFilteringLevel = 8;
   letteringMaterial.disableLighting = true;

@@ -438,4 +438,6 @@ export default {
   'options.modules.notAsked': 'Sorulmadı',
   'options.modules.notNeeded': 'Gerekmiyor',
   'options.modules.forget': 'Unut',
+  'options.chatTranslate': 'Sohbeti otomatik çevir',
+  'options.help.chatTranslate': 'Diğer oyuncuların yazdıklarını asıl satırın altında senin dilinde gösterir. Tarayıcının çevirmenini, yoksa çevrimiçi MyMemory hizmetini kullanır. Fısıltılar yalnızca tıklayınca çevrilir.',
 } satisfies Partial<Record<keyof typeof en, string>>;

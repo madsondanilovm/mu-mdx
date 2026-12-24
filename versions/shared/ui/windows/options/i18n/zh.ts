@@ -369,4 +369,6 @@ export default {
   'options.modules.notAsked': '未询问',
   'options.modules.notNeeded': '无需',
   'options.modules.forget': '忘记',
+  'options.chatTranslate': '自动翻译聊天',
+  'options.help.chatTranslate': '在原文下方用你的语言显示其他玩家的发言。使用浏览器自带的翻译，如果没有则使用在线服务 MyMemory。密语只有在点击时才会翻译。',
 } satisfies Partial<Record<keyof typeof en, string>>;

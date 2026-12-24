@@ -15,4 +15,7 @@ export default {
   'chat.emoji.button': 'Эмодзи',
   'chat.emoji.recent': 'Недавние',
   'chat.latest': 'Вернуться к последним сообщениям',
+  'chat.translate': 'Перевести',
+  'chat.sameLanguage': 'Эта строка уже на вашем языке.',
+  'chat.translateFailed': 'Перевод сейчас недоступен.',
 } satisfies Partial<Record<keyof typeof en, string>>;
