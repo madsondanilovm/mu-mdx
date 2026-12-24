@@ -9,6 +9,7 @@ import { useIsMobile } from '@/controllers/interface/mobile';
 import { uiClick } from '@/controllers/sound/sfx';
 import { t } from '@/i18n';
 import { claimKit, kitParts, KITS, starter, STARTER_WINDOW, type KitPart, type KitPicks } from '@/modules/mdx_starter/starter';
+import { attackOptions, defenseOptions } from '../_shared/excellent_options';
 
 const WIDTH = 640;
 const HEIGHT = 520;
@@ -21,14 +22,7 @@ const WIZARDS = [0, 5];
 const FIRST: Record<KitPart, number> = { weapon: 6, pendant: 6, armor: 6, shield: 4, ring: 6 };
 const ATTACK: readonly KitPart[] = ['weapon', 'pendant'];
 
-/** The six options in OpenMU's order (option n is excellent bit n - 1), best known first. */
-function options(part: KitPart, wizard: boolean): [number, string][] {
-  if (!ATTACK.includes(part)) {
-    return [[6, t('item.exc.maxLife')], [5, t('item.exc.maxMana')], [4, t('item.exc.damageDecrease')], [3, t('item.exc.reflect')], [2, t('item.exc.defenseRate')], [1, t('item.exc.zen')]];
-  }
-  const kind = t(wizard ? 'item.kind.wizardry' : 'item.kind.damage');
-  return [[6, t('item.exc.excellentDamage')], [5, t('item.exc.perLevel', { kind })], [4, t('item.exc.percent', { kind })], [3, t('item.exc.speed')], [2, t('item.exc.life')], [1, t('item.exc.mana')]];
-}
+const options = (part: KitPart, wizard: boolean) => (ATTACK.includes(part) ? attackOptions(wizard) : defenseOptions());
 
 /** The MD Shop's gift to a new account: the pieces, one excellent option per part, and off to the vault. */
 export const StarterWindow = observer(() => {

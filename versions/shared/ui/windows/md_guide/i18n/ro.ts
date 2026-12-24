@@ -42,7 +42,7 @@ export default {
   'guide.masterWhat': 'Master Level începe la nivelul 400 cu clasa a treia. De atunci, monștrii de nivel {mob} sau mai mare dau experiență master, până la Master Level {max}.',
   'guide.masterPoints': 'Fiecare Master Level dă 1 punct: apasă {key} ca să deschizi arborele master și să-ți îmbunătățești abilitățile.',
   'guide.masterKeep': 'Resetul nu îți ia Master Level, dar crește din nou doar la nivelul 400.',
-  'guide.masterReset': 'Master Reset: încă nu există în joc. Astăzi vârful este de {max} reseturi plus Master Level {master}. Când se deschide, regulile vor fi aici.',
+  'guide.masterReset': 'Cu {max} reseturi și nivelul {level}, schimbă-le pe toate pentru 1 Master Reset: pe pagina Master Reset din MD Shop sau cu /masterreset în chat. Se adună, iar acolo le schimbi pe echipament.',
   'guide.spellsFree': 'Toate vrăjile sunt gratuite în MD Shop: deschide-l din bara de jos, alege Vrăji, filtrează după clasă și ia câte una din fiecare pe zi.',
   'guide.spellsLearn': 'Deschide inventarul ({key}) și dă clic dreapta pe pergament sau orb ca să înveți. Dacă nu merge, îți lipsește nivelul sau energia scrisă pe obiect.',
   'guide.spellsUse': 'Apasă {key} ca să vezi abilitățile. Alege una din bara de jos și dă clic dreapta pe monstru ca s-o folosești.',

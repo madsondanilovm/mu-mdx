@@ -42,7 +42,7 @@ export default {
   'guide.masterWhat': 'Das Master Level beginnt auf Stufe 400 mit der dritten Klasse. Monster ab Stufe {mob} geben dann Master-Erfahrung, bis Master Level {max}.',
   'guide.masterPoints': 'Jedes Master Level gibt 1 Punkt: Drücke {key} für den Master-Baum und verbessere deine Fähigkeiten.',
   'guide.masterKeep': 'Ein Reset nimmt dir das Master Level nicht, es steigt aber erst auf Stufe 400 weiter.',
-  'guide.masterReset': 'Master Reset: Den gibt es im Spiel noch nicht. Heute ist die Spitze {max} Resets plus Master Level {master}. Wenn er kommt, stehen die Regeln hier.',
+  'guide.masterReset': 'Mit {max} Resets und Stufe {level} tauschst du alle gegen 1 Master Reset: auf der Seite Master Reset im MD Shop oder mit /masterreset im Chat. Sie sammeln sich an, und dort tauschst du sie gegen Ausrüstung.',
   'guide.spellsFree': 'Alle Zauber sind im MD Shop gratis: Öffne ihn in der unteren Leiste, wähle Zauber, filtere nach deiner Klasse und nimm täglich je einen.',
   'guide.spellsLearn': 'Öffne dein Inventar ({key}) und lerne die Schriftrolle oder den Orb per Rechtsklick. Klappt es nicht, fehlt dir noch die Stufe oder Energie, die auf dem Gegenstand steht.',
   'guide.spellsUse': 'Drücke {key}, um deine Fähigkeiten zu sehen. Wähle eine in der unteren Leiste und klicke mit rechts auf das Monster.',

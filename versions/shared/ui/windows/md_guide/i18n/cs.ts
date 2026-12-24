@@ -42,7 +42,7 @@ export default {
   'guide.masterWhat': 'Master Level začíná na úrovni 400 s třetím povoláním. Příšery od úrovně {mob} pak dávají master zkušenosti až do Master Level {max}.',
   'guide.masterPoints': 'Každý Master Level dá 1 bod: stiskni {key}, otevři master strom a vylepši dovednosti.',
   'guide.masterKeep': 'Reset ti Master Level nevezme, znovu ale roste až na úrovni 400.',
-  'guide.masterReset': 'Master Reset: ve hře zatím není. Dnes je vrcholem {max} resetů a Master Level {master}. Až se otevře, pravidla budou tady.',
+  'guide.masterReset': 'S {max} resety a úrovní {level} je všechny vyměň za 1 Master Reset: na stránce Master Reset v MD Shopu nebo příkazem /masterreset v chatu. Střádají se a tam je vyměníš za výbavu.',
   'guide.spellsFree': 'Všechna kouzla jsou v MD Shopu zdarma: otevři ho ve spodní liště, zvol Kouzla, vyfiltruj své povolání a ber denně od každého jedno.',
   'guide.spellsLearn': 'Otevři inventář ({key}) a svitek nebo orb se nauč pravým tlačítkem. Pokud to nejde, chybí ti úroveň nebo energie uvedená na předmětu.',
   'guide.spellsUse': 'Stiskni {key} a uvidíš své dovednosti. Vyber jednu ve spodní liště a klikni na příšeru pravým tlačítkem.',

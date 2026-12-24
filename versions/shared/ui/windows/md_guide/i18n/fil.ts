@@ -42,7 +42,7 @@ export default {
   'guide.masterWhat': 'Nagsisimula ang Master Level sa level 400 kasama ang ikatlong klase. Magbibigay ng master experience ang mga halimaw na level {mob} pataas, hanggang Master Level {max}.',
   'guide.masterPoints': 'Bawat Master Level ay may 1 puntos: pindutin ang {key} para buksan ang master tree at pahusayin ang mga skill.',
   'guide.masterKeep': 'Hindi inaalis ng reset ang Master Level mo, pero tataas lang ulit ito sa level 400.',
-  'guide.masterReset': 'Master Reset: wala pa ito sa laro. Sa ngayon, {max} reset at Master Level {master} ang tuktok. Kapag nagbukas ito, narito ang mga patakaran.',
+  'guide.masterReset': 'Sa {max} reset at level {level}, ipalit ang lahat sa 1 Master Reset: sa pahinang Master Reset ng MD Shop o gamit ang /masterreset sa chat. Naiipon ang mga ito, at doon mo ipapalit sa kagamitan.',
   'guide.spellsFree': 'Libre ang lahat ng mahika sa MD Shop: buksan sa ibabang bar, piliin ang mga mahika, salain ayon sa klase at kumuha ng tig-isa bawat araw.',
   'guide.spellsLearn': 'Buksan ang inventory ({key}) at i-right-click ang scroll o orb para matutunan. Kung ayaw, kulang pa ang level o energy na nakasulat sa gamit.',
   'guide.spellsUse': 'Pindutin ang {key} para makita ang mga skill. Pumili ng isa sa ibabang bar at i-right-click ang halimaw.',

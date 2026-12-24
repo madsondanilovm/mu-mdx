@@ -42,7 +42,7 @@ export default {
   'guide.masterWhat': 'Master Level bắt đầu ở cấp 400 với lớp thứ ba. Khi đó quái cấp {mob} trở lên cho kinh nghiệm master, đến Master Level {max}.',
   'guide.masterPoints': 'Mỗi Master Level cho 1 điểm: nhấn {key} để mở cây master và nâng kỹ năng.',
   'guide.masterKeep': 'Reset không làm mất Master Level, nhưng chỉ tăng tiếp ở cấp 400.',
-  'guide.masterReset': 'Master Reset: chưa có trong game. Hiện đỉnh cao là {max} lần reset và Master Level {master}. Khi mở, luật sẽ có ở đây.',
+  'guide.masterReset': 'Với {max} lần reset và cấp {level}, đổi tất cả lấy 1 Master Reset: ở trang Master Reset trong MD Shop hoặc bằng /masterreset trong chat. Chúng được cộng dồn, và tại đó bạn đổi lấy trang bị.',
   'guide.spellsFree': 'Mọi phép thuật đều miễn phí tại MD Shop: mở ở thanh dưới, chọn Phép thuật, lọc theo lớp và nhận mỗi loại một cái mỗi ngày.',
   'guide.spellsLearn': 'Mở túi đồ ({key}) và nhấp chuột phải vào cuộn giấy hoặc ngọc để học. Nếu không được, bạn còn thiếu cấp hoặc năng lượng ghi trên món đồ.',
   'guide.spellsUse': 'Nhấn {key} để xem kỹ năng. Chọn một kỹ năng ở thanh dưới và nhấp chuột phải vào quái để dùng.',

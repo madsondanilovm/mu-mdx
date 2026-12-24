@@ -1,12 +1,15 @@
 import { useEffect, useMemo, useState, type ReactNode } from 'react';
 import { observer } from 'mobx-react-lite';
+import { runInAction } from 'mobx';
 import { MuWindows } from '@/controllers/interface/windowManager';
 import { useWindowChrome } from '@/controllers/interface/components/mu_window';
 import { useIsMobile } from '@/controllers/interface/mobile';
 import { t, type TextKey } from '@/i18n';
 import { Hero } from '@/modules/hero';
 import { inClass, leftToday, openShop, shop, type ShopProduct } from '@/modules/mdx_shop/shop';
+import { master } from '@/modules/mdx_master/master';
 import { Detail } from './detail';
+import { MasterPage } from './master';
 import { Packages, Purchases, Send } from './pages';
 import { BrandMark, Coin, date, number, Picture, PriceLabel, productName } from './parts';
 import './style.less';
@@ -20,7 +23,7 @@ const PAGE = 48;
 /** Over the touch controls (400, 1000 in `hud/mobile_controls`): on a phone the shop is the whole screen. */
 const MOBILE_LAYER = 1200;
 
-type Page = 'coins' | 'send' | 'purchases';
+type Page = 'coins' | 'send' | 'purchases' | 'master';
 
 /** Sidebar icons, 16x16 strokes. */
 const CATEGORIES: { id: string; icon: string }[] = [
@@ -82,7 +85,13 @@ export const MdShopWindow = observer(() => {
   const close = () => MuWindows.setOpen(ID, false);
   const chrome = useWindowChrome(ID, { width: WIDTH, height: HEIGHT, onClose: close });
 
+  const { wanted } = master;
   useEffect(() => { if (open) openShop(); }, [open]);
+  useEffect(() => {
+    if (!open || !wanted) return;
+    setPage('master');
+    runInAction(() => { master.wanted = false; });
+  }, [open, wanted]);
   useEffect(() => setDrawn(PAGE), [category, family, query]);
 
   const products = shop.products;
@@ -105,6 +114,7 @@ export const MdShopWindow = observer(() => {
   if (page === 'coins') body = <Packages />;
   else if (page === 'send') body = <Send />;
   else if (page === 'purchases') body = <Purchases />;
+  else if (page === 'master') body = <MasterPage />;
   else if (!shop.ready) body = <p className="mds-empty">{t('mdShop.loading')}</p>;
   else {
     body = (
@@ -169,6 +179,7 @@ export const MdShopWindow = observer(() => {
             </button>
           ))}
           <hr />
+          <button type="button" aria-pressed={page === 'master'} onClick={() => setPage('master')}><Icon path="M8 1.5 14 5v6l-6 3.5L2 11V5zM5 10V6l3 2.5L11 6v4" /><span>Master Reset</span></button>
           <button type="button" aria-pressed={page === 'send'} onClick={() => setPage('send')}><Icon path="M2 8 14 2l-4 12-3-5zM7 9l7-7" /><span>{t('mdShop.send')}</span></button>
           <button type="button" aria-pressed={page === 'purchases'} onClick={() => setPage('purchases')}><Icon path="M3 5h10l1 9H2zM5.500 7V4a2.500 2.500 0 0 1 5 0v3" /><span>{t('mdShop.purchases')}</span></button>
         </nav>

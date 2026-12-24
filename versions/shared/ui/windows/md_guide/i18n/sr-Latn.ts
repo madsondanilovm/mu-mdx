@@ -42,7 +42,7 @@ export default {
   'guide.masterWhat': 'Master Level počinje na nivou 400 sa trećom klasom. Tada čudovišta nivoa {mob} i više daju master iskustvo, do Master Level {max}.',
   'guide.masterPoints': 'Svaki Master Level daje 1 poen: pritisni {key} da otvoriš master stablo i poboljšaš veštine.',
   'guide.masterKeep': 'Reset ne oduzima Master Level, ali on ponovo raste tek na nivou 400.',
-  'guide.masterReset': 'Master Reset: još ne postoji u igri. Danas je vrh {max} reseta i Master Level {master}. Kad se otvori, pravila će biti ovde.',
+  'guide.masterReset': 'Sa {max} reseta i nivoom {level} zameni ih sve za 1 Master Reset: na strani Master Reset u MD Shopu ili sa /masterreset u četu. Sabiraju se, i tamo ih menjaš za opremu.',
   'guide.spellsFree': 'Sve čarolije su besplatne u MD Shopu: otvori ga na donjoj traci, izaberi Čarolije, filtriraj po klasi i uzmi po jednu od svake dnevno.',
   'guide.spellsLearn': 'Otvori inventar ({key}) i desnim klikom na svitak ili kuglu je nauči. Ako ne radi, nedostaje ti nivo ili energija napisana na predmetu.',
   'guide.spellsUse': 'Pritisni {key} da vidiš veštine. Izaberi jednu na donjoj traci i desnim klikom je iskoristi na čudovištu.',

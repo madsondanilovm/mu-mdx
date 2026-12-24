@@ -143,7 +143,7 @@ internal static class ShopCatalogue
             : Product("others", item, 0, string.Empty, 0, item.ConsumeEffect is not null || item is { Group: 14, Number: <= 10 } ? 10 : 100, 0, classes);
     }
 
-    private static int ClassesOf(ItemDefinition item)
+    internal static int ClassesOf(ItemDefinition item)
     {
         var mask = item.QualifiedCharacters.Aggregate(0, (bits, c) => bits | (1 << (c.Number >> 2)));
         return mask == 0 ? AllClasses : mask & AllClasses;

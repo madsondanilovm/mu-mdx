@@ -42,7 +42,7 @@ export default {
   'guide.masterWhat': 'Master Level 400. mailan hasten da, hirugarren klasearekin. Orduan {mob}. mailako edo gorako munstroek master esperientzia ematen dute, Master Level {max} arte.',
   'guide.masterPoints': 'Master Level bakoitzak puntu 1 ematen du: sakatu {key} master zuhaitza ireki eta trebetasunak hobetzeko.',
   'guide.masterKeep': 'Resetak ez dizu Master Level kentzen, baina 400. mailan bakarrik igotzen da berriro.',
-  'guide.masterReset': 'Master Reset: oraindik ez dago jokoan. Gaur muga {max} reset gehi Master Level {master} da. Irekitzen denean, arauak hemen egongo dira.',
+  'guide.masterReset': '{max} resetekin eta {level}. mailan, trukatu denak Master Reset 1engatik: MD Shop-eko Master Reset orrian edo txatean /masterreset idatzita. Pilatu egiten dira, eta han ekipamenduagatik trukatzen dituzu.',
   'guide.spellsFree': 'Sorginkeria guztiak doan daude MD Shop-en: ireki beheko barran, aukeratu Sorginkeriak, iragazi klasearen arabera eta hartu bakoitzetik bat egunean.',
   'guide.spellsLearn': 'Ireki inbentarioa ({key}) eta egin eskuineko klik pergaminoan edo orbean ikasteko. Ez badabil, objektuan idatzitako maila edo energia falta zaizu.',
   'guide.spellsUse': 'Sakatu {key} trebetasunak ikusteko. Aukeratu bat beheko barran eta egin eskuineko klik munstroan erabiltzeko.',

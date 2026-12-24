@@ -40,7 +40,7 @@ const en = {
   'guide.masterWhat': 'The Master Level starts at level 400 with the third class. Monsters of level {mob} or higher then give master experience, up to Master Level {max}.',
   'guide.masterPoints': 'Each Master Level gives 1 point: press {key} to open the master tree and improve your skills.',
   'guide.masterKeep': 'A reset does not take your Master Level away, but it only goes up again at level 400.',
-  'guide.masterReset': 'Master Reset: it does not exist in the game yet. Today the top is {max} resets plus Master Level {master}. When it opens, the rules will be here.',
+  'guide.masterReset': 'With {max} resets and level {level}, trade them all for 1 Master Reset: on the Master Reset page of the MD Shop, or with /masterreset in the chat. They add up, and there you swap them for equipment.',
   'guide.spellsFree': 'All spells are free in the MD Shop: open it in the bottom bar, choose Spells, filter by your class and take one of each per day.',
   'guide.spellsLearn': 'Open your bag ({key}) and right-click the scroll or orb to learn it. If it does not work, you still lack the level or energy written on the item.',
   'guide.spellsUse': 'Press {key} to see your skills. Choose one in the bottom bar and right-click the monster to use it.',

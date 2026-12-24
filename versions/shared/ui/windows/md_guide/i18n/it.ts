@@ -42,7 +42,7 @@ export default {
   'guide.masterWhat': 'Il Master Level inizia al livello 400 con la terza classe. Da lì i mostri di livello {mob} o superiore danno esperienza master, fino al Master Level {max}.',
   'guide.masterPoints': 'Ogni Master Level dà 1 punto: premi {key} per aprire l\'albero master e migliorare le abilità.',
   'guide.masterKeep': 'Il reset non toglie il Master Level, ma risale solo al livello 400.',
-  'guide.masterReset': 'Master Reset: nel gioco non esiste ancora. Oggi il massimo è {max} reset più Master Level {master}. Quando aprirà, le regole saranno qui.',
+  'guide.masterReset': 'Con {max} reset e livello {level}, scambiali tutti per 1 Master Reset: nella pagina Master Reset del MD Shop o con /masterreset in chat. Si accumulano, e lì li scambi con equipaggiamento.',
   'guide.spellsFree': 'Tutte le magie sono gratis nel MD Shop: aprilo nella barra in basso, scegli Magie, filtra per classe e prendine una per tipo al giorno.',
   'guide.spellsLearn': 'Apri l\'inventario ({key}) e clicca con il destro la pergamena o l\'orb per impararla. Se non funziona, ti mancano il livello o l\'energia scritti sull\'oggetto.',
   'guide.spellsUse': 'Premi {key} per vedere le abilità. Scegline una nella barra in basso e clicca il mostro con il destro per usarla.',

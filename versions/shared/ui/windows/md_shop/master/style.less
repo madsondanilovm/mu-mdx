@@ -1,0 +1,51 @@
+// The Master Reset page, on the MD Shop's plate.
+.md-shop .msr {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+
+  .msr-balance {
+    flex: none; display: grid; grid-template-columns: auto minmax(120px, 1fr) auto; align-items: center; gap: 8px 22px; padding: 12px 16px;
+    border: 1px solid #8d673b; border-radius: 12px; background: radial-gradient(220px 120px at 6% 50%, #c5402a30, transparent 75%), linear-gradient(112deg, #311d13, #18120f);
+  }
+  .msr-count { display: flex; align-items: center; gap: 12px;
+    b { min-width: 54px; height: 54px; padding: 0 8px; box-sizing: border-box; display: grid; place-items: center; font: 700 27px/1 Georgia, serif; color: #ffe6ad; border: 1px solid #caa45e; border-radius: 27px; background: radial-gradient(circle, #7d2b1c, #1b0f0b 75%); }
+    span { font-size: 14px; color: #ffedcb; } small { display: block; } }
+  .msr-progress { span { color: #cbb893; }
+    i { display: block; height: 8px; margin-top: 5px; overflow: hidden; border: 1px solid #57402d; border-radius: 9px; background: #0c0a08; }
+    em { display: block; height: 100%; background: linear-gradient(90deg, #a53a22, #ffce72); } }
+  details { grid-column: 1 / -1; color: #d6c6a8; font-size: 12.5px;
+    summary { width: 20px; line-height: 20px; text-align: center; color: #ffdc8a; border: 1px solid #6e5330; border-radius: 50%; list-style: none; cursor: pointer; }
+    summary::-webkit-details-marker { display: none; }
+    ul { margin: 7px 0 0; padding-inline-start: 18px; } li { margin-bottom: 3px; } }
+  .msr-pick { margin: 0; color: #f2e1c2; font: 600 16px Cinzel, Georgia, serif; }
+  .mds-filters { flex: none; margin: 0; i { width: 1px; background: #4a3826; } }
+
+  .msr-body { flex: 1; min-height: 0; display: grid; gap: 12px; &.has-choice { grid-template-columns: minmax(0, 1fr) 270px; } }
+  .msr-grid {
+    min-height: 0; overflow-y: auto; display: grid; grid-template-columns: repeat(auto-fill, minmax(108px, 1fr)); align-content: start; gap: 8px; padding: 2px 6px 2px 2px; scrollbar-width: thin; scrollbar-color: #60472e #120f0d;
+    button { display: flex; flex-direction: column; align-items: center; justify-content: space-between; gap: 5px; height: 116px; padding: 8px 6px; color: #f1e4cf; font-size: 11px; line-height: 1.2; border: 1px solid #443427; border-radius: 9px; background: linear-gradient(145deg, #211a15, #110e0c);
+      &:hover { border-color: #b4894d; } &[aria-pressed='true'] { border-color: #f0cf88; background: linear-gradient(145deg, #362416, #1c1510); }
+      .item-icon { max-width: 62px; max-height: 62px; } }
+  }
+  .msr-choice {
+    min-height: 0; overflow-y: auto; display: flex; flex-direction: column; gap: 10px; padding: 12px; border: 1px solid #6a5031; border-radius: 12px; background: linear-gradient(180deg, #211a15, #100d0b);
+    header { display: flex; align-items: center; gap: 12px; min-height: 0; .item-icon { max-width: 64px; max-height: 64px; } strong { color: #93e6a2; font-size: 14px; } }
+    .mds-gold { margin-top: auto; }
+  }
+  .msr-options { position: relative; display: grid; gap: 5px; padding: 10px; border: 1px solid #403126; border-radius: 8px; background: #0c0a08;
+    small { position: absolute; right: 9px; top: 9px; }
+    label { display: flex; gap: 8px; align-items: flex-start; padding-inline-end: 22px; font-size: 12.5px; line-height: 1.3; cursor: pointer; }
+    input { flex: none; margin: 1px 0 0; padding: 0; width: 15px; height: 15px; accent-color: #d9a84e; }
+    input:disabled + span { opacity: .45; } }
+}
+
+.md-shop.is-mobile .msr {
+  overflow-y: auto;
+  .msr-balance { grid-template-columns: 1fr; }
+  .msr-body { flex: none; &.has-choice { grid-template-columns: 1fr; } }
+  .msr-choice { order: -1; }
+  .msr-grid { overflow: visible; }
+}

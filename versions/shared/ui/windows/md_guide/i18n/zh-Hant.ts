@@ -42,7 +42,7 @@ export default {
   'guide.masterWhat': '大師等級從 400 級並完成三轉後開始。此後 {mob} 級及以上的怪物會給予大師經驗，最高大師等級 {max}。',
   'guide.masterPoints': '每個大師等級給 1 點：按 {key} 開啟大師技能樹並強化技能。',
   'guide.masterKeep': '轉生不會失去大師等級，但要到 400 級才會繼續提升。',
-  'guide.masterReset': '大師轉生：遊戲中尚未推出。目前的頂點是 {max} 次轉生加大師等級 {master}。推出後，規則會寫在這裡。',
+  'guide.masterReset': '達到 {max} 次轉生和 {level} 級時，可全部換成 1 次大師轉生：在 MD Shop 的 Master Reset 頁面，或在聊天中輸入 /masterreset。次數會累積，並可在那裡兌換裝備。',
   'guide.spellsFree': '所有魔法在 MD Shop 免費：從底欄開啟商店，選擇魔法，按職業篩選，每種每天可領取一個。',
   'guide.spellsLearn': '開啟背包（{key}），右鍵點擊卷軸或寶珠即可學習。如果無效，說明等級或能量還未達到物品上的要求。',
   'guide.spellsUse': '按 {key} 查看技能。在底欄選擇一個技能，然後右鍵點擊怪物使用。',

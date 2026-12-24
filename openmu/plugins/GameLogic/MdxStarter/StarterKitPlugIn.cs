@@ -9,6 +9,7 @@ using MUnique.OpenMU.DataModel;
 using MUnique.OpenMU.DataModel.Configuration.Items;
 using MUnique.OpenMU.DataModel.Entities;
 using MUnique.OpenMU.GameLogic.Attributes;
+using MUnique.OpenMU.GameLogic.MdxMaster;
 using MUnique.OpenMU.GameLogic.Modules;
 using MUnique.OpenMU.GameLogic.Offline;
 using MUnique.OpenMU.GameLogic.Views.Modules;
@@ -115,7 +116,11 @@ public sealed class StarterKitPlugIn : IModulePacketPlugIn
         static float Of(Character character, AttributeSystem.AttributeDefinition stat) => character.Attributes.FirstOrDefault(a => a.Definition == stat)?.Value ?? 0;
         if (player.Account!.Characters.All(c => Of(c, Stats.Level) <= NewcomerLevel && Of(c, Stats.Resets) < 1))
         {
-            await db.RunAsync("INSERT INTO mu_plugins.starter_kit(account_id) VALUES (@a) ON CONFLICT DO NOTHING", ("a", account)).ConfigureAwait(false);
+            // Level 1 without a reset is also what a Master Reset leaves.
+            await MasterStore.EnsureAsync(db).ConfigureAwait(false);
+            await db.RunAsync("""
+                INSERT INTO mu_plugins.starter_kit(account_id) SELECT @a WHERE NOT EXISTS (SELECT 1 FROM mu_plugins.master_reset WHERE account_id=@a) ON CONFLICT DO NOTHING
+                """, ("a", account)).ConfigureAwait(false);
         }
     }
 

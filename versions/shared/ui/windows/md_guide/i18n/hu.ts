@@ -42,7 +42,7 @@ export default {
   'guide.masterWhat': 'A Master Level a 400. szinten, a harmadik kaszttal indul. Ekkor a legalább {mob}. szintű szörnyek master tapasztalatot adnak, Master Level {max}-ig.',
   'guide.masterPoints': 'Minden Master Level 1 pontot ad: nyomd meg: {key}, nyisd meg a master fát, és fejleszd a képességeidet.',
   'guide.masterKeep': 'A reset nem veszi el a Master Leveled, de az csak a 400. szinten nő tovább.',
-  'guide.masterReset': 'Master Reset: még nincs a játékban. Ma a csúcs {max} reset és Master Level {master}. Ha megnyílik, a szabályok itt lesznek.',
+  'guide.masterReset': '{max} resettel és {level}. szinten cseréld az összeset 1 Master Resetre: az MD Shop Master Reset oldalán vagy a chatben a /masterreset paranccsal. Gyűlnek, és ott felszerelésre váltod őket.',
   'guide.spellsFree': 'Minden varázslat ingyenes az MD Shopban: nyisd meg az alsó sávban, válaszd a Varázslatokat, szűrj a kasztodra, és vegyél el naponta egyet mindegyikből.',
   'guide.spellsLearn': 'Nyisd meg a táskád ({key}), és jobb kattintással tanuld meg a tekercset vagy gömböt. Ha nem megy, még hiányzik a tárgyra írt szint vagy energia.',
   'guide.spellsUse': 'A képességeidhez nyomd meg: {key}. Válassz egyet az alsó sávban, és kattints jobb gombbal a szörnyre.',

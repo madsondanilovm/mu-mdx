@@ -42,7 +42,7 @@ export default {
   'guide.masterWhat': 'El Master Level comença al nivell 400 amb la tercera classe. Llavors els monstres de nivell {mob} o més donen experiència master, fins al Master Level {max}.',
   'guide.masterPoints': 'Cada Master Level dona 1 punt: prem {key} per obrir l\'arbre master i millorar les habilitats.',
   'guide.masterKeep': 'El reset no treu el Master Level, però només torna a pujar al nivell 400.',
-  'guide.masterReset': 'Master Reset: encara no existeix al joc. Avui el límit és de {max} resets més Master Level {master}. Quan s\'obri, les regles seran aquí.',
+  'guide.masterReset': 'Amb {max} resets i nivell {level}, canvia\'ls tots per 1 Master Reset: a la pàgina Master Reset de l\'MD Shop o amb /masterreset al xat. S\'acumulen, i allà els canvies per equipament.',
   'guide.spellsFree': 'Totes les màgies són gratis a l\'MD Shop: obre\'l a la barra de baix, tria Màgies, filtra per classe i agafa\'n una de cada al dia.',
   'guide.spellsLearn': 'Obre l\'inventari ({key}) i fes clic dret al pergamí o orbe per aprendre\'l. Si no funciona, et falta el nivell o l\'energia que indica l\'objecte.',
   'guide.spellsUse': 'Prem {key} per veure les habilitats. Tria\'n una a la barra de baix i fes clic dret al monstre per usar-la.',

@@ -42,7 +42,7 @@ export default {
   'guide.masterWhat': 'Master Level, 400. seviyede üçüncü sınıfla başlar. O zaman {mob}. seviye ve üstü canavarlar Master Level {max} olana dek master deneyimi verir.',
   'guide.masterPoints': 'Her Master Level 1 puan verir: master ağacını açıp yeteneklerini geliştirmek için {key} tuşuna bas.',
   'guide.masterKeep': 'Reset, Master Level\'ını almaz ama yalnızca 400. seviyede yeniden artar.',
-  'guide.masterReset': 'Master Reset: oyunda henüz yok. Bugün zirve {max} reset artı Master Level {master}. Açıldığında kurallar burada olacak.',
+  'guide.masterReset': '{max} reset ve {level}. seviyede hepsini 1 Master Reset ile değiş: MD Shop\'taki Master Reset sayfasında ya da sohbette /masterreset ile. Birikirler ve orada ekipmanla değişirsin.',
   'guide.spellsFree': 'Tüm büyüler MD Shop\'ta ücretsizdir: alt çubuktan aç, Büyüler\'i seç, sınıfına göre süz ve her birinden günde bir tane al.',
   'guide.spellsLearn': 'Çantanı ({key}) aç, öğrenmek için parşömene ya da küreye sağ tıkla. Olmuyorsa eşyada yazan seviye veya enerji henüz eksiktir.',
   'guide.spellsUse': 'Yeteneklerini görmek için {key} tuşuna bas. Alt çubuktan birini seç ve kullanmak için canavara sağ tıkla.',

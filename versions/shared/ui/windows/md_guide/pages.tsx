@@ -4,6 +4,8 @@ import { MuWindows } from '@/controllers/interface/windowManager';
 import { uiClick } from '@/controllers/sound/sfx';
 import { t, type TextKey } from '@/i18n';
 import { starter, STARTER_WINDOW } from '@/modules/mdx_starter/starter';
+import { showMasterPage } from '@/modules/mdx_master/master';
+import { masterRules } from '../md_shop/master';
 import { BUFF_LEVEL, LEVEL_ROUTE, MASTER, PK_CLEAR_ZEN, RESET, RESET_ROWS } from './rules';
 
 const number = (value: number): string => value.toLocaleString(document.documentElement.lang || undefined);
@@ -68,7 +70,10 @@ const Reset = () => (
 const Master = () => (
   <>
     {list(['guide.masterWhat', { mob: MASTER.monster, max: MASTER.max }], ['guide.masterPoints', { key: key('masterSkills') }], 'guide.masterKeep')}
-    <p className="guide-news">{t('guide.masterReset', { max: RESET.max, master: MASTER.max })}</p>
+    <h4>Master Reset</h4>
+    <p className="guide-news">{t('guide.masterReset', { max: RESET.max, level: RESET.level })}</p>
+    <ul>{masterRules().map(rule => <li key={rule}>{rule}</li>)}</ul>
+    <button type="button" className="guide-gold" onClick={uiClick(showMasterPage)}>Master Reset</button>
   </>
 );
 
@@ -85,7 +90,7 @@ const Pvp = () => list('guide.arena', ['guide.pk', { zen: number(PK_CLEAR_ZEN) }
 
 const KEYS: readonly KeyAction[] = ['characterInfo', 'inventory', 'warpList', 'skillList', 'masterSkills', 'quests', 'minimap', 'party', 'guild', 'friends', 'muHelper', 'muHelperConfig', 'options'];
 const COMMANDS: readonly [string, TextKey][] = [
-  ['/reset', 'cmd.reset'], ['/addstr 100', 'cmd.add'], ['/addagi 100', 'cmd.add'], ['/addvit 100', 'cmd.add'], ['/addene 100', 'cmd.add'], ['/addcmd 100', 'cmd.add'],
+  ['/reset', 'cmd.reset'], ['/masterreset', 'master.do'], ['/addstr 100', 'cmd.add'], ['/addagi 100', 'cmd.add'], ['/addvit 100', 'cmd.add'], ['/addene 100', 'cmd.add'], ['/addcmd 100', 'cmd.add'],
   ['/move Devias', 'cmd.move'], ['/pkclear', 'cmd.pkclear'], ['/post', 'cmd.post'], ['/re auto', 'cmd.re'],
 ];
 const Keys = () => (

@@ -42,7 +42,7 @@ export default {
   'guide.masterWhat': 'Master Level লেভেল 400-এ তৃতীয় ক্লাসে শুরু হয়। তখন লেভেল {mob} বা তার বেশি দানব মাস্টার অভিজ্ঞতা দেয়, Master Level {max} পর্যন্ত।',
   'guide.masterPoints': 'প্রতিটি Master Level 1 পয়েন্ট দেয়: মাস্টার ট্রি খুলে দক্ষতা বাড়াতে {key} চাপুন।',
   'guide.masterKeep': 'রিসেটে Master Level যায় না, তবে আবার বাড়ে শুধু লেভেল 400-এ।',
-  'guide.masterReset': 'Master Reset: এটি এখনো খেলায় নেই। আজকের শীর্ষ {max}টি রিসেট ও Master Level {master}। চালু হলে নিয়ম এখানে থাকবে।',
+  'guide.masterReset': '{max}টি রিসেট ও লেভেল {level}-এ সবগুলো 1টি Master Reset-এ বদলান: MD Shop-এর Master Reset পাতায় বা চ্যাটে /masterreset লিখে। এগুলো জমা হয়, আর সেখানেই সরঞ্জামের সাথে বদলানো যায়।',
   'guide.spellsFree': 'MD Shop-এ সব জাদু বিনামূল্যে: নিচের বার থেকে খুলুন, জাদু বাছুন, ক্লাস দিয়ে ফিল্টার করুন এবং প্রতিদিন প্রতিটির একটি নিন।',
   'guide.spellsLearn': 'ব্যাগ ({key}) খুলে শিখতে স্ক্রল বা অর্বে ডান ক্লিক করুন। না হলে জিনিসে লেখা লেভেল বা শক্তি এখনো কম।',
   'guide.spellsUse': 'দক্ষতা দেখতে {key} চাপুন। নিচের বারে একটি বেছে দানবের উপর ডান ক্লিক করুন।',

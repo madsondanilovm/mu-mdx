@@ -42,7 +42,7 @@ export default {
   'guide.masterWhat': 'Master Level लेवल 400 पर तीसरी क्लास के साथ शुरू होता है। तब लेवल {mob} या ऊपर के राक्षस मास्टर अनुभव देते हैं, Master Level {max} तक।',
   'guide.masterPoints': 'हर Master Level 1 अंक देता है: मास्टर ट्री खोलने और कौशल सुधारने के लिए {key} दबाएँ।',
   'guide.masterKeep': 'रीसेट से Master Level नहीं जाता, पर वह फिर लेवल 400 पर ही बढ़ता है।',
-  'guide.masterReset': 'Master Reset: यह अभी खेल में नहीं है। आज शिखर {max} रीसेट और Master Level {master} है। खुलने पर नियम यहाँ होंगे।',
+  'guide.masterReset': '{max} रीसेट और लेवल {level} पर सबको 1 Master Reset से बदलें: MD Shop के Master Reset पेज पर या चैट में /masterreset से। ये जमा होते हैं और वहीं आप इन्हें उपकरण से बदलते हैं।',
   'guide.spellsFree': 'MD Shop में सभी जादू मुफ़्त हैं: नीचे की पट्टी से खोलें, जादू चुनें, क्लास से छाँटें और हर एक रोज़ एक लें।',
   'guide.spellsLearn': 'बैग ({key}) खोलें और सीखने के लिए स्क्रॉल या गोले पर राइट-क्लिक करें। न हो तो चीज़ पर लिखा लेवल या ऊर्जा अभी कम है।',
   'guide.spellsUse': 'कौशल देखने के लिए {key} दबाएँ। नीचे की पट्टी में एक चुनें और राक्षस पर राइट-क्लिक करें।',

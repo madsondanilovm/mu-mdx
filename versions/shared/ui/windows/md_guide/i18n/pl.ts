@@ -42,7 +42,7 @@ export default {
   'guide.masterWhat': 'Master Level zaczyna się na poziomie 400 z trzecią klasą. Potwory od poziomu {mob} dają wtedy doświadczenie master, aż do Master Level {max}.',
   'guide.masterPoints': 'Każdy Master Level daje 1 punkt: naciśnij {key}, aby otworzyć drzewko master i ulepszyć umiejętności.',
   'guide.masterKeep': 'Reset nie zabiera Master Level, ale rośnie on znowu dopiero na poziomie 400.',
-  'guide.masterReset': 'Master Reset: jeszcze nie istnieje w grze. Dziś szczyt to {max} resetów i Master Level {master}. Gdy się pojawi, zasady będą tutaj.',
+  'guide.masterReset': 'Mając {max} resetów i poziom {level}, wymień wszystkie na 1 Master Reset: na stronie Master Reset w MD Shop lub przez /masterreset na czacie. Sumują się i tam wymienisz je na ekwipunek.',
   'guide.spellsFree': 'Wszystkie zaklęcia są darmowe w MD Shop: otwórz go na dolnym pasku, wybierz Zaklęcia, odfiltruj swoją klasę i bierz po jednym każdego dziennie.',
   'guide.spellsLearn': 'Otwórz ekwipunek ({key}) i kliknij zwój lub kulę prawym przyciskiem, aby się nauczyć. Jeśli nie działa, brakuje ci poziomu lub energii podanych na przedmiocie.',
   'guide.spellsUse': 'Naciśnij {key}, aby zobaczyć umiejętności. Wybierz jedną na dolnym pasku i kliknij potwora prawym przyciskiem.',

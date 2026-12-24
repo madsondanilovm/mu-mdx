@@ -1,3 +1,4 @@
+import { showMasterPage } from '@/modules/mdx_master/master';
 import { MuWindows } from '@/controllers/interface/windowManager';
 import { isKey } from '@/controllers/interface/keyBindings';
 import { t } from '@/i18n';
@@ -729,6 +730,11 @@ export const CharacterInfo = observer(() => {
       {serverSetting('resets') && (
         <button className="reset-button" data-no-drag="true" type="button" onClick={askToReset}>
           {t('characterInfo.reset')}
+        </button>
+      )}
+      {serverSetting('resets') && (
+        <button className="reset-button is-master" data-no-drag="true" type="button" onClick={showMasterPage}>
+          Master Reset
         </button>
       )}
 

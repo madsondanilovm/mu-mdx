@@ -42,7 +42,7 @@ export default {
   'guide.masterWhat': '大师等级从 400 级并完成三转后开始。此后 {mob} 级及以上的怪物会给予大师经验，最高大师等级 {max}。',
   'guide.masterPoints': '每个大师等级给 1 点：按 {key} 打开大师技能树并强化技能。',
   'guide.masterKeep': '转生不会失去大师等级，但要到 400 级才会继续提升。',
-  'guide.masterReset': '大师转生：游戏中尚未推出。目前的顶点是 {max} 次转生加大师等级 {master}。推出后，规则会写在这里。',
+  'guide.masterReset': '达到 {max} 次转生和 {level} 级时，可全部换成 1 次大师转生：在 MD Shop 的 Master Reset 页面，或在聊天中输入 /masterreset。次数会累积，并可在那里兑换装备。',
   'guide.spellsFree': '所有魔法在 MD Shop 免费：从底栏打开商店，选择魔法，按职业筛选，每种每天可领取一个。',
   'guide.spellsLearn': '打开背包（{key}），右键点击卷轴或宝珠即可学习。如果无效，说明等级或能量还未达到物品上的要求。',
   'guide.spellsUse': '按 {key} 查看技能。在底栏选择一个技能，然后右键点击怪物使用。',

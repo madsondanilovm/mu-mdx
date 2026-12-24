@@ -116,6 +116,16 @@ MD Shop (`GameLogic/MdxShop/`, client half `src/modules/mdx_shop`): items for MD
 - VIP adds 0.5 to `BonusExperienceRate`: 50% more experience.
 - `MdxOwner`: the account with the game master character `MU_OWNER` (default `MD`) pays nothing and sets prices.
 
+Master Reset (`GameLogic/MdxMaster/`, client half `src/modules/mdx_master`): at the reset limit and level, for a
+billion zen, a character trades all its resets for one Master Reset (`/masterreset` twice, or the MD Shop's page).
+They add up per character and buy equipment there: one per option, three options at most, luck being one; third wings
+cost ten. Pieces come at the highest level their item has, +15 at most. The constants are at the top of `MasterResetPlugIn`.
+
+- `Rewards`: the MD Shop's weapons, armors and jewelry that can be excellent (so nothing that needs level 380), whether
+  or not they are for sale there, plus the third wings.
+- `mu_plugins.master_reset` keeps `done` and `available`; `pending` marks one under way, settled at the next question by
+  whether the character was saved reset. `master_reward` has a line for each item handed over; a failed one is refunded.
+
 Starter kit (`GameLogic/MdxStarter/`, client half `src/modules/mdx_starter`): one basic excellent +0 kit of the
 character's class for each new account, straight into its vault. `Kits` at the top of `StarterKitPlugIn` lists the pieces;
 every one has the single excellent option the player picked, no luck and no additional option.

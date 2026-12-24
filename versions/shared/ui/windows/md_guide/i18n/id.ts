@@ -42,7 +42,7 @@ export default {
   'guide.masterWhat': 'Master Level dimulai di level 400 dengan kelas ketiga. Monster level {mob} ke atas lalu memberi pengalaman master, sampai Master Level {max}.',
   'guide.masterPoints': 'Setiap Master Level memberi 1 poin: tekan {key} untuk membuka pohon master dan meningkatkan skill.',
   'guide.masterKeep': 'Reset tidak menghapus Master Level, tetapi baru naik lagi di level 400.',
-  'guide.masterReset': 'Master Reset: belum ada di permainan. Saat ini puncaknya {max} reset ditambah Master Level {master}. Jika dibuka, aturannya akan ada di sini.',
+  'guide.masterReset': 'Dengan {max} reset dan level {level}, tukar semuanya dengan 1 Master Reset: di halaman Master Reset MD Shop atau dengan /masterreset di chat. Jumlahnya terkumpul, dan di sana kamu menukarnya dengan perlengkapan.',
   'guide.spellsFree': 'Semua sihir gratis di MD Shop: buka di bilah bawah, pilih Sihir, saring menurut kelasmu, dan ambil satu dari tiap jenis per hari.',
   'guide.spellsLearn': 'Buka tas ({key}) dan klik kanan gulungan atau orb untuk mempelajarinya. Jika gagal, level atau energi yang tertulis di barang belum cukup.',
   'guide.spellsUse': 'Tekan {key} untuk melihat skill. Pilih satu di bilah bawah lalu klik kanan monster untuk memakainya.',

@@ -42,7 +42,7 @@ export default {
   'guide.masterWhat': '마스터 레벨은 400레벨에 3차 직업이 되면 시작됩니다. 이후 {mob}레벨 이상 몬스터가 마스터 경험치를 주며 최대 마스터 레벨은 {max}입니다.',
   'guide.masterPoints': '마스터 레벨마다 1포인트를 받습니다. {key} 키로 마스터 트리를 열어 스킬을 강화하세요.',
   'guide.masterKeep': '리셋해도 마스터 레벨은 사라지지 않지만, 400레벨이 되어야 다시 오릅니다.',
-  'guide.masterReset': '마스터 리셋: 아직 게임에 없습니다. 현재 최고는 {max}회 리셋과 마스터 레벨 {master}입니다. 열리면 규칙이 여기에 안내됩니다.',
+  'guide.masterReset': '리셋 {max}회와 {level}레벨이 되면 모두 마스터 리셋 1회로 바꿀 수 있습니다. MD Shop의 Master Reset 페이지나 채팅의 /masterreset을 이용하세요. 횟수는 쌓이며, 그곳에서 장비로 교환합니다.',
   'guide.spellsFree': '모든 마법은 MD Shop에서 무료입니다. 하단 바에서 열고 마법을 선택한 뒤 직업으로 필터링하여 하루에 종류별로 하나씩 받으세요.',
   'guide.spellsLearn': '인벤토리({key})를 열고 두루마리나 구슬을 우클릭하면 배웁니다. 안 되면 아이템에 적힌 레벨이나 에너지가 부족한 것입니다.',
   'guide.spellsUse': '{key} 키로 스킬을 확인하세요. 하단 바에서 하나를 고르고 몬스터를 우클릭해 사용합니다.',
