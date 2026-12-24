@@ -438,6 +438,8 @@ const en = {
   'options.autoQuiver': 'Automatic quiver',
   'options.help.autoQuiver':
     'Puts the next arrows or bolts from your bag in your hand as soon as the quiver runs out, instead of at your next shot. Only on servers that allow it.',
+  'options.otherSkillShake': "Other players' blows shake the screen",
+  'options.help.otherSkillShake': "Off, only your own blows and the monsters' shake the view.",
   'options.otherSkillEffects': "Other players' skill effects",
   'options.help.otherSkillEffects':
     "The effects of skills other players cast. Yours and the monsters' always show. Off saves work in crowded places.",

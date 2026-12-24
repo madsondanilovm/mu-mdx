@@ -1,3 +1,4 @@
+import { castShakes } from '@/controllers/skills/castBudget';
 import { defineSkill } from '@/controllers/skills/define';
 import { MODEL, RGBS, TEX } from '@/controllers/fx/recipes';
 import { delay, entityPos, entityYaw, fxNow, type ParticleRecipe, type PointSource, type RGB } from '@/controllers/fx/core';
@@ -216,7 +217,7 @@ const quakeBurstOf = (hd: boolean): Step => (_at, c) => {
   model({ model: MODEL.earthQuake2, scale: 1.5, seconds: ticks(20), life: quakeGlow(20), scrollU: QUAKE_SCROLL, follow: sinking(b, 20, 5) })(b, c);
   quakeChips(b, 11, 5, 10, hd)(b, c);
   // EarthQuake01 while LifeTime > 15 and a multiple of 3 (ZzzEffect.cpp:7109-7112).
-  for (let lt = 33; lt > 15; lt -= 3) delay(ticks(35 - lt), () => earthQuake((Math.floor(Math.random() * 8) - 4) * 0.1));
+  if (castShakes(c.caster)) for (let lt = 33; lt > 15; lt -= 3) delay(ticks(35 - lt), () => earthQuake((Math.floor(Math.random() * 8) - 4) * 0.1));
   const sub = Math.floor(Math.random() * 100);
   for (let i = 0; i < 5; i++) {
     const p = muRotated(b, sub + i * 72, cm(100 + Math.floor(Math.random() * 150)));
@@ -244,7 +245,7 @@ const earthshakeOf = (hd: boolean): Step => (at, c) => {
         lit = true;
       }
       // Horse keys 8-9.5 jolt the camera every frame (GOBoid.cpp:762).
-      earthQuake((Math.floor(Math.random() * 3) - 3) * 0.7);
+      if (castShakes(cc.caster)) earthQuake((Math.floor(Math.random() * 3) - 3) * 0.7);
     })(at, c);
   }
   after(ticks(QUAKE_BURST), quakeBurstOf(hd))(at, c);

@@ -102,7 +102,7 @@ public static class BotRoster
 
     /// <summary>Where the strong ones hunt; named twice, picked twice as often.</summary>
     public static readonly BotGround[] StrongGrounds =
-        [new("Aida1", 150), new("Aida1", 150), new("Aida2", 150), new("Lorencia", 1), new("Devias2", 1), new("Tarkan", 140), new("Karutan1", 170), new("Noria", 1), new("Tarkan2", 200), new("KanturuRuins1", 220), new("KanturuRuins2", 230), new("Karutan2", 230), new("Vulcanus", 220), new("Elveland3", 80), new("Icarus", 200)];
+        [new("Aida1", 150), new("Aida1", 150), new("Aida2", 150), new("Devias2", 1), new("Tarkan", 140), new("Karutan1", 170), new("Tarkan2", 200), new("KanturuRuins1", 220), new("KanturuRuins2", 230), new("Karutan2", 230), new("Vulcanus", 220), new("Elveland3", 80), new("Icarus", 200)];
 
     /// <summary>Where a strong one goes when it could not land a hit on its map.</summary>
     public static readonly BotGround[] EasierGrounds = [new("Atlans3", 90), new("LostTower5", 60), new("Atlans", 70), new("Devias3", 20)];

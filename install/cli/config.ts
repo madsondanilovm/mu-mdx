@@ -46,6 +46,8 @@ export type Config = {
   pvpSquare: boolean;
   /** The server's bots (openmu/plugins/GameLogic/MdxBots). */
   bots: boolean;
+  /** The stores of the server's own keepers in the towns (openmu/plugins/GameLogic/MdxBots/ShopKeepers.cs). */
+  shops: boolean;
   /** The client build also writes lighter copies (WebP, Opus) beside the originals, and `server.json` tells players to read them (off = the originals only). */
   liteAssets: boolean;
   /** Optional client modules this world turns off, comma separated (`server.json` `modulesOff`). */
@@ -101,6 +103,7 @@ const KEYS: Record<keyof Config, string> = {
   jewelBundling: 'MU_JEWEL_BUNDLING',
   pvpSquare: 'MU_PVP_SQUARE',
   bots: 'MU_BOTS',
+  shops: 'MU_SHOPS',
   liteAssets: 'MU_LITE_ASSETS',
   modulesOff: 'MU_MODULES_OFF',
   moduleSigningKey: 'MU_MODULE_SIGNING_KEY',
@@ -148,6 +151,7 @@ export const DEFAULTS: Config = {
   jewelBundling: false,
   pvpSquare: false,
   bots: false,
+  shops: false,
   liteAssets: false,
   modulesOff: '',
   moduleSigningKey: '',

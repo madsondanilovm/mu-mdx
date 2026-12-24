@@ -1,3 +1,4 @@
+import { castShakes } from '@/controllers/skills/castBudget';
 import { defineSkill } from '@/controllers/skills/define';
 import { type Entity } from '@/ecs/world';
 import { MODEL, RGBS, SMOKE, TEX } from '@/controllers/fx/recipes';
@@ -95,7 +96,7 @@ const blowOfDestruction: Step = (at, c) => {
     effects.spawn('ring', cc.scene, a, { texture: TEX.flareBlue, colour: [1.2, 1.2, 1.2], scale: 4, fadeColour: true, ...light });
     effects.spawn('sprite', cc.scene, b, { texture: TEX.flare, colour: [0.6, 0.6, 1.2], size: cm(64) * 5, height: 1, ...light });
     effects.spawn('ring', cc.scene, b, { texture: TEX.flareBlue, colour: [1.2, 1.2, 1.2], scale: 6, fadeColour: true, ...light });
-    effects.spawn('quake', cc.scene, b, { seconds: ticks(10), min: -0.4, max: 0.3 });
+    if (castShakes(cc.caster)) effects.spawn('quake', cc.scene, b, { seconds: ticks(10), min: -0.4, max: 0.3 });
     const spot = new Vector3(b.x, b.y + 0.75, b.z);
     for (let k = 0; k < 10; k++) {
       delay(ticks(k), () => {

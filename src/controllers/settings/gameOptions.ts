@@ -284,6 +284,8 @@ export type GameOptions = {
   monsterEffects: boolean;
   /** Other players' skill visuals (ours, a crowd option); yours and the monsters' always show. */
   otherSkillEffects: boolean;
+  /** Whether other players' blows shake the screen (ours, a crowd option; the original's quake is everybody's). */
+  otherSkillShake: boolean;
   /** The sparkle, aura and light of other players' gear (ours, a crowd option). */
   otherGearEffects: boolean;
   /** Other players' pets and Dark Raven (ours, a crowd option); a ridden mount stays. */
@@ -677,6 +679,7 @@ const DEFAULTS: GameOptions = {
   propBatching: true,
   monsterEffects: true,
   otherSkillEffects: true,
+  otherSkillShake: false,
   otherGearEffects: true,
   otherPets: true,
   otherPlayerAnimations: true,
