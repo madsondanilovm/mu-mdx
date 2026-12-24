@@ -12,12 +12,12 @@ import { t } from '@/i18n';
  */
 export const PVP_SQUARE = { x: 137, y: 124, size: 8 } as const;
 
-/** The curb, just inside the outer tiles' edge. */
-const CURB = { width: 0.22, height: 0.12 };
-const POST = { width: 0.36, height: 0.45 };
+/** The low stone curb and its fine brass inlay. */
+const CURB = { width: 0.16, height: 0.1 };
+const POST = { width: 0.34, height: 0.36 };
 
-/** "MDx - Arena PvP" on the floor, facing the camera (art: `tools/arena_lettering.html`). */
-const LETTERING = { file: '/backdrops/mdx-arena-pvp.webp', width: 7, height: 3.5, lift: 0.09 };
+/** Heraldic arena mark on the floor, facing the camera. */
+const LETTERING = { file: '/backdrops/mdx-arena-pvp.svg', width: 6.4, height: 3.2, lift: 0.085 };
 
 export const hasPvpSquare = (): boolean => serverSetting('pvpSquare');
 
@@ -33,12 +33,12 @@ export function openPvpSquare(world: World): void {
   world.setTerrainFlags(x, y, size, size, TW_NOMOVE | TW_SAFEZONE, false);
 
   const stone = new StandardMaterial('pvpSquareStone', scene);
-  stone.diffuseColor = new Color3(0.24, 0.17, 0.11);
-  stone.specularColor = new Color3(0.12, 0.09, 0.05);
-  const ember = new StandardMaterial('pvpSquareEmber', scene);
-  ember.diffuseColor = Color3.Black();
-  ember.specularColor = Color3.Black();
-  ember.emissiveColor = new Color3(0.48, 0.25, 0.07);
+  stone.diffuseColor = new Color3(0.12, 0.095, 0.085);
+  stone.specularColor = new Color3(0.08, 0.065, 0.055);
+  const brass = new StandardMaterial('pvpSquareBrass', scene);
+  brass.diffuseColor = new Color3(0.31, 0.21, 0.105);
+  brass.specularColor = new Color3(0.18, 0.13, 0.07);
+  brass.emissiveColor = new Color3(0.075, 0.023, 0.018);
 
   const box = (cx: number, cy: number, width: number, depth: number, height: number, lift: number, material: StandardMaterial) => {
     const mesh = CreateBox('pvpSquare', { width, height, depth }, scene);
@@ -55,8 +55,8 @@ export function openPvpSquare(world: World): void {
   // A solid translucent overlay keeps the terrain visible. A missing texture
   // otherwise renders Babylon's red/black fallback checkerboard.
   floorMaterial.disableLighting = true;
-  floorMaterial.emissiveColor = new Color3(0.65, 0.09, 0.055);
-  floorMaterial.alpha = 0.22;
+  floorMaterial.emissiveColor = new Color3(0.32, 0.045, 0.045);
+  floorMaterial.alpha = 0.15;
   floorMaterial.backFaceCulling = false;
   floorMaterial.specularColor = Color3.Black();
   floorMaterial.zOffset = -2;
@@ -89,31 +89,22 @@ export function openPvpSquare(world: World): void {
   }, 200);
   const meshes = [y, y + size].flatMap(edge => [
     box(middle.x, edge, size, CURB.width, CURB.height, 0, stone),
-    box(middle.x, edge, size, CURB.width / 4, 0.02, CURB.height, ember),
+    box(middle.x, edge, size - 0.18, CURB.width / 5, 0.018, CURB.height, brass),
   ]);
   meshes.push(
     ...[x, x + size].flatMap(edge => [
       box(edge, middle.y, CURB.width, size, CURB.height, 0, stone),
-      box(edge, middle.y, CURB.width / 4, size, 0.02, CURB.height, ember),
+      box(edge, middle.y, CURB.width / 5, size - 0.18, 0.018, CURB.height, brass),
     ]),
     ...[x, x + size].flatMap(cx =>
       [y, y + size].flatMap(cy => [
         box(cx, cy, POST.width, POST.width, POST.height, 0, stone),
-        box(cx, cy, POST.width * 0.7, POST.width * 0.7, 0.08, POST.height, ember),
+        box(cx, cy, POST.width * 0.62, POST.width * 0.62, 0.045, POST.height, brass),
       ])
     )
   );
 
-  // Segmented stonework and inset brass tiles follow the same arena boundary.
-  // The server's PvP coordinates and movement flags remain unchanged.
-  for (let i = 0; i < size; i++) {
-    for (const edge of [y, y + size]) {
-      meshes.push(box(x + i + 0.5, edge, 0.14, 0.3, 0.035, CURB.height + 0.02, ember));
-    }
-    for (const edge of [x, x + size]) {
-      meshes.push(box(edge, y + i + 0.5, 0.3, 0.14, 0.035, CURB.height + 0.02, ember));
-    }
-  }
+  // The inlaid edge and heraldic floor mark keep the original safe PvP tiles.
 
   world.add({
     worldIndex: ENUM_WORLD.WD_0LORENCIA,
@@ -124,7 +115,7 @@ export function openPvpSquare(world: World): void {
       lettering.dispose(false, true);
       for (const mesh of meshes) mesh.dispose();
       stone.dispose();
-      ember.dispose();
+      brass.dispose();
     },
   });
 }

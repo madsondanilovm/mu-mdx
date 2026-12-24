@@ -21,6 +21,18 @@ export const Coin = ({ size = 16 }: { size?: number }) => (
   </svg>
 );
 
+export const BrandMark = () => (
+  <span className="mds-brand-mark" aria-hidden="true">
+    <svg viewBox="0 0 48 56">
+      <path d="M24 2 43 10v17c0 13-8 21-19 27C13 48 5 40 5 27V10z" fill="#24160f" stroke="#d6aa5d" strokeWidth="2" />
+      <path d="M24 7 38 13v14c0 10-6 16-14 21-8-5-14-11-14-21V13z" fill="none" stroke="#f4d896" strokeOpacity=".48" />
+      <path d="m12 17 5 4 7-9 7 9 5-4-2 9H14z" fill="#d9aa58" />
+      <path d="m15 31 5-6 4 5 4-5 5 6-4 1-1 8h-8l-1-8z" fill="#f4dfb1" />
+      <path d="M21 34h6v6h-6z" fill="#8f2824" />
+    </svg>
+  </span>
+);
+
 const Crown = () => (
   <svg className="mds-crown" viewBox="0 0 64 48" aria-hidden="true">
     <path d="M6 40 2 12l16 12L32 4l14 20 16-12-4 28z" fill="url(#mds-coin-face)" stroke="#5b3208" strokeWidth="2" strokeLinejoin="round" />
