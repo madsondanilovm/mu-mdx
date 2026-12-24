@@ -8,11 +8,11 @@ import { Hero } from '@/modules/hero';
 import { inClass, leftToday, openShop, shop, type ShopProduct } from '@/modules/mdx_shop/shop';
 import { Detail } from './detail';
 import { Packages, Purchases, Send } from './pages';
-import { Coin, date, number, Picture, PriceLabel, productName } from './parts';
+import { BrandMark, Coin, date, number, Picture, PriceLabel, productName } from './parts';
 import './style.less';
 
 const ID = 'md_shop';
-const WIDTH = 1120;
+const WIDTH = 1180;
 const HEIGHT = 700;
 /** Cards drawn at first and added per scroll: the whole catalogue is several hundred. */
 const PAGE = 48;
@@ -47,11 +47,12 @@ const isIn = (product: ShopProduct, category: string) =>
 const Card = observer(({ product, picked, onPick }: { product: ShopProduct; picked: boolean; onPick: () => void }) => {
   const left = leftToday(product);
   return (
-    <button type="button" className={`mds-card${picked ? ' is-picked' : ''}${product.onSale ? '' : ' is-off'}`} onClick={onPick}>
+    <button type="button" aria-pressed={picked} className={`mds-card${picked ? ' is-picked' : ''}${product.onSale ? '' : ' is-off'}`} onClick={onPick}>
       {product.tag && <i className={`mds-tag is-${product.tag}`}>{t(`mdShop.tag.${product.tag}` as TextKey)}</i>}
       {left !== null && <i className="mds-left">{left}/{product.daily}</i>}
       {!product.onSale && <i className="mds-tag is-hidden">{t('mdShop.offSale')}</i>}
       <Picture product={product} />
+      {product.level > 0 && product.group < 12 && <small className="mds-card-level">+{product.level}</small>}
       <strong>{productName(product)}</strong>
       <span className="mds-card-foot"><PriceLabel value={product.price} />{product.days > 0 && <small>{t('mdShop.days', { count: product.days })}</small>}</span>
     </button>
@@ -94,6 +95,9 @@ export const MdShopWindow = observer(() => {
 
   if (!open) return null;
   const product = products.find(p => p.id === picked) ?? null;
+  const spotlight = !page && !query && category === 'featured' && !product
+    ? listed.find(p => p.featured && p.onSale) ?? listed[0]
+    : null;
   const mine = Hero.charClass >> 2;
   const go = (id: string) => { setCategory(id); setPage(null); setQuery(''); setPicked(null); };
 
@@ -105,6 +109,10 @@ export const MdShopWindow = observer(() => {
   else {
     body = (
       <>
+        <div className="mds-viewhead">
+          <div><small>{t('mdShop.collection')}</small><h3>{t(`mdShop.cat.${category}` as TextKey)}</h3></div>
+          <span>{t('mdShop.results', { count: listed.length })}</span>
+        </div>
         <div className="mds-filters">
           {CLASSES.map((name, index) => (
             <button key={name} type="button" aria-pressed={family === index} onClick={() => setFamily(family === index ? null : index)}>{name}</button>
@@ -113,6 +121,16 @@ export const MdShopWindow = observer(() => {
           <button type="button" aria-pressed={family === null} onClick={() => setFamily(null)}>{t('mdShop.allClasses')}</button>
           <input type="search" value={query} placeholder={t('mdShop.search')} onChange={e => setQuery(e.target.value)} />
         </div>
+        {spotlight && <section className="mds-spotlight" aria-label={t('mdShop.spotlight')}>
+          <div className="mds-spotlight-art"><Picture product={spotlight} spin /></div>
+          <div className="mds-spotlight-copy">
+            <small>{t('mdShop.spotlight')}</small>
+            <strong>{productName(spotlight)}</strong>
+            <p>{t('mdShop.spotlightHint')}</p>
+          </div>
+          <span className="mds-spotlight-price"><PriceLabel value={spotlight.price} />{spotlight.days > 0 && <small>{t('mdShop.days', { count: spotlight.days })}</small>}</span>
+          <button type="button" className="mds-gold" onClick={() => setPicked(spotlight.id)}>{t('mdShop.viewDetails')}</button>
+        </section>}
         <div className="mds-grid" onScroll={e => {
           const el = e.currentTarget;
           if (drawn < listed.length && el.scrollTop + el.clientHeight > el.scrollHeight - 300) setDrawn(drawn + PAGE);
@@ -133,9 +151,9 @@ export const MdShopWindow = observer(() => {
       }}>
       <i className="mds-corner is-tl" /><i className="mds-corner is-tr" /><i className="mds-corner is-bl" /><i className="mds-corner is-br" />
       <header>
-        <Coin size={44} />
-        <div className="mds-title"><h2>{t('mdShop.title')}</h2><small>{t('mdShop.subtitle')}</small></div>
-        <p className="mds-exclusive">{t('mdShop.exclusive', { brand: 'MU MDx' })}{shop.vip > 0 && <em>{t('mdShop.vipUntil', { date: date(shop.vip) })}</em>}</p>
+        <BrandMark />
+        <div className="mds-title"><small className="mds-kicker">{t('mdShop.exclusive', { brand: 'MU MDx' })}</small><h2>{t('mdShop.title')}</h2><small>{t('mdShop.subtitle')}</small></div>
+        <p className="mds-exclusive"><span>{t('mdShop.headerLine')}</span>{shop.vip > 0 && <em>{t('mdShop.vipUntil', { date: date(shop.vip) })}</em>}</p>
         <div className="mds-balance" data-no-drag>
           <Coin size={20} /><b>{shop.infinite ? '∞' : number(shop.coins)}</b>
           <button type="button" className="mds-gold" onClick={() => setPage('coins')}>+ {t('mdShop.buyCoins')}</button>
