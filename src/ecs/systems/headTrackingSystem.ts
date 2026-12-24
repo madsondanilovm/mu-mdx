@@ -1,3 +1,4 @@
+import { isFirstPerson } from '../../controllers/camera';
 import {
   Matrix,
   Quaternion,
@@ -104,6 +105,8 @@ export const HeadTrackingSystem: ISystemFactory = world => {
   const players = world.with('playerAnimation', 'modelObject', 'transform');
 
   let standTime = 0;
+  /** First person: the facing the server last heard while the hero stood. */
+  let toldFacing = -1;
   let observer: Observer<Scene> | null = null;
   const wHero = new Vector3();
   const wX = new Vector3();
@@ -186,6 +189,9 @@ export const HeadTrackingSystem: ISystemFactory = world => {
           let lookAtMouse = true;
           if (world.attackTarget) lookAtMouse = false; // auto-attack with a target
           if (action === PlayerAction.PLAYER_DIE1 || e.dying) lookAtMouse = false;
+          // At his own eyes the body goes with the view (cameraFollowSystem): turning after the cursor would spin both.
+          const atEye = isFirstPerson();
+          if (atEye) lookAtMouse = false;
 
           const cursor = lookAtMouse ? cursorYaw(e) : null;
 
@@ -231,8 +237,17 @@ export const HeadTrackingSystem: ISystemFactory = world => {
                 }
               }
             }
+          } else if (atEye && !moving && isIdleStandAction(action) && !e.performing && !world.attackTarget) {
+            standTime += dt;
+            const facing = rotationByteOf(e.transform.rot.y);
+            if (standTime >= IDLE_TURN_SECONDS && facing !== toldFacing) {
+              standTime = 0;
+              toldFacing = facing;
+              if (!Session.isOffline) Hero.sendAnimationRequest(facing, ServerPlayerActionType.Stand1);
+            }
           } else {
             standTime = 0;
+            toldFacing = -1;
           }
         } else {
           // Other players: random glances (ZzzCharacter.cpp:5504-5510).

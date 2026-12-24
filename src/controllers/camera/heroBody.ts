@@ -19,9 +19,10 @@ const hidden: AbstractMesh[] = [];
 let node: TransformNode | null = null;
 let sinceScan = 0;
 
-function scan(root: TransformNode): void {
+function scan(root: TransformNode, shown: readonly TransformNode[]): void {
+  const kept = new Set(shown.flatMap(part => part.getChildMeshes(false)));
   for (const mesh of root.getChildMeshes(false)) {
-    if (!mesh.isVisible) continue;
+    if (!mesh.isVisible || kept.has(mesh)) continue;
 
     mesh.isVisible = false;
     hidden.push(mesh);
@@ -31,9 +32,9 @@ function scan(root: TransformNode): void {
 /**
  * Hide the model rooted at `root`, and keep it hidden: equipment and wings
  * are sub-models of the same node and can finish loading later, so the list
- * is re-scanned on a cadence rather than every frame.
+ * is re-scanned on a cadence rather than every frame. `shown`: the parts that stay (`heroHands.ts`).
  */
-export function hideHeroBody(root: TransformNode, dt: number): void {
+export function hideHeroBody(root: TransformNode, dt: number, shown: readonly TransformNode[] = []): void {
   if (node !== root) {
     showHeroBody();
     node = root;
@@ -44,7 +45,7 @@ export function hideHeroBody(root: TransformNode, dt: number): void {
   if (sinceScan < HERO_RESCAN_SECONDS) return;
 
   sinceScan = 0;
-  scan(root);
+  scan(root, shown);
 }
 
 /** Restore every mesh this module hid. Safe to call when nothing is hidden. */

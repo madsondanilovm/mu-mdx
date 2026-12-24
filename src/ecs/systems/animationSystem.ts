@@ -1,3 +1,4 @@
+import { isFirstPerson } from '../../controllers/camera';
 import type { AnimationGroup } from '@babylonjs/core/Animations/animationGroup';
 import { MonsterActionType, PlayerAction } from '@versions/shared/objects/enum';
 import type { ISystemFactory } from '../world';
@@ -323,6 +324,8 @@ export const AnimationSystem: ISystemFactory = world => {
         const wings =
           !chaosCastle && isWingItem(hands?.wings) ? hands!.wings : null;
         const mount = petSpecOf(hands?.pet, isGameMaster(entity));
+        // At the hero's own eyes only his hands show: they take the standing poses, weapon in hand, mount or town.
+        const atEye = !!entity.localPlayer && isFirstPerson();
         const riding = isRidingMount(hands?.pet);
         const ridingHorse = riding && mount?.riderClips === 'horse';
         const ridingFenrir = riding && mount?.riderClips === 'fenrir';
@@ -391,6 +394,7 @@ export const AnimationSystem: ISystemFactory = world => {
         const bindBack =
           !bloodCastle &&
           !chaosCastle &&
+          !atEye &&
           (inSafeZone ||
             isSocialAction(playerAnimation.action) ||
             // An instrument takes both hands; the weapons wait on the back.
@@ -466,17 +470,17 @@ export const AnimationSystem: ISystemFactory = world => {
             // "(no weapon) or (safe zone outside Blood Castle)" - the caller
             // side of the collapse is the safe zone; the no-weapon half is
             // tested inside chooseIdleAction / chooseWalkAction.
-            weaponsStowed: inSafeZone && !bloodCastle,
+            weaponsStowed: inSafeZone && !bloodCastle && !atEye,
             inChaosCastle: chaosCastle,
           },
           inSafeZone,
           isMoving: moving,
           run: playerAnimation.run,
-          wings: !!wings,
-          riding,
-          ridingHorse,
-          ridingFenrir,
-          swimWorld,
+          wings: !!wings && !atEye,
+          riding: riding && !atEye,
+          ridingHorse: ridingHorse && !atEye,
+          ridingFenrir: ridingFenrir && !atEye,
+          swimWorld: swimWorld && !atEye,
         });
       }
 

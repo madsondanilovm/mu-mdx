@@ -1,3 +1,4 @@
+import { isFirstPerson } from '../../controllers/camera';
 import { Vector3 } from '../../controllers/render/babylon/exports';
 import { DARK_HORSE, DARK_RAVEN, PET_GROUP } from '@versions/shared/items/petItems';
 import {
@@ -1180,8 +1181,10 @@ export const PetSystem: ISystemFactory = world => {
         // A mount is faded out instead (o->Alpha = 0), but stays pinned to its
         // rider so it is already in place the moment he steps out of town.
         // And with the rider through a teleport (GOBoid.cpp:189-197).
-        actor.modelObject?.setFadeAlpha(inSafeZone ? 0 : teleportMountAlpha(state.owner));
-        updateMount(actor, dt, inSafeZone);
+        // Under the hero's own eyes it would fill the view: gone while he looks through them.
+        const hidden = inSafeZone || (!!state.owner.localPlayer && isFirstPerson());
+        actor.modelObject?.setFadeAlpha(hidden ? 0 : teleportMountAlpha(state.owner));
+        updateMount(actor, dt, hidden);
       }
     },
   };

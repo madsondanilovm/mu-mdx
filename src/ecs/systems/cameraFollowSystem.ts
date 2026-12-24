@@ -3,12 +3,17 @@ import type { ISystemFactory } from '../world';
 import { AppState, UIState } from '../../controllers/interface/uiState';
 import { GameOptions } from '@/controllers/settings';
 import { PlayerAction } from '@versions/shared/objects/enum';
+import { reaction } from 'mobx';
+import { MuWindows } from '@/controllers/interface/windowManager';
+import { WALK_KEYS } from '@/controllers/interface/keyBindings';
 import {
   installCameraControl,
+  isFirstPerson,
   isMouseLookActive,
   releaseMouseLook,
   showHeroBody,
   updateGameCamera,
+  type Steer,
 } from '../../controllers/camera';
 
 const v3Temp = Vector3.Zero();
@@ -22,6 +27,26 @@ export const CameraFollowSystem: ISystemFactory = world => {
     scene.defaultCamera,
     () => AppState.uiState === UIState.World
   );
+
+  // A window needs the cursor: the look lets it go when one comes up.
+  reaction(() => MuWindows.shownCount, (now, before) => { if (now > before) releaseMouseLook(); });
+
+  const steer: Steer = { follow: null, turn: 0 };
+  /** The walk the keys began, its last steps after they are let go included: the view does not turn after it. */
+  let keyWalk = false;
+
+  /** In first person the view goes after the hero while he walks or swings on his own, and turns with A and D. */
+  function readSteer(hero: NonNullable<typeof world.playerEntity>): void {
+    const keys = world.keyboardInput.pressedKeys;
+    const stick = world.touchStick;
+    const held = (code: string) => (GameOptions.wsadMovement && keys.has(code) ? 1 : 0);
+    steer.turn = stick ? stick.strafe : held(WALK_KEYS.right) - held(WALK_KEYS.left);
+    const steering = !!stick || held(WALK_KEYS.forward) + held(WALK_KEYS.back) + held(WALK_KEYS.left) + held(WALK_KEYS.right) > 0;
+    const action = hero.playerAnimation?.action;
+    const idle = action !== undefined && action >= PlayerAction.PLAYER_STOP_MALE && action <= PlayerAction.PLAYER_STOP_RIDE_WEAPON;
+    keyWalk = steering || (keyWalk && !idle);
+    steer.follow = keyWalk || idle ? null : hero.transform.rot.y;
+  }
 
   return {
     update: dt => {
@@ -53,18 +78,19 @@ export const CameraFollowSystem: ISystemFactory = world => {
         return;
       }
 
+      readSteer(playerEntity);
       updateGameCamera(
         camera,
         world.mapIndex,
         world.keyboardInput.pressedKeys,
-        playerEntity.modelObject?.node ?? null,
+        playerEntity.modelObject ?? null,
         dt,
-        playerEntity.transform.rot.y
+        steer
       );
       // In first person the local idle pose turns with the view. Combat and
       // movement animations retain their own facing.
       const action = playerEntity.playerAnimation?.action;
-      if (GameOptions.firstPersonLock && GameOptions.cameraControl && isMouseLookActive()
+      if (isFirstPerson() && (GameOptions.firstPersonLock || isMouseLookActive())
           && action !== undefined && action >= PlayerAction.PLAYER_STOP_MALE
           && action <= PlayerAction.PLAYER_STOP_RIDE_WEAPON) {
         playerEntity.transform.rot.y = camera.alpha - Math.PI / 2;

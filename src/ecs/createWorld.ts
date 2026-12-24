@@ -16,6 +16,7 @@ import { NameTagSystem } from './systems/nameTagSystem';
 import { HeadTrackingSystem } from './systems/headTrackingSystem';
 import { ModelLoaderSystem } from './systems/modelLoaderSystem';
 import { PropBatchSystem } from './systems/propBatchSystem';
+import { FirstPersonHandsSystem } from './systems/firstPersonHandsSystem';
 import { CameraFollowSystem } from './systems/cameraFollowSystem';
 import { AmbientParticleSystem } from './systems/ambientParticleSystem';
 import { WeatherSystem } from './systems/weatherSystem';
@@ -180,6 +181,7 @@ const factories: ISystemFactory[] = [
   MapDoorSystem,
   CeilingHideSystem,
   RenderSystem,
+  FirstPersonHandsSystem,
   // After RenderSystem (this frame's OutOfView): names the cloths the render that follows steps.
   ClothSystem,
   SceneReadySystem,

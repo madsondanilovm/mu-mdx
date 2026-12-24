@@ -10,7 +10,8 @@ per-map overrides and this client's extra zoom steps, drag and first-person mous
   `cameraFollowSystem` calls it.
 - `earthQuake(deg)`: an effect's `EarthQuake`, set every tick the shake runs (Rageful Blow,
   Earthshake).
-- `isFirstPerson()`, `showHeroBody()`.
+- `isFirstPerson()`, `setFirstPerson(on)` (the `camera_reset` HUD button), `showHeroBody()`.
+- `updateHeroHands(camera, hero, dt)`: only `firstPersonHandsSystem`, right after the render system.
 - `cameraView` (MobX, `moved`) and `resetCamera()`: the `camera_reset` HUD button (`cameraKeepsView`).
 - `aimX`, `aimY`, `isMouseLookActive`, `releaseMouseLook` (`mouseLook.ts`): every pick runs its
   pointer coordinates through `aimX` / `aimY` (pointer input, cursor, walk click, rest objects).
@@ -47,6 +48,19 @@ With `wsadMovement` on, first person (or any zoom with `thirdPersonMouseLook`) t
 lock so the look is unbounded. The lock freezes `clientX/clientY`, so every pick aims at the
 canvas middle through `aimX` / `aimY` and the cursor parks there like a crosshair. The module only
 reports mouse deltas; `index.ts` writes the angles.
+
+### Notes: first person (`firstPersonLock`)
+The view stays at the eye. `cameraFollowSystem` says how it turns (`Steer`): after the hero while he walks
+by click or swings, by A / D or the touch stick, or not at all while he stands or the keys walk him. With
+`wsadMovement` on, a click takes the pointer lock and the mouse turns it; a window coming up lets it go.
+The hero takes the standing clips with the weapon in hand, in town and on a mount too, and his mount is
+faded out (`animationSystem`, `attackSystem`, `skillCastSystem`, `petSystem`).
+
+### Notes: heroHands.ts
+Gloves and weapons stay visible and the whole rig is put before the camera after the render system placed
+it, half size and half as far: the same picture, and nothing close by cuts it. The anchor is where the hand
+bones are, eased slowly, so a pose's height goes and the swing stays. Leaving clears the node's quaternion;
+the render system writes the rest again each frame.
 
 ### Notes: heroBody.ts
 Hides the hero's meshes with `isVisible` (reversible, unlike `HiddenMesh`), so world matrices,

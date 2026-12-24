@@ -1,3 +1,4 @@
+import { isFirstPerson } from '../../controllers/camera';
 import type { Entity, ISystemFactory } from '../world';
 import { Bag } from '../../modules/inventory';
 import { Hero } from '../../modules/hero';
@@ -135,7 +136,8 @@ export const SkillCastSystem: ISystemFactory = world => {
     const cls = hero.charAppearance?.charClass ?? Hero.charClass;
     const inSafeZone = !!hero.attributeSystem?.isAboveZero('inSafeZone');
     return {
-      mount: mountKind(hero.charAppearance?.pet, inSafeZone),
+      // First person rides with the standing clips (animationSystem).
+      mount: mountKind(hero.charAppearance?.pet, inSafeZone || isFirstPerson()),
       isFemale: isFemaleClass(cls),
       world: world.mapIndex,
       alternate,
@@ -150,8 +152,8 @@ export const SkillCastSystem: ISystemFactory = world => {
       hands: heldWeapons(hero, world.mapIndex),
       baseClass: getBaseClass(hands?.charClass ?? Hero.charClass),
       swordCount: hero.playerAnimation?.swordCount ?? 0,
-      wings: isWingItem(hands?.wings),
-      mount: mountKind(hands?.pet, inSafeZone),
+      wings: isWingItem(hands?.wings) && !isFirstPerson(),
+      mount: mountKind(hands?.pet, inSafeZone || isFirstPerson()),
     };
   }
 

@@ -1,3 +1,4 @@
+import { isFirstPerson } from '../../controllers/camera';
 import type { Entity, ISystemFactory, Item } from '../world';
 import { Bag } from '../../modules/inventory';
 import { HeroSkills } from '../../modules/skills';
@@ -334,10 +335,10 @@ export const AttackSystem: ISystemFactory = world => {
         hands: heldWeapons(playerEntity, world.mapIndex),
         baseClass: getBaseClass(hands?.charClass ?? Hero.charClass),
         swordCount,
-        wings: isWingItem(hands?.wings),
+        wings: isWingItem(hands?.wings) && !isFirstPerson(),
         mount: mountKind(
           hands?.pet,
-          playerEntity.attributeSystem?.isAboveZero('inSafeZone') ?? false
+          (playerEntity.attributeSystem?.isAboveZero('inSafeZone') ?? false) || isFirstPerson()
         ),
       });
       // `c->SwordCount++` at the end of SetPlayerAttack.

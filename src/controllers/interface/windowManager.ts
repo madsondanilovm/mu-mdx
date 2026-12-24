@@ -168,6 +168,11 @@ export const MuWindows = new (class _MuWindows {
     });
   }
 
+  /** Windows on screen; the mouse look lets go of the cursor when it grows. */
+  get shownCount(): number {
+    return this.order.length;
+  }
+
   get topId(): string | null {
     return this.order.length ? this.order[this.order.length - 1] : null;
   }

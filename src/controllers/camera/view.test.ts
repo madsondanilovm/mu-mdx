@@ -9,7 +9,7 @@ import { GameOptions } from '@/controllers/settings';
 // The wheel listener goes on `window`; no canvas, so no drag or pointer lock.
 vi.stubGlobal('window', { addEventListener: () => {} });
 
-const { cameraView, installCameraControl, resetCamera, updateGameCamera } = await import('.');
+const { cameraView, installCameraControl, isFirstPerson, resetCamera, setFirstPerson, updateGameCamera } = await import('.');
 
 const RAD = Math.PI / 180;
 const camera = {
@@ -75,5 +75,39 @@ describe('the camera view across a warp', () => {
     resetCamera();
     frame();
     expect(cameraView.moved).toBe(false);
+  });
+});
+
+describe('playing in first person', () => {
+  afterEach(() => {
+    resetCamera();
+    for (let i = 0; i < 40; i++) frame();
+  });
+  const steered = (follow: number | null, turn: number, frames: number) => {
+    for (let i = 0; i < frames; i++) updateGameCamera(camera, ENUM_WORLD.WD_0LORENCIA, new Set(), null, 1 / 25, { follow, turn });
+  };
+
+  it('goes to the eye, turns after the hero the short way and stays where he stops', () => {
+    setFirstPerson(true);
+    steered(Math.PI, 0, 60);
+    expect(isFirstPerson()).toBe(true);
+    // `rot.y` + 90 degrees is the heading of a camera behind that look.
+    expect(Math.cos(camera.alpha)).toBeCloseTo(Math.cos(Math.PI * 1.5), 2);
+    expect(Math.sin(camera.alpha)).toBeCloseTo(Math.sin(Math.PI * 1.5), 2);
+    const there = camera.alpha;
+    steered(null, 0, 30);
+    expect(camera.alpha).toBeCloseTo(there);
+  });
+
+  it('turns with the keys and the reset ends it', () => {
+    setFirstPerson(true);
+    steered(null, 0, 40);
+    const before = camera.alpha;
+    steered(null, 1, 5);
+    expect(camera.alpha).toBeLessThan(before);
+    resetCamera();
+    expect(GameOptions.firstPersonLock).toBe(false);
+    for (let i = 0; i < 40; i++) frame();
+    expect(isFirstPerson()).toBe(false);
   });
 });

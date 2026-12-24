@@ -5,13 +5,14 @@
 
 import { observable, runInAction } from 'mobx';
 import type { ENUM_WORLD } from '../../core/types';
-import type { ArcRotateCamera, TransformNode } from '../render/babylon/exports';
-import { GameOptions } from '@/controllers/settings';
+import type { ArcRotateCamera } from '../render/babylon/exports';
+import { GameOptions, setGameOption } from '@/controllers/settings';
 import { isOn } from '@/controllers/fidelity';
 import { EventBus } from '../../core/eventBus';
 import type { CameraLayer } from './layer';
 import { CAMERA_LAYERS } from './layers';
 import { hideHeroBody, showHeroBody } from './heroBody';
+import { dropHeroHands, poseHeroHands, shownParts, type HandsRig } from './heroHands';
 import {
   installMouseLook,
   isMouseLookActive,
@@ -34,6 +35,8 @@ import {
   FIRST_PERSON_NEAR_MU,
   FIRST_PERSON_PITCH_LIMIT_DEG,
   FIRST_PERSON_WIDEN_DEG,
+  FOLLOW_EASE,
+  HANDS_NEAR_MU,
   HEIGHT_BACKOFF,
   HERO_HIDE_MU,
   MAX_CAMERA_LEVEL,
@@ -46,6 +49,7 @@ import {
   REFERENCE_FPS,
   ROTATE_DRAG_DEG_PER_PX,
   ROTATE_STEP_DEG,
+  TURN_DEG_PER_SECOND,
 } from './recipes';
 import { isMobileDevice } from '@/controllers/interface/mobile';
 
@@ -82,8 +86,19 @@ let openingLevel = DEFAULT_CAMERA_LEVEL;
 /** `cameraKeepsView`: the view is zoomed, turned or tilted off the map's opening frame. */
 export const cameraView = observable({ moved: false });
 
-/** Back to the map's opening frame: its level, the default heading, no tilt. */
+/** Plays in first person (`firstPersonLock`), or leaves it for the map's opening frame. */
+export function setFirstPerson(on: boolean): void {
+  if (on) {
+    setGameOption('cameraControl', true);
+    setGameOption('cameraViewLocked', false);
+    pitchOffsetDeg = 0;
+    setGameOption('firstPersonLock', true);
+  } else resetCamera();
+}
+
+/** Back to the map's opening frame: its level, the default heading, no tilt; first person ends. */
 export function resetCamera(): void {
+  if (GameOptions.firstPersonLock) setGameOption('firstPersonLock', false);
   level = openingLevel;
   headingDeg = DEFAULT_HEADING_DEG;
   pitchOffsetDeg = 0;
@@ -188,7 +203,7 @@ export function isFirstPerson(): boolean {
 function canMouseLook(): boolean {
   // Never on a phone: the pointer lock freezes the touch stick.
   if (isMobileDevice() || GameOptions.cameraViewLocked) return false;
-  if (!GameOptions.wsadMovement && !GameOptions.firstPersonLock) return false;
+  if (!GameOptions.wsadMovement) return false;
 
   return GameOptions.thirdPersonMouseLook
     ? GameOptions.cameraControl
@@ -261,7 +276,7 @@ export function installCameraControl(
   if (canvas) {
     canvas.addEventListener('pointerdown', ev => {
       if (ev.button !== 1) return;
-      if (!GameOptions.cameraControl || GameOptions.cameraViewLocked || GameOptions.firstPersonLock || !isActive()) return;
+      if (!GameOptions.cameraControl || GameOptions.cameraViewLocked || !isActive()) return;
 
       dragPointer = ev.pointerId;
       dragLastX = ev.clientX;
@@ -361,23 +376,37 @@ function headBob(camera: ArcRotateCamera, close: number, dt: number): number {
   return Math.sin(phase) * BOB_RISE_MU * bobLevel * close;
 }
 
+/** How the hero's own moves turn the first-person view while the mouse does not. */
+export type Steer = {
+  /** The yaw to turn after (`transform.rot.y`), or null while the view is the player's own. */
+  follow: number | null;
+  /** The keys or the stick turning it, -1 left to 1 right. */
+  turn: number;
+};
+
 /**
  * Per-frame write, after the follow target is set. `pressedKeys` is the
- * keyboard system's already-filtered set (no text-field keys in it);
- * `heroModel` is the local player's model node, hidden while the camera is
- * inside it.
+ * keyboard system's already-filtered set (no text-field keys in it); `hero` is
+ * the local player's model, hidden but for its hands while the camera is inside it.
  */
 export function updateGameCamera(
   camera: ArcRotateCamera,
   world: ENUM_WORLD,
   pressedKeys: ReadonlySet<string>,
-  heroModel: TransformNode | null,
+  hero: HandsRig | null,
   dt: number,
-  playerYaw?: number
+  steer?: Steer
 ): void {
   if (GameOptions.firstPersonLock && GameOptions.cameraControl) {
     level = 0;
-    if (!isMouseLookActive() && playerYaw !== undefined) headingDeg = playerYaw / RAD + 90;
+    if (!isMouseLookActive() && steer) {
+      headingDeg -= steer.turn * TURN_DEG_PER_SECOND * dt;
+      if (steer.follow !== null) {
+        // The short way round to where the hero looks.
+        const off = ((((steer.follow / RAD + 90 - headingDeg) % 360) + 540) % 360) - 180;
+        headingDeg += off * (1 - Math.exp(-FOLLOW_EASE * dt));
+      }
+    }
   }
   // Zoomed back out, or an option went off under the lock: hand the pointer
   // back. The World-state half of the gate is the wiring's, which releases
@@ -395,6 +424,7 @@ export function updateGameCamera(
       camera.fov = classic.fov;
       camera.minZ = classic.minZ;
       showHeroBody();
+      dropHeroHands();
       wroteCamera = false;
     }
     shakeView(camera, dt);
@@ -405,7 +435,7 @@ export function updateGameCamera(
   // :305-311), dt-scaled.
   const step = ROTATE_STEP_DEG * REFERENCE_FPS * dt;
 
-  if (!GameOptions.cameraViewLocked && !GameOptions.firstPersonLock) {
+  if (!GameOptions.cameraViewLocked) {
     if (pressedKeys.has('Insert')) headingDeg += step;
     if (pressedKeys.has('Delete')) headingDeg -= step;
   }
@@ -471,12 +501,20 @@ export function updateGameCamera(
   if (classic) {
     camera.minZ =
       classic.minZ +
-      (FIRST_PERSON_NEAR_MU / MU_SCALE - classic.minZ) * close;
+      ((isFirstPerson() ? HANDS_NEAR_MU : FIRST_PERSON_NEAR_MU) / MU_SCALE - classic.minZ) * close;
   }
 
   wroteCamera = true;
   shakeView(camera, dt);
 
-  if (heroModel && distance < HERO_HIDE_MU) hideHeroBody(heroModel, dt);
-  else showHeroBody();
+  if (hero && distance < HERO_HIDE_MU) hideHeroBody(hero.node, dt, shownParts(hero));
+  else {
+    showHeroBody();
+    dropHeroHands();
+  }
+}
+
+/** Once the render system has placed the hero this frame: his hands before the eye. */
+export function updateHeroHands(camera: ArcRotateCamera, hero: HandsRig | null, dt: number): void {
+  if (hero && isFirstPerson()) poseHeroHands(hero, camera, dt);
 }

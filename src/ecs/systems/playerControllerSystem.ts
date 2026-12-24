@@ -11,7 +11,7 @@ import { isMobileDevice } from '../../controllers/interface/mobile';
 import { MoveTargetEffect } from '../../controllers/fx/moveTargetEffect';
 import { GameOptions } from '@/controllers/settings';
 import { WALK_KEYS } from '../../controllers/interface/keyBindings';
-import { aimX, aimY } from '../../controllers/camera';
+import { aimX, aimY, isFirstPerson, isMouseLookActive } from '../../controllers/camera';
 import { Commands } from '../../modules/chat/commands';
 import { teleportGate } from '../../modules/warp/teleportRules';
 import { teleportBusy } from './teleportSystem';
@@ -34,6 +34,9 @@ const WALK_REISSUE_AT = 2;
 const WALK_REISSUE_SECONDS = 0.15;
 
 const OCTANT = Math.PI / 4;
+
+/** How far the touch stick must lean forward to walk while it also turns the first-person view. */
+const STICK_FORWARD_MIN = 0.3;
 
 export const PlayerControllerSystem: ISystemFactory = world => {
   const query = world.with('playerMoveTo', 'transform', 'pathfinding');
@@ -186,7 +189,7 @@ export const PlayerControllerSystem: ISystemFactory = world => {
     let strafe = 0;
 
     if (
-      (GameOptions.wsadMovement || GameOptions.firstPersonLock) &&
+      GameOptions.wsadMovement &&
       playerEntity &&
       camera &&
       // Dead until the server respawns us, the same gate the click walk has.
@@ -205,6 +208,12 @@ export const PlayerControllerSystem: ISystemFactory = world => {
     if (stick && playerEntity && !playerEntity.dying && AppState.uiState === UIState.World) {
       forward = stick.forward;
       strafe = stick.strafe;
+    }
+
+    // At the eye without the mouse look, left and right turn the view (cameraFollowSystem) instead of the walk.
+    if (GameOptions.firstPersonLock && isFirstPerson() && !isMouseLookActive()) {
+      strafe = 0;
+      if (Math.abs(forward) < STICK_FORWARD_MIN) forward = 0;
     }
 
     if ((!forward && !strafe) || !playerEntity || !camera) {

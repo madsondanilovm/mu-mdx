@@ -212,3 +212,24 @@ export const BOB_JUMP_MU = 200;
 
 /** How often a hidden hero's mesh list is re-scanned for streamed-in parts. */
 export const HERO_RESCAN_SECONDS = 0.25;
+
+/**
+ * Where the eye stands from the hero's hands, in the body's own space (tiles, forward is -Z): above them,
+ * behind them. Measured on the one-handed sword stance, so both hands and the blade are low in the frame.
+ */
+export const HANDS_EYE = { x: 0, y: 0.4, z: 1.1 };
+
+/** The rig is drawn this small and that much nearer: the same picture, and a wall or a monster close by cannot cut it. */
+export const HANDS_SCALE = 0.5;
+
+/** How fast that anchor follows another pose, per second: slow, or a swing would be eased away. */
+export const HANDS_ANCHOR_EASE = 1.6;
+
+/** Near plane while the hands are shown: they are closer than `FIRST_PERSON_NEAR_MU`. */
+export const HANDS_NEAR_MU = 8;
+
+/** `firstPersonLock`: how fast the view turns after the hero when he walks by click or swings, per second. */
+export const FOLLOW_EASE = 5;
+
+/** `firstPersonLock` with the walk keys and no pointer lock: A and D turn, degrees a second. */
+export const TURN_DEG_PER_SECOND = 150;
