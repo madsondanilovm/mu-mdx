@@ -46,3 +46,7 @@ export function castIsDrawn(caster: Entity, skill: number, now: number): boolean
   lastDrawn.set(caster, now);
   return true;
 }
+
+/** Whether `caster`'s blow may shake the hero's screen: his own and the monsters' do, another player's only with `otherSkillShake`. */
+export const castShakes = (caster: Entity | null | undefined): boolean =>
+  GameOptions.otherSkillShake || !caster?.playerAnimation || !!caster.localPlayer;

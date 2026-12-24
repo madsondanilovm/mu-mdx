@@ -423,8 +423,9 @@ describe('Dragon Roar (264): the dragon on BLOW_OF_DESTRUCTION\'s LifeTime, BITM
   });
 
   it('the screen shakes while the blow\'s LifeTime is 35 to 15, ticks 16-36: EarthQuake (rand() % 8 - 4) x 0.1 (MoveHandlers.cpp:7641-7648)', () => {
-    const quakes = run(264, LORE, { keysPerTick: 0.3, area: true }).spawns.filter(s => s.name === 'quake');
+    const quakes = run(264, LORE, { keysPerTick: 0.3, area: true, hero: true }).spawns.filter(s => s.name === 'quake');
     expect(quakes.map(s => [s.tick, Math.round((s.opts.seconds as number) * 25), s.opts.min, s.opts.max])).toEqual([[16, 22, -0.4, 0.3]]);
+    expect(run(264, LORE, { keysPerTick: 0.3, area: true }).spawns.some(s => s.name === 'quake')).toBe(false);
   });
 
   it('BITMAP_LIGHT_RED sub4 where the dragon is let out: flare01_red 3 tiles across, drawn twice at LifeTime x 0.01 for its LifeTime 50 (ZzzEffect.cpp:6030-6056, :9563-9599)', () => {

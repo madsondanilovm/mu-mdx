@@ -93,8 +93,8 @@ them over all game servers.
 - `BotCreator` makes the accounts `bot0001`..`bot0012` once, flagged `IsBot`; the website leaves them out.
   New bots go at the end of the list, five to an account.
 - `MdxBotsPlugIn` runs their life each second. They never speak and never attack first; who attacks one is
-  hit back by OpenMU's own self defense and revenge plug-ins, and hitting back never makes a bot an outlaw.
-- `ShopKeepers` opens twenty-four ordinary player stores in Lorencia, Devias, Noria, Elveland and the Loren
+  hit back by OpenMU's own self defense and revenge plug-ins, and hitting back never makes a bot an outlaw. Only newbies stay in Lorencia and Noria.
+- `ShopKeepers` (`MU_SHOPS=on`, with or without the bots) opens twenty-four ordinary player stores in Lorencia, Devias, Noria, Elveland and the Loren
   Market (accounts `loja001`..`loja006`): excellent pieces, jewels, pets, feathers and first wings, for zen
   only since OpenMU's stores know no other price. Titles, places, goods and prices are the tables at its
   top. What sold comes back after six hours, while nobody is near; the zen a shop took leaves the game.

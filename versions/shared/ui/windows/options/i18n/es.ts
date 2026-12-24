@@ -447,6 +447,8 @@ export default {
   'options.autoQuiver': 'Carcaj automático',
   'options.help.autoQuiver':
     'Pone en tu mano las siguientes flechas o virotes del inventario en cuanto se acaba el carcaj, en vez de en tu próximo disparo. Solo en servidores que lo permiten.',
+  'options.otherSkillShake': "Los golpes de otros jugadores sacuden la pantalla",
+  'options.help.otherSkillShake': "Desactivado, solo tus golpes y los de los monstruos sacuden la vista.",
   'options.otherSkillEffects': 'Efectos de habilidades de otros jugadores',
   'options.help.otherSkillEffects':
     'Los efectos de las habilidades de otros jugadores. Los tuyos y los de los monstruos siempre se ven. Apagado ahorra trabajo en zonas llenas.',

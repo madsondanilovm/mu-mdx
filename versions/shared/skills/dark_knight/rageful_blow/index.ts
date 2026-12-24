@@ -1,3 +1,4 @@
+import { castShakes } from '@/controllers/skills/castBudget';
 import { defineSkill } from '@/controllers/skills/define';
 import { DEG, QUAKE_SCROLL, groundAt, lit, whenClipKey } from '../../_shared';
 import { ITEM_LIGHT, itemScale, jointSpark, muAngles, rand, sayAt, sparkHeading, terrainLevel, wieldedWeapon } from '../_shared';
@@ -308,7 +309,7 @@ const furyStrikeOf = (hd: boolean): Step => (_at, c) => {
     quake(c, MODEL.earthQuake3, centre, 35, body, null, 13);
     quake(c, MODEL.earthQuake, centre, 35, body, fadeThirty(35), 10, false, glowTint);
     quake(c, MODEL.earthQuake2, centre, 20, body, rampThenFade(20), 5, true, glowTint);
-    craterShake();
+    if (castShakes(c.caster)) craterShake();
     wallStones(c, crater, 11, 15, 10);
     if (hd) effects.spawn('particles', c.scene, crater, { recipe: FURY_EMBERS, rate: 10, seconds: ticks(24) });
     lighting.skillBody(c.scene, skill, 'crater', out => {

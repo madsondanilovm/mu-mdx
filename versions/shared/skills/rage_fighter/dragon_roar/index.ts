@@ -1,3 +1,4 @@
+import { castShakes } from '@/controllers/skills/castBudget';
 import { defineSkill } from '@/controllers/skills/define';
 import { MODEL, RGBS, TEX } from '@/controllers/fx/recipes';
 import { Vector3 } from '@/controllers/render/babylon/exports';
@@ -320,7 +321,7 @@ function blow(c: SkillContext): void {
   eachMove(c.scene, from, (m, fx) => {
     const lifeTime = BLOW_LIFE + 1 - m;
     // Spawned in the ticked step, the shake rolls this tick and runs to LifeTime 15.
-    if (lifeTime === 35) effects.spawn('quake', c.scene, from, { seconds: ticks(22), min: -0.4, max: 0.3 });
+    if (lifeTime === 35 && castShakes(c.caster)) effects.spawn('quake', c.scene, from, { seconds: ticks(22), min: -0.4, max: 0.3 });
     if (lifeTime === 30) {
       spot = letOut(c, from, toward);
       out = m;

@@ -409,6 +409,8 @@ export default {
   'options.autoQuiver': 'Aljava automática',
   'options.help.autoQuiver':
     'Coloca na sua mão as próximas flechas ou virotes da bolsa assim que a aljava acaba, em vez de no próximo disparo. Só em servidores que permitem.',
+  'options.otherSkillShake': "Golpes de outros jogadores tremem a tela",
+  'options.help.otherSkillShake': "Desligado, só os seus golpes e os dos monstros balançam a visão.",
   'options.otherSkillEffects': 'Efeitos de habilidades de outros jogadores',
   'options.help.otherSkillEffects':
     'Os efeitos das habilidades de outros jogadores. Os seus e os dos monstros sempre aparecem. Desligado alivia lugares lotados.',

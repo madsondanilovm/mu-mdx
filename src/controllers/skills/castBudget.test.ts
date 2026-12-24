@@ -2,7 +2,7 @@ import { afterEach, describe, expect, it } from 'vitest';
 import { defaultGameOption, setGameOption } from '@/controllers/settings';
 import type { Entity } from '@/ecs/world';
 import { framePacer } from '@/controllers/render/fpsLimit';
-import { CASTER_GAP_MS, HEAVY_VISUAL_GAP, OTHERS_PER_SECOND, castIsDrawn } from './castBudget';
+import { CASTER_GAP_MS, HEAVY_VISUAL_GAP, OTHERS_PER_SECOND, castIsDrawn, castShakes } from './castBudget';
 
 const hero = (): Entity => ({ localPlayer: true, playerAnimation: {} as Entity['playerAnimation'] });
 const other = (): Entity => ({ playerAnimation: {} as Entity['playerAnimation'] });
@@ -30,6 +30,15 @@ describe('castIsDrawn', () => {
     expect(castIsDrawn(other(), 0, t)).toBe(false);
     expect(castIsDrawn(hero(), 0, t)).toBe(true);
     expect(castIsDrawn(monster(), 0, t)).toBe(true);
+  });
+});
+
+describe('castShakes', () => {
+  it('keeps the screen still under other players blows, unless asked', () => {
+    expect([hero(), monster(), other()].map(castShakes)).toEqual([true, true, false]);
+    setGameOption('otherSkillShake', true);
+    expect(castShakes(other())).toBe(true);
+    setGameOption('otherSkillShake', defaultGameOption('otherSkillShake'));
   });
 });
 

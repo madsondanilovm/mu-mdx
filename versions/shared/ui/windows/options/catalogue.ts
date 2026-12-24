@@ -586,6 +586,7 @@ export const CATEGORIES: Category[] = [
               toggle('dynamicLights'),
               toggle('monsterEffects'),
               toggle('otherSkillEffects'),
+              toggle('otherSkillShake'),
               toggle('otherGearEffects'),
               toggle('otherPets'),
               choice(
