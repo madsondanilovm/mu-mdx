@@ -234,4 +234,10 @@ export default {
   'msgWin.cancelBuff': '%s\nGusto mo ba itong kanselahin?',
   'item.packedJewel': 'Pinagsama ang {count} {name}',
   'item.packedJewelHint': 'Magagamit pagkatapos baklasin',
+  'item.expansion.use': 'I-right-click sa imbentaryo para gamitin.',
+  'item.inventoryExpansion.1': 'Nagbubukas ng 32 pang espasyo para sa karakter na ito, habambuhay.',
+  'item.inventoryExpansion.2': 'Hanggang 4 na beses (128 espasyo). Buksan gamit ang + button ng imbentaryo.',
+  'item.vaultExpansion.1': 'Nagbibigay sa account mo ng isa pang baul na may 240 espasyo, habambuhay.',
+  'item.vaultExpansion.2': 'Ang una ay nagbubukas ng /bau 2, ang susunod ay /bau 3, hanggang /bau 50.',
+  'item.vaultExpansion.3': 'Ipinapakita ng /bau kung ilan ang baul mo. Ang /bau at numero ay nagbubukas ng isa, kahit saan.',
 } satisfies Partial<Record<keyof typeof en, string>>;

@@ -60,3 +60,23 @@ describe('MuWindows.closeAll', () => {
     runInAction(() => (AppState.hudHidden = false));
   });
 });
+
+describe('windows docked to the inventory', () => {
+  const place = (id: string) => MuWindows.shownAt(id);
+  it('stand side by side at its scale, move with it, and stand alone without it', () => {
+    for (const id of ['inventory', 'vault', 'vault_2']) {
+      MuWindows.register(id, { width: 190, height: 429 }, () => false);
+    }
+    MuWindows.moveTo('inventory', 900, 40);
+    const width = 190 * MuWindows.scaleOf('inventory');
+    expect(MuWindows.scaleOf('vault')).toBe(MuWindows.scaleOf('inventory'));
+    const at = place('inventory')!;
+    expect(place('vault')!.x).toBeCloseTo(at.x - width);
+    expect(place('vault_2')).toEqual({ x: at.x - 2 * width, y: at.y });
+    MuWindows.unregister('vault');
+    expect(place('vault_2')!.x).toBeCloseTo(place('inventory')!.x - width);
+    MuWindows.unregister('inventory');
+    expect(MuWindows.dockOf('vault_2')).toBeNull();
+    MuWindows.unregister('vault_2');
+  });
+});

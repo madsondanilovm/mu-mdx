@@ -13,4 +13,6 @@ export default {
   'vault.deposit': 'Zen einlagern',
   'vault.withdraw': 'Zen abheben',
   'vault.pin': 'Lager-PIN',
+  'vault.more': 'Mehr Platz',
+  'vault.hint': '{count} von 50 Truhen. Öffne sie überall mit /bau 1 bis /bau {count}. Noch eine: die Truhenerweiterung im MD Shop.',
 } satisfies Partial<Record<keyof typeof en, string>>;

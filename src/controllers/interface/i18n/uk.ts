@@ -234,4 +234,10 @@ export default {
   'msgWin.cancelBuff': '%s\nСкасувати цей ефект?',
   'item.packedJewel': '{name}: об’єднано {count} шт.',
   'item.packedJewelHint': 'Можна використати після розбирання',
+  'item.expansion.use': 'Клацніть правою кнопкою в інвентарі, щоб використати.',
+  'item.inventoryExpansion.1': 'Назавжди відкриває цьому персонажу ще 32 клітинки.',
+  'item.inventoryExpansion.2': 'Працює до 4 разів (128 клітинок). Відкрийте їх кнопкою + в інвентарі.',
+  'item.vaultExpansion.1': 'Назавжди дає вашому акаунту ще одну скриню на 240 клітинок.',
+  'item.vaultExpansion.2': 'Перше відкриває /bau 2, наступне /bau 3, і так до /bau 50.',
+  'item.vaultExpansion.3': '/bau показує, скільки у вас скринь. /bau і номер відкриває скриню будь-де.',
 } satisfies Partial<Record<keyof typeof en, string>>;

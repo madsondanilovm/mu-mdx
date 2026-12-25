@@ -7,5 +7,5 @@ export default {
   'inventory.close': 'Κλείσιμο (I,V)',
   'inventory.repair': 'Επισκευή (L)',
   'inventory.personalShop': 'Προσωπικό κατάστημα',
-  'inventory.expand': 'Άνοιγμα επέκτασης σακιδίου (K)',
+  'inventory.expand': 'Άνοιγμα επέκτασης σακιδίου',
 } satisfies Partial<Record<keyof typeof en, string>>;

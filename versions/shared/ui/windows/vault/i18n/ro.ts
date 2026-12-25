@@ -13,4 +13,6 @@ export default {
   'vault.deposit': 'Depune Zen',
   'vault.withdraw': 'Retrage Zen',
   'vault.pin': 'PIN-ul seifului',
+  'vault.more': 'Mai mult loc',
+  'vault.hint': '{count} din 50 de cufere. Deschide-le oriunde cu /bau 1 până la /bau {count}. Încă unul: Extensia de cufăr, în MD Shop.',
 } satisfies Partial<Record<keyof typeof en, string>>;

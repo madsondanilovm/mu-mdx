@@ -11,6 +11,13 @@ LEVEL, WEAPON, SHIELD = 600, 200, 7.8 + 1.2
 ATTACK_RATE, DEFENSE_RATE, DEFENSE = 4.5, 0.5, 1 / 3
 SOUL_BARRIER, SWELL_LIFE, VITALITY_MULTIPLIER = 0.5, 1, 6  # the ends in openmu/sql/mdx_pvp.sql
 POINTS = 25000
+# Agility points a point of the speed its blows go by, and `haste` of src/controllers/anim/playSpeed.ts: what speed past 200 adds.
+SPEED = {'BK': 15, 'SM': 10, 'ELF': 50, 'MG': 15, 'DL': 10, 'SUM': 20, 'RF': 9}
+
+
+def haste(agility, by):
+    return 1 + .3 * max(0, math.log2(max(1, agility / by) / 200))
+
 
 # name: points (str, agi, vit, ene, cmd), damage by stats (low, high), double wield, skill multiplier, staff, hits a cast, seconds a cast
 # (the client's clip at the speed cap), OpenMU's defense by agility, health a vitality point, the skill's own damage
@@ -24,7 +31,7 @@ CLASSES = {
     'RF': ((.35, .18, .35, .12, 0), lambda s: (s[0] / 7 + s[2] / 15, s[0] / 5 + s[2] / 12), 1, lambda s: min(VITALITY_MULTIPLIER, .5 + s[2] / 1000), 1, 4, .60, 1 / 8, 2, 0),
 }
 # What the plugin adds to a blow for each stat point, and how a class should fare on average (the elf is a support: her buffs are her strength).
-DAMAGE = {'BK': .95, 'SM': .24, 'ELF': .02, 'MG': .38, 'DL': .50, 'SUM': .63, 'RF': .18}
+DAMAGE = {'BK': .98, 'SM': .27, 'ELF': .02, 'MG': .43, 'DL': .55, 'SUM': .78, 'RF': .22}
 AIM = {'BK': 1.1, 'SM': 1, 'ELF': .85, 'MG': 1, 'DL': 1, 'SUM': 1, 'RF': 1.05}
 
 
@@ -44,7 +51,7 @@ def seconds(points, damage):
             blow = blow * .9 * multiplier(s) * (1 - barrier) + damage[a] * points
             shield = (SHIELD * points + (t[1] * defense + 800) / 2 + LEVEL ** 2 / 30) / .9
             life = shield + max(0, t[2] * health * (1 + swell) - shield * .1)
-            table[a, d] = life / (blow * hits * chance / cast)
+            table[a, d] = life / (blow * hits * chance / cast * haste(s[1], SPEED[a]))
     return table
 
 

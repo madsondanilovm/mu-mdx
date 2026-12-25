@@ -1,10 +1,11 @@
+import { likeNum } from '@/controllers/items';
 import type { Item } from '../../ecs/world';
 
 /** What a wing's additional option raises: `AT_LIFE_REGENERATION` (option level) or one of the +4 kinds. */
 export type WingOptionKind = 'life' | 'damage' | 'wizardry' | 'curse' | 'defense';
 export type WingOption = 'maxHp' | 'maxMana' | 'ignoreDefense' | 'maxAg' | 'command' | 'returnDamage' | 'fullLife' | 'fullMana';
 
-const key = (group: number, num: number) => `${group}/${num}`;
+const key = (group: number, num: number) => `${group}/${likeNum(group, num)}`;
 
 /** Wings with one kind whatever `OptionType` says (ZzzInfomation.cpp:1236-1251, :1302-1306). */
 const ONE_KIND: Readonly<Record<string, WingOptionKind>> = {

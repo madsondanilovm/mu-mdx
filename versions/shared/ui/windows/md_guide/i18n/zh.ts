@@ -62,4 +62,6 @@ export default {
   'guide.pkMode': 'PK 模式（右上角按钮）：开启时，点击即可攻击玩家，无需 Ctrl。在竞技场之外杀人仍会让你成为 PK。',
   'guide.buffs': '职业增益持续 30 分钟。精灵是辅助：能量越高，给予的伤害和防御越多，所以带上一位吧。',
   'guide.fight': '实力相同时，技术更好的人获胜。Blade Knight 近战取胜：拉近距离、使用盾牌并不断喝药。Soul Master 远程取胜：保持距离并用瞬移脱身。',
+  'guide.vaults': '空间不够？MD Shop 出售背包扩展（增加 32 格，最多 4 次）和仓库扩展（增加一个仓库，最多 50 个）。右键点击物品即可使用。在聊天中，/bau 显示你有几个仓库，/bau 2 打开第二个。',
+  'guide.speed': '敏捷越高，攻击越快，一直到 65535。',
 } satisfies Partial<Record<keyof typeof en, string>>;

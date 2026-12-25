@@ -1,3 +1,5 @@
+import { lookNum, skinOf } from '@/controllers/items';
+import { skinGlow } from '../assets/skinPaint';
 import { Matrix } from '../render/babylon/exports';
 import type { Item } from '../../ecs/world';
 import { angleLinkMatrix, type BmdLink } from '../render/boneLink';
@@ -275,9 +277,41 @@ export function isWingItem(item: Item | null | undefined): item is Item {
   return wingSpec(item) !== null;
 }
 
+const paintedSpecs = new Map<number, WingSpec>();
+
+/** A painted wing's own colours: its passes keep only the brightness they had, its sprites take the skin's glow. */
+function paintedSpec(spec: WingSpec, num: number): WingSpec {
+  const skin = skinOf(WING_GROUP, num);
+  const glow = skin === null ? null : skinGlow(skin);
+  if (!glow) return spec;
+  const known = paintedSpecs.get(num);
+  if (known) return known;
+  const recolour = (light: (timeMs: number) => Rgb, to: Rgb) => {
+    const colour: [number, number, number] = [0, 0, 0];
+    return (timeMs: number): Rgb => {
+      const [r, g, b] = light(timeMs);
+      const peak = Math.max(r, g, b);
+      for (let c = 0; c < 3; c++) colour[c] = peak * to[c];
+      return colour;
+    };
+  };
+  const painted: WingSpec = {
+    ...spec,
+    passes: spec.passes?.map(pass => (pass.light ? { ...pass, light: recolour(pass.light, [1, 1, 1]) } : pass)),
+    sprites: spec.sprites?.map(sprite => (sprite.blend === 'subtract' ? sprite : { ...sprite, light: recolour(sprite.light, glow) })),
+    wakes: spec.wakes?.map(wake => ({ ...wake, light: recolour(wake.light, glow) })),
+    thunder: spec.thunder && { ...spec.thunder, light: glow },
+  };
+  paintedSpecs.set(num, painted);
+  return painted;
+}
+
 export function wingSpec(item: Item | null | undefined): WingSpec | null {
   if (!item) return null;
-  if (item.group === WING_GROUP) return WINGS[item.num] ?? null;
+  if (item.group === WING_GROUP) {
+    const spec = WINGS[lookNum(item.group, item.num)];
+    return spec ? paintedSpec(spec, item.num) : null;
+  }
   if (item.group === HELPER_GROUP) return CAPES[item.num] ?? null;
   return null;
 }
@@ -300,6 +334,6 @@ export function isFastWing(item: Item | null | undefined): boolean {
   return (
     !!item &&
     item.group === WING_GROUP &&
-    (item.num === WINGS_OF_DRAGON || item.num === WING_OF_STORM)
+    [WINGS_OF_DRAGON, WING_OF_STORM].includes(lookNum(item.group, item.num))
   );
 }

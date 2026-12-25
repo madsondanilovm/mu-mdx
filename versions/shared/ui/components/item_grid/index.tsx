@@ -282,6 +282,8 @@ export type ItemGridProps = {
   dropTint?: 'none' | 'ok' | 'ban';
   /** Left click on an occupied square with an empty cursor. */
   onPick?: (square: number, item: Item) => void;
+  /** Left click on an occupied square while carrying something (a jewel used on it); true when that was all. */
+  onDropOn?: (square: number) => boolean;
   /** Left click while carrying something; `square` is the top-left target. */
   onPlace?: (square: number) => void;
   /** Right click on an occupied square. */
@@ -323,6 +325,7 @@ export const ItemGrid = observer(
     dropTint = 'none',
     onPick,
     onPlace,
+    onDropOn,
     onUse,
     onQuickAction,
     tooltipContext = 'plain',
@@ -433,6 +436,9 @@ export const ItemGrid = observer(
       const { squares, pickedSize } = latest.current;
 
       if (picked && pickedSize) {
+        const over = squareAt(event.clientX, event.clientY);
+        const under = over >= 0 ? squares[over] : null;
+        if (under && onDropOn?.(under.square)) return;
         const at = targetFor(event.clientX, event.clientY);
         if (!at) return;
         if (

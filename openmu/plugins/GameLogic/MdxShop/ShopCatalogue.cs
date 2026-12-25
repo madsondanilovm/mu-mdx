@@ -5,6 +5,7 @@ using MUnique.OpenMU.DataModel;
 using MUnique.OpenMU.DataModel.Configuration;
 using MUnique.OpenMU.DataModel.Configuration.Items;
 using MUnique.OpenMU.GameLogic.Attributes;
+using MUnique.OpenMU.GameLogic.MdxVault;
 
 /// <summary>One thing the shop sells. Prices, daily limit, tag and whether it is for sale can be changed in the game (`mu_plugins.shop_price`).</summary>
 /// <param name="Id">group-number-level-variant-days, or vip-days.</param>
@@ -78,11 +79,14 @@ internal static class ShopCatalogue
         [0] = 1500, [1] = 1500, [2] = 1500, [41] = 1500, [3] = 3000, [4] = 3000, [5] = 3000, [6] = 3000, [42] = 3000, [49] = 2500,
     };
 
+    /// <summary>What makes room, by number in group 14: the inventory expansion and the vault expansion (MdxVault/VaultPlugIns.cs).</summary>
+    private static readonly Dictionary<short, int> Expansions = new() { [162] = 1500, [163] = 1000 };
+
     /// <summary>Not for sale: event rewards that open an event by themselves, the game master's box, and what has no use without its season.</summary>
     private static readonly HashSet<(byte, short)> Left = [(13, 19), (14, 51), (14, 52), (14, 99), (13, 67), (13, 39), (13, 40), (13, 41), (14, 63)];
 
     private static readonly HashSet<string> Shown =
-        ["vip-30", "vip-7", "13-37-0-black-30", "13-37-0-gold-30", "13-80-0--30", "13-64-0--30", "12-5-0--0", "12-4-0--0", "12-3-0--0", "14-13-0--0", "14-14-0--0", "14-16-0--0"];
+        ["vip-30", "vip-7", "14-162-0--0", "14-163-0--0", "13-37-0-black-30", "13-37-0-gold-30", "13-80-0--30", "13-64-0--30", "12-5-0--0", "12-4-0--0", "12-3-0--0", "14-13-0--0", "14-14-0--0", "14-16-0--0"];
 
     public static List<ShopProduct> Build(GameConfiguration configuration)
     {
@@ -112,7 +116,7 @@ internal static class ShopCatalogue
 
         foreach (var item in items.Values.OrderBy(i => i.Group).ThenBy(i => i.Number))
         {
-            if (item.IsQuestItem || item.IsBoundToCharacter || Left.Contains((item.Group, item.Number)) || string.IsNullOrWhiteSpace(item.Name.ToString())
+            if (item.IsQuestItem || item.IsBoundToCharacter || GmSkins.Is(item) || Left.Contains((item.Group, item.Number)) || string.IsNullOrWhiteSpace(item.Name.ToString())
                 || (!ShopBuild.IsThirdWing(item) && item.Requirements.Any(r => Equals(r.Attribute, Stats.Level) && r.MinimumValue >= LevelCap)))
             {
                 continue;
@@ -150,6 +154,11 @@ internal static class ShopCatalogue
         if (ShopBuild.IsThirdWing(item))
         {
             return Product("wings", item, 0, string.Empty, 0, ShopProduct.NotForCoins, 0, classes);
+        }
+
+        if (item.Group == 14 && Expansions.TryGetValue(item.Number, out var expansion))
+        {
+            return Product("others", item, 0, string.Empty, 0, expansion, 0, AllClasses, "new");
         }
 
         if (Jewels.TryGetValue((item.Group, item.Number), out var jewel))

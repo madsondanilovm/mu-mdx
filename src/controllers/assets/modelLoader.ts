@@ -24,6 +24,7 @@ import {
 import { resolveUrlToDataFolder } from './resolveUrlToDataFolder';
 import { loadMuSprite } from './mu';
 import { reportLoadFailure } from './loadFailure';
+import { paintedPath, paintIfAsked } from './skinPaint';
 import { applyPackToTexture, textureLabel } from './texturePacks';
 import {
   createItemMaterial,
@@ -439,7 +440,7 @@ function getTexture(filePath: string, key: string, fallback: Texture) {
   // A texture pack replaces the pixels behind this object, keeping the
   // converter's name and everything read off it. Not awaited: the mesh draws
   // with the model's own texture and repaints when the pack image arrives.
-  void applyPackToTexture(fallback);
+  if (paintedPath(filePath).skin === null) void applyPackToTexture(fallback);
 
   return fallback;
 }
@@ -452,8 +453,9 @@ function getTexture(filePath: string, key: string, fallback: Texture) {
  */
 export async function syncTexturePack(): Promise<void> {
   const all: Texture[] = [];
-  for (const byName of texturesCache.values()) {
-    for (const texture of byName.values()) all.push(texture);
+  for (const [path, byName] of texturesCache) {
+    // A painted model keeps its paint.
+    if (paintedPath(path).skin === null) for (const texture of byName.values()) all.push(texture);
   }
   await Promise.all(all.map(t => applyPackToTexture(t)));
 }
@@ -508,7 +510,7 @@ function prepareMeshes(
 
   if (root) root.name = fileName;
 
-  const surface = surfaceOf(filePath);
+  const surface = surfaceOf(paintedPath(filePath).file);
 
   meshes.forEach(mesh => {
     mesh.metadata ??= {};
@@ -624,18 +626,19 @@ async function loadContainerBytes(
       '.glb'
     );
 
-  const { bytes, fromSidecar } = await fetchAsset(filePath);
+  const { file, skin } = paintedPath(filePath);
+  const { bytes, fromSidecar } = await fetchAsset(file);
 
   try {
-    return await parse(bytes);
+    return await parse(await paintIfAsked(bytes, skin));
   } catch (error) {
     if (!fromSidecar) throw error;
 
     // The glTF parser is the only thing that can tell a sidecar the browser
     // unwrapped for us from a whole file, so a parse failure on packed bytes
     // is the point where the plain file is tried instead.
-    sidecarFailed(filePath, error);
-    return parse(await plainBytes(filePath));
+    sidecarFailed(file, error);
+    return parse(await paintIfAsked(await plainBytes(file), skin));
   }
 }
 

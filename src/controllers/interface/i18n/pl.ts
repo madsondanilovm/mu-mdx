@@ -233,4 +233,10 @@ export default {
   'msgWin.cancelBuff': '%s\nCzy chcesz to anulować?',
   'item.packedJewel': 'Połączono {count} x {name}',
   'item.packedJewelHint': 'Można użyć po rozłożeniu',
+  'item.expansion.use': 'Kliknij prawym przyciskiem w ekwipunku, aby użyć.',
+  'item.inventoryExpansion.1': 'Otwiera na stałe 32 pola więcej dla tej postaci.',
+  'item.inventoryExpansion.2': 'Działa do 4 razy (128 pól). Otwórz je przyciskiem + w ekwipunku.',
+  'item.vaultExpansion.1': 'Daje twojemu kontu na stałe jeszcze jedną skrzynię na 240 pól.',
+  'item.vaultExpansion.2': 'Pierwsze użycie otwiera /bau 2, następne /bau 3, aż do /bau 50.',
+  'item.vaultExpansion.3': '/bau pokazuje, ile masz skrzyń. /bau i numer otwiera skrzynię, wszędzie.',
 } satisfies Partial<Record<keyof typeof en, string>>;

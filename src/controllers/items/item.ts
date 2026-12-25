@@ -56,6 +56,10 @@ export type ItemRecord = {
   Water?: number;
   Valor?: number;
   Energy?: number;
+  /** Ours (`lookAlike.ts`): the item of the group whose rules this one follows, the one whose model it wears, and its paint. */
+  Like?: number;
+  Look?: number;
+  Skin?: number;
 };
 
 /** An item file's default export: `export default defineItem({ Group: 0, Index: 0, ItemName: 'Kris', ... })`. */

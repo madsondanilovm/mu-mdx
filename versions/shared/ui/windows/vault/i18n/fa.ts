@@ -12,4 +12,6 @@ export default {
   'vault.deposit': 'سپردن Zen',
   'vault.withdraw': 'برداشت Zen',
   'vault.pin': 'رمز انبار',
+  'vault.more': 'جای بیشتر',
+  'vault.hint': '{count} از 50 صندوق. از هر جا باز کنید: /bau 1 تا /bau {count}. یکی دیگر: گسترش صندوق در MD Shop.',
 } satisfies Partial<Record<keyof typeof en, string>>;

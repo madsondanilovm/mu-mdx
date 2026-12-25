@@ -34,7 +34,8 @@ for (const entry of Object.values(NPC_MODEL_TABLE)) {
 }
 
 for (const item of items.all()) {
-  if (item.szModelFolder === 'Empty') continue;
+  // A painted item is another item's file (`mdxSkins.test.ts` looks for it).
+  if (item.szModelFolder === 'Empty' || item.Skin !== undefined) continue;
   const path = item.szModelFolder + item.szModelName;
   FROM_TABLES.set(path.toLowerCase(), path);
 }

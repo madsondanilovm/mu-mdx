@@ -1,4 +1,5 @@
 import { ItemRegistry, type ItemRecord } from '@/controllers/items';
+import { skinItems } from './mdxSkins';
 
 /**
  * Every item file under this folder (`<group>/<item>.ts`), found by glob in the client build and in
@@ -18,3 +19,5 @@ function itemFiles(): ItemRecord[] {
 }
 
 export const items = new ItemRegistry(itemFiles());
+// The game masters' painted gear is made from the items above, not written out nine hundred times.
+items.add(skinItems((group, index) => items.get(group, index)));

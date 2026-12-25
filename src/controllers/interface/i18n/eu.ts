@@ -234,4 +234,10 @@ export default {
   'msgWin.cancelBuff': '%s\nBertan behera utzi nahi duzu?',
   'item.packedJewel': '{count} {name} konbinatuta',
   'item.packedJewelHint': 'Desegin ondoren erabil daiteke',
+  'item.expansion.use': 'Erabiltzeko, egin eskuineko klik inbentarioan.',
+  'item.inventoryExpansion.1': '32 lauki gehiago irekitzen dizkio pertsonaia honi, betiko.',
+  'item.inventoryExpansion.2': 'Gehienez 4 aldiz balio du (128 lauki). Ireki inbentarioko + botoiarekin.',
+  'item.vaultExpansion.1': '240 laukiko beste kutxa bat ematen dio zure kontuari, betiko.',
+  'item.vaultExpansion.2': 'Lehenengoak /bau 2 irekitzen du, hurrengoak /bau 3, /bau 50 arte.',
+  'item.vaultExpansion.3': '/bau-k zenbat kutxa dituzun erakusten du. /bau eta zenbaki batek bat irekitzen du, edonondik.',
 } satisfies Partial<Record<keyof typeof en, string>>;

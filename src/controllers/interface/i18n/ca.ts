@@ -234,4 +234,10 @@ export default {
   'msgWin.cancelBuff': '%s\nVols cancel·lar-lo?',
   'item.packedJewel': 'Combinació de {count} {name}',
   'item.packedJewelHint': 'Es pot fer servir un cop desfet el paquet',
+  'item.expansion.use': 'Fes clic dret a l\'inventari per fer-lo servir.',
+  'item.inventoryExpansion.1': 'Obre 32 caselles més per a aquest personatge, per sempre.',
+  'item.inventoryExpansion.2': 'Funciona fins a 4 vegades (128 caselles). Obre-les amb el botó + de l\'inventari.',
+  'item.vaultExpansion.1': 'Dona al teu compte un bagul més de 240 caselles, per sempre.',
+  'item.vaultExpansion.2': 'El primer que facis servir obre /bau 2, el següent /bau 3, fins a /bau 50.',
+  'item.vaultExpansion.3': '/bau mostra quants baguls tens. /bau i un número n\'obre un, des de qualsevol lloc.',
 } satisfies Partial<Record<keyof typeof en, string>>;

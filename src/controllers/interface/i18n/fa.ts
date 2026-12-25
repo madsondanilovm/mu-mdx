@@ -234,4 +234,10 @@ export default {
   'msgWin.cancelBuff': '%s\nآیا می‌خواهید آن را لغو کنید؟',
   'item.packedJewel': 'ترکیب‌شده: {count} عدد {name}',
   'item.packedJewelHint': 'پس از جداسازی قابل استفاده است',
+  'item.expansion.use': 'برای استفاده در کوله راست‌کلیک کنید.',
+  'item.inventoryExpansion.1': 'برای همیشه 32 خانه دیگر برای این شخصیت باز می‌کند.',
+  'item.inventoryExpansion.2': 'تا 4 بار کار می‌کند (128 خانه). با دکمه + کوله باز کنید.',
+  'item.vaultExpansion.1': 'برای همیشه یک صندوق 240 خانه‌ای دیگر به حساب شما می‌دهد.',
+  'item.vaultExpansion.2': 'اولی /bau 2 را باز می‌کند، بعدی /bau 3 را، تا /bau 50.',
+  'item.vaultExpansion.3': '/bau تعداد صندوق‌های شما را نشان می‌دهد. /bau با یک عدد، از هر جا یکی را باز می‌کند.',
 } satisfies Partial<Record<keyof typeof en, string>>;

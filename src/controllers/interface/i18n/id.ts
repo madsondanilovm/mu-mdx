@@ -234,4 +234,10 @@ export default {
   'msgWin.cancelBuff': '%s\nApakah kamu ingin membatalkannya?',
   'item.packedJewel': '{count} {name} digabungkan',
   'item.packedJewelHint': 'Dapat dipakai setelah dibongkar',
+  'item.expansion.use': 'Klik kanan di inventaris untuk memakainya.',
+  'item.inventoryExpansion.1': 'Membuka 32 kotak lagi untuk karakter ini, selamanya.',
+  'item.inventoryExpansion.2': 'Bisa sampai 4 kali (128 kotak). Buka dengan tombol + di inventaris.',
+  'item.vaultExpansion.1': 'Memberi akunmu satu peti lagi berisi 240 kotak, selamanya.',
+  'item.vaultExpansion.2': 'Yang pertama membuka /bau 2, berikutnya /bau 3, sampai /bau 50.',
+  'item.vaultExpansion.3': '/bau menunjukkan jumlah petimu. /bau dan angka membuka satu, dari mana saja.',
 } satisfies Partial<Record<keyof typeof en, string>>;

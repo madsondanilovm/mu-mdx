@@ -62,4 +62,6 @@ export default {
   'guide.pkMode': 'PK modua (goiko eskuineko botoia): piztuta dagoen bitartean, klik batek jokalariak Ctrl gabe erasotzen ditu. Arenatik kanpo, hiltzeak PK bihurtzen zaitu oraindik.',
   'guide.buffs': 'Klaseen buffek 30 minutu irauten dute. Elfa laguntzailea da: zenbat eta energia gehiago izan, orduan eta kalte eta defentsa gehiago ematen du, beraz eraman bat zurekin.',
   'guide.fight': 'Indar berarekin hobeto jokatzen duenak irabazten du. Blade Knightek gertutik irabazten du: hurbildu, erabili ezkutua eta edan edabeak etengabe. Soul Masterrek urrutitik irabazten du: mantendu distantzia eta ihes egin teleportazioarekin.',
+  'guide.vaults': 'Lekurik ez? MD Shop-ek Inbentarioaren hedapena (32 lauki gehiago, gehienez 4 aldiz) eta Kutxaren hedapena (beste kutxa bat, gehienez 50) saltzen ditu. Erabiltzeko, egin eskuineko klik objektuan. Txatean, /bau-k zenbat kutxa dituzun erakusten du eta /bau 2-k bigarrena irekitzen du.',
+  'guide.speed': 'Zenbat eta bizkortasun gehiago, orduan eta azkarrago erasotzen duzu, 65535era arte.',
 } satisfies Partial<Record<keyof typeof en, string>>;

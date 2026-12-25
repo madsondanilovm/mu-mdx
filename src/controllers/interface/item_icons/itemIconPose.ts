@@ -1,3 +1,5 @@
+import { lookNum } from '@/controllers/items';
+
 // Ported from RenderObjectScreen (ZzzInventory.cpp:7653-9026) and RenderItem3D (:9707-10118).
 // A branch that can never match an item is left out: one an earlier branch already covers, one that
 // names a model that is no item (`MODEL_ARMORINVEN_*`, the `MODEL_EVENT` swaps of items the pack
@@ -335,6 +337,8 @@ const ANCHORS: readonly AnchorRow[] = [
  * `screen` is the type the pose is worked out for; `scale` what the scale chain gives the drawn model.
  */
 const LEVEL_MODELS: readonly { type: number; levels: readonly number[]; screen?: number; file: string; scale: number }[] = [
+  // Ours: the vault expansion's chest is a small one.
+  { type: t(14, 163), levels: [0], file: 'Item/requitalbox_wood.glb', scale: 0.0048 },
   { type: t(14, 12), levels: [0], file: 'Item/Event02.glb', scale: 0.0025 },
   { type: t(14, 12), levels: [2], file: 'Item/Event03.glb', scale: 0.0025 },
   { type: t(14, 21), levels: [1, 2], screen: EVENT + 11, file: 'Item/EventBloodCastle03.glb', scale: 0.0015 },
@@ -387,7 +391,7 @@ function move(offset: [number, number, number], row: PoseRow): void {
 
 /** How the original draws item `group`/`num` at `level` in a bag square. */
 export function itemIconPose(group: number, num: number, level: number, twoHand: boolean): ItemIconPose {
-  const type = t(group, num);
+  const type = t(group, lookNum(group, num));
   const swap = LEVEL_MODELS.find(row => row.type === type && row.levels.includes(level)) ?? null;
   const screen = swap?.screen ?? type;
   const angle: [number, number, number] = [...DEFAULT_ANGLE];

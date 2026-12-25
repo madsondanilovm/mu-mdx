@@ -1,6 +1,7 @@
 import './style.less';
 import { observer } from 'mobx-react-lite';
 import { AppState, UIState } from '@/controllers/interface/uiState';
+import { MuWindows } from '@/controllers/interface/windowManager';
 import { useIsMobile } from '@/controllers/interface/mobile';
 import { useState, useSyncExternalStore } from 'react';
 import { t } from '@/i18n';
@@ -36,13 +37,18 @@ export const MobileControls = observer(() => {
     </div>
   );
 
+  // The bag and what is docked beside it lie where the buttons are, and took no touch under them.
   return (
     <div className="mobile-controls">
       <MoveButton />
       <MoveStick />
-      <MenuCluster />
-      <SkillPad />
-      <AttackButton />
+      {!MuWindows.isOpen('inventory') && (
+        <>
+          <MenuCluster />
+          <SkillPad />
+          <AttackButton />
+        </>
+      )}
     </div>
   );
 });

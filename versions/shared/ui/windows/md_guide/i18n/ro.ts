@@ -62,4 +62,6 @@ export default {
   'guide.pkMode': 'Mod PK (butonul din dreapta sus): cât timp este pornit, un clic atacă jucătorii fără Ctrl. În afara arenei, dacă ucizi devii tot PK.',
   'guide.buffs': 'Buff-urile claselor țin 30 de minute. Elfa este suportul: cu cât are mai multă energie, cu atât dă mai multe daune și apărare, așa că ia una cu tine.',
   'guide.fight': 'La putere egală câștigă cel care joacă mai bine. Blade Knight câștigă de aproape: apropie-te, folosește scutul și bea poțiuni continuu. Soul Master câștigă de la distanță: păstrează distanța și fugi cu teleportarea.',
+  'guide.vaults': 'Nu ai loc? MD Shop vinde Extensia de inventar (încă 32 de pătrate, de până la 4 ori) și Extensia de cufăr (încă un cufăr, până la 50). Clic dreapta pe obiect pentru a-l folosi. În chat, /bau arată câte cufere ai, iar /bau 2 îl deschide pe al doilea.',
+  'guide.speed': 'Cu cât ai mai multă agilitate, cu atât ataci mai repede, până la 65535.',
 } satisfies Partial<Record<keyof typeof en, string>>;

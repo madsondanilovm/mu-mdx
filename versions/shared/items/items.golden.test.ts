@@ -10,9 +10,9 @@ const ITEMS_HASH = '3fead1832bf8437df8dbd5a9ed4c3ce3369bb5a608ba3d4ae7d1bee8b210
 
 describe('item files', () => {
   it('hold every item, unchanged', () => {
-    // Ours, not the table's: the energy drink and the game masters' sets.
-    const ours = (group: number, index: number) => (group === 15 && index === 120) || (group >= 7 && group <= 11 && index >= 100);
-    const list = items.all().filter(item => !ours(item.Group, item.Index));
+    // Ours, not the table's: the energy drink, the expansions, the game masters' sets and painted gear.
+    const ours = (group: number, index: number) => (group === 15 && index === 120) || (group === 14 && (index === 162 || index === 163)) || (group >= 7 && group <= 11 && index >= 100);
+    const list = items.all().filter(item => item.Skin === undefined && !ours(item.Group, item.Index));
     expect(list).toHaveLength(705);
     expect(createHash('sha256').update(JSON.stringify(list)).digest('hex')).toBe(ITEMS_HASH);
   });

@@ -117,6 +117,7 @@ MD Shop (`GameLogic/MdxShop/`, client half `src/modules/mdx_shop`): items for MD
   are in `FirstPrices`; the owner sets five for each item in the shop: the piece, the level, luck, the option, and what
   it costs in Master Resets (0 is not at all, -1 MD Coins is not for coins). Gear that can be excellent goes for Master
   Resets by the option, on their own page; anything else is bought for them like for coins (`pay: "mr"`).
+- `Expansions` are the two boxes of `sql/mdx_vaults.sql`: 14/162 one more inventory sheet, 14/163 one more vault.
 - VIP adds 0.5 to `BonusExperienceRate`: 50% more experience.
 - `MdxOwner`: the account with the game master character `MU_OWNER` (default `MD`) pays nothing and sets prices.
 
@@ -138,6 +139,18 @@ points many resets give (a Soul Master took a tenth of a Blade Knight's blow and
 - `mdx_pvp.sql` makes the class buffs last thirty minutes and ends Soul Barrier at 50%, Swell Life and Berserker at
   double, Ignore Defense at 20% and the Rage Fighter's vitality multiplier at 6. The elf's buffs keep the original formula.
 - `MdxWideStatsPlugIn` (`GameServer/RemoteView/Character`) sends health, shield, mana and AG in 32 bits: over 65535 they wrapped.
+
+Vaults (`GameLogic/MdxVault/`, `GameServer/RemoteView/Vault/`, client half `src/modules/mdx_vaults`): fifty for an
+account at most, all of 240 squares. `/bau` says how many it has, `/bau 3` opens the third from anywhere.
+
+- The first is OpenMU's own. The others are item storages like it, by account and number in `mu_plugins.vault`;
+  `vault_count` has how many were bought. A vault item (14/163) used from the bag adds one.
+- The inventory item (14/162) adds a sheet of 32 squares, four at most, without leaving the game.
+- `GmSkins` is the game masters' painted gear (`sql/mdx_gm_skins.sql`): `MastersOf` names who has it, all fifty vaults with
+  it, and each vault is given its skin the first time it is opened (`vault_gift`). It is not for sale and never drops.
+
+Speed (`sql/mdx_speed.sql`): attack and magic speed end at 65535 and not at 200. The client shows what is past 200 slowly
+(`haste` in `src/controllers/anim/playSpeed.ts`), and `tools/balance/pvp.py` counts it.
 
 Starter kit (`GameLogic/MdxStarter/`, client half `src/modules/mdx_starter`): one basic excellent +0 kit of the
 character's class for each new account, straight into its vault. `Kits` at the top of `StarterKitPlugIn` lists the pieces;

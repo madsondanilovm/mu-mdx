@@ -13,4 +13,6 @@ export default {
   'vault.deposit': 'Déposer du Zen',
   'vault.withdraw': 'Retirer du Zen',
   'vault.pin': 'Code du coffre',
+  'vault.more': 'Plus de place',
+  'vault.hint': '{count} coffres sur 50. Ouvrez-les partout avec /bau 1 à /bau {count}. Un de plus : l\'Extension de coffre, au MD Shop.',
 } satisfies Partial<Record<keyof typeof en, string>>;

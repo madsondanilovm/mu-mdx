@@ -1,3 +1,5 @@
+import { lookNum } from '@/controllers/items';
+
 /** MODEL_HELM + these leave the class head on: Bronze, Pad, Vine to Spirit, 63, 65, 68, 70 (ZzzCharacter.cpp:12114-12122). */
 const OPEN_HELMS: ReadonlySet<number> = new Set([0, 2, 10, 11, 12, 13, 63, 65, 68, 70]);
 
@@ -6,5 +8,5 @@ const OPEN_HELMS: ReadonlySet<number> = new Set([0, 2, 10, 11, 12, 13, 63, 65, 6
  * helm BODYPART_HEAD, under any other helm nothing (SetCharacterScale, ZzzCharacter.cpp:12114-12128).
  */
 export function showsClassHead(helm: { readonly num: number } | null | undefined): boolean {
-  return !helm || OPEN_HELMS.has(helm.num);
+  return !helm || OPEN_HELMS.has(lookNum(7, helm.num));
 }

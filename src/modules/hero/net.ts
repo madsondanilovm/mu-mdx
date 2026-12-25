@@ -45,6 +45,7 @@ type CharacterInformationView = Pick<
   | 'MaximumShield'
   | 'CurrentAbility'
   | 'MaximumAbility'
+  | 'InventoryExtensions'
   | 'Status'
 > & { AttackSpeed?: number; MagicSpeed?: number };
 
@@ -76,6 +77,7 @@ function applyCharacterInformation(p: CharacterInformationView) {
   wideStats = false;
   setPkMode(false);
 
+  playerData.setInventoryExtensions(p.InventoryExtensions);
   runInAction(() => {
     playerData.money = p.Money;
 

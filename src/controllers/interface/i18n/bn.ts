@@ -234,4 +234,10 @@ export default {
   'msgWin.cancelBuff': '%s\nআপনি কি এটি বাতিল করতে চান?',
   'item.packedJewel': '{name}: {count} পিস একত্রিত',
   'item.packedJewelHint': 'আলাদা করার পর ব্যবহার করা যায়',
+  'item.expansion.use': 'ব্যবহার করতে ইনভেন্টরিতে ডান-ক্লিক করুন।',
+  'item.inventoryExpansion.1': 'এই চরিত্রের জন্য চিরদিনের জন্য আরও 32টি ঘর খোলে।',
+  'item.inventoryExpansion.2': 'সর্বোচ্চ 4 বার (128 ঘর)। ইনভেন্টরির + বোতাম দিয়ে খুলুন।',
+  'item.vaultExpansion.1': 'আপনার অ্যাকাউন্টকে চিরদিনের জন্য 240 ঘরের আরও একটি ভল্ট দেয়।',
+  'item.vaultExpansion.2': 'প্রথমটি /bau 2 খোলে, পরেরটি /bau 3, /bau 50 পর্যন্ত।',
+  'item.vaultExpansion.3': '/bau দেখায় আপনার কতটি ভল্ট আছে। /bau ও একটি সংখ্যা যেকোনো জায়গা থেকে একটি খোলে।',
 } satisfies Partial<Record<keyof typeof en, string>>;

@@ -240,6 +240,12 @@ const en = {
   'msgWin.cancelBuff': '%s\nWould you like to cancel it?',
   'item.packedJewel': '{count} {name} is combined',
   'item.packedJewelHint': 'Can be used after dismantling',
+  'item.expansion.use': 'Right-click it in the inventory to use it.',
+  'item.inventoryExpansion.1': 'Opens 32 more squares for this character, for good.',
+  'item.inventoryExpansion.2': 'Works up to 4 times (128 squares). Open them with the + button of the inventory.',
+  'item.vaultExpansion.1': 'Gives your account one more vault of 240 squares, for good.',
+  'item.vaultExpansion.2': 'The first one used opens /bau 2, the next /bau 3, up to /bau 50.',
+  'item.vaultExpansion.3': '/bau tells how many vaults you have. /bau and a number opens one, anywhere.',
 };
 
 export default en;

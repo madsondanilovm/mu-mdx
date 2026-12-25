@@ -7,5 +7,5 @@ export default {
   'inventory.close': 'Itxi (I,V)',
   'inventory.repair': 'Konpondu (L)',
   'inventory.personalShop': 'Denda pertsonala',
-  'inventory.expand': 'Ireki inbentario hedatua (K)',
+  'inventory.expand': 'Ireki inbentario hedatua',
 } satisfies Partial<Record<keyof typeof en, string>>;

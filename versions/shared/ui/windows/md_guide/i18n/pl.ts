@@ -62,4 +62,6 @@ export default {
   'guide.pkMode': 'Tryb PK (przycisk w prawym górnym rogu): gdy jest włączony, kliknięcie atakuje graczy bez Ctrl. Poza areną zabicie nadal robi z ciebie PK.',
   'guide.buffs': 'Buffy klas trwają 30 minut. Elfka to wsparcie: im więcej ma energii, tym więcej daje obrażeń i obrony, więc zabierz jedną ze sobą.',
   'guide.fight': 'Przy równej sile wygrywa lepszy gracz. Blade Knight wygrywa z bliska: skróć dystans, używaj tarczy i stale pij mikstury. Soul Master wygrywa z daleka: trzymaj dystans i uciekaj teleportem.',
+  'guide.vaults': 'Brakuje miejsca? MD Shop sprzedaje Rozszerzenie ekwipunku (32 pola więcej, do 4 razy) i Rozszerzenie skrzyni (jeszcze jedna skrzynia, do 50). Kliknij przedmiot prawym przyciskiem, aby go użyć. Na czacie /bau pokazuje, ile masz skrzyń, a /bau 2 otwiera drugą.',
+  'guide.speed': 'Im więcej zręczności, tym szybciej atakujesz, aż do 65535.',
 } satisfies Partial<Record<keyof typeof en, string>>;

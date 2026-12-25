@@ -62,4 +62,6 @@ export default {
   'guide.pkMode': 'PK mode (button sa kanang itaas): habang naka-on, umaatake ang click sa mga manlalaro nang walang Ctrl. Sa labas ng arena, nagiging PK ka pa rin kapag pumatay.',
   'guide.buffs': 'Tumatagal nang 30 minuto ang mga buff ng klase. Ang Elf ang suporta: mas maraming energy, mas malaking pinsala at depensa ang ibinibigay niya, kaya magsama ng isa.',
   'guide.fight': 'Kung pantay ang lakas, panalo ang mas magaling. Panalo ang Blade Knight sa malapitan: lumapit, gamitin ang kalasag at patuloy na uminom ng potion. Panalo ang Soul Master sa malayo: panatilihin ang distansya at tumakas gamit ang teleport.',
+  'guide.vaults': 'Kulang sa espasyo? May Inventory Expansion (32 pang espasyo, hanggang 4 na beses) at Vault Expansion (isa pang baul, hanggang 50) ang MD Shop. I-right-click ang item para gamitin. Sa chat, ipinapakita ng /bau kung ilan ang baul mo at binubuksan ng /bau 2 ang pangalawa.',
+  'guide.speed': 'Mas mataas ang agility, mas mabilis kang umatake, hanggang 65535.',
 } satisfies Partial<Record<keyof typeof en, string>>;

@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { PlayerAction } from '@versions/shared/objects/enum';
-import { magicSpeedFactor, playerFrameSpeedScale, playerPlaySpeed } from './playSpeed';
+import { haste, magicSpeedFactor, playerFrameSpeedScale, playerPlaySpeed, serverMinAttackInterval } from './playSpeed';
 
 describe('Dark Lord clip speeds', () => {
   it('holds the party teleport pose at a tenth after key 5.5', () => {
@@ -78,6 +78,21 @@ describe('SetAttackSpeed rows over the base table', () => {
       expect(playerPlaySpeed(a, 100, 0, true)).toBeCloseTo(0.6, 9);
     for (const a of [A.PLAYER_SKILL_DARKSIDE_READY, A.PLAYER_SKILL_DARKSIDE_ATTACK, A.PLAYER_SKILL_DRAGONLORE])
       expect(playerPlaySpeed(a, 100, 0, true)).toBeCloseTo(0.5, 9);
-    expect(playerPlaySpeed(A.PLAYER_RAGE_FENRIR_ATTACK_RIGHT, 600, 0, true)).toBeCloseTo(1.45, 9);
+    expect(playerPlaySpeed(A.PLAYER_RAGE_FENRIR_ATTACK_RIGHT, 200, 0, true)).toBeCloseTo(0.65, 9);
+  });
+});
+
+describe('speed past the original\'s 200', () => {
+  it('counts to the last point of agility, and never goes back', () => {
+    const speeds = [100, 200, 400, 1000, 3000, 6553];
+    expect([haste(100), haste(200), haste(400)]).toEqual([1, 1, 1.3]);
+    const rates = speeds.map(speed => playerPlaySpeed(PlayerAction.PLAYER_SKILL_HELL, speed, speed));
+    const waits = speeds.map(serverMinAttackInterval);
+    for (let i = 1; i < speeds.length; i++) {
+      expect(rates[i]).toBeGreaterThan(rates[i - 1]);
+      expect(waits[i]).toBeLessThan(waits[i - 1]);
+    }
+    // A blow is still seen: two and a half times the old end at 65535 agility.
+    expect(rates[5] / rates[1]).toBeCloseTo(2.51, 1);
   });
 });

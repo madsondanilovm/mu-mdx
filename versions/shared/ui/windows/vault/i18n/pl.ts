@@ -12,4 +12,6 @@ export default {
   'vault.deposit': 'Wpłać Zen',
   'vault.withdraw': 'Wypłać Zen',
   'vault.pin': 'PIN magazynu',
+  'vault.more': 'Więcej miejsca',
+  'vault.hint': '{count} z 50 skrzyń. Otwórz je wszędzie: /bau 1 do /bau {count}. Jeszcze jedna: Rozszerzenie skrzyni w MD Shop.',
 } satisfies Partial<Record<keyof typeof en, string>>;

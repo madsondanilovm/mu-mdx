@@ -238,4 +238,10 @@ export default {
   'msgWin.cancelBuff': '%s\n解除しますか？',
   'item.packedJewel': '{name} {count}個が結合されています',
   'item.packedJewelHint': '分解後に使用できます',
+  'item.expansion.use': 'インベントリで右クリックして使います。',
+  'item.inventoryExpansion.1': 'このキャラクターのマスを永久に32個増やします。',
+  'item.inventoryExpansion.2': '最大4回まで（128マス）。インベントリの＋ボタンで開きます。',
+  'item.vaultExpansion.1': 'アカウントに240マスの倉庫を永久に1つ追加します。',
+  'item.vaultExpansion.2': '最初の1個で /bau 2、次で /bau 3、最大 /bau 50 まで開きます。',
+  'item.vaultExpansion.3': '/bau で倉庫の数を確認。/bau と番号でどこでも開けます。',
 } satisfies Partial<Record<keyof typeof en, string>>;

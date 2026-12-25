@@ -234,4 +234,10 @@ export default {
   'msgWin.cancelBuff': '%s\nक्या आप इसे रद्द करना चाहते हैं?',
   'item.packedJewel': 'मिलाए गए रत्न: {count} {name}',
   'item.packedJewelHint': 'खोलने के बाद इस्तेमाल किया जा सकता है',
+  'item.expansion.use': 'इस्तेमाल करने के लिए इन्वेंटरी में राइट-क्लिक करें।',
+  'item.inventoryExpansion.1': 'इस किरदार के लिए हमेशा के लिए 32 और खाने खोलता है।',
+  'item.inventoryExpansion.2': '4 बार तक (128 खाने)। इन्वेंटरी के + बटन से खोलें।',
+  'item.vaultExpansion.1': 'आपके अकाउंट को हमेशा के लिए 240 खानों की एक और तिजोरी देता है।',
+  'item.vaultExpansion.2': 'पहला /bau 2 खोलता है, अगला /bau 3, /bau 50 तक।',
+  'item.vaultExpansion.3': '/bau बताता है कि आपके पास कितनी तिजोरियाँ हैं। /bau और नंबर कहीं से भी एक खोलता है।',
 } satisfies Partial<Record<keyof typeof en, string>>;

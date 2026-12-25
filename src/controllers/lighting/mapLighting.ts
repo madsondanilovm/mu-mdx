@@ -14,6 +14,8 @@ export type MapLighting = {
   readonly areas?: Readonly<Record<string, MapArea>>;
   /** Lights its objects throw, by object type (`mapObjectLights.ts`). */
   readonly objectLights?: PerWorld<MapObjectLights>;
+  /** Ours: how much of what its baked light lacks is filled in, 0..1, on every tier (`liftDarkLight`). */
+  readonly bakeLift?: number;
   /** The sky throws thunder flashes here (`sky.ts`). */
   readonly thunder?: boolean;
 };

@@ -31,6 +31,7 @@ import {
   ITEM_HOTKEY_CODES,
   canRegisterItemHotkey,
 } from '@/modules/inventory/itemHotkeys';
+import { isConsumable } from '@/modules/inventory/consumable';
 import { isUpgradeJewel } from '@/modules/inventory/jewelUpgrade';
 import { InventorySort } from '@/modules/inventory/inventorySort';
 import { QuickItemActions } from '@/modules/inventory/quickItemActions';
@@ -161,16 +162,6 @@ function targetSquareAt(
   const y = offsetY - ((h - 1) * SQUARE) / 2;
 
   return { column: Math.floor(x / SQUARE), row: Math.floor(y / SQUARE) };
-}
-
-const POTION_GROUP = 14;
-
-function isConsumable(item: Item): boolean {
-  if (item.group === 15 && item.num === 120) return true; // MDx Energético
-  if (item.group !== POTION_GROUP) return false;
-
-  const n = item.num;
-  return (n >= 0 && n <= 10) || (n >= 35 && n <= 40);
 }
 
 const EquipmentSlot = observer(
@@ -722,7 +713,8 @@ export const Inventory = observer(() => {
           width={BUTTON_WIDTH}
           height={BUTTON_HEIGHT}
           frames={BUTTON_FRAMES}
-          disabled
+          checked={MuWindows.isOpen('inventory_ext')}
+          onClick={() => MuWindows.setOpen('inventory_ext', !MuWindows.isOpen('inventory_ext'))}
         >
           <span className="button-tooltip">{t(EXPAND_TOOLTIP)}</span>
         </MuButton>

@@ -22,7 +22,7 @@ import {
   gridFirstIndex,
   storageBan,
   storageColumns,
-  storageRows,
+  storageSheets,
   wireSlotOf,
 } from './itemStorage';
 import {
@@ -254,39 +254,41 @@ export const Bag = new (class {
   findFreeSquare(storage: StorageKind, item: Item): number {
     const items = this.itemsOfStorage(storage);
     const columns = storageColumns(storage);
-    const rows = storageRows(storage);
-    const offset = gridFirstIndex(storage);
     const { w, h } = itemSize(item);
 
-    const used = new Uint8Array(columns * rows);
-    for (let square = 0; square < columns * rows; square++) {
-      const placed = items[offset + square];
-      if (!placed) continue;
-      const size = itemSize(placed);
-      const column = square % columns;
-      const row = (square - column) / columns;
-      for (let y = 0; y < size.h; y++) {
-        for (let x = 0; x < size.w; x++) {
-          if (column + x < columns && row + y < rows) {
-            used[(row + y) * columns + column + x] = 1;
-          }
-        }
-      }
-    }
-
-    for (let row = 0; row + h <= rows; row++) {
-      for (let column = 0; column + w <= columns; column++) {
-        let fits = true;
-        for (let y = 0; y < h && fits; y++) {
-          for (let x = 0; x < w; x++) {
-            if (used[(row + y) * columns + column + x]) {
-              fits = false;
-              break;
+    let offset = gridFirstIndex(storage);
+    for (const rows of storageSheets(storage, Hero.inventoryExtensions)) {
+      const used = new Uint8Array(columns * rows);
+      for (let square = 0; square < columns * rows; square++) {
+        const placed = items[offset + square];
+        if (!placed) continue;
+        const size = itemSize(placed);
+        const column = square % columns;
+        const row = (square - column) / columns;
+        for (let y = 0; y < size.h; y++) {
+          for (let x = 0; x < size.w; x++) {
+            if (column + x < columns && row + y < rows) {
+              used[(row + y) * columns + column + x] = 1;
             }
           }
         }
-        if (fits) return offset + row * columns + column;
       }
+
+      for (let row = 0; row + h <= rows; row++) {
+        for (let column = 0; column + w <= columns; column++) {
+          let fits = true;
+          for (let y = 0; y < h && fits; y++) {
+            for (let x = 0; x < w; x++) {
+              if (used[(row + y) * columns + column + x]) {
+                fits = false;
+                break;
+              }
+            }
+          }
+          if (fits) return offset + row * columns + column;
+        }
+      }
+      offset += columns * rows;
     }
 
     return -1;

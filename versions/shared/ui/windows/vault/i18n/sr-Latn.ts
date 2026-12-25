@@ -12,4 +12,6 @@ export default {
   'vault.deposit': 'Ostavi Zen',
   'vault.withdraw': 'Uzmi Zen',
   'vault.pin': 'PIN skladišta',
+  'vault.more': 'Više mesta',
+  'vault.hint': '{count} od 50 sanduka. Otvori ih bilo gde: /bau 1 do /bau {count}. Još jedan: Proširenje sanduka u MD Shopu.',
 } satisfies Partial<Record<keyof typeof en, string>>;

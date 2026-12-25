@@ -92,6 +92,20 @@ class HeroState {
       InventoryConstants.EquippableSlotsCount
   ).fill(null);
 
+  /** Ours: makes the bag as long as this many expansions make it, 32 squares each; what is in it stays. */
+  setInventoryExtensions(count: number): void {
+    const size = InventoryConstants.GetInventorySize(count);
+    if (size === this.items.length) return;
+    runInAction(() => {
+      this.items = Array.from({ length: size }, (_, slot) => this.items[slot] ?? null);
+    });
+  }
+
+  /** How many expansions the bag has. */
+  get inventoryExtensions(): number {
+    return (this.items.length - InventoryConstants.FirstExtensionItemSlotIndex) / (InventoryConstants.RowsOfOneExtension * InventoryConstants.RowSize);
+  }
+
   get leftHandSlot() {
     return this.items[InventoryConstants.LeftHandSlot];
   }

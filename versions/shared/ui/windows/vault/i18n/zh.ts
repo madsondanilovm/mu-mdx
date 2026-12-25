@@ -13,4 +13,6 @@ export default {
   'vault.deposit': '存入金币',
   'vault.withdraw': '取出金币',
   'vault.pin': '仓库密码',
+  'vault.more': '更多空间',
+  'vault.hint': '仓库 {count}/50。在任何地方用 /bau 1 到 /bau {count} 打开。想再要一个：MD Shop 的仓库扩展。',
 } satisfies Partial<Record<keyof typeof en, string>>;

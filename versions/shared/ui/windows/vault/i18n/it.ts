@@ -13,4 +13,6 @@ export default {
   'vault.deposit': 'Deposita Zen',
   'vault.withdraw': 'Preleva Zen',
   'vault.pin': 'PIN del deposito',
+  'vault.more': 'Più spazio',
+  'vault.hint': '{count} bauli su 50. Aprili ovunque con da /bau 1 a /bau {count}. Un altro: l\'Espansione del baule, nel MD Shop.',
 } satisfies Partial<Record<keyof typeof en, string>>;

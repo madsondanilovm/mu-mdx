@@ -50,17 +50,24 @@ export function magicSpeedFactor(magicSpeed: number): number {
 const A = PlayerAction;
 
 /**
- * The server caps both speeds here ("Attack Speed", "Magic Speed": MaximumValue 200 in the Season 6 data). Worked out
- * from agility alone a character with many resets has 1000 and more: his clips ended in two ticks, before the blow or
- * the turn could be seen, and casts went out faster than they could be drawn.
- * `AnimationSystem` caps what it gives the bodies.
+ * Where the original's formula ends ("Attack Speed", "Magic Speed": MaximumValue 200 in OpenMU's Season 6 data, 3000
+ * agility for a Blade Knight). Worked out from agility alone a character with many resets has 1000 and more: his clips
+ * ended in two ticks, before the blow or the turn could be seen.
  */
 export const SPEED_MAX = 200;
+/** Ours: what each doubling of the speed past `SPEED_MAX` adds to a blow's pace. All 65535 agility: 2.3 times for a Blade Knight. */
+const HASTE = 0.3;
+
+/** What speed past `SPEED_MAX` is worth, so agility counts to the last point while every blow is still seen. */
+export const haste = (speed: number): number => (speed > SPEED_MAX ? 1 + HASTE * Math.log2(speed / SPEED_MAX) : 1);
 
 /** A rule's rate at these stats (see `SpeedRule`). */
 function ruleSpeed(rule: SpeedRule, attackSpeed: number, magicSpeed: number, isRageFighter: boolean): number {
   if (typeof rule === 'number') return rule;
   if ('rageFighter' in rule) return isRageFighter ? rule.rageFighter : rule.base;
+  const quicker = haste(rule.plus === 'attackSpeed' || rule.plus === 'rageAttackSpeed' ? attackSpeed : magicSpeed);
+  attackSpeed = Math.min(attackSpeed, SPEED_MAX);
+  magicSpeed = Math.min(magicSpeed, SPEED_MAX);
   const plus =
     rule.plus === 'attackSpeed'
       ? attackSpeedFactor(attackSpeed)
@@ -69,7 +76,7 @@ function ruleSpeed(rule: SpeedRule, attackSpeed: number, magicSpeed: number, isR
         : rule.plus === 'rageAttackSpeed'
           ? attackSpeed * 0.002
           : attackSpeedFactor(magicSpeed);
-  const speed = rule.base + plus;
+  const speed = (rule.base + plus) * quicker;
   return rule.times === undefined ? speed : speed * rule.times;
 }
 
@@ -196,7 +203,8 @@ export function applyPlayerActionSpeed(
  * MaxWarnings, a ban. A very fast clip (high agility) must therefore never
  * send the next request before this interval has elapsed - the animation may
  * play at its stat rate, the *request* waits. Values mirror the plugin's
- * defaults; a small margin absorbs timer/network jitter.
+ * defaults; a small margin absorbs timer/network jitter. Past `SPEED_MAX` the server goes down to its
+ * minimum at once (`openmu/sql/mdx_speed.sql` lifts its cap) and `haste` takes us there slowly.
  */
 const SERVER_ATTACK_BASE_DELAY_MS = 450;
 const SERVER_ATTACK_SCALING_FACTOR = 1.2;
@@ -207,5 +215,5 @@ export function serverMinAttackInterval(attackSpeed: number): number {
     SERVER_ATTACK_MIN_INTERVAL_MS,
     SERVER_ATTACK_BASE_DELAY_MS - Math.min(attackSpeed, SPEED_MAX) * SERVER_ATTACK_SCALING_FACTOR
   );
-  return (ms / 1000) * SERVER_ATTACK_SAFETY_MARGIN;
+  return (ms / 1000 / haste(attackSpeed)) * SERVER_ATTACK_SAFETY_MARGIN;
 }

@@ -12,4 +12,6 @@ export default {
   'vault.deposit': 'Покласти Zen',
   'vault.withdraw': 'Забрати Zen',
   'vault.pin': 'PIN сховища',
+  'vault.more': 'Більше місця',
+  'vault.hint': 'Скринь: {count} з 50. Відкривайте будь-де: від /bau 1 до /bau {count}. Ще одна: Розширення скрині в MD Shop.',
 } satisfies Partial<Record<keyof typeof en, string>>;

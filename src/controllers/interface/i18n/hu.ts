@@ -234,4 +234,10 @@ export default {
   'msgWin.cancelBuff': '%s\nSzeretnéd megszüntetni?',
   'item.packedJewel': '{name}: {count} db összevonva',
   'item.packedJewelHint': 'Szétbontás után használható',
+  'item.expansion.use': 'Használat: jobb kattintás a táskában.',
+  'item.inventoryExpansion.1': 'Végleg megnyit még 32 helyet ennek a karakternek.',
+  'item.inventoryExpansion.2': 'Legfeljebb 4-szer működik (128 hely). A táska + gombjával nyithatod meg.',
+  'item.vaultExpansion.1': 'Végleg ad a fiókodnak még egy 240 helyes ládát.',
+  'item.vaultExpansion.2': 'Az első a /bau 2-t nyitja meg, a következő a /bau 3-at, egészen /bau 50-ig.',
+  'item.vaultExpansion.3': 'A /bau megmutatja, hány ládád van. A /bau és egy szám megnyit egyet, bárhol.',
 } satisfies Partial<Record<keyof typeof en, string>>;

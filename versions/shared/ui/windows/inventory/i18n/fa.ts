@@ -7,5 +7,5 @@ export default {
   'inventory.close': 'بستن (I,V)',
   'inventory.repair': 'تعمیر (L)',
   'inventory.personalShop': 'فروشگاه شخصی',
-  'inventory.expand': 'باز کردن کوله‌پشتی گسترده (K)',
+  'inventory.expand': 'باز کردن کوله‌پشتی گسترده',
 } satisfies Partial<Record<keyof typeof en, string>>;

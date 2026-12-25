@@ -287,3 +287,7 @@ version and misses or misnames many types. `monsterDisplayName()` in
 Quest (200 x 744 B), Dialog (200 x 1024 B), QuestProgress (41 B records), QuestWords (`{int index;
 short len}` + text) and NPCDialogue (88 B records). `QuestAttributeFile` is 38 bytes of header,
 16 class acts of 24 bytes at 38, then 16 requests of 20 bytes at 424 (padding at 422).
+
+### skinPaint.ts
+`mdx7~HelmMale02.glb` is `HelmMale02.glb` with its textures painted in skin 7 when it loads: fifty skins of an item cost no
+file. The paint keeps the shading and the alpha, and leaves the wearer's own skin alone.

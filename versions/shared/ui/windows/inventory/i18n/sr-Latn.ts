@@ -7,5 +7,5 @@ export default {
   'inventory.close': 'Zatvori (I,V)',
   'inventory.repair': 'Popravi (L)',
   'inventory.personalShop': 'Lična prodavnica',
-  'inventory.expand': 'Otvori prošireni inventar (K)',
+  'inventory.expand': 'Otvori prošireni inventar',
 } satisfies Partial<Record<keyof typeof en, string>>;

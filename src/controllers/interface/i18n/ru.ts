@@ -239,4 +239,10 @@ export default {
   'msgWin.cancelBuff': '%s\nОтменить эффект?',
   'item.packedJewel': 'Объединено: {name} x{count}',
   'item.packedJewelHint': 'Можно использовать после разборки',
+  'item.expansion.use': 'Щёлкните правой кнопкой в инвентаре, чтобы использовать.',
+  'item.inventoryExpansion.1': 'Навсегда открывает этому персонажу ещё 32 ячейки.',
+  'item.inventoryExpansion.2': 'Работает до 4 раз (128 ячеек). Откройте их кнопкой + в инвентаре.',
+  'item.vaultExpansion.1': 'Навсегда даёт вашему аккаунту ещё один сундук на 240 ячеек.',
+  'item.vaultExpansion.2': 'Первое открывает /bau 2, следующее /bau 3, и так до /bau 50.',
+  'item.vaultExpansion.3': '/bau показывает, сколько у вас сундуков. /bau и номер открывает сундук где угодно.',
 } satisfies Partial<Record<keyof typeof en, string>>;

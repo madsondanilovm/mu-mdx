@@ -62,4 +62,6 @@ export default {
   'guide.pkMode': 'Chế độ PK (nút ở góc trên bên phải): khi bật, nhấp chuột sẽ tấn công người chơi mà không cần Ctrl. Ngoài đấu trường, giết người vẫn khiến bạn thành PK.',
   'guide.buffs': 'Buff của các lớp kéo dài 30 phút. Elf là hỗ trợ: càng nhiều năng lượng thì càng cho nhiều sát thương và phòng thủ, vì vậy hãy đi cùng một người.',
   'guide.fight': 'Khi sức mạnh ngang nhau, người chơi giỏi hơn sẽ thắng. Blade Knight thắng khi áp sát: rút ngắn khoảng cách, dùng khiên và uống thuốc liên tục. Soul Master thắng từ xa: giữ khoảng cách và dịch chuyển để thoát.',
+  'guide.vaults': 'Hết chỗ? MD Shop bán Mở rộng túi đồ (thêm 32 ô, tối đa 4 lần) và Mở rộng rương (thêm một rương, tối đa 50). Nhấp chuột phải vào vật phẩm để dùng. Trong khung chat, /bau cho biết bạn có bao nhiêu rương và /bau 2 mở rương thứ hai.',
+  'guide.speed': 'Nhanh nhẹn càng cao, tấn công càng nhanh, tới tận 65535.',
 } satisfies Partial<Record<keyof typeof en, string>>;

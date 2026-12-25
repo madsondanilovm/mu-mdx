@@ -1,3 +1,4 @@
+import { lookNum } from '@/controllers/items';
 import { PlayerAction } from '@versions/shared/objects/enum';
 import type { Item } from '../../ecs/world';
 import { LEFT_HAND_BONE, RIGHT_HAND_BONE } from '../actors/weaponAttachment';
@@ -96,7 +97,7 @@ const inRange = (a: number, lo: number, hi: number): boolean => a >= lo && a <= 
 
 /** `(group, num)` → `MODEL_ITEM + group * 512 + num` for the table's item tests. */
 const itemKey = (group: number, num: number): number => group * 512 + num;
-const keyOf = (item: Item | null | undefined): number => (item ? itemKey(item.group, item.num) : -1);
+const keyOf = (item: Item | null | undefined): number => (item ? itemKey(item.group, lookNum(item.group, item.num)) : -1);
 
 const LIGHTNING_SWORD = itemKey(GROUP_SWORD, 14);
 const DARK_REIGN_BLADE = itemKey(GROUP_SWORD, 21);

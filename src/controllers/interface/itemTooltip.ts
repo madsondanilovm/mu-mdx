@@ -412,6 +412,13 @@ function jewelLines(out: Lines, def: ItemDef, item: Item) {
       case 31:
         out.add(t('item.addGuardian'));
         return;
+      // Ours: the two expansions.
+      case 162:
+        for (const line of ['item.inventoryExpansion.1', 'item.inventoryExpansion.2', 'item.expansion.use'] as const) out.add(t(line));
+        return;
+      case 163:
+        for (const line of ['item.vaultExpansion.1', 'item.vaultExpansion.2', 'item.vaultExpansion.3', 'item.expansion.use'] as const) out.add(t(line));
+        return;
     }
   }
   if (def.group === ItemGroup.Wing && def.index === 15) {

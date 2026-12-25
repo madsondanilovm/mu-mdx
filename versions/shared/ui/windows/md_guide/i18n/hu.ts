@@ -62,4 +62,6 @@ export default {
   'guide.pkMode': 'PK mód (gomb jobbra fent): amíg be van kapcsolva, a kattintás Ctrl nélkül támadja a játékosokat. Az arénán kívül az ölés továbbra is PK-vá tesz.',
   'guide.buffs': 'A kasztok buffjai 30 percig tartanak. Az Elf a támogató: minél több az energiája, annál több sebzést és védelmet ad, ezért vigyél magaddal egyet.',
   'guide.fight': 'Egyenlő erőnél a jobb játékos nyer. A Blade Knight közelről nyer: csökkentsd a távolságot, használd a pajzsot és folyamatosan igyál bájitalt. A Soul Master távolról nyer: tarts távolságot és menekülj teleporttal.',
+  'guide.vaults': 'Nincs hely? Az MD Shop árul Táskabővítést (még 32 hely, legfeljebb 4-szer) és Ládabővítést (még egy láda, legfeljebb 50). Jobb kattintással használhatod. A chatben a /bau megmutatja, hány ládád van, a /bau 2 pedig a másodikat nyitja meg.',
+  'guide.speed': 'Minél több az ügyességed, annál gyorsabban támadsz, egészen 65535-ig.',
 } satisfies Partial<Record<keyof typeof en, string>>;

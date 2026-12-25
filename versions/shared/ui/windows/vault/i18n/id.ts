@@ -12,4 +12,6 @@ export default {
   'vault.deposit': 'Simpan Zen',
   'vault.withdraw': 'Ambil Zen',
   'vault.pin': 'PIN gudang',
+  'vault.more': 'Lebih banyak ruang',
+  'vault.hint': '{count} dari 50 peti. Buka dari mana saja: /bau 1 sampai /bau {count}. Satu lagi: Perluasan Peti, di MD Shop.',
 } satisfies Partial<Record<keyof typeof en, string>>;

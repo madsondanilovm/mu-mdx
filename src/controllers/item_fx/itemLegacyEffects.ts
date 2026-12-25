@@ -7,6 +7,9 @@
  * 4 bow, 5 staff, 6 shield, 7 helm, 8 armor, 9 pants, 10 gloves, 11 boots.
  */
 
+import { skinOf } from '@/controllers/items';
+import { skinGlow } from '../assets/skinPaint';
+
 export type RGB = readonly [number, number, number];
 
 /** `PartObjectColor` palette (`Bright` = 1). */
@@ -156,6 +159,10 @@ export type LegacyItemColours = {
 const isArmourGroup = (group: number) => group >= 7 && group <= 11;
 
 export function legacyItemColours(group: number, num: number): LegacyItemColours {
+  const skin = skinOf(group, num);
+  const glow = skin === null ? null : skinGlow(skin);
+  if (glow) return { chrome: [glow[0] * 0.7, glow[1] * 0.7, glow[2] * 0.7], chrome2: glow, ancient: ANCIENT_BLUE };
+
   const key = `${group}:${num}`;
 
   let chromeIndex = WEAPON_CHROME[key] ?? 0;

@@ -39,6 +39,7 @@ import npcPrices from './mdx_npcprice/module';
 import shop from './mdx_shop/module';
 import starter from './mdx_starter/module';
 import masterReset from './mdx_master/module';
+import vaults from './mdx_vaults/module';
 
 export const MODULES: readonly ModuleDef[] = [
   servers,
@@ -79,4 +80,5 @@ export const MODULES: readonly ModuleDef[] = [
   shop,
   starter,
   masterReset,
+  vaults,
 ];

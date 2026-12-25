@@ -62,4 +62,6 @@ export default {
   'guide.pkMode': 'Modo PK (el botón de arriba a la derecha): mientras está activado, un clic ataca a jugadores sin Ctrl. Fuera de la arena, matar aún te convierte en PK.',
   'guide.buffs': 'Los buffs de clase duran 30 minutos. La Elfa es el apoyo: cuanta más energía tiene, más daño y defensa da, así que lleva una contigo.',
   'guide.fight': 'Con la misma fuerza gana quien juega mejor. El Blade Knight gana de cerca: acorta la distancia, usa el escudo y no dejes de beber pociones. El Soul Master gana de lejos: mantén la distancia y escapa con el teletransporte.',
+  'guide.vaults': '¿Falta espacio? La MD Shop vende la Expansión de Inventario (32 casillas más, hasta 4 veces) y la Expansión de Baúl (un baúl más, hasta 50). Haz clic derecho en el objeto para usarlo. En el chat, /bau muestra cuántos baúles tienes y /bau 2 abre el segundo.',
+  'guide.speed': 'Cuanta más agilidad, más rápido atacas, hasta 65535.',
 } satisfies Partial<Record<keyof typeof en, string>>;
