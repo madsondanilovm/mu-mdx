@@ -53,8 +53,8 @@ export const Exchange = observer(() => {
   const [sure, setSure] = useState(false);
   const [rate, setRate] = useState(shop.rate);
   const { available } = master;
-  const { rate: now } = shop;
-  useEffect(() => loadMaster(), [shop.coins]);
+  const { rate: now, coins: balance } = shop;
+  useEffect(() => loadMaster(), [balance]);
   useEffect(() => setRate(now), [now]);
   const pick = (value: number) => { setSure(false); setCount(Math.max(1, Math.min(available || 1, Math.floor(value) || 1))); };
   const short = count > available;

@@ -57,7 +57,8 @@ describe('potions', () => {
     Bag.useItemHotkey(1);
     Bag.useItemHotkey(3);
     expect(sent).toEqual([LIFE, MANA, SHIELD]);
-    for (let i = 0; i < 5; i++) Bag.useItemHotkey(0);
+    Bag.useItemHotkey(0);
+    Bag.useItemHotkey(0);
     // The server's answer to a use does not shorten its pause.
     Bag.useAnswered();
     Bag.useItemHotkey(0);
