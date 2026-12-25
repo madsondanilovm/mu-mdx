@@ -6,6 +6,7 @@ import { uiClick } from '@/controllers/sound/sfx';
 import { GameOptions, setGameOption } from '@/controllers/settings';
 import { Social } from '@/modules/social/social';
 import { Messenger } from '@/modules/friends/messenger';
+import { serverSetting } from '@/modules/servers/serverManifest';
 import { CHAT_FILTERS, CHAT_INPUT_MODES, ChatLineType, type ChatInputMode, type ChatLine } from '@/modules/chat/chat';
 
 /** MU MDx's chat panel (`mdxHud`, never on touch): one dark plate with tabs, log and the writing bar. Same log, same input. */
@@ -62,6 +63,8 @@ const TAB_ICONS: Record<string, string> = {
   system: 'M8 14.500A6.500 6.500 0 1 0 8 1.500a6.500 6.500 0 0 0 0 13M8 7v4M8 4.600v.400',
 };
 const Glyph = ({ path }: { path: string }) => <svg viewBox="0 0 16 16" aria-hidden="true"><path d={path} /></svg>;
+/** A speech bubble with two eyes: ours, for the button that opens the game's Discord. */
+const DISCORD = 'M2 3.500h12v8.500H9l-3 2.500V12H2zM5.800 7v1.500M10.200 7v1.500';
 const LETTER = 'M1.500 3.500h13v9h-13zM1.500 4 8 9l6.500-5';
 const GEAR = 'M8 10.500a2.500 2.500 0 1 0 0-5 2.500 2.500 0 0 0 0 5M8 1.500v2M8 12.500v2M1.500 8h2M12.500 8h2M3.400 3.400l1.400 1.400M11.200 11.200l1.400 1.400M12.600 3.400l-1.400 1.400M4.800 11.200l-1.400 1.400';
 
@@ -79,6 +82,7 @@ const Settings = observer(() => (
 export const ModernPanel = observer(({ logHeight }: { logHeight: number }) => {
   const [settings, setSettings] = useState(false);
   const shown = Social.chatLogVisible;
+  const discord = serverSetting('discordInvite');
   return (
     <div className="chat-panel" style={{ width: PANEL_WIDTH, height: BAR_HEIGHT + (shown ? logHeight + TABS_HEIGHT + LOG_EDGE : 0), backgroundColor: `rgba(14,11,8,${Math.max(0.35, Social.chatLogAlpha)})` }}>
       {shown && (
@@ -89,6 +93,7 @@ export const ModernPanel = observer(({ logHeight }: { logHeight: number }) => {
               {TAB_ICONS[filter.key] ? <Glyph path={TAB_ICONS[filter.key]} /> : t(filter.labelKey)}
             </button>
           ))}
+          {discord && <button type="button" className="is-discord" title="Discord" onClick={uiClick(() => window.open(discord, '_blank', 'noopener,noreferrer'))}><Glyph path={DISCORD} />Discord</button>}
           <i />
           <button type="button" title={t('chat.options')} aria-pressed={settings} onClick={uiClick(() => setSettings(!settings))}><Glyph path={GEAR} /></button>
           <button type="button" title={t('chat.log')} onClick={uiClick(() => { setSettings(false); Social.toggle('chatLogVisible'); })}><Glyph path="m3 6 5 5 5-5" /></button>

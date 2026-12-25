@@ -130,7 +130,7 @@ describe('server.json', () => {
   // The client is the reader: what the installer writes must pass its strict check.
   it('is what the client accepts', () => {
     for (const on of [false, true]) {
-      const settings = { heldHitRequest: on, retryLoginWhenConnected: on, muHelperAfterReconnect: on, autoManaPotion: on, autoQuiver: on, restAnyWall: on, jewelryUpgrade: on, jewelBundling: on, pvpSquare: on, liteAssets: on };
+      const settings = { heldHitRequest: on, retryLoginWhenConnected: on, muHelperAfterReconnect: on, autoManaPotion: on, autoQuiver: on, restAnyWall: on, jewelryUpgrade: on, jewelBundling: on, pvpSquare: on, liteAssets: on, discordInvite: on ? 'https://discord.gg/mumdx' : '' };
       expect(parseServerManifest(JSON.parse(serverManifest({ ...domain, ...settings })))?.settings).toEqual({ ...settings, resets: true });
     }
   });

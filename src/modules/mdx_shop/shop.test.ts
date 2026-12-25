@@ -1,6 +1,6 @@
 import { beforeEach, describe, expect, it } from 'vitest';
 import { readFileSync } from 'node:fs';
-import { boughtItem, buildText, CHOICE, coinsFor, inClass, leftToday, needOf, parseProduct, PLAIN, receive, shop, shopItem } from './shop';
+import { boughtItem, buildText, CHOICE, coinsFor, inClass, inMasters, leftToday, MASTER_COINS, needOf, parseProduct, PLAIN, receive, shop, shopItem } from './shop';
 
 const FENRIR = ['13-37-0-gold-30', 'pets', 3800, 0, 127, 'limited', 1, 2, 2, 1];
 const QUEST = ['14-23-1--0', 'quest', 0, 5, 0b0100111, '', 0, 1, 1, 1];
@@ -37,6 +37,16 @@ describe('MD Shop', () => {
     expect(shopItem(wing, { high: false, luck: false, option: 2 })).toMatchObject({ wingOptions: 0b10 });
     const plugin = readFileSync('openmu/plugins/GameLogic/MdxShop/ShopBuild.cs', 'utf8');
     expect(Object.keys(CHOICE)).toEqual(/enum ShopChoice\s*\{([^}]*)\}/.exec(plugin)![1].match(/\w+/g)!.map(name => name[0].toLowerCase() + name.slice(1)));
+  });
+
+  it('gives coins for Master Resets at the server\'s rate, and tells a price in them', () => {
+    expect(Number(/MasterCoins = (\d+);/.exec(readFileSync('openmu/plugins/GameLogic/MdxShop/ShopStore.cs', 'utf8'))?.[1])).toBe(MASTER_COINS);
+    receive({ op: 'wallet', coins: 0, rate: 1000 });
+    expect([10, 1000, 1050].map(inMasters)).toEqual([0.1, 1, 1.1]);
+    receive({ op: 'wallet', coins: 0, rate: 500 });
+    expect(inMasters(1000)).toBe(2);
+    receive({ op: 'wallet', coins: 0 });
+    expect(shop.rate).toBe(MASTER_COINS);
   });
 
   it('waits for every part of the catalogue and takes a changed price in', () => {

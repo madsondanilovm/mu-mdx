@@ -28,4 +28,8 @@ export default {
   'mdShop.o.ignoreDefense': 'Ponekad udarac prođe kroz celu odbranu.',
   'mdShop.needs': 'Potrebno je {count} urađenih Master Resetova',
   'mdShop.err.need': 'U MD Shopu se najbolji +13 delovi, odlični delovi i krila nivoa 2 prodaju za novčiće samo onima koji su već uradili 1 do 3 Master Reseta.',
+  'mdShop.getCoins': 'Zameni za MD Coins',
+  'mdShop.noMoney': 'Ovde se ništa ne prodaje za novac: sve se kupuje Master Resetima. 1 Master Reset = {coins} MD Coins.',
+  'mdShop.how': 'Pravi Master Resete igrajući, zameni ih ovde za MD Coins i kupi šta želiš. Novčići važe za ceo nalog. Snaga od svakog Master Reseta ostaje tvoja. Zamena je konačna.',
+  'mdShop.ok.exchange': 'Gotovo! Novčići su na tvom nalogu.',
 } satisfies Partial<Record<keyof typeof en, string>>;

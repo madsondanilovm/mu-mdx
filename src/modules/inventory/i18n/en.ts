@@ -21,6 +21,7 @@ const en = {
   'notify.itemsBought': '{count} bought',
   'notify.cannotMoveItem': "Can't move that item there",
   'notify.cannotUseItem': 'That item cannot be used like that',
+  'notify.noPotion': 'You have none of these potions. Potion Girl Amy sells them in Lorencia (127, 86).',
 };
 
 export default en;

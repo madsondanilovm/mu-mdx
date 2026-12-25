@@ -393,9 +393,9 @@ export default {
   'options.help.fidelity':
     'Klasyczne to dokładnie oryginalny klient. Ulepszone i Ultra włączają ulepszenia poniżej; zmień jedno, a ustawienie stanie się Własne.',
   'options.section.improvements': 'Ulepszenia',
-  'options.autoManaPotion': 'Automatyczna mikstura many',
-  'options.help.autoManaPotion':
-    'Wypija największą miksturę many z plecaka, gdy mana spadnie poniżej jednej dziesiątej, najwyżej jedną na sekundę. Tylko na serwerach, które na to pozwalają.',
+  'options.autoPotion': 'Automatyczne mikstury',
+  'options.help.autoPotion':
+    'Sam pije największą miksturę z torby: życie poniżej połowy, mana poniżej jednej piątej, tarcza (SD) poniżej jednej trzeciej. Nie przy otwartym sklepie, skrytce ani wymianie. Tylko na serwerach, które na to pozwalają.',
   'options.needs.server': 'Ten serwer na to nie pozwala.',
   'options.autoQuiver': 'Automatyczny kołczan',
   'options.help.autoQuiver':

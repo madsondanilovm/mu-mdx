@@ -28,4 +28,8 @@ export default {
   'mdShop.o.ignoreDefense': '偶爾有一擊會無視全部防禦。',
   'mdShop.needs': '需要已做過{count}次大師重置',
   'mdShop.err.need': '在MD Shop，最好的+13裝備、卓越裝備和2級翅膀，只賣給已做過1到3次大師重置的玩家（用金幣購買時）。',
+  'mdShop.getCoins': '兌換MD Coins',
+  'mdShop.noMoney': '這裡沒有任何東西用金錢出售：一切都用大師轉生購買。1次大師轉生 = {coins} MD Coins。',
+  'mdShop.how': '透過遊戲完成大師轉生，在這裡兌換成MD Coins，買你想要的東西。金幣全帳號通用。每次大師轉生帶來的力量會保留。兌換無法撤銷。',
+  'mdShop.ok.exchange': '完成！金幣已到你的帳號。',
 } satisfies Partial<Record<keyof typeof en, string>>;

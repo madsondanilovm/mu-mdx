@@ -55,6 +55,8 @@ export type Config = {
   /** Webhooks of the Discord channels for events and for news; empty: not connected (`mu discord`). */
   discordEvents: string;
   discordNews: string;
+  /** The Discord invite players see on the chat (`server.json` `discordInvite`), public; empty: no button (`mu discord`). */
+  discordInvite: string;
   /** BitFlow Pay, for the MD Shop's Pix (`mu bitflow`); empty: coins cannot be bought. The document is the receiver's CPF. */
   bitflowId: string;
   bitflowSecret: string;
@@ -106,6 +108,7 @@ const KEYS: Record<keyof Config, string> = {
   moduleSigningKey: 'MU_MODULE_SIGNING_KEY',
   discordEvents: 'MU_DISCORD_EVENTS',
   discordNews: 'MU_DISCORD_NEWS',
+  discordInvite: 'MU_DISCORD_INVITE',
   bitflowId: 'MU_BITFLOW_ID',
   bitflowSecret: 'MU_BITFLOW_SECRET',
   bitflowDocument: 'MU_BITFLOW_DOCUMENT',
@@ -153,6 +156,7 @@ export const DEFAULTS: Config = {
   moduleSigningKey: '',
   discordEvents: '',
   discordNews: '',
+  discordInvite: '',
   bitflowId: '',
   bitflowSecret: '',
   bitflowDocument: '',

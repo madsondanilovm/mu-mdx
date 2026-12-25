@@ -28,4 +28,8 @@ export default {
   'mdShop.o.ignoreDefense': 'Понякога удар минава през цялата защита.',
   'mdShop.needs': 'Нужни са {count} направени Master Reset',
   'mdShop.err.need': 'В MD Shop най-добрите части +13, отличните части и крилата ниво 2 се продават за монети само на който вече е направил от 1 до 3 Master Reset.',
+  'mdShop.getCoins': 'Размени за MD Coins',
+  'mdShop.noMoney': 'Тук нищо не се продава за пари: всичко се купува с Master Reset. 1 Master Reset = {coins} MD Coins.',
+  'mdShop.how': 'Прави Master Reset, като играеш, размени ги тук за MD Coins и купи каквото искаш. Монетите са за целия акаунт. Силата от всеки Master Reset остава при теб. Размяната е окончателна.',
+  'mdShop.ok.exchange': 'Готово! Монетите са в акаунта ти.',
 } satisfies Partial<Record<keyof typeof en, string>>;

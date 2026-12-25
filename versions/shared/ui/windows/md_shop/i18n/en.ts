@@ -27,7 +27,6 @@ const en = {
   'mdShop.spotlight': 'REALM SPOTLIGHT',
   'mdShop.spotlightHint': 'A featured pick from the MDx collection, ready for the road ahead.',
   'mdShop.viewDetails': 'View details',
-  'mdShop.buyCoins': "Buy coins",
   'mdShop.send': "Send MD Coins",
   'mdShop.purchases': "My purchases",
   'mdShop.search': "Search item",
@@ -70,7 +69,6 @@ const en = {
   'mdShop.pickPackage': "Pick a package",
   'mdShop.pickPackageHint': "Pay by Pix and the coins arrive on their own.",
   'mdShop.bonus': "+{count} bonus",
-  'mdShop.noPix': "Pix is not connected yet. Coins can be bought soon.",
   'mdShop.payPix': "Pay by Pix",
   'mdShop.scan': "Scan it in your bank app or copy the code.",
   'mdShop.copy': "Copy Pix code",
@@ -138,6 +136,10 @@ const en = {
   'mdShop.o.ignoreDefense': 'Now and then a blow goes through the whole defense.',
   'mdShop.needs': 'Needs {count} Master Resets done',
   'mdShop.err.need': 'In the MD Shop, the best +13 pieces, excellent pieces and level 2 wings are sold for coins only to who has already done 1 to 3 Master Resets.',
+  'mdShop.getCoins': 'Get MD Coins',
+  'mdShop.noMoney': 'Nothing here is sold for money: everything is bought with Master Resets. 1 Master Reset = {coins} MD Coins.',
+  'mdShop.how': 'Do Master Resets by playing, trade them for MD Coins here and buy what you want. The coins are for the whole account. The strength each Master Reset gave you stays. There is no way back.',
+  'mdShop.ok.exchange': 'Done! The coins are in your account.',
 };
 export default en;
 declare module '@/i18n' {

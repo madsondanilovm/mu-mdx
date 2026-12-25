@@ -28,4 +28,8 @@ export default {
   'mdShop.o.ignoreDefense': 'ときどき攻撃が防御力をすべて無視します。',
   'mdShop.needs': 'マスターリセット{count}回が必要',
   'mdShop.err.need': 'MD Shopでは、最高級の+13装備、エクセレント装備、レベル2の翼は、マスターリセットを1から3回行った人だけがコインで買えます。',
+  'mdShop.getCoins': 'MD Coinsに交換',
+  'mdShop.noMoney': 'ここでは現金で買えるものはありません。すべてマスターリセットで手に入れます。マスターリセット1回 = {coins} MD Coins。',
+  'mdShop.how': '遊んでマスターリセットを行い、ここでMD Coinsに交換して好きな物を買いましょう。コインはアカウント全体で使えます。マスターリセットで得た強さは残ります。交換は取り消せません。',
+  'mdShop.ok.exchange': '完了！コインがアカウントに入りました。',
 } satisfies Partial<Record<keyof typeof en, string>>;

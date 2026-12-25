@@ -317,8 +317,9 @@ export default {
   'options.fidelityCustom': '還原度（自訂）',
   'options.help.fidelity': '經典即與原版用戶端完全相同。增強與極致會開啟下方的改進；變更任何一項，預設就會顯示為自訂。',
   'options.section.improvements': '改進',
-  'options.autoManaPotion': '自動喝魔力藥水',
-  'options.help.autoManaPotion': '魔力低於十分之一時，自動喝下背包中最大的魔力藥水，每秒最多一瓶。僅限允許此功能的伺服器。',
+  'options.autoPotion': '自動喝藥',
+  'options.help.autoPotion':
+    '自動喝背包裡最大的藥水：生命低於一半、魔法低於五分之一、護盾（SD）低於三分之一時。商店、倉庫或交易開啟時不喝。僅限允許的伺服器。',
   'options.needs.server': '此伺服器不允許。',
   'options.autoQuiver': '自動補充箭筒',
   'options.help.autoQuiver': '箭筒用完時，立即將背包中的下一組箭矢或弩箭裝到手上，而不是等到下一次射擊。僅限允許此功能的伺服器。',

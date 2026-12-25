@@ -28,4 +28,8 @@ export default {
   'mdShop.o.ignoreDefense': 'Ab und zu durchdringt ein Schlag die ganze Verteidigung.',
   'mdShop.needs': 'Braucht {count} gemachte Master Resets',
   'mdShop.err.need': 'Im MD Shop gibt es die besten +13-Teile, exzellente Teile und Flügel der Stufe 2 für Münzen nur für Spieler, die schon 1 bis 3 Master Resets gemacht haben.',
+  'mdShop.getCoins': 'MD Coins eintauschen',
+  'mdShop.noMoney': 'Hier wird nichts für Geld verkauft: Alles kauft man mit Master Resets. 1 Master Reset = {coins} MD Coins.',
+  'mdShop.how': 'Mach beim Spielen Master Resets, tausche sie hier in MD Coins und kaufe, was du willst. Die Münzen gelten für das ganze Konto. Die Stärke aus jedem Master Reset bleibt dir. Der Tausch ist endgültig.',
+  'mdShop.ok.exchange': 'Fertig! Die Münzen sind auf deinem Konto.',
 } satisfies Partial<Record<keyof typeof en, string>>;

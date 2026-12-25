@@ -27,12 +27,17 @@ export type ShopChange = Pick<ShopProduct, 'price' | 'daily' | 'tag' | 'onSale' 
 /** What the server last said about a request; `error` empty is a success. */
 export type ShopMessage = { what: string; error: string };
 
+/** `MasterCoins` in ShopStore.cs, until the server says its own. */
+export const MASTER_COINS = 1000;
+
 const empty = () => ({
   ready: false,
   products: [] as ShopProduct[],
   packages: [] as [coins: number, bonus: number, cents: number][],
   pix: false,
   coins: 0,
+  /** MD Coins for one Master Reset; the owner sets it. */
+  rate: MASTER_COINS as number,
   infinite: false,
   owner: false,
   vip: 0,
@@ -129,6 +134,11 @@ export const buy = (product: ShopProduct, count: number, build: ShopBuild = PLAI
 export const buyWithMasters = (product: ShopProduct, count: number): void => ask({ op: 'buy', id: product.id, count, price: product.master, pay: 'mr' });
 export const changeProduct = (product: ShopProduct, change: ShopChange): void =>
   ask({ op: 'price', id: product.id, price: change.price, daily: change.daily, tag: change.tag, sale: change.onSale ? 1 : 0, high: change.high, luck: change.luck, exc: change.exc, mr: change.master });
+/** Trades saved Master Resets of the character for MD Coins of the account. */
+export const exchange = (count: number): void => ask({ op: 'exchange', count, rate: shop.rate });
+export const changeRate = (coins: number): void => ask({ op: 'rate', coins });
+/** What an amount of MD Coins is in Master Resets, to a tenth, never under it. */
+export const inMasters = (coins: number): number => Math.ceil((coins / shop.rate) * 10) / 10;
 export function payPackage(pack: number): void {
   runInAction(() => { shop.charge = null; });
   ask({ op: 'pix', pack });
@@ -156,6 +166,7 @@ export function receive(answer: Answer): void {
         break;
       case 'wallet':
         shop.coins = Number(answer.coins) || 0;
+        shop.rate = Number(answer.rate) || MASTER_COINS;
         shop.infinite = answer.infinite === true;
         shop.owner = answer.owner === true;
         shop.vip = Number(answer.vip) || 0;

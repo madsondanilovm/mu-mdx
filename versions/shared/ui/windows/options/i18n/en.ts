@@ -431,9 +431,9 @@ const en = {
   'options.help.fidelity':
     'Classic is the original client, exactly. Enhanced and Ultra turn on the improvements below; change one and the preset reads Custom.',
   'options.section.improvements': 'Improvements',
-  'options.autoManaPotion': 'Automatic mana potion',
-  'options.help.autoManaPotion':
-    'Drinks the biggest mana potion in your bag when your mana falls under a tenth, at most one a second. Only on servers that allow it.',
+  'options.autoPotion': 'Automatic potions',
+  'options.help.autoPotion':
+    'Drinks the biggest potion in your bag by itself: life under half, mana under a fifth, shield (SD) under a third. Not while a shop, a vault or a trade is open. Only on servers that allow it.',
   'options.needs.server': 'This server does not allow it.',
   'options.autoQuiver': 'Automatic quiver',
   'options.help.autoQuiver':

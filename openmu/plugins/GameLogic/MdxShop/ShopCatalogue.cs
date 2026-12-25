@@ -69,26 +69,33 @@ internal static class ShopCatalogue
     /// <summary>Rented pets: number in group 13, variant, days, price.</summary>
     private static readonly (short Number, string Variant, int Days, int Price, string Tag)[] Pets =
     [
-        (37, "red", 15, 600, ""), (37, "red", 30, 1000, ""), (37, "blue", 15, 900, ""), (37, "blue", 30, 1500, ""),
-        (37, "black", 15, 1200, ""), (37, "black", 30, 2000, "new"), (37, "gold", 15, 2000, "limited"), (37, "gold", 30, 3800, "limited"),
-        (64, "", 15, 700, ""), (64, "", 30, 1300, ""), (65, "", 15, 500, ""), (65, "", 30, 900, ""),
-        (80, "", 15, 700, "new"), (80, "", 30, 1200, "new"), (106, "", 15, 700, ""), (106, "", 30, 1200, ""), (123, "", 15, 700, ""), (123, "", 30, 1200, ""),
-        (0, "", 0, 100, ""), (1, "", 0, 100, ""), (2, "", 0, 150, ""), (3, "", 0, 600, ""), (4, "", 0, 1200, ""), (5, "", 0, 1200, ""),
+        (37, "red", 15, 500, ""), (37, "red", 30, 1000, ""), (37, "blue", 15, 750, ""), (37, "blue", 30, 1500, ""),
+        (37, "black", 15, 1000, ""), (37, "black", 30, 2000, "new"), (37, "gold", 15, 1500, "limited"), (37, "gold", 30, 3000, "limited"),
+        (64, "", 15, 500, ""), (64, "", 30, 1000, ""), (65, "", 15, 400, ""), (65, "", 30, 750, ""),
+        (80, "", 15, 500, "new"), (80, "", 30, 1000, "new"), (106, "", 15, 500, ""), (106, "", 30, 1000, ""), (123, "", 15, 500, ""), (123, "", 30, 1000, ""),
+        (0, "", 0, 100, ""), (1, "", 0, 100, ""), (2, "", 0, 100, ""), (3, "", 0, 500, ""), (4, "", 0, 1000, ""), (5, "", 0, 1000, ""),
     ];
 
     private static readonly Dictionary<(byte, short), int> Jewels = new()
     {
-        [(14, 13)] = 60, [(14, 14)] = 50, [(12, 15)] = 30, [(14, 16)] = 150, [(14, 22)] = 120, [(14, 31)] = 150,
-        [(14, 41)] = 80, [(14, 42)] = 200, [(14, 43)] = 60, [(14, 44)] = 120,
+        [(14, 13)] = 20, [(14, 14)] = 20, [(12, 15)] = 10, [(14, 16)] = 50, [(14, 22)] = 40, [(14, 31)] = 50,
+        [(14, 41)] = 30, [(14, 42)] = 80, [(14, 43)] = 20, [(14, 44)] = 40,
+    };
+
+    /// <summary>The packs of ten, by number in group 12, and the jewel in them: ten for the price of nine.</summary>
+    private static readonly Dictionary<short, (byte, short)> Packs = new()
+    {
+        [30] = (14, 13), [31] = (14, 14), [136] = (14, 16), [137] = (14, 22), [138] = (14, 31),
+        [139] = (14, 41), [140] = (14, 42), [141] = (12, 15), [142] = (14, 43), [143] = (14, 44),
     };
 
     private static readonly Dictionary<short, int> Wings = new()
     {
-        [0] = 1500, [1] = 1500, [2] = 1500, [41] = 1500, [3] = 3000, [4] = 3000, [5] = 3000, [6] = 3000, [42] = 3000, [49] = 2500,
+        [0] = 1000, [1] = 1000, [2] = 1000, [41] = 1000, [3] = 3000, [4] = 3000, [5] = 3000, [6] = 3000, [42] = 3000, [49] = 3000,
     };
 
     /// <summary>What makes room, by number in group 14: the inventory expansion and the vault expansion (MdxVault/VaultPlugIns.cs).</summary>
-    private static readonly Dictionary<short, int> Expansions = new() { [162] = 1500, [163] = 1000 };
+    private static readonly Dictionary<short, int> Expansions = new() { [162] = 1000, [163] = 1000 };
 
     /// <summary>Not for sale: event rewards that open an event by themselves, the game master's box, and what has no use without its season.</summary>
     private static readonly HashSet<(byte, short)> Left = [(13, 19), (14, 51), (14, 52), (14, 99), (13, 67), (13, 39), (13, 40), (13, 41), (14, 63)];
@@ -106,8 +113,8 @@ internal static class ShopCatalogue
         var items = configuration.Items.GroupBy(i => (i.Group, i.Number)).ToDictionary(g => g.Key, g => g.First());
         var products = new List<ShopProduct>
         {
-            Product("vip", null, 0, string.Empty, 7, 600, 0, AllClasses, string.Empty, "vip-7"),
-            Product("vip", null, 0, string.Empty, 30, 2000, 0, AllClasses, "new", "vip-30"),
+            Product("vip", null, 0, string.Empty, 7, 500, 0, AllClasses, string.Empty, "vip-7"),
+            Product("vip", null, 0, string.Empty, 30, 1500, 0, AllClasses, "new", "vip-30"),
         };
 
         foreach (var (number, level, classes) in QuestItems)
@@ -147,19 +154,33 @@ internal static class ShopCatalogue
         return new ShopProduct(id, category, item, level, variant, days, price, daily, classes, tag, Shown.Contains(id));
     }
 
-    /// <summary>The first prices of the choices: the top level doubles a piece, luck adds a fifth, an excellent option as much as the piece.</summary>
-    private static ShopProduct FirstPrices(ShopProduct product) => product.Choice switch
+    /// <summary>
+    /// The first prices of the choices, for coins of which a Master Reset gives a thousand. The top level and luck cost by the tier; with an
+    /// excellent option at the top level a piece comes to 900 a tier, a little under the Master Resets the same option costs at +15.
+    /// </summary>
+    private static ShopProduct FirstPrices(ShopProduct product)
     {
-        ShopChoice.None => product,
-        ShopChoice.ThirdWing => product with { MasterPrice = ThirdWingMasters, HighPrice = 4000, LuckPrice = 1000, ExcellentPrice = 3000 },
-        var choice => product with
+        if (product.Choice is ShopChoice.None)
         {
-            HighPrice = product.Price,
-            LuckPrice = Math.Max(10, product.Price / 50 * 10),
-            ExcellentPrice = choice == ShopChoice.Excellent ? product.Price : 0,
-            MasterPrice = choice == ShopChoice.Excellent ? TierOf(product.Item!) : 0,
-        },
-    };
+            return product;
+        }
+
+        if (product.Choice is ShopChoice.ThirdWing)
+        {
+            return product with { MasterPrice = ThirdWingMasters, HighPrice = 4000, LuckPrice = 1000, ExcellentPrice = 3000 };
+        }
+
+        var tier = TierOf(product.Item!);
+        var high = product.Category == "wings" ? product.Price / 2 : 250 * tier;
+        var excellent = product.Choice is ShopChoice.Excellent;
+        return product with
+        {
+            HighPrice = high,
+            LuckPrice = 100 * tier,
+            ExcellentPrice = excellent ? Math.Max(50, (900 * tier) - product.Price - high) : 0,
+            MasterPrice = excellent ? tier : 0,
+        };
+    }
 
     private static ShopProduct Default(ItemDefinition item)
     {
@@ -179,15 +200,14 @@ internal static class ShopCatalogue
             return Product("upgrade", item, 0, string.Empty, 0, jewel, 0, AllClasses);
         }
 
-        if (item.Name.ToString().StartsWith("Packed ", StringComparison.Ordinal))
+        if (item.Group == 12 && Packs.TryGetValue(item.Number, out var packed))
         {
-            // A pack of ten for the price of nine.
-            return Product("upgrade", item, 0, string.Empty, 0, 450, 0, AllClasses);
+            return Product("upgrade", item, 0, string.Empty, 0, Jewels[packed] * 9, 0, AllClasses);
         }
 
         if ((item.Group == 12 && Wings.ContainsKey(item.Number)) || item is { Group: 13, Number: 30 })
         {
-            return Product("wings", item, 0, string.Empty, 0, item.Group == 12 ? Wings[item.Number] : 2500, 0, classes);
+            return Product("wings", item, 0, string.Empty, 0, item.Group == 12 ? Wings[item.Number] : 3000, 0, classes);
         }
 
         if (item.Skill is not null && item.ItemSlot is null && item.Group is 12 or 15)

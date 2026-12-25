@@ -399,9 +399,9 @@ export default {
   'options.help.fidelity':
     'Classica è il client originale, identico. Migliorata e Ultra attivano i miglioramenti qui sotto; cambiane uno e il preset diventa Personalizzata.',
   'options.section.improvements': 'Miglioramenti',
-  'options.autoManaPotion': 'Pozione di mana automatica',
-  'options.help.autoManaPotion':
-    'Beve la pozione di mana più grande dello zaino quando il mana scende sotto un decimo, al massimo una al secondo. Solo sui server che lo consentono.',
+  'options.autoPotion': 'Pozioni automatiche',
+  'options.help.autoPotion':
+    'Beve da solo la pozione più grande della borsa: vita sotto la metà, mana sotto un quinto, scudo (SD) sotto un terzo. Non con negozio, deposito o scambio aperti. Solo sui server che lo permettono.',
   'options.needs.server': 'Questo server non lo consente.',
   'options.autoQuiver': 'Faretra automatica',
   'options.help.autoQuiver':

@@ -28,4 +28,8 @@ export default {
   'mdShop.o.ignoreDefense': 'Πού και πού ένα χτύπημα περνά όλη την άμυνα.',
   'mdShop.needs': 'Χρειάζονται {count} Master Resets',
   'mdShop.err.need': 'Στο MD Shop τα καλύτερα κομμάτια +13, τα εξαιρετικά και τα φτερά επιπέδου 2 πωλούνται με νομίσματα μόνο σε όποιον έχει ήδη κάνει 1 έως 3 Master Resets.',
+  'mdShop.getCoins': 'Ανταλλαγή με MD Coins',
+  'mdShop.noMoney': 'Εδώ τίποτα δεν πωλείται με χρήματα: όλα αγοράζονται με Master Reset. 1 Master Reset = {coins} MD Coins.',
+  'mdShop.how': 'Κάνε Master Reset παίζοντας, άλλαξέ τα εδώ με MD Coins και αγόρασε ό,τι θέλεις. Τα νομίσματα ισχύουν για όλο τον λογαριασμό. Η δύναμη από κάθε Master Reset μένει δική σου. Η ανταλλαγή είναι οριστική.',
+  'mdShop.ok.exchange': 'Έτοιμο! Τα νομίσματα είναι στον λογαριασμό σου.',
 } satisfies Partial<Record<keyof typeof en, string>>;

@@ -537,6 +537,7 @@ export const Merchant = new (class {
 
     // OpenMU refuses any consume unless PlayerState == EnteredWorld: a merchant
     // window still open makes a scroll / potion fail. The original closes the shop on the use click.
+    Bag.shopOpen = () => this.npcShop !== null;
     Bag.beforeConsume = () => {
       if (this.npcShop) this.closeNpcShop();
     };

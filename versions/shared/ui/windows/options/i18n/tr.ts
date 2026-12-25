@@ -387,9 +387,9 @@ export default {
   'options.help.fidelity':
     'Klasik, birebir orijinal istemcidir. Gelişmiş ve Ultra aşağıdaki iyileştirmeleri açar; birini değiştirirsen hazır ayar Özel olur.',
   'options.section.improvements': 'İyileştirmeler',
-  'options.autoManaPotion': 'Otomatik mana iksiri',
-  'options.help.autoManaPotion':
-    'Manan onda birin altına düştüğünde çantandaki en büyük mana iksirini içer, saniyede en fazla bir tane. Yalnızca buna izin veren sunucularda.',
+  'options.autoPotion': 'Otomatik iksirler',
+  'options.help.autoPotion':
+    'Çantandaki en büyük iksiri kendisi içer: can yarının altında, mana beşte birin altında, kalkan (SD) üçte birin altında. Dükkân, depo veya takas açıkken içmez. Yalnızca izin veren sunucularda.',
   'options.needs.server': 'Bu sunucu buna izin vermiyor.',
   'options.autoQuiver': 'Otomatik sadak',
   'options.help.autoQuiver':

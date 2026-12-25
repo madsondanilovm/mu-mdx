@@ -402,9 +402,9 @@ export default {
   'options.help.fidelity':
     'Clássica é o cliente original, exatamente. Melhorada e Ultra ligam as melhorias abaixo; mude uma e a predefinição vira Personalizada.',
   'options.section.improvements': 'Melhorias',
-  'options.autoManaPotion': 'Poção de mana automática',
-  'options.help.autoManaPotion':
-    'Bebe a maior poção de mana da sua bolsa quando a mana cai abaixo de um décimo, no máximo uma por segundo. Só em servidores que permitem.',
+  'options.autoPotion': 'Poções automáticas',
+  'options.help.autoPotion':
+    'Bebe sozinho a maior poção da sua bolsa: vida abaixo da metade, mana abaixo de um quinto, escudo (SD) abaixo de um terço. Não bebe com loja, baú ou troca abertos. Só em servidores que permitem.',
   'options.needs.server': 'Este servidor não permite.',
   'options.autoQuiver': 'Aljava automática',
   'options.help.autoQuiver':

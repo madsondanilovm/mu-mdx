@@ -28,4 +28,8 @@ export default {
   'mdShop.o.ignoreDefense': '가끔 공격이 방어력을 모두 무시합니다.',
   'mdShop.needs': '마스터 리셋 {count}회 필요',
   'mdShop.err.need': 'MD Shop에서 최고급 +13 장비, 엑설런트 장비, 2단계 날개는 마스터 리셋을 1~3번 한 사람에게만 코인으로 판매됩니다.',
+  'mdShop.getCoins': 'MD Coins로 교환',
+  'mdShop.noMoney': '여기서는 현금으로 파는 것이 없습니다. 모든 것을 마스터 리셋으로 삽니다. 마스터 리셋 1회 = {coins} MD Coins.',
+  'mdShop.how': '플레이로 마스터 리셋을 하고, 여기서 MD Coins로 교환해 원하는 것을 사세요. 코인은 계정 전체에서 씁니다. 마스터 리셋으로 얻은 힘은 그대로 남습니다. 교환은 되돌릴 수 없습니다.',
+  'mdShop.ok.exchange': '완료! 코인이 계정에 들어왔습니다.',
 } satisfies Partial<Record<keyof typeof en, string>>;

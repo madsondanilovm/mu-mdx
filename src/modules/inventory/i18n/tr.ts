@@ -21,4 +21,5 @@ export default {
   'notify.cannotUseItem': 'Bu eşya bu şekilde kullanılamaz',
   'notify.cannotStore': 'Bu eşya depolanamaz',
   'notify.cannotTrade': 'Bu eşya takas edilemez',
+  'notify.noPotion': 'Bu iksirden sende yok. Potion Girl Amy bunu Lorencia\'da satıyor (127, 86).',
 } satisfies Partial<Record<keyof typeof en, string>>;

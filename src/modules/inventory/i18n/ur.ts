@@ -21,4 +21,5 @@ export default {
   'notify.itemsBought': '{count} عدد خریدے گئے',
   'notify.cannotMoveItem': 'یہ آئٹم وہاں نہیں جا سکتا',
   'notify.cannotUseItem': 'یہ آئٹم اس طرح استعمال نہیں ہو سکتا',
+  'notify.noPotion': 'آپ کے پاس یہ پوشن نہیں۔ Potion Girl Amy اسے Lorencia میں بیچتی ہے (127, 86)۔',
 } satisfies Partial<Record<keyof typeof en, string>>;

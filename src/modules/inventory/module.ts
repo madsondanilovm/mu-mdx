@@ -1,5 +1,5 @@
 import { defineModule } from '../module';
-import { installAutoMana } from './autoMana';
+import { installAutoPotion } from './autoPotion';
 import { installNet } from './net';
 
 export default defineModule({
@@ -7,6 +7,6 @@ export default defineModule({
   core: true,
   install: () => {
     installNet();
-    installAutoMana();
+    installAutoPotion();
   },
 });

@@ -28,4 +28,8 @@ export default {
   'mdShop.o.ignoreDefense': 'Thỉnh thoảng một đòn xuyên qua toàn bộ phòng thủ.',
   'mdShop.needs': 'Cần đã làm {count} Master Reset',
   'mdShop.err.need': 'Trong MD Shop, đồ +13 tốt nhất, đồ excellent và cánh cấp 2 chỉ bán bằng xu cho người đã làm từ 1 đến 3 Master Reset.',
+  'mdShop.getCoins': 'Đổi lấy MD Coins',
+  'mdShop.noMoney': 'Ở đây không bán gì bằng tiền: mọi thứ mua bằng Master Reset. 1 Master Reset = {coins} MD Coins.',
+  'mdShop.how': 'Chơi để làm Master Reset, đổi lấy MD Coins tại đây và mua thứ bạn muốn. Xu dùng cho cả tài khoản. Sức mạnh mỗi Master Reset đã cho vẫn là của bạn. Đổi rồi không hoàn lại được.',
+  'mdShop.ok.exchange': 'Xong! Xu đã vào tài khoản của bạn.',
 } satisfies Partial<Record<keyof typeof en, string>>;

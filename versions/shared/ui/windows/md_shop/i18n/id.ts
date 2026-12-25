@@ -28,4 +28,8 @@ export default {
   'mdShop.o.ignoreDefense': 'Sesekali sebuah pukulan menembus seluruh pertahanan.',
   'mdShop.needs': 'Perlu {count} Master Reset',
   'mdShop.err.need': 'Di MD Shop, barang +13 terbaik, barang excellent dan sayap level 2 dijual dengan koin hanya untuk yang sudah melakukan 1 sampai 3 Master Reset.',
+  'mdShop.getCoins': 'Tukar ke MD Coins',
+  'mdShop.noMoney': 'Tidak ada yang dijual dengan uang di sini: semuanya dibeli dengan Master Reset. 1 Master Reset = {coins} MD Coins.',
+  'mdShop.how': 'Lakukan Master Reset dengan bermain, tukarkan di sini dengan MD Coins, lalu beli yang kamu mau. Koin berlaku untuk seluruh akun. Kekuatan dari tiap Master Reset tetap milikmu. Penukaran tidak bisa dibatalkan.',
+  'mdShop.ok.exchange': 'Selesai! Koin sudah ada di akunmu.',
 } satisfies Partial<Record<keyof typeof en, string>>;

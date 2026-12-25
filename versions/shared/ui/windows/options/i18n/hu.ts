@@ -385,9 +385,9 @@ export default {
   'options.help.fidelity':
     'A Klasszikus pontosan az eredeti kliens. A Fejlett és az Ultra bekapcsolja az alábbi fejlesztéseket; ha egyet módosítasz, az előbeállítás Egyéni lesz.',
   'options.section.improvements': 'Fejlesztések',
-  'options.autoManaPotion': 'Automatikus manaital',
-  'options.help.autoManaPotion':
-    'Megissza a leltáradban lévő legnagyobb manaitalt, amikor a manád egytized alá esik, legfeljebb egyet másodpercenként. Csak az ezt engedő szervereken.',
+  'options.autoPotion': 'Automatikus italok',
+  'options.help.autoPotion':
+    'Magától megissza a táskád legnagyobb italát: élet a fele alatt, mana az ötöde alatt, pajzs (SD) a harmada alatt. Nyitott bolt, raktár vagy csere közben nem. Csak olyan szerveren, amely engedi.',
   'options.needs.server': 'Ez a szerver nem engedi.',
   'options.autoQuiver': 'Automatikus tegez',
   'options.help.autoQuiver':

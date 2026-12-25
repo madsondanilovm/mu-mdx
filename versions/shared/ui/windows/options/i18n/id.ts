@@ -388,9 +388,9 @@ export default {
   'options.help.fidelity':
     'Klasik adalah klien asli, persis. Ditingkatkan dan Ultra menyalakan perbaikan di bawah; ubah salah satunya dan preset menjadi Kustom.',
   'options.section.improvements': 'Perbaikan',
-  'options.autoManaPotion': 'Ramuan mana otomatis',
-  'options.help.autoManaPotion':
-    'Meminum ramuan mana terbesar di tasmu saat mana turun di bawah sepersepuluh, paling banyak satu per detik. Hanya di server yang mengizinkannya.',
+  'options.autoPotion': 'Potion otomatis',
+  'options.help.autoPotion':
+    'Minum sendiri potion terbesar di tasmu: HP di bawah setengah, mana di bawah seperlima, perisai (SD) di bawah sepertiga. Tidak saat toko, gudang, atau trade terbuka. Hanya di server yang mengizinkan.',
   'options.needs.server': 'Server ini tidak mengizinkannya.',
   'options.autoQuiver': 'Tabung panah otomatis',
   'options.help.autoQuiver':

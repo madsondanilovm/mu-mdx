@@ -21,4 +21,5 @@ export default {
   'notify.cannotUseItem': 'Цей предмет не можна так використати',
   'notify.cannotStore': 'Цей предмет не можна покласти на зберігання',
   'notify.cannotTrade': 'Цей предмет не можна обміняти',
+  'notify.noPotion': 'У вас немає такого зілля. Його продає Potion Girl Amy в Лоренсії (127, 86).',
 } satisfies Partial<Record<keyof typeof en, string>>;

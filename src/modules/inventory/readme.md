@@ -44,10 +44,11 @@ items themselves are the hero's (`Hero.items`, `Hero.money`).
   the yes/no needs `GameOptions.confirmValuableItems`.
 - Jewels: `jewelTargetError` mirrors `ApplyJewels` (NewUIMyInventory.cpp:1546); the server has the last word.
 - Hotkeys: a slot holds an item kind, not an item (`CNewUIItemHotKey`, NewUIMainFrameWindow.cpp:929-1320).
-- Automatic mana potion (`autoMana.ts`, ours): where the world's `server.json` sets `autoManaPotion`
-  and the player's option of that name is on, mana under a tenth drinks the potion the unbound W
-  key would (`findHotkeyItem`, the same `consumeItemRequest`), at most once a second, alive and in
-  the world. The original never drinks by itself, so both default off.
+- Potions (`potions.ts`): the server takes one of a kind (life, mana, shield) each half second. A press that comes too early waits
+  for its turn instead of being refused, and a held Q/W/E/R goes on drinking (`ecs/systems/keyboardInputSystem.ts`; both ours).
+- Automatic potions (`autoPotion.ts`, ours): where the world's `server.json` sets `autoManaPotion` and the player's option
+  `autoPotion` is on (default), life under a half, mana under a fifth and shield under 30% drink the potion the unbound Q, W and R
+  keys would. Never while a shop, a vault or a trade is open: a use closes them. The original never drinks by itself.
 
 ## Packets
 - `CharacterInventory`: the full bag, emptied first (WSclient.cpp:1672-1683); slots past `FirstStoreItemSlotIndex` go to `Economy.myShopItems`.
@@ -88,5 +89,4 @@ items themselves are the hero's (`Hero.items`, `Hero.money`).
 - `itemHotkeys.test.ts`: which slots a version lets Ctrl+key or a drop bind.
 - `net.test.ts`: `CharacterInventory` empties the bag and the stall before filling them.
 - `jewelUpgrade.test.ts`: a ring or pendant takes Bless, Soul and Life only with `jewelryUpgrade` on a world that allows it.
-- `autoMana.test.ts`: low mana drinks the W key's mana potion once a second, and nothing happens
-  where the server or the player has not turned it on, for a dead hero or with no potion.
+- `potions.test.ts`: early presses wait, kinds do not wait for each other, and what drinks by itself and when.

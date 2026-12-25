@@ -376,9 +376,9 @@ export default {
   'options.help.fidelity':
     'Klasické je přesně původní klient. Vylepšené a Ultra zapnou vylepšení níže; změníš-li jedno, předvolba se přepne na Vlastní.',
   'options.section.improvements': 'Vylepšení',
-  'options.autoManaPotion': 'Automatický lektvar many',
-  'options.help.autoManaPotion':
-    'Vypije největší lektvar many v inventáři, když mana klesne pod desetinu, nejvýš jeden za sekundu. Jen na serverech, které to povolují.',
+  'options.autoPotion': 'Automatické lektvary',
+  'options.help.autoPotion':
+    'Sám vypije největší lektvar z batohu: život pod polovinou, mana pod pětinou, štít (SD) pod třetinou. Ne při otevřeném obchodu, trezoru nebo výměně. Jen na serverech, které to dovolí.',
   'options.needs.server': 'Tento server to nepovoluje.',
   'options.autoQuiver': 'Automatický toulec',
   'options.help.autoQuiver':

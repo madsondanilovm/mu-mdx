@@ -21,4 +21,5 @@ export default {
   'notify.cannotUseItem': 'Tento předmět nelze takto použít',
   'notify.cannotStore': 'Tento předmět nelze uložit',
   'notify.cannotTrade': 'Tímto předmětem nelze obchodovat',
+  'notify.noPotion': 'Tento lektvar nemáš. Potion Girl Amy ho prodává v Lorencii (127, 86).',
 } satisfies Partial<Record<keyof typeof en, string>>;

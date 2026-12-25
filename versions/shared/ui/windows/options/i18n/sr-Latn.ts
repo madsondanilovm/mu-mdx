@@ -375,9 +375,9 @@ export default {
   'options.help.fidelity':
     'Klasično je tačno originalni klijent. Poboljšano i Ultra uključuju poboljšanja ispod; promeni jedno i profil postaje Prilagođeno.',
   'options.section.improvements': 'Poboljšanja',
-  'options.autoManaPotion': 'Automatski napitak mane',
-  'options.help.autoManaPotion':
-    'Pije najveći napitak mane iz torbe kada mana padne ispod desetine, najviše jedan u sekundi. Samo na serverima koji to dozvoljavaju.',
+  'options.autoPotion': 'Automatski napici',
+  'options.help.autoPotion':
+    'Sam pije najveći napitak iz torbe: život ispod polovine, mana ispod petine, štit (SD) ispod trećine. Ne dok je otvorena prodavnica, sef ili razmena. Samo na serverima koji to dozvoljavaju.',
   'options.needs.server': 'Ovaj server to ne dozvoljava.',
   'options.autoQuiver': 'Automatski tobolac',
   'options.help.autoQuiver':

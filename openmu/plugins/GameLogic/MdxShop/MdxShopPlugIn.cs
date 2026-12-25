@@ -21,11 +21,12 @@ using Npgsql;
 
 /// <summary>
 /// The MD Shop: sells the game's items, rented pets and VIP for MD Coins, gives the class quest items and the
-/// spells away each day, sends coins to a player by name and sells coins for Pix (<see cref="BitFlow"/>).
+/// spells away each day and sends coins to a player by name. Coins come from Master Resets, never from money
+/// (<see cref="SellsCoins"/>).
 /// The client half is `src/modules/mdx_shop`. See ../../../readme.md.
 /// </summary>
 [PlugIn]
-[Display(Name = "MD Shop", Description = "The shop for MD Coins: items, rented pets, VIP, transfers and Pix.")]
+[Display(Name = "MD Shop", Description = "The shop for MD Coins, which come from Master Resets: items, rented pets, VIP and transfers.")]
 [Guid("7c5e0b7e-9f35-4d0c-8a53-1f6f3a0f4e21")]
 public sealed class MdxShopPlugIn : IModulePacketPlugIn, IPlayerStateChangedPlugIn, IPeriodicTaskPlugIn
 {
@@ -36,6 +37,9 @@ public sealed class MdxShopPlugIn : IModulePacketPlugIn, IPlayerStateChangedPlug
     private const int RowsPerPacket = 200;
     private const int MaxPrice = 1_000_000;
     private const int MaxMasters = 1_000;
+
+    /// <summary>Whether coins are sold for Pix (<see cref="BitFlow"/>). Off: the game is not pay to win.</summary>
+    private static readonly bool SellsCoins = false;
 
     /// <summary>Coin packages: coins with the bonus in them, bonus, price in cents.</summary>
     private static readonly (int Coins, int Bonus, int Cents)[] Packages = [(500, 0, 500), (1000, 0, 1000), (2750, 250, 2500), (5750, 750, 5000), (12000, 2000, 10000)];
@@ -78,6 +82,8 @@ public sealed class MdxShopPlugIn : IModulePacketPlugIn, IPlayerStateChangedPlug
                 "send" => await SendCoinsAsync(player, account.Id, db, ask).ConfigureAwait(false),
                 "pix" => await ChargeAsync(player, account.Id, db, visitor, Number(ask, "pack")).ConfigureAwait(false),
                 "price" => await ChangeAsync(player, db, ask).ConfigureAwait(false),
+                "exchange" => await ExchangeAsync(player, account.Id, db, ask).ConfigureAwait(false),
+                "rate" => await ChangeRateAsync(player, db, Number(ask, "coins")).ConfigureAwait(false),
                 "wallet" => string.Empty,
                 _ => null,
             };
@@ -267,7 +273,7 @@ public sealed class MdxShopPlugIn : IModulePacketPlugIn, IPlayerStateChangedPlug
             await AnswerAsync(player, new { op = "catalogue", part, parts = parts.Count, rows = parts[part].Select(Row) }).ConfigureAwait(false);
         }
 
-        await AnswerAsync(player, new { op = "packages", rows = Packages.Select(p => new[] { p.Coins, p.Bonus, p.Cents }), pix = BitFlow.IsReady }).ConfigureAwait(false);
+        await AnswerAsync(player, new { op = "packages", rows = Packages.Where(_ => SellsCoins).Select(p => new[] { p.Coins, p.Bonus, p.Cents }), pix = SellsCoins && BitFlow.IsReady }).ConfigureAwait(false);
         return string.Empty;
     }
 
@@ -284,6 +290,7 @@ public sealed class MdxShopPlugIn : IModulePacketPlugIn, IPlayerStateChangedPlug
         {
             op = "wallet",
             coins = await ShopStore.CoinsAsync(db, account).ConfigureAwait(false),
+            rate = await ShopStore.RateAsync(db).ConfigureAwait(false),
             infinite = owner,
             owner,
             vip = until == default ? 0 : new DateTimeOffset(until).ToUnixTimeMilliseconds(),
@@ -342,9 +349,51 @@ public sealed class MdxShopPlugIn : IModulePacketPlugIn, IPlayerStateChangedPlug
         return string.Empty;
     }
 
+    /// <summary>Trades saved Master Resets of the character for MD Coins of the account. What was done stays done: strength and `Needs` do not change.</summary>
+    private static async ValueTask<string?> ExchangeAsync(Player player, Guid account, NpgsqlConnection db, JsonElement ask)
+    {
+        var count = Number(ask, "count");
+        if (count is < 1 or > MaxMasters || player.SelectedCharacter is not IIdentifiable character)
+        {
+            return "amount";
+        }
+
+        // What the player saw is what he gets.
+        var rate = await ShopStore.RateAsync(db).ConfigureAwait(false);
+        if (Number(ask, "rate") != rate)
+        {
+            return "price";
+        }
+
+        if (!await ShopStore.ExchangeAsync(db, account, character.Id, (int)count, rate).ConfigureAwait(false))
+        {
+            return "masters";
+        }
+
+        player.Logger.LogInformation("MD Shop: {Player} traded {Count} Master Resets for {Coins} MD Coins.", player.Name, count, count * rate);
+        return string.Empty;
+    }
+
+    private static async ValueTask<string?> ChangeRateAsync(Player player, NpgsqlConnection db, long coins)
+    {
+        if (!MdxOwner.Is(player))
+        {
+            return "denied";
+        }
+
+        if (coins is < 1 or > MaxPrice)
+        {
+            return "amount";
+        }
+
+        await ShopStore.ChangeRateAsync(db, (int)coins).ConfigureAwait(false);
+        player.Logger.LogInformation("MD Shop: {Player} set a Master Reset to {Coins} MD Coins.", player.Name, coins);
+        return string.Empty;
+    }
+
     private static async ValueTask<string?> ChargeAsync(Player player, Guid account, NpgsqlConnection db, Visitor visitor, long pack)
     {
-        if (!BitFlow.IsReady)
+        if (!SellsCoins || !BitFlow.IsReady)
         {
             return "nopix";
         }

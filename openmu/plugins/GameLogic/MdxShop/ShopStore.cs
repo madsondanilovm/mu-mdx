@@ -13,6 +13,9 @@ internal sealed record ShopChange(int Price, int Daily, string Tag, bool OnSale,
 /// <summary>The shop's books: MD Coins, purchases, rentals, VIP, Pix orders and the owner's prices. Every coin moves with a line in `coin_log`.</summary>
 internal static class ShopStore
 {
+    /// <summary>MD Coins for a Master Reset until the owner sets another number.</summary>
+    internal const int MasterCoins = 1000;
+
     private const string Today = "(now() AT TIME ZONE 'America/Sao_Paulo')::date";
     private static readonly SemaphoreSlim Gate = new(1);
     private static bool ready;
@@ -42,6 +45,7 @@ internal static class ShopStore
                     CREATE INDEX IF NOT EXISTS shop_purchase_until ON mu_plugins.shop_purchase(until) WHERE item_id IS NOT NULL AND until IS NOT NULL;
                     CREATE TABLE IF NOT EXISTS mu_plugins.shop_price (
                         product text PRIMARY KEY, price integer NOT NULL, daily integer NOT NULL, tag text NOT NULL, on_sale boolean NOT NULL);
+                    CREATE TABLE IF NOT EXISTS mu_plugins.shop_setting (name text PRIMARY KEY, value integer NOT NULL);
                     CREATE TABLE IF NOT EXISTS mu_plugins.vip (account_id uuid PRIMARY KEY, until timestamptz NOT NULL);
                     CREATE TABLE IF NOT EXISTS mu_plugins.pix_order (
                         id text PRIMARY KEY, account_id uuid NOT NULL, coins integer NOT NULL, cents integer NOT NULL, status text NOT NULL DEFAULT 'pending',
@@ -72,6 +76,31 @@ internal static class ShopStore
 
     public static ValueTask<long> CoinsAsync(NpgsqlConnection db, Guid account) =>
         db.OneAsync<long>("SELECT coins FROM mu_plugins.coin_wallet WHERE account_id=@a", ("a", account));
+
+    /// <summary>MD Coins for one Master Reset.</summary>
+    public static async ValueTask<int> RateAsync(NpgsqlConnection db) =>
+        await db.OneAsync<int>("SELECT value FROM mu_plugins.shop_setting WHERE name='master_coins'").ConfigureAwait(false) is > 0 and var rate ? rate : MasterCoins;
+
+    public static ValueTask<int> ChangeRateAsync(NpgsqlConnection db, int coins) =>
+        db.RunAsync("INSERT INTO mu_plugins.shop_setting VALUES ('master_coins', @v) ON CONFLICT (name) DO UPDATE SET value=EXCLUDED.value", ("v", coins));
+
+    /// <summary>Takes the character's Master Resets and gives the account their coins, both or neither. False when it has too few.</summary>
+    public static async ValueTask<bool> ExchangeAsync(NpgsqlConnection db, Guid account, Guid character, int count, int rate)
+    {
+        await MasterStore.EnsureAsync(db).ConfigureAwait(false);
+        await using var transaction = await db.BeginTransactionAsync().ConfigureAwait(false);
+        await LockAsync(db, account).ConfigureAwait(false);
+        var spent = await MasterStore.SpendAsync(db, character, "coins", $"{rate}", count).ConfigureAwait(false);
+        if (spent == 0)
+        {
+            return false;
+        }
+
+        await MasterStore.DeliveredAsync(db, spent).ConfigureAwait(false);
+        await GiveAsync(db, account, (long)count * rate, "master", $"{count}").ConfigureAwait(false);
+        await transaction.CommitAsync().ConfigureAwait(false);
+        return true;
+    }
 
     public static ValueTask<DateTime> VipUntilAsync(NpgsqlConnection db, Guid account) =>
         db.OneAsync<DateTime>("SELECT until FROM mu_plugins.vip WHERE account_id=@a AND until > now()", ("a", account));

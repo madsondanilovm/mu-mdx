@@ -28,4 +28,8 @@ export default {
   'mdShop.o.ignoreDefense': 'कभी-कभी एक वार पूरी रक्षा को भेद देता है।',
   'mdShop.needs': '{count} Master Reset किए होने चाहिए',
   'mdShop.err.need': 'MD Shop में सबसे अच्छे +13 टुकड़े, एक्सीलेंट टुकड़े और लेवल 2 पंख सिक्कों से सिर्फ़ उसे मिलते हैं जिसने 1 से 3 Master Reset कर लिए हों।',
+  'mdShop.getCoins': 'MD Coins में बदलें',
+  'mdShop.noMoney': 'यहाँ कुछ भी पैसों से नहीं बिकता: सब कुछ Master Reset से खरीदा जाता है। 1 Master Reset = {coins} MD Coins.',
+  'mdShop.how': 'खेलकर Master Reset करें, उन्हें यहाँ MD Coins में बदलें और जो चाहें खरीदें। सिक्के पूरे अकाउंट के लिए हैं। हर Master Reset से मिली ताकत आपके पास रहती है। बदलाव वापस नहीं होता।',
+  'mdShop.ok.exchange': 'हो गया! सिक्के आपके अकाउंट में हैं।',
 } satisfies Partial<Record<keyof typeof en, string>>;

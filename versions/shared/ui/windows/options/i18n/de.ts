@@ -429,9 +429,9 @@ export default {
   'options.help.fidelity':
     'Klassisch ist exakt der Original-Client. Verbessert und Ultra schalten die Verbesserungen unten ein; änderst du eine, steht die Vorgabe auf Eigene.',
   'options.section.improvements': 'Verbesserungen',
-  'options.autoManaPotion': 'Automatischer Manatrank',
-  'options.help.autoManaPotion':
-    'Trinkt den größten Manatrank aus deinem Inventar, wenn dein Mana unter ein Zehntel fällt, höchstens einen pro Sekunde. Nur auf Servern, die es erlauben.',
+  'options.autoPotion': 'Automatische Tränke',
+  'options.help.autoPotion':
+    'Trinkt von selbst den größten Trank aus deiner Tasche: Leben unter der Hälfte, Mana unter einem Fünftel, Schild (SD) unter einem Drittel. Nicht bei offenem Shop, Lager oder Handel. Nur auf Servern, die es erlauben.',
   'options.needs.server': 'Dieser Server erlaubt das nicht.',
   'options.autoQuiver': 'Automatischer Köcher',
   'options.help.autoQuiver':

@@ -396,9 +396,9 @@ export default {
   'options.help.fidelity':
     'Klasikoa jatorrizko bezeroa da, zehatz-mehatz. Hobetua eta Ultra aukerek beheko hobekuntzak aktibatzen dituzte; bat aldatzen baduzu, aurrezarpenak Pertsonalizatua dio.',
   'options.section.improvements': 'Hobekuntzak',
-  'options.autoManaPotion': 'Mana-edabe automatikoa',
-  'options.help.autoManaPotion':
-    'Zure poltsako mana-edaberik handiena edaten du mana hamarren batetik behera jaisten denean, gehienez bat segundoko. Baimentzen duten zerbitzarietan soilik.',
+  'options.autoPotion': 'Edabe automatikoak',
+  'options.help.autoPotion':
+    'Poltsako edabe handiena bere kabuz edaten du: bizitza erdiaren azpitik, mana bostenaren azpitik, ezkutua (SD) herenaren azpitik. Ez denda, kutxa edo trukea irekita dagoela. Onartzen duten zerbitzarietan soilik.',
   'options.needs.server': 'Zerbitzari honek ez du baimentzen.',
   'options.autoQuiver': 'Gezi-zorro automatikoa',
   'options.help.autoQuiver':

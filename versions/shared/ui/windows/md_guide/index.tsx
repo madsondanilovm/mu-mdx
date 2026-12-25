@@ -6,6 +6,7 @@ import { useWindowChrome } from '@/controllers/interface/components/mu_window';
 import { useIsMobile } from '@/controllers/interface/mobile';
 import { uiClick } from '@/controllers/sound/sfx';
 import { t } from '@/i18n';
+import { DiscordButton } from '../_shared/discord_button';
 import { PAGES } from './pages';
 
 const ID = 'md_guide';
@@ -29,6 +30,7 @@ export const GuideWindow = observer(() => {
       }}>
       <header>
         <h2>{t('guide.title')}</h2>
+        <div data-no-drag><DiscordButton /></div>
         <button type="button" data-no-drag className="guide-close" onClick={uiClick(close)} aria-label={t('common.close')}>×</button>
       </header>
       <div className="guide-body" data-no-drag>

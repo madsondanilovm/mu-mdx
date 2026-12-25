@@ -24,4 +24,5 @@ export default {
   'notify.itemsBought': 'Куплено: {count}',
   'notify.cannotMoveItem': 'Туда этот предмет переместить нельзя',
   'notify.cannotUseItem': 'Так этот предмет не используют',
+  'notify.noPotion': 'У вас нет такого зелья. Его продаёт Potion Girl Amy в Лоренсии (127, 86).',
 } satisfies Partial<Record<keyof typeof en, string>>;

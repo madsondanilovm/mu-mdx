@@ -48,14 +48,12 @@ const en = {
   'guide.class22': 'Level 220: Marlon gives the quest that raises the points you earn per level.',
   'guide.class3': 'Levels 380 and 400: Apostle Devin, in Crywolf, gives the three third class quests. Magic Gladiator, Dark Lord and Rage Fighter go straight to him.',
   'guide.classItems': 'The quest items are free in the MD Shop, up to 5 of each per day.',
-  'guide.coins': 'MD Coins are the shop\'s currency: buy them with Pix or receive them from another player.',
   'guide.vip': 'VIP gives +50% experience.',
   'guide.online': 'Online reward (gift icon next to your name): choose a jewel or a feather each hour, and get one more feather with 10 hours in the week.',
   'guide.arena': 'In the MDx Arena, in the centre of Lorencia, players fight and a kill gives no PK.',
   'guide.pk': 'Outside it, killing makes you a PK: you cannot reset and, from 3 kills on, you cannot travel. /pkclear clears it for {zen} zen per kill.',
   'guide.death': 'From level 50, dying to a monster costs 10% of the level\'s experience (20% with PK).',
   'guide.openKit': 'Take my starter kit',
-  'guide.pay': 'Each item in the MD Shop shows its price in MD Coins, in Master Resets, or both: choose how to pay before you buy.',
   'guide.build': 'Weapons, armor, jewelry and wings come at +0 or at the high level, with or without luck, and excellent with the option you pick. Each choice changes the price, and the shop compares the piece with the one you wear.',
   'guide.pkMode': 'PK mode (the button on the top right): while it is on, a click attacks players without Ctrl. Outside the arena, killing still makes you a PK.',
   'guide.fight': 'With equal strength the better player wins. The Blade Knight wins up close, so close the gap, use the shield and keep drinking potions. The Soul Master wins from afar: keep your distance and teleport away.',
@@ -74,6 +72,10 @@ const en = {
   'guide.pvpPots': 'The shield (SD) goes first. Keep drinking life and SD potions in turn: an SD potion gives back 1% each time, so it only buys time. Use the right spell at the right range.',
   'guide.arenaMap': 'Arena: every fenced field is open, with {count} group spots for levels {from} to {to}. If you die there, you wake up at the entrance, which is a safe zone.',
   'guide.potions': 'The potion seller in Lorencia sells packs of 250: life, mana, antidote and SD.',
+  'guide.coins': 'MD Coins are the shop\'s currency and are never sold for money: trade your Master Resets for them in the MD Shop, or receive them from another player.',
+  'guide.pay': 'Each item in the MD Shop shows its price in MD Coins and what that is in Master Resets. Excellent gear and level 3 wings can also be taken straight for Master Resets.',
+  'guide.zen': 'Zen: monsters drop it, and merchants buy jewels and items from you. In the MU Helper, tick Zen so that it picks it up.',
+  'guide.drink': 'In the chat, /bau 2 chooses vault 2: talk to any vault keeper and that is the one that opens. Q drinks life, W mana, E antidote and R shield; hold the key to keep drinking.',
 };
 
 export default en;

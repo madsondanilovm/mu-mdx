@@ -5,7 +5,7 @@ import type { Item } from '@/ecs/world';
 import { t, type TextKey } from '@/i18n';
 import { Hero } from '@/modules/hero';
 import { master, showMasterPage } from '@/modules/mdx_master/master';
-import { buy, buyWithMasters, byOption, changeProduct, CHOICE, coinsFor, leftToday, needOf, NOT_FOR_COINS, PLAIN, shop, shopItem, type ShopBuild, type ShopProduct, type ShopTag } from '@/modules/mdx_shop/shop';
+import { buy, buyWithMasters, byOption, changeProduct, CHOICE, coinsFor, inMasters, leftToday, needOf, NOT_FOR_COINS, PLAIN, shop, shopItem, type ShopBuild, type ShopProduct, type ShopTag } from '@/modules/mdx_shop/shop';
 import { gearOptions } from '../_shared/excellent_options';
 import { Compare } from './compare';
 import { Coin, MasterMark, MasterPrice, number, Picture, PriceLabel, productName } from './parts';
@@ -129,7 +129,7 @@ export const Detail = observer(({ product, onClose }: { product: ShopProduct; on
               <output>{count}</output>
               <button type="button" disabled={count >= most} onClick={() => setCount(count + 1)} aria-label="+">+</button>
             </div>
-            <span className="mds-total"><small>{t('mdShop.total')}</small>{masters ? <MasterPrice value={total} /> : <PriceLabel value={total} />}</span>
+            <span className="mds-total"><small>{t('mdShop.total')}</small>{masters ? <MasterPrice value={total} /> : <><PriceLabel value={total} />{total > 0 && <small className="mds-worth">= <MasterPrice value={inMasters(total)} /></small>}</>}</span>
           </div>
           <button type="button" className="mds-gold" disabled={shop.busy || short || over || !sold || early} onClick={() => (masters ? buyWithMasters(product, count) : buy(product, count, build))}>
             {over ? t('mdShop.tomorrow') : !sold ? t('mdShop.notCoins') : early ? t('mdShop.needs', { count: need }) : short ? t(masters ? 'master.short' : 'mdShop.short') : total === 0 ? t('mdShop.take') : `${t('mdShop.buy')} · ${number(total)}`}

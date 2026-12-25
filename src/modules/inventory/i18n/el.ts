@@ -21,4 +21,5 @@ export default {
   'notify.cannotUseItem': 'Αυτό το αντικείμενο δεν χρησιμοποιείται έτσι',
   'notify.cannotStore': 'Αυτό το αντικείμενο δεν μπορεί να αποθηκευτεί',
   'notify.cannotTrade': 'Αυτό το αντικείμενο δεν μπορεί να ανταλλαχθεί',
+  'notify.noPotion': 'Δεν έχεις αυτό το φίλτρο. Η Potion Girl Amy το πουλά στη Lorencia (127, 86).',
 } satisfies Partial<Record<keyof typeof en, string>>;

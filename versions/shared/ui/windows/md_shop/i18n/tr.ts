@@ -28,4 +28,8 @@ export default {
   'mdShop.o.ignoreDefense': 'Arada bir vuruş tüm savunmayı aşar.',
   'mdShop.needs': '{count} Master Reset yapmış olmak gerekir',
   'mdShop.err.need': 'MD Shop\'ta en iyi +13 parçalar, mükemmel parçalar ve 2. seviye kanatlar jetonla yalnızca 1 ila 3 Master Reset yapmış olanlara satılır.',
+  'mdShop.getCoins': 'MD Coins ile değiştir',
+  'mdShop.noMoney': 'Burada hiçbir şey parayla satılmaz: her şey Master Reset ile alınır. 1 Master Reset = {coins} MD Coins.',
+  'mdShop.how': 'Oynayarak Master Reset yap, burada MD Coins ile değiştir ve istediğini al. Paralar tüm hesap için geçerlidir. Her Master Reset\'in verdiği güç sende kalır. Değişim geri alınamaz.',
+  'mdShop.ok.exchange': 'Tamam! Paralar hesabında.',
 } satisfies Partial<Record<keyof typeof en, string>>;

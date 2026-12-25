@@ -138,7 +138,9 @@ export const KeyboardInputSystem: ISystemFactory = world => {
     const walks =
       GameOptions.wsadMovement && !e.ctrlKey && WALK_KEY_CODES.has(e.code);
 
-    if (!walks && !pressedKeys.has(e.code)) {
+    // Ours: a potion key held down goes on drinking; the pause between two is the bag's (modules/inventory/potions.ts).
+    const drinks = e.repeat && !e.ctrlKey && ITEM_HOTKEY_CODES.includes(e.code);
+    if (!walks && (drinks || !pressedKeys.has(e.code))) {
       EventBus.emit('keyPressed', e.code);
     }
     pressedKeys.add(e.code);

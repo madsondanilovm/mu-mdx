@@ -332,8 +332,9 @@ export default {
   'options.help.fidelity':
     'クラシックはオリジナルのクライアントそのままです。強化とウルトラは下の改善をオンにします。どれかを変えるとカスタムになります。',
   'options.section.improvements': '改善',
-  'options.autoManaPotion': 'マナポーション自動使用',
-  'options.help.autoManaPotion': 'マナが10分の1を下回ると、バッグ内で一番大きいマナポーションを飲みます(最大1秒に1本)。許可しているサーバーでのみ。',
+  'options.autoPotion': '自動ポーション',
+  'options.help.autoPotion':
+    'バッグの一番大きいポーションを自動で飲みます: HPが半分未満、マナが5分の1未満、シールド(SD)が3分の1未満のとき。ショップ、倉庫、取引を開いている間は飲みません。許可しているサーバーのみ。',
   'options.needs.server': 'このサーバーでは許可されていません。',
   'options.autoQuiver': '矢筒の自動装填',
   'options.help.autoQuiver': '矢筒が尽きたら、次の射撃を待たずにバッグ内の次の矢またはボルトを手に装備します。許可しているサーバーでのみ。',

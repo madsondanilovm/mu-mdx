@@ -31,7 +31,9 @@ const Start = () => (
       'guide.spellsFree',
       ['guide.buff', { level: BUFF_LEVEL }],
       ['guide.travel', { key: key('warpList') }],
+      'guide.zen',
       'guide.potions',
+      'guide.drink',
       ['guide.helper', { key: key('muHelper') }],
       'guide.chat',
     )}

@@ -21,4 +21,5 @@ export default {
   'notify.cannotUseItem': 'Objektu hori ezin da horrela erabili',
   'notify.cannotStore': 'Objektu hau ezin da gorde',
   'notify.cannotTrade': 'Objektu hau ezin da trukatu',
+  'notify.noPotion': 'Ez duzu edabe hori. Potion Girl Amyk Lorencian saltzen du (127, 86).',
 } satisfies Partial<Record<keyof typeof en, string>>;

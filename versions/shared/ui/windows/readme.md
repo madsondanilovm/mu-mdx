@@ -34,6 +34,7 @@ One folder per in-game window. A window draws; its state and actions belong to i
 | `marketplace` | marketplace (190) | listings from the marketplace service | marketplace |
 | `md_guide` | md_guide (190) | the tutorial: the tab on the left edge and the guide; `rules.ts` holds the server's numbers it quotes | mdx_starter |
 | `md_starter` | md_starter (198) | the starter kit of a new account | mdx_starter |
+| `md_welcome` | md_welcome (199) | what a new account reads first, in its language: levels, class change, gear, Discord | mdx_starter |
 | `move_command_window` | move_command (200) | the "M" map list with level and zen | session, warp, hero |
 | `emote_menu` | emote_menu (210) | radial emote menu | social, hero, chat, band |
 | `instrument_window` | instrument (220) | song, channels and band for the instrument in hand | band |

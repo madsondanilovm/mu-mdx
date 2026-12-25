@@ -21,4 +21,5 @@ export default {
   'notify.itemsBought': '{count}개 구매',
   'notify.cannotMoveItem': '그 아이템은 거기로 옮길 수 없습니다',
   'notify.cannotUseItem': '그 아이템은 그렇게 쓸 수 없습니다',
+  'notify.noPotion': '이 포션이 없습니다. Potion Girl Amy가 로렌시아(127, 86)에서 팝니다.',
 } satisfies Partial<Record<keyof typeof en, string>>;

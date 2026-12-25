@@ -21,4 +21,5 @@ export default {
   'notify.itemsBought': 'ซื้อแล้ว {count} ชิ้น',
   'notify.cannotMoveItem': 'ย้ายไอเทมนั้นไปตรงนั้นไม่ได้',
   'notify.cannotUseItem': 'ใช้ไอเทมนั้นแบบนั้นไม่ได้',
+  'notify.noPotion': 'คุณไม่มียานี้ Potion Girl Amy ขายที่ Lorencia (127, 86)',
 } satisfies Partial<Record<keyof typeof en, string>>;

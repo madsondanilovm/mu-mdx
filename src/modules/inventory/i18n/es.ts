@@ -24,4 +24,5 @@ export default {
   'notify.itemsBought': 'Unidades compradas: {count}',
   'notify.cannotMoveItem': 'No puedes mover ese objeto ahí',
   'notify.cannotUseItem': 'Ese objeto no se usa así',
+  'notify.noPotion': 'No tienes esa poción. Potion Girl Amy la vende en Lorencia (127, 86).',
 } satisfies Partial<Record<keyof typeof en, string>>;
