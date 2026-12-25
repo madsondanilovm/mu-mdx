@@ -1,8 +1,9 @@
 import type { ReactNode } from 'react';
 import { ItemIcon } from '@/controllers/interface/components/item_icon';
 import { itemDisplayName } from '@/controllers/interface/itemTooltip';
+import type { Item } from '@/ecs/world';
 import { t } from '@/i18n';
-import { shopItem, type ShopProduct } from '@/modules/mdx_shop/shop';
+import { NOT_FOR_COINS, shopItem, type ShopProduct } from '@/modules/mdx_shop/shop';
 
 export const number = (value: number): string => value.toLocaleString(document.documentElement.lang);
 export const date = (ms: number): string => new Date(ms).toLocaleDateString(document.documentElement.lang);
@@ -47,13 +48,23 @@ export function productName(product: ShopProduct): string {
   return item ? itemDisplayName(item) : t('mdShop.vipName', { count: product.days });
 }
 
-export function Picture({ product, spin = false }: { product: ShopProduct; spin?: boolean }): ReactNode {
-  const item = shopItem(product);
+export function Picture({ product, spin = false, item = shopItem(product) }: { product: ShopProduct; spin?: boolean; item?: Item | null }): ReactNode {
   return (
     <span className={`mds-picture${product.variant ? ` is-${product.variant}` : ''}`}>
       {item ? <ItemIcon item={item} spin={spin} /> : <Crown />}
     </span>
   );
+}
+
+/** The Master Reset's mark, as on the shop's own tab. */
+export const MasterMark = () => <svg className="mds-master-mark" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.5 14 5v6l-6 3.5L2 11V5zM5 10V6l3 2.5L11 6v4" /></svg>;
+
+/** A price in Master Resets. */
+export const MasterPrice = ({ value }: { value: number }): ReactNode => <b className="mds-price is-master" title={t('mdShop.masters', { count: value })}><MasterMark />{number(value)}</b>;
+
+/** What a product costs at least: in MD Coins, in Master Resets, or either. */
+export function ProductPrice({ product }: { product: ShopProduct }): ReactNode {
+  return <>{product.price !== NOT_FOR_COINS && <PriceLabel value={product.price} />}{product.master > 0 && <MasterPrice value={product.master} />}</>;
 }
 
 export function PriceLabel({ value }: { value: number }): ReactNode {

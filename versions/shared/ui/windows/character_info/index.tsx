@@ -1,6 +1,8 @@
+import { showMasterPage } from '@/modules/mdx_master/master';
 import { MuWindows } from '@/controllers/interface/windowManager';
 import { isKey } from '@/controllers/interface/keyBindings';
 import { t } from '@/i18n';
+import { heroDerivedStats } from '../_shared/hero_derived_stats';
 import './style.less';
 import { observer } from 'mobx-react-lite';
 import { runInAction } from 'mobx';
@@ -8,10 +10,8 @@ import { useEffect, useRef, useState } from 'react';
 import { EventBus } from '@/core/eventBus';
 import { useEventBus } from '@/controllers/interface/hooks';
 import { Hero } from '@/modules/hero';
-import { HeroSkills, skills } from '@/modules/skills';
-import { skillDefinition } from '@versions/shared/skills/skillsDatabase';
+import { HeroSkills } from '@/modules/skills';
 import { CHARACTER_WINDOW_QUEST, quests } from '@/modules/quests';
-import { itemOptionTables, itemSetTables } from '@/controllers/assets';
 import { MsgBox } from '@/controllers/interface';
 import { GameOptions } from '@/controllers/settings';
 import { StatAllocation } from '@/modules/hero/statAllocation';
@@ -37,7 +37,6 @@ import { defenseText, fruitPoints, fullSet } from './lines';
 import { pkTextColour, PVP_NEUTRAL } from '@/controllers/interface/nameTags';
 import {
   BaseClass,
-  deriveCharacterStats,
   getBaseClass,
   getClassName,
   getStatName,
@@ -433,25 +432,7 @@ export const CharacterInfo = observer(() => {
   const buffs = HeroSkills.buffs;
   const held = Bag.pickedItem;
 
-  const stats = deriveCharacterStats({
-    charClass: playerData.charClass,
-    level: playerData.level,
-    strength: playerData.str,
-    agility: playerData.agi,
-    vitality: playerData.sta,
-    energy: playerData.eng,
-    leadership: playerData.leadership,
-    items: playerData.items,
-    sets: itemSetTables(),
-    options: itemOptionTables(),
-    masterLevel: skills.masterLevel,
-    maxLife: playerData.maxHP,
-    maxMana: playerData.maxMP,
-    magicSkill: { number: HeroSkills.currentSkill, damage: skillDefinition(HeroSkills.currentSkill)?.damage ?? 0 },
-    buffs,
-    partySize: Social.partyMembers.length,
-    picked: held?.fromStorage === StorageKind.Inventory ? { slot: held.fromSlot, item: held.item } : null,
-  });
+  const stats = heroDerivedStats(playerData.items, held?.fromStorage === StorageKind.Inventory ? { slot: held.fromSlot, item: held.item } : null);
 
   const strengthDetails: DetailLine[] = [];
 
@@ -729,6 +710,11 @@ export const CharacterInfo = observer(() => {
       {serverSetting('resets') && (
         <button className="reset-button" data-no-drag="true" type="button" onClick={askToReset}>
           {t('characterInfo.reset')}
+        </button>
+      )}
+      {serverSetting('resets') && (
+        <button className="reset-button is-master" data-no-drag="true" type="button" onClick={() => showMasterPage()}>
+          Master Reset
         </button>
       )}
 

@@ -1,0 +1,20 @@
+import type en from './en';
+
+export default {
+  'master.saved': '累積的大師轉生',
+  'master.total': '總共完成：{count}',
+  'master.need': '需要 {resets} 次轉生、{level} 級、{zen} 金幣且沒有 PK。轉生次數、等級和點數回到起點。物品、魔法、職業和大師等級保留。',
+  'master.now': '你的轉生：{resets} / {max}',
+  'master.do': '進行大師轉生',
+  'master.sure': '確定嗎？無法復原。',
+  'master.price': '1 次大師轉生 = 任選 1 件帶 1 條屬性的裝備，2 次 = 2 條，3 次 = 3 條（上限）。幸運也算一條屬性。',
+  'master.wings': '三代翅膀需要 {count} 次大師轉生，最多 3 條屬性。',
+  'master.item': '武器、鎧甲、盾牌和翅膀為 +15，戒指和項鍊為 +4。',
+  'master.pick': '選擇裝備及其屬性',
+  'master.luck': '幸運',
+  'master.claim': '用 {count} 次兌換',
+  'master.short': '大師轉生次數不足',
+  'master.ok': '完成！物品已在你的背包中。',
+  'master.bag': '背包已滿。請騰出空間後重試。',
+  'master.failed': '未能成功。請檢查條件，關閉其他視窗後重試。',
+} satisfies Partial<Record<keyof typeof en, string>>;

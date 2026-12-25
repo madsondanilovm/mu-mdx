@@ -98,6 +98,8 @@ export const DECAY_LIGHT: SkillLight = {
 
 export default defineSkill({
   id: 38,
+  // Its look outlives a fast caster's rate: overlapping ones only weigh on the frame.
+  heavyVisualGap: 0.5,
   name: "Decay",
   // ReceiveMagicFinish drops eDeBuff_Poison (WSclient.cpp:3948-3951).
   effect: 55,

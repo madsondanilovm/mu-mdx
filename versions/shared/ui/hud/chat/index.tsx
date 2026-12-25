@@ -11,6 +11,8 @@ import {
 import { observer } from 'mobx-react-lite';
 import { runInAction } from 'mobx';
 import { Social } from '@/modules/social/social';
+import { canTranslate, translateMessage } from '@/modules/social/chatTranslation';
+import { addNotification } from '@/modules/chat';
 import { Hero } from '@/modules/hero';
 import { MsgBox } from '@/controllers/interface';
 import { Ecs } from '@/ecs/current';
@@ -288,6 +290,24 @@ function selectedRows(log: HTMLElement, range: Range): Parameters<typeof joinCop
   return rows;
 }
 
+/** On the line under the pointer: its translation goes under it. */
+const TranslateButton = ({ line }: { line: ChatLine }) => (
+  <button
+    type="button"
+    className="chat-translate"
+    title={t('chat.translate')}
+    aria-label={t('chat.translate')}
+    data-copy="skip"
+    onClick={uiClick(() => {
+      void translateMessage(line.messageId).then(result => {
+        if (result !== 'ok') addNotification(t(result === 'same' ? 'chat.sameLanguage' : 'chat.translateFailed'));
+      });
+    })}
+  >
+    <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1.500 3.500h8M5.500 1.800v1.700M8 3.500C7.200 6.500 4.800 8.500 2 9.500M3.500 5.500c1 2 2.500 3.200 4.200 3.900M8 14.200l3-7.200 3 7.200M9 12h4" /></svg>
+  </button>
+);
+
 /** The log's height: what `showing` rows and its edges take. */
 const logHeight = (showing: number): number =>
   SCROLL_MIDDLE_PART_HEIGHT * showing + SCROLL_TOP_BOTTOM_PART_HEIGHT * 2 + WND_TOP_BOTTOM_EDGE * 2;
@@ -450,7 +470,7 @@ const ChatLog = observer(({ modern }: { modern: boolean }) => {
         return (
           <div
             key={line.id}
-            className="chat-line"
+            className={`chat-line${line.translated ? ' is-translated' : ''}`}
             data-message={line.messageId}
             data-spaced={line.spaced ? '' : undefined}
             style={{
@@ -481,6 +501,7 @@ const ChatLog = observer(({ modern }: { modern: boolean }) => {
               </span>
             )}
             {modern && <LineTag line={line} />}
+            {pointed === line.messageId && !line.continued && canTranslate(line) && <TranslateButton line={line} />}
             {line.sender && !line.continued ? (
               <>
                 {line.senderGuild ? (

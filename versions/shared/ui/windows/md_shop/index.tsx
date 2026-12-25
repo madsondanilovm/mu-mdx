@@ -1,14 +1,17 @@
 import { useEffect, useMemo, useState, type ReactNode } from 'react';
 import { observer } from 'mobx-react-lite';
+import { runInAction } from 'mobx';
 import { MuWindows } from '@/controllers/interface/windowManager';
 import { useWindowChrome } from '@/controllers/interface/components/mu_window';
 import { useIsMobile } from '@/controllers/interface/mobile';
 import { t, type TextKey } from '@/i18n';
 import { Hero } from '@/modules/hero';
 import { inClass, leftToday, openShop, shop, type ShopProduct } from '@/modules/mdx_shop/shop';
+import { loadMaster, master } from '@/modules/mdx_master/master';
 import { Detail } from './detail';
+import { MasterPage } from './master';
 import { Packages, Purchases, Send } from './pages';
-import { BrandMark, Coin, date, number, Picture, PriceLabel, productName } from './parts';
+import { BrandMark, Coin, date, number, Picture, ProductPrice, productName } from './parts';
 import './style.less';
 
 const ID = 'md_shop';
@@ -20,7 +23,7 @@ const PAGE = 48;
 /** Over the touch controls (400, 1000 in `hud/mobile_controls`): on a phone the shop is the whole screen. */
 const MOBILE_LAYER = 1200;
 
-type Page = 'coins' | 'send' | 'purchases';
+type Page = 'coins' | 'send' | 'purchases' | 'master';
 
 /** Sidebar icons, 16x16 strokes. */
 const CATEGORIES: { id: string; icon: string }[] = [
@@ -54,7 +57,7 @@ const Card = observer(({ product, picked, onPick }: { product: ShopProduct; pick
       <Picture product={product} />
       {product.level > 0 && product.group < 12 && <small className="mds-card-level">+{product.level}</small>}
       <strong>{productName(product)}</strong>
-      <span className="mds-card-foot"><PriceLabel value={product.price} />{product.days > 0 && <small>{t('mdShop.days', { count: product.days })}</small>}</span>
+      <span className="mds-card-foot"><ProductPrice product={product} />{product.days > 0 && <small>{t('mdShop.days', { count: product.days })}</small>}</span>
     </button>
   );
 });
@@ -64,7 +67,7 @@ const Notice = observer(() => {
   const { what, error } = shop.message;
   // Bought but kept is good news too.
   const good = !error || error === 'kept';
-  const known = ['kept', 'bag', 'coins', 'daily', 'price', 'nobody', 'self', 'amount', 'slow', 'pixfailed'];
+  const known = ['kept', 'bag', 'coins', 'masters', 'daily', 'price', 'nobody', 'self', 'amount', 'slow', 'pixfailed'];
   if (!error && !['buy', 'send', 'price', 'collect'].includes(what)) return null;
   const key = error ? `mdShop.err.${error === 'nopix' ? 'pixfailed' : known.includes(error) ? error : 'failed'}` : `mdShop.ok.${what}`;
   return <p className={`mds-notice${good ? ' is-good' : ''}`} role="status">{t(key as TextKey)}</p>;
@@ -82,7 +85,17 @@ export const MdShopWindow = observer(() => {
   const close = () => MuWindows.setOpen(ID, false);
   const chrome = useWindowChrome(ID, { width: WIDTH, height: HEIGHT, onClose: close });
 
-  useEffect(() => { if (open) openShop(); }, [open]);
+  const { wanted } = master;
+  useEffect(() => {
+    if (!open) return;
+    openShop();
+    loadMaster();
+  }, [open]);
+  useEffect(() => {
+    if (!open || !wanted) return;
+    setPage('master');
+    runInAction(() => { master.wanted = false; });
+  }, [open, wanted]);
   useEffect(() => setDrawn(PAGE), [category, family, query]);
 
   const products = shop.products;
@@ -92,6 +105,10 @@ export const MdShopWindow = observer(() => {
     return products.filter(p => (needle ? true : isIn(p, category)) && (family === null || inClass(p, family))
       && (!needle || productName(p).toLowerCase().includes(needle)));
   }, [products, category, family, query]);
+
+  // Bought with Master Resets: what is left of them.
+  const bought = shop.message?.what === 'buy';
+  useEffect(() => { if (open && bought) loadMaster(); }, [open, bought]);
 
   if (!open) return null;
   const product = products.find(p => p.id === picked) ?? null;
@@ -105,6 +122,7 @@ export const MdShopWindow = observer(() => {
   if (page === 'coins') body = <Packages />;
   else if (page === 'send') body = <Send />;
   else if (page === 'purchases') body = <Purchases />;
+  else if (page === 'master') body = <MasterPage />;
   else if (!shop.ready) body = <p className="mds-empty">{t('mdShop.loading')}</p>;
   else {
     body = (
@@ -128,7 +146,7 @@ export const MdShopWindow = observer(() => {
             <strong>{productName(spotlight)}</strong>
             <p>{t('mdShop.spotlightHint')}</p>
           </div>
-          <span className="mds-spotlight-price"><PriceLabel value={spotlight.price} />{spotlight.days > 0 && <small>{t('mdShop.days', { count: spotlight.days })}</small>}</span>
+          <span className="mds-spotlight-price"><ProductPrice product={spotlight} />{spotlight.days > 0 && <small>{t('mdShop.days', { count: spotlight.days })}</small>}</span>
           <button type="button" className="mds-gold" onClick={() => setPicked(spotlight.id)}>{t('mdShop.viewDetails')}</button>
         </section>}
         <div className="mds-grid" onScroll={e => {
@@ -169,6 +187,7 @@ export const MdShopWindow = observer(() => {
             </button>
           ))}
           <hr />
+          <button type="button" aria-pressed={page === 'master'} onClick={() => setPage('master')}><Icon path="M8 1.5 14 5v6l-6 3.5L2 11V5zM5 10V6l3 2.5L11 6v4" /><span>Master Reset</span></button>
           <button type="button" aria-pressed={page === 'send'} onClick={() => setPage('send')}><Icon path="M2 8 14 2l-4 12-3-5zM7 9l7-7" /><span>{t('mdShop.send')}</span></button>
           <button type="button" aria-pressed={page === 'purchases'} onClick={() => setPage('purchases')}><Icon path="M3 5h10l1 9H2zM5.500 7V4a2.500 2.500 0 0 1 5 0v3" /><span>{t('mdShop.purchases')}</span></button>
         </nav>

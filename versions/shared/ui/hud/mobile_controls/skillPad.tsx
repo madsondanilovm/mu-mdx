@@ -10,7 +10,7 @@ import { isHotbarSkill, TELEPORT, TELEPORT_ALLY } from '@/modules/skills/skillCa
 import { aimAlongFacing, teleportSquareOpen } from '@/modules/warp/teleportRules';
 import { skillDefinition } from '@versions/shared/skills/skillsDatabase';
 import { MobileSkillSlots, MOBILE_SKILL_SLOTS } from '@/modules/options/mobileSkillSlots';
-import { isAttackableEntity } from '@/ecs/systems/attackSystem';
+import { canAttackPlayer, isAttackableEntity } from '@/ecs/systems/attackSystem';
 import { SkillIcon } from '../../components/skill_icon';
 import { MobileButton, ScaledFrame } from './mobileButton';
 import {
@@ -77,7 +77,8 @@ function castSkill(number: number): void {
   }
 
   const picked = world.attackTarget;
-  const target = picked && isAttackableEntity(world, picked) ? picked : null;
+  const pvp = !!picked && canAttackPlayer(world, picked, false);
+  const target = picked && (pvp || isAttackableEntity(world, picked)) ? picked : null;
   const pos = target?.transform?.pos;
 
   world.castRequest = {
@@ -86,6 +87,7 @@ function castSkill(number: number): void {
       ? { x: pos.x, y: pos.z }
       : { x: hero.transform.pos.x, y: hero.transform.pos.z },
     forced: false,
+    pvp,
   };
 }
 
@@ -101,7 +103,7 @@ const TargetLabel = () => {
       const world = Ecs.world;
       const target = world?.attackTarget;
       const next =
-        target && !target.dying && world && isAttackableEntity(world, target)
+        target && !target.dying && world && (isAttackableEntity(world, target) || canAttackPlayer(world, target, false))
           ? (target.objectNameInWorld ?? '')
           : '';
       if (next === shown) return;

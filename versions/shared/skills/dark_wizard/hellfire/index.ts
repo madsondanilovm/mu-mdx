@@ -42,6 +42,8 @@ const bodyFire = (tickCount: number, perTick: number): Step =>
 
 export default defineSkill({
   id: 10,
+  // Its look outlives a fast caster's rate: overlapping ones only weigh on the frame.
+  heavyVisualGap: 0.5,
   name: "Hellfire",
   // Master numbers with no row of their own that draw as this skill (SKILL_REPLACEMENTS).
   lookAliases: [388],

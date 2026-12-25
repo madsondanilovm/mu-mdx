@@ -418,4 +418,6 @@ export default {
   'options.modules.notAsked': 'ยังไม่ได้ถาม',
   'options.modules.notNeeded': 'ไม่จำเป็น',
   'options.modules.forget': 'ลืม',
+  'options.chatTranslate': 'แปลแชตอัตโนมัติ',
+  'options.help.chatTranslate': 'แสดงสิ่งที่ผู้เล่นอื่นพิมพ์เป็นภาษาของคุณใต้บรรทัดเดิม ใช้ตัวแปลของเบราว์เซอร์ หรือบริการออนไลน์ MyMemory หากไม่มี ข้อความกระซิบจะแปลเมื่อคุณคลิกเท่านั้น',
 } satisfies Partial<Record<keyof typeof en, string>>;

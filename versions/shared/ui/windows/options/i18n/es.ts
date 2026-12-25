@@ -492,4 +492,6 @@ export default {
   'options.modules.notAsked': 'Sin preguntar',
   'options.modules.notNeeded': 'No hace falta',
   'options.modules.forget': 'Olvidar',
+  'options.chatTranslate': 'Traducir el chat automáticamente',
+  'options.help.chatTranslate': 'Muestra en tu idioma lo que escriben los demás, debajo de la línea original. Usa el traductor del navegador o, si no lo hay, el servicio en línea MyMemory. Los susurros solo se traducen cuando haces clic.',
 } satisfies Partial<Record<keyof typeof en, string>>;

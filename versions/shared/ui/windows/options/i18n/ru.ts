@@ -475,4 +475,6 @@ export default {
   'options.modules.notAsked': 'Не спрашивали',
   'options.modules.notNeeded': 'Не нужно',
   'options.modules.forget': 'Забыть',
+  'options.chatTranslate': 'Переводить чат автоматически',
+  'options.help.chatTranslate': 'Показывает на вашем языке, что пишут другие, под исходной строкой. Использует переводчик браузера, а если его нет - онлайн-сервис MyMemory. Личные сообщения переводятся только по нажатию.',
 } satisfies Partial<Record<keyof typeof en, string>>;

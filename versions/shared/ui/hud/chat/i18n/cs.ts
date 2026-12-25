@@ -15,4 +15,7 @@ export default {
   'chat.emoji.button': 'Emoji',
   'chat.emoji.recent': 'Nedávno použité',
   'chat.latest': 'Zpět na nejnovější zprávy',
+  'chat.translate': 'Přeložit',
+  'chat.sameLanguage': 'Tento řádek už je ve tvém jazyce.',
+  'chat.translateFailed': 'Překlad teď není dostupný.',
 } satisfies Partial<Record<keyof typeof en, string>>;

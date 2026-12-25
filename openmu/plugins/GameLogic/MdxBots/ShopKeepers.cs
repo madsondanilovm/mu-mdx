@@ -90,6 +90,9 @@ internal sealed class ShopKeepers
         new("nilton", DarkWizard, Devias, 217, 47, "joias: life, creation, harmony", ShopGoods.Jewels),
     ];
 
+    /// <summary>Not brought in: they crowded the MDx Arena and read as players. They stay in the table, whose order says whose account is whose.</summary>
+    private static readonly HashSet<string> Away = ["donacleide", "claudia", "peter"];
+
     /// <summary>Jewels, pets and feathers: group, number, price in zen, how many a full shop has.</summary>
     private static readonly (byte Group, short Number, int Price, int Count)[] JewelGoods =
         [(14, 13, 12_000_000, 8), (14, 14, 9_000_000, 8), (12, 15, 4_000_000, 6), (14, 16, 60_000_000, 3), (14, 22, 50_000_000, 2), (14, 31, 40_000_000, 1), (14, 42, 30_000_000, 1)];
@@ -177,6 +180,11 @@ internal sealed class ShopKeepers
         for (var index = 0; index < All.Length; index++)
         {
             var profile = All[index];
+            if (Away.Contains(profile.Name))
+            {
+                continue;
+            }
+
             var slot = (byte)(index % PerAccount);
             var key = $"{LoginName(index)}:{slot}";
             try

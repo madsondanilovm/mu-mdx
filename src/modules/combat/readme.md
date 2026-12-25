@@ -35,6 +35,9 @@ the Rage Fighter's Dark Side blows. This folder has only the handlers; it keeps 
   original creates them (`ZzzCharacter.cpp:5242-5247`): a skill kill waits for the cast's release
   (`afterHeroRelease`), a plain blow's has passed already (its request went out on it).
 
+- Ours: a player's own blow or cast is never cut by the flinch, and a hit does not stop his walk. At our attack speeds
+  blows come faster than a spin lasts, so both fighters stood flinching.
+
 ## Packets
 - `ObjectAnimation`: attack, emote and action clips of other players and monsters; faces the direction.
 - `SkillAnimation`: a targeted skill cast. Teleports go to `playTeleportAnimation` (skills); the DK

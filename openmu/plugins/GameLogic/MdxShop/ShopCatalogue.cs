@@ -6,14 +6,39 @@ using MUnique.OpenMU.DataModel.Configuration;
 using MUnique.OpenMU.DataModel.Configuration.Items;
 using MUnique.OpenMU.GameLogic.Attributes;
 
-/// <summary>One thing the shop sells. Price, daily limit, tag and whether it is for sale can be changed in the game (`mu_plugins.shop_price`).</summary>
+/// <summary>One thing the shop sells. Prices, daily limit, tag and whether it is for sale can be changed in the game (`mu_plugins.shop_price`).</summary>
 /// <param name="Id">group-number-level-variant-days, or vip-days.</param>
 /// <param name="Days">Days a rented item stays, or a VIP lasts; 0 is for good.</param>
 /// <param name="Daily">How many an account may take a day; 0 is no limit.</param>
 /// <param name="Classes">Bit per class family: DW DK Elf MG DL Summoner RF.</param>
 internal sealed record ShopProduct(string Id, string Category, ItemDefinition? Item, byte Level, string Variant, int Days, int Price, int Daily, int Classes, string Tag, bool Featured)
 {
+    /// <summary>`Price` of what MD Coins do not buy.</summary>
+    public const int NotForCoins = -1;
+
     public bool OnSale { get; init; } = true;
+
+    /// <summary>MD Coins on top of `Price` for the top level, for luck and for an excellent option.</summary>
+    public int HighPrice { get; init; }
+
+    public int LuckPrice { get; init; }
+
+    public int ExcellentPrice { get; init; }
+
+    /// <summary>Master Resets it costs, 0 where they do not buy it: for each option of gear that can be excellent, for the whole of anything else.</summary>
+    public int MasterPrice { get; init; }
+
+    public ShopChoice Choice => this.Item is { } item && this.Days == 0 && this.Category != "pets" ? ShopBuild.ChoiceOf(item) : ShopChoice.None;
+
+    public long CoinsFor(ShopBuild build) =>
+        (long)this.Price + (build.Level > 0 ? this.HighPrice : 0) + (build.Luck ? this.LuckPrice : 0) + (build.Options.Count > 0 ? this.ExcellentPrice : 0);
+
+    public ShopProduct With(ShopChange change) => this with
+    {
+        Price = change.Price, Daily = change.Daily, Tag = change.Tag, OnSale = change.OnSale,
+        HighPrice = change.High ?? this.HighPrice, LuckPrice = change.Luck ?? this.LuckPrice,
+        ExcellentPrice = change.Excellent ?? this.ExcellentPrice, MasterPrice = change.Master ?? this.MasterPrice,
+    };
 }
 
 /// <summary>Everything the MD Shop has, read from the game's own item table; the values here are only the first ones.</summary>
@@ -21,7 +46,9 @@ internal static class ShopCatalogue
 {
     private const int AllClasses = 0b111_1111;
     private const int LevelCap = 380;
-    private const byte GearLevel = 7;
+
+    /// <summary>What a third wing costs in Master Resets, whatever its options.</summary>
+    private const int ThirdWingMasters = 10;
 
     /// <summary>The ten items of the class quests: number and level in group 14, and whose quest asks for it.</summary>
     private static readonly (short Number, byte Level, int Classes)[] QuestItems =
@@ -86,7 +113,7 @@ internal static class ShopCatalogue
         foreach (var item in items.Values.OrderBy(i => i.Group).ThenBy(i => i.Number))
         {
             if (item.IsQuestItem || item.IsBoundToCharacter || Left.Contains((item.Group, item.Number)) || string.IsNullOrWhiteSpace(item.Name.ToString())
-                || item.Requirements.Any(r => Equals(r.Attribute, Stats.Level) && r.MinimumValue >= LevelCap))
+                || (!ShopBuild.IsThirdWing(item) && item.Requirements.Any(r => Equals(r.Attribute, Stats.Level) && r.MinimumValue >= LevelCap)))
             {
                 continue;
             }
@@ -94,7 +121,7 @@ internal static class ShopCatalogue
             products.Add(Default(item));
         }
 
-        return products;
+        return products.Select(FirstPrices).ToList();
     }
 
     private static ShopProduct Product(string category, ItemDefinition? item, byte level, string variant, int days, int price, int daily, int classes, string tag = "", string? id = null)
@@ -103,9 +130,28 @@ internal static class ShopCatalogue
         return new ShopProduct(id, category, item, level, variant, days, price, daily, classes, tag, Shown.Contains(id));
     }
 
+    /// <summary>The first prices of the choices: the top level doubles a piece, luck adds a fifth, an excellent option as much as the piece.</summary>
+    private static ShopProduct FirstPrices(ShopProduct product) => product.Choice switch
+    {
+        ShopChoice.None => product,
+        ShopChoice.ThirdWing => product with { MasterPrice = ThirdWingMasters, HighPrice = 4000, LuckPrice = 1000, ExcellentPrice = 3000 },
+        var choice => product with
+        {
+            HighPrice = product.Price,
+            LuckPrice = Math.Max(10, product.Price / 50 * 10),
+            ExcellentPrice = choice == ShopChoice.Excellent ? product.Price : 0,
+            MasterPrice = choice == ShopChoice.Excellent ? 1 : 0,
+        },
+    };
+
     private static ShopProduct Default(ItemDefinition item)
     {
         var classes = ClassesOf(item);
+        if (ShopBuild.IsThirdWing(item))
+        {
+            return Product("wings", item, 0, string.Empty, 0, ShopProduct.NotForCoins, 0, classes);
+        }
+
         if (Jewels.TryGetValue((item.Group, item.Number), out var jewel))
         {
             return Product("upgrade", item, 0, string.Empty, 0, jewel, 0, AllClasses);
@@ -130,12 +176,12 @@ internal static class ShopCatalogue
         var worth = 100 + ((item.DropLevel * 7 / 50) * 50) + (item.MaximumSockets > 0 ? 600 : 0);
         if (item.Group <= 5 && item.ItemSlot is not null)
         {
-            return Product("weapons", item, item.IsAmmunition ? (byte)0 : GearLevel, string.Empty, 0, item.IsAmmunition ? 10 : worth, 0, classes);
+            return Product("weapons", item, 0, string.Empty, 0, item.IsAmmunition ? 10 : worth, 0, classes);
         }
 
         if (item.Group is >= 6 and <= 11)
         {
-            return Product("armors", item, GearLevel, string.Empty, 0, worth, 0, classes);
+            return Product("armors", item, 0, string.Empty, 0, worth, 0, classes);
         }
 
         return item.ItemSlot is not null
@@ -143,7 +189,7 @@ internal static class ShopCatalogue
             : Product("others", item, 0, string.Empty, 0, item.ConsumeEffect is not null || item is { Group: 14, Number: <= 10 } ? 10 : 100, 0, classes);
     }
 
-    private static int ClassesOf(ItemDefinition item)
+    internal static int ClassesOf(ItemDefinition item)
     {
         var mask = item.QualifiedCharacters.Aggregate(0, (bits, c) => bits | (1 << (c.Number >> 2)));
         return mask == 0 ? AllClasses : mask & AllClasses;

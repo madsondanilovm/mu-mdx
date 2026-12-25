@@ -99,12 +99,13 @@ them over all game servers.
   Market (accounts `loja001`..`loja006`): excellent pieces, jewels, pets, feathers and first wings, for zen
   only since OpenMU's stores know no other price. Titles, places, goods and prices are the tables at its
   top. What sold comes back after six hours, while nobody is near; the zen a shop took leaves the game.
+- `Away` in `ShopKeepers` names the keepers that are not brought in (the ones round the MDx Arena looked like players).
 - `BotInternals` is the list of OpenMU's internal members we use, looked up by reflection: a renamed one
   stops the bots with an error in the log, not the server.
 
 MD Shop (`GameLogic/MdxShop/`, client half `src/modules/mdx_shop`): items for MD Coins, over module packets.
 
-- `ShopCatalogue` builds the list from the game's item table: everything but what needs level 380 or more.
+- `ShopCatalogue` builds the list from the game's item table: everything but what needs level 380 or more, and the third wings.
   The ten class quest items (five a day) and the spells (one a day) are free. The owner changes price,
   daily limit, tag and whether a thing is for sale in the shop itself; that is kept in `mu_plugins.shop_price`.
 - `ShopStore` keeps the books in `mu_plugins`: `coin_wallet` and `coin_log` (every coin that moves has a
@@ -112,8 +113,39 @@ MD Shop (`GameLogic/MdxShop/`, client half `src/modules/mdx_shop`): items for MD
   "Minhas compras". Days are Brazilian ones. Rented items are taken back from the bag when their days are over.
 - `BitFlow` makes the Pix charges and asks how they stand every few seconds; there is no webhook, so nobody
   can claim a payment. The keys come from `mu bitflow`. Without them the shop works, only coins cannot be bought.
+- `ShopBuild` is how a buyer orders gear: +0 or +13 (jewelry its highest), luck, one excellent option. The first prices
+  are in `FirstPrices`; the owner sets five for each item in the shop: the piece, the level, luck, the option, and what
+  it costs in Master Resets (0 is not at all, -1 MD Coins is not for coins). Gear that can be excellent goes for Master
+  Resets by the option, on their own page; anything else is bought for them like for coins (`pay: "mr"`).
 - VIP adds 0.5 to `BonusExperienceRate`: 50% more experience.
 - `MdxOwner`: the account with the game master character `MU_OWNER` (default `MD`) pays nothing and sets prices.
+
+Master Reset (`GameLogic/MdxMaster/`, client half `src/modules/mdx_master`): at the reset limit and level, for a
+billion zen, a character trades all its resets for one Master Reset (`/masterreset` twice, or the MD Shop's page).
+They add up per character and buy equipment there: one per option, three options at most, luck being one; third wings
+cost ten. Those are the first prices, the owner sets each item's in the MD Shop. Pieces come at the highest level their item has, +15 at most. The constants are at the top of `MasterResetPlugIn`.
+
+- `Rewards`: the MD Shop's weapons, armors and jewelry that can be excellent (so nothing that needs level 380), whether
+  or not they are for sale there, plus the third wings.
+- `mu_plugins.master_reset` keeps `done` and `available`; `pending` marks one under way, settled at the next question by
+  whether the character was saved reset. `master_reward` has a line for each item handed over; a failed one is refunded.
+
+PvP balance (`GameLogic/MdxPvp/`, `sql/mdx_pvp.sql`, `tools/balance/pvp.py`): OpenMU's formulas grow apart with the
+points many resets give (a Soul Master took a tenth of a Blade Knight's blow and won five to one).
+
+- `MdxPvpBalancePlugIn` adds, from the character's own stats, only to what counts between players: attack and defense
+  rate, PvP defense, PvP damage, and to the shield. Hunting is untouched but for the larger shield.
+- `mdx_pvp.sql` makes the class buffs last thirty minutes and ends Soul Barrier at 50%, Swell Life and Berserker at
+  double, Ignore Defense at 20% and the Rage Fighter's vitality multiplier at 6. The elf's buffs keep the original formula.
+- `MdxWideStatsPlugIn` (`GameServer/RemoteView/Character`) sends health, shield, mana and AG in 32 bits: over 65535 they wrapped.
+
+Starter kit (`GameLogic/MdxStarter/`, client half `src/modules/mdx_starter`): one basic excellent +0 kit of the
+character's class for each new account, straight into its vault. `Kits` at the top of `StarterKitPlugIn` lists the pieces;
+every one has the single excellent option the player picked, no luck and no additional option.
+
+- A new account is one whose characters are all level 10 or less, without a reset, when one of them enters the
+  world: it then gets a row in `mu_plugins.starter_kit`, and the kit waits there until it is taken, at any level.
+- The row is marked claimed before the items are made, and freed again when they do not fit or cannot be saved.
 
 `/movenpc id x y` (`MoveNpcCommand`): only the owner's character may; the place is kept in
 `mu_plugins.npc_place` and taken again at every start. `0 0` puts the NPC back.

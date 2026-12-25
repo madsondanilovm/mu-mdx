@@ -1,5 +1,6 @@
 import { beforeEach, describe, expect, it } from 'vitest';
-import { inClass, leftToday, parseProduct, receive, shop, shopItem } from './shop';
+import { readFileSync } from 'node:fs';
+import { boughtItem, buildText, CHOICE, coinsFor, inClass, leftToday, parseProduct, receive, shop, shopItem } from './shop';
 
 const FENRIR = ['13-37-0-gold-30', 'pets', 3800, 0, 127, 'limited', 1, 2, 2, 1];
 const QUEST = ['14-23-1--0', 'quest', 0, 5, 0b0100111, '', 0, 1, 1, 1];
@@ -21,6 +22,20 @@ describe('MD Shop', () => {
     expect(leftToday(shop.products[0])).toBeNull();
     expect(inClass(shop.products[1], 0)).toBe(true);
     expect(inClass(shop.products[1], 3)).toBe(false);
+  });
+
+  it('prices and writes the choices of a piece as the server does', () => {
+    const sword = parseProduct(['0-3-0--0', 'weapons', 500, 0, 2, '', 0, 1, 3, 1, 700, 100, 600, 1, 2, 13, 1])!;
+    expect(sword).toMatchObject({ high: 700, luck: 100, exc: 600, master: 1, choice: CHOICE.excellent, top: 13, hasLuck: true });
+    const build = { high: true, luck: true, option: 3 };
+    expect([coinsFor(sword, build), buildText(sword, build)]).toEqual([1900, '13le3']);
+    expect(shopItem(sword, build)).toMatchObject({ lvl: 13, luck: true, excellentFlags: 0b100 });
+    expect([coinsFor(sword, { high: false, luck: false, option: 0 }), buildText(sword, { high: false, luck: false, option: 0 })]).toEqual([500, '']);
+    expect(boughtItem(sword, '7l')).toMatchObject({ lvl: 7, luck: true });
+    const wing = parseProduct(['12-36-0--0', 'wings', -1, 0, 2, '', 0, 5, 3, 1, 4000, 1000, 3000, 10, 3, 13, 1])!;
+    expect(shopItem(wing, { high: false, luck: false, option: 2 })).toMatchObject({ wingOptions: 0b10 });
+    const plugin = readFileSync('openmu/plugins/GameLogic/MdxShop/ShopBuild.cs', 'utf8');
+    expect(Object.keys(CHOICE)).toEqual(/enum ShopChoice\s*\{([^}]*)\}/.exec(plugin)![1].match(/\w+/g)!.map(name => name[0].toLowerCase() + name.slice(1)));
   });
 
   it('waits for every part of the catalogue and takes a changed price in', () => {

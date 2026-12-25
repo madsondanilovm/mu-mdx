@@ -429,4 +429,6 @@ export default {
   'options.modules.notAsked': 'Не е питан',
   'options.modules.notNeeded': 'Не е нужно',
   'options.modules.forget': 'Забрави',
+  'options.chatTranslate': 'Превеждай чата автоматично',
+  'options.help.chatTranslate': 'Показва на твоя език какво пишат другите, под оригиналния ред. Използва преводача на браузъра или, ако няма такъв, онлайн услугата MyMemory. Шепотът се превежда само с щракване.',
 } satisfies Partial<Record<keyof typeof en, string>>;

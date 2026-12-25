@@ -23,6 +23,9 @@ Also the guild mark (emblem) codec. It has no packet handlers of its own; the ne
 - `MAX_PARTY_MEMBERS`, `INVITE_RANGE_TILES`, `GUILD_SECURITY_CODE_MAX`, `GuildTab`.
 - The guild mark bitmap helpers are `src/core/guildMark.ts` (pure; the actors' guild flag reads them).
 
+- `translateMessage(messageId)`, `canTranslate(line)` (`chatTranslation.ts`, ours): writes a chat line's translation under
+  it, in the player's language: the browser's own translator, else MyMemory. By itself with the `chatTranslate` option.
+
 ## How it works
 - `showSystemMessages` (`m_bShowSystemMessages`) reads `GameOptions.chatSystemMessages`: the chat box's
   button and the Options row are one saved switch (ours; the original starts every session with it on).

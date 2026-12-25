@@ -358,4 +358,6 @@ export default {
   'options.modules.notAsked': '未詢問',
   'options.modules.notNeeded': '不需要',
   'options.modules.forget': '忘記',
+  'options.chatTranslate': '自動翻譯聊天',
+  'options.help.chatTranslate': '在原文下方用你的語言顯示其他玩家的發言。使用瀏覽器內建的翻譯，如果沒有則使用線上服務 MyMemory。密語只有在點擊時才會翻譯。',
 } satisfies Partial<Record<keyof typeof en, string>>;

@@ -81,6 +81,7 @@ const CHAT_COMMANDS: readonly ChatCommand[] = [
   { name: '/offlevel', helpKey: 'cmd.offlevel' },
   { name: '/pkclear', usage: '[char]', helpKey: 'cmd.pkclear' },
   { name: '/reset', helpKey: 'cmd.reset' },
+  { name: '/masterreset', helpKey: 'master.do' },
   { name: '/openware', helpKey: 'cmd.openware', gm: true },
   { name: '/npc', usage: '[id]', helpKey: 'cmd.npc', gm: true },
   { name: '/get', usage: '<stat> [char]', helpKey: 'cmd.get', gm: true },

@@ -418,4 +418,6 @@ export default {
   'options.modules.notAsked': 'لم يسأل',
   'options.modules.notNeeded': 'غير مطلوب',
   'options.modules.forget': 'نسيان',
+  'options.chatTranslate': 'ترجمة الدردشة تلقائيًا',
+  'options.help.chatTranslate': 'يعرض ما يكتبه الآخرون بلغتك تحت السطر الأصلي. يستخدم مترجم المتصفح، وإن لم يوجد فخدمة MyMemory على الإنترنت. لا تُترجم الرسائل الخاصة إلا عند النقر.',
 } satisfies Partial<Record<keyof typeof en, string>>;

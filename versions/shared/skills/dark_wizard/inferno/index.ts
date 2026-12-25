@@ -140,6 +140,8 @@ export const INFERNO_LIGHT: SkillLight = {
 
 export default defineSkill({
   id: 14,
+  // Its look outlives a fast caster's rate: overlapping ones only weigh on the frame.
+  heavyVisualGap: 0.5,
   name: "Inferno",
   // Master numbers with no row of their own that draw as this skill (SKILL_REPLACEMENTS).
   lookAliases: [381],

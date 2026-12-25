@@ -417,4 +417,6 @@ export default {
   'options.modules.notAsked': 'پرسیده نشده',
   'options.modules.notNeeded': 'لازم نیست',
   'options.modules.forget': 'فراموش کن',
+  'options.chatTranslate': 'ترجمه خودکار چت',
+  'options.help.chatTranslate': 'نوشته دیگران را زیر خط اصلی به زبان تو نشان می‌دهد. از مترجم مرورگر استفاده می‌کند و اگر نباشد از سرویس آنلاین MyMemory. پیام‌های خصوصی فقط با کلیک ترجمه می‌شوند.',
 } satisfies Partial<Record<keyof typeof en, string>>;

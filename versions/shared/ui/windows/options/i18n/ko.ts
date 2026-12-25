@@ -379,4 +379,6 @@ export default {
   'options.modules.notAsked': '묻지 않음',
   'options.modules.notNeeded': '필요 없음',
   'options.modules.forget': '잊기',
+  'options.chatTranslate': '채팅 자동 번역',
+  'options.help.chatTranslate': '다른 플레이어의 글을 원문 아래에 내 언어로 보여 줍니다. 브라우저 번역기를 쓰고, 없으면 온라인 서비스 MyMemory를 씁니다. 귓속말은 클릭할 때만 번역합니다.',
 } satisfies Partial<Record<keyof typeof en, string>>;

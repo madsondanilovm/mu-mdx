@@ -404,6 +404,7 @@ export const CATEGORIES: Category[] = [
                 named(CHAT_EMOJI_SIZE_LABEL_KEYS),
                 { indent: true, needs: [needOn('chatEmojis')] }
               ),
+              toggle('chatTranslate'),
               toggle('whisperBeep'),
             ],
           },

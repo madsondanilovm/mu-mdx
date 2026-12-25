@@ -455,4 +455,6 @@ export default {
   'options.modules.notAsked': 'Hindi pa natanong',
   'options.modules.notNeeded': 'Hindi kailangan',
   'options.modules.forget': 'Kalimutan',
+  'options.chatTranslate': 'Awtomatikong isalin ang chat',
+  'options.help.chatTranslate': 'Ipinapakita sa wika mo ang sinusulat ng iba, sa ilalim ng orihinal na linya. Gamit nito ang tagasalin ng browser o, kung wala, ang online na serbisyong MyMemory. Isinasalin lang ang mga bulong kapag nag-click ka.',
 } satisfies Partial<Record<keyof typeof en, string>>;

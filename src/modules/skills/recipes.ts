@@ -172,13 +172,11 @@ const NAMES: Record<number, string> = {
   201: 'Alcohol',
 };
 
-/** `RenderSkillInfo` GlobalText 881: Soul Barrier lasts 60 + Energy/40 s. */
-const soulBarrierSeconds = (energy: number) => 60 + energy / 40;
+/** Ours: every class buff lasts thirty minutes (`openmu/sql/mdx_pvp.sql`, the same ids). */
+const CLASS_BUFF_SECONDS = 1800;
+export const CLASS_BUFFS = [1, 2, 4, 5, 6, 8, 71, 81, 82, 129, 130, 131, 135, 138, 139, 148] as const;
 
-const DURATIONS: Record<number, (energy: number) => number> = {
-  4: soulBarrierSeconds,
-  140: soulBarrierSeconds,
-};
+const DURATIONS: Record<number, (energy: number) => number> = Object.fromEntries(CLASS_BUFFS.map(id => [id, () => CLASS_BUFF_SECONDS]));
 
 export function buffRecipe(effectId: number): BuffRecipe {
   // The pack first: `BuffEffect_<lang>.bmd` is Webzen's own wording and covers

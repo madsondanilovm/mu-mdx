@@ -180,6 +180,8 @@ export const ICE_STORM_LIGHT: SkillLight = {
 
 export default defineSkill({
   id: 39,
+  // Its look outlives a fast caster's rate: overlapping ones only weigh on the frame.
+  heavyVisualGap: 0.5,
   name: "Ice Storm",
   // ReceiveMagicFinish drops eDeBuff_Freeze (WSclient.cpp:3952-3954).
   effect: 56,

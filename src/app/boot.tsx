@@ -19,7 +19,8 @@ import { Session } from '../modules/session';
 import { AppState, UIState } from '../controllers/interface/uiState';
 import { Loading } from '../controllers/loading';
 import { Ecs } from '../ecs/current';
-import { GameOptions } from '@/controllers/settings';
+import { GameOptions, setGameOption } from '@/controllers/settings';
+import { LocalStorage } from '@/core/localStorage';
 import { Social } from '../modules/social/social';
 import { Commands } from '../modules/chat/commands';
 import { GmPanel } from '../modules/gm/gmPanel';
@@ -79,6 +80,13 @@ if (APP_STAGE === 'dev' || QA_ENABLED) {
 
 // Durability / full grid / last potion / buff ending, on the notice banner.
 watchStateWarnings();
+
+// Ours: the skill visual budget is on once for everyone, new or not (fast fighters stacked the same spell over
+// itself); a player who turns it off in the options keeps it off.
+if (!LocalStorage.load('mdx_budget')) {
+  LocalStorage.save('mdx_budget', '1');
+  setGameOption('skillVisualBudget', true);
+}
 
 // The browser tab: the client's name until the player is in, the world's after.
 watchPageTitle();

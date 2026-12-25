@@ -1,6 +1,6 @@
 import { EventBus } from '../../core/eventBus';
 import { isKey } from '../../controllers/interface/keyBindings';
-import { isAttackableEntity } from './attackSystem';
+import { canAttackPlayer, isAttackableEntity } from './attackSystem';
 import type { Entity, ISystemFactory } from '../world';
 
 /**
@@ -34,7 +34,7 @@ export const TargetCycleSystem: ISystemFactory = world => {
   const candidates = (hero: Entity): Entity[] => {
     const list: Entity[] = [];
     for (const e of world.netObjsQuery.entities) {
-      if (!e.transform || !isAttackableEntity(world, e)) continue;
+      if (!e.transform || !(isAttackableEntity(world, e) || canAttackPlayer(world, e, false))) continue;
       if (tileDistance(hero, e) > TARGET_RANGE) continue;
       list.push(e);
     }

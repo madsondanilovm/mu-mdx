@@ -15,4 +15,7 @@ export default {
   'chat.emoji.button': 'Emoji',
   'chat.emoji.recent': 'Dùng gần đây',
   'chat.latest': 'Về tin nhắn mới nhất',
+  'chat.translate': 'Dịch',
+  'chat.sameLanguage': 'Dòng này đã là ngôn ngữ của bạn.',
+  'chat.translateFailed': 'Hiện chưa dịch được.',
 } satisfies Partial<Record<keyof typeof en, string>>;

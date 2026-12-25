@@ -444,4 +444,6 @@ export default {
   'options.modules.notAsked': 'Δεν ερωτήθηκε',
   'options.modules.notNeeded': 'Δεν χρειάζεται',
   'options.modules.forget': 'Λήθη',
+  'options.chatTranslate': 'Αυτόματη μετάφραση του chat',
+  'options.help.chatTranslate': 'Δείχνει στη γλώσσα σου τι γράφουν οι άλλοι, κάτω από την αρχική γραμμή. Χρησιμοποιεί τον μεταφραστή του browser ή, αν δεν υπάρχει, την online υπηρεσία MyMemory. Οι ψίθυροι μεταφράζονται μόνο με κλικ.',
 } satisfies Partial<Record<keyof typeof en, string>>;

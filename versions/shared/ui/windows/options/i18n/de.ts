@@ -479,4 +479,6 @@ export default {
   'options.modules.notAsked': 'Nicht gefragt',
   'options.modules.notNeeded': 'Nicht nötig',
   'options.modules.forget': 'Vergessen',
+  'options.chatTranslate': 'Chat automatisch übersetzen',
+  'options.help.chatTranslate': 'Zeigt unter der Originalzeile in deiner Sprache, was andere schreiben. Nutzt den Übersetzer des Browsers oder, falls keiner da ist, den Onlinedienst MyMemory. Flüsternachrichten werden nur per Klick übersetzt.',
 } satisfies Partial<Record<keyof typeof en, string>>;

@@ -421,4 +421,6 @@ export default {
   'options.modules.notAsked': 'پوچھا نہیں گیا',
   'options.modules.notNeeded': 'ضرورت نہیں',
   'options.modules.forget': 'بھول جائیں',
+  'options.chatTranslate': 'چیٹ کا خودکار ترجمہ',
+  'options.help.chatTranslate': 'دوسروں کی لکھی بات اصل سطر کے نیچے آپ کی زبان میں دکھاتا ہے۔ براؤزر کا مترجم استعمال کرتا ہے، اور نہ ہو تو آن لائن سروس MyMemory۔ نجی پیغامات کا ترجمہ صرف کلک پر ہوتا ہے۔',
 } satisfies Partial<Record<keyof typeof en, string>>;

@@ -1,0 +1,97 @@
+@gold: #d9a84e;
+@line: #6e5330;
+
+// A bookmark on the left edge, between the hero plate and the chat.
+.md-guide-tab {
+  position: absolute;
+  left: 0;
+  top: max(165px, 24%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 9px 5px;
+  color: #ffdf9c;
+  background: linear-gradient(90deg, #15110df2, #3b2917f2);
+  border: 1px solid #a77d3f;
+  border-left: 0;
+  border-radius: 0 8px 8px 0;
+  box-shadow: 0 2px 8px #0009;
+  font: 700 12px/1 'Trebuchet MS', 'Segoe UI', Arial, sans-serif;
+  letter-spacing: 1px;
+  cursor: pointer;
+  pointer-events: auto;
+  user-select: none;
+
+  svg { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 1.3; stroke-linejoin: round; }
+  span { writing-mode: vertical-rl; transform: rotate(180deg); }
+  &:hover, &[aria-pressed='true'] { color: #fff3d0; border-color: #ffdc8a; }
+}
+
+.md-guide {
+  position: absolute;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  padding: 12px 16px 14px;
+  color: #eadfcb;
+  background: radial-gradient(500px 180px at 50% -40px, #5a3d1c55, transparent), linear-gradient(180deg, #211a13f9, #100d0afb);
+  border: 1px solid #a77d3f;
+  box-shadow: inset 0 0 0 3px #0d0a07, inset 0 0 0 4px @line, 0 16px 50px #000c;
+  font: 14px/1.45 'Trebuchet MS', 'Segoe UI', Arial, sans-serif;
+  pointer-events: auto;
+  user-select: none;
+
+  h2, h3, h4, p { margin: 0; }
+  h2, h3, h4 { color: #ffe6ad; font-family: Cinzel, Georgia, serif; }
+  h2 { font-size: 21px; }
+  h3 { font-size: 18px; margin-bottom: 8px; }
+  h4 { font-size: 15px; margin: 14px 0 6px; }
+  small { color: #b8a078; }
+  button { font: inherit; cursor: pointer; }
+  header { display: flex; justify-content: space-between; align-items: center; padding-bottom: 8px; border-bottom: 1px solid @line; }
+  .guide-close { padding: 0 10px; font-size: 20px; color: #f0dcb8; background: #28211d; border: 1px solid @line; border-radius: 6px; }
+
+  .guide-body { flex: 1; min-height: 0; display: flex; gap: 14px; padding-top: 10px; }
+  nav { flex: none; width: 162px; display: flex; flex-direction: column; gap: 4px; overflow-y: auto; }
+  nav button {
+    padding: 8px 10px; text-align: start; line-height: 1.2; color: #d8c6a4; background: #17120e; border: 1px solid #3c2e1d; border-radius: 6px;
+    &:hover { color: #fff3da; border-color: @line; }
+    &[aria-pressed='true'] { color: #2b1703; font-weight: 700; border-color: #ffe7a8; background: linear-gradient(180deg, #ffdc8a, #d99b34 60%, #b8761f); }
+  }
+  article { flex: 1; min-width: 0; overflow-y: auto; padding-inline-end: 8px; scrollbar-color: #84643b #171418; user-select: text; }
+
+  ul, ol { margin: 8px 0; padding-inline-start: 22px; }
+  li { margin-bottom: 7px; }
+  li::marker { color: @gold; font-weight: 700; }
+  table { width: 100%; margin: 10px 0 6px; border-collapse: collapse; font-size: 13px; font-variant-numeric: tabular-nums; }
+  th { padding: 6px 8px; text-align: start; color: @gold; border-bottom: 1px solid @line; }
+  td { padding: 5px 8px; border-bottom: 1px solid #33281b; }
+  td:first-child { white-space: nowrap; }
+  tr:nth-child(even) td { background: #ffffff08; }
+  dl { display: grid; grid-template-columns: 74px 1fr; gap: 6px 10px; margin: 6px 0 12px; }
+  dl.is-wide { grid-template-columns: 112px 1fr; }
+  dt { color: #ffd98a; font-weight: 700; }
+  dd { margin: 0; }
+  .guide-news { padding: 9px 12px; color: #ffe9bf; background: #3a271455; border: 1px solid @line; border-inline-start: 3px solid @gold; border-radius: 6px; }
+  .guide-gold {
+    margin-top: 6px; padding: 9px 18px; font-weight: 700; color: #2b1703; border: 1px solid #ffe7a8; border-radius: 7px;
+    background: linear-gradient(180deg, #ffdc8a, #d99b34 55%, #a96817);
+    &:hover { filter: brightness(1.1); }
+  }
+
+  &.is-mobile {
+    position: fixed;
+    inset: 0;
+    padding-bottom: max(14px, env(safe-area-inset-bottom));
+  }
+}
+
+// Upright phone: the pages run across the top instead of down the side.
+@media (max-width: 620px) {
+  .md-guide.is-mobile {
+    .guide-body { flex-direction: column; }
+    nav { width: auto; flex-direction: row; overflow-x: auto; }
+    nav button { flex: none; }
+  }
+}

@@ -8,7 +8,7 @@ import { MonsterActionType, PlayerAction, ServerPlayerActionType } from '@versio
 import { MonsterSkillAnimationPacket, ObjectAnimationPacket, ObjectGotKilledPacket, ObjectHitExtendedPacket, ObjectHitPacket, RageAttackPacket, RageAttackRangeResponsePacket, SkillAnimationPacket } from '@versions/shared/packets/ServerToClientPackets';
 import { TargetedSkillPacket } from '@versions/shared/packets/ClientToServerPackets';
 import { Session } from '../session';
-import { ServerToClientActionMap, resolveGenderedAction } from '@/controllers/anim/playerActionMapper';
+import { isBlowOrCast, ServerToClientActionMap, resolveGenderedAction } from '@/controllers/anim/playerActionMapper';
 import { Hero } from '@/modules/hero';
 import { Ecs } from '@/ecs/current';
 import { attackInputOf, attackPoseOf, monsterNumberOf, playCastAnimation, playTrapSounds, resumeHeroCastClip, setMonsterClip } from './clips';
@@ -236,7 +236,10 @@ function applyObjectHit(p: ObjectHitView) {
     mount !== 'uniria' &&
     mount !== 'dinorant' &&
     mount !== 'horse' &&
-    !combat.clipIgnoresHit(obj.playerAnimation.action)
+    !combat.clipIgnoresHit(obj.playerAnimation.action) &&
+    // Ours: a blow never cuts another blow short. At our attack speeds the hits come faster than a swing or a
+    // spin lasts, and both fighters stood flinching.
+    !isBlowOrCast(obj.playerAnimation.action)
   ) {
     const anim = obj.playerAnimation;
     if (anim.action !== PlayerAction.PLAYER_DIE1) {
@@ -253,7 +256,7 @@ function applyObjectHit(p: ObjectHitView) {
         obj.modelObject.restartAction();
       }
       anim.action = shock;
-      if (obj.pathfinding) obj.pathfinding.path = null; // c->Movement = false
+      // The original stops the walk too (`c->Movement = false`); the server walks on, and under steady blows the hero could not move.
     }
   }
 

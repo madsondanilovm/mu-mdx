@@ -24,6 +24,8 @@ import { MOUSE_UPDATE_SECONDS_MAX } from '../../controllers/combat/inputGate';
 import { skillDefinition } from '@versions/shared/skills/skillsDatabase';
 import { truncatePathWithinRange } from '../../controllers/actors/approachPath';
 import { isHostilePlayer } from '../../controllers/combat/playerTarget';
+import { pkMode } from '../../controllers/combat/pkMode';
+import { Social } from '../../modules/social/social';
 import { duelEnemyId } from '../../modules/events/duel';
 import { ammoInHand, ammoReload, type Hands } from '../../controllers/combat/weaponRange';
 import { InventoryConstants } from '@/core/inventoryConstants';
@@ -110,7 +112,7 @@ export function isNpcOrTrapType(type: number): boolean {
   return false;
 }
 
-/** The attackable body nearest the hero within `range` tiles: the touch attack button's pick. */
+/** The attackable body nearest the hero within `range` tiles, a player too in PK mode: the touch attack button's pick. */
 export function nearestAttackable(world: Parameters<ISystemFactory>[0], range: number): Entity | null {
   const from = world.playerEntity?.transform?.pos;
   if (!from) return null;
@@ -120,7 +122,7 @@ export function nearestAttackable(world: Parameters<ISystemFactory>[0], range: n
     const pos = e.transform?.pos;
     if (!pos) continue;
     const d = (pos.x - from.x) ** 2 + (pos.z - from.z) ** 2;
-    if (d > bestSq || !isAttackableEntity(world, e)) continue;
+    if (d > bestSq || !(isAttackableEntity(world, e) || canAttackPlayer(world, e, false))) continue;
     best = e;
     bestSq = d;
   }
@@ -190,7 +192,8 @@ export function isAttackablePlayer(
 /**
  * `CheckAttack` on another player, in full: `isAttackablePlayer` plus the
  * rule that makes them fair game - the duel, their PK state, or Ctrl held
- * (`controllers/combat/playerTarget`). What both click paths test.
+ * (`controllers/combat/playerTarget`). What both click paths test. PK mode
+ * holds Ctrl for the player, the hero's own party aside.
  */
 export function canAttackPlayer(
   world: Parameters<ISystemFactory>[0],
@@ -199,8 +202,13 @@ export function canAttackPlayer(
 ): boolean {
   return (
     isAttackablePlayer(world, e) &&
-    isHostilePlayer(e, { duelEnemyId: duelEnemyId(), ctrl })
+    isHostilePlayer(e, { duelEnemyId: duelEnemyId(), ctrl: ctrl || (pkMode.on && !isPartyMate(e)) })
   );
+}
+
+function isPartyMate(e: Entity): boolean {
+  const name = e.objectNameInWorld?.trimEnd();
+  return !!name && Social.partyMembers.some(m => m.name.trimEnd() === name);
 }
 
 function directionCode(dx: number, dy: number): number {

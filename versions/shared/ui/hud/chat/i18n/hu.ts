@@ -15,4 +15,7 @@ export default {
   'chat.emoji.button': 'Emojik',
   'chat.emoji.recent': 'Nemrég használt',
   'chat.latest': 'Vissza a legújabb üzenetekhez',
+  'chat.translate': 'Fordítás',
+  'chat.sameLanguage': 'Ez a sor már a te nyelveden van.',
+  'chat.translateFailed': 'A fordítás most nem elérhető.',
 } satisfies Partial<Record<keyof typeof en, string>>;

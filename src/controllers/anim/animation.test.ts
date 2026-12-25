@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { PlayerAction as A, ServerPlayerActionType } from '@versions/shared/objects/enum';
 import { AnimationRegistry, animations, defineAnimation } from './animation';
 import { playerActionEnumSource, replacePlayerActionEnum, PLAYER_ACTION_ENUM_MARK } from './playerActionEnum';
+import { isBlowOrCast } from './playerActionMapper';
 import { playerFrameSpeedScale, playerPlaySpeed } from './playSpeed';
 
 const fist = defineAnimation({ action: 1, name: 'PLAYER_B', aliases: ['PLAYER_A_END'], speed: 0.3, serverActions: [ServerPlayerActionType.Attack1] });
@@ -54,4 +55,8 @@ describe('player clip lookups', () => {
     expect(playerPlaySpeed(above)).toBe(0.4);
     expect(playerFrameSpeedScale(below, 4, true)).toBe(1);
   });
+});
+
+it('tells a blow or a cast, which a hit never cuts short, from a flinch or an emote', () => {
+  expect([A.PLAYER_ATTACK_SKILL_WHEEL, A.PLAYER_SKILL_HAND1, A.PLAYER_SHOCK, A.PLAYER_GREETING1].map(isBlowOrCast)).toEqual([true, true, false, false]);
 });

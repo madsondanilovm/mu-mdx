@@ -312,6 +312,7 @@ export const Social = new (class _Social {
       guildCreationPending: observable,
       guildKickPrompt: observable,
       addChatLine: action,
+      addTranslation: action,
       openChatInput: action,
       closeChatInput: action,
       setChatFilter: action,
@@ -466,6 +467,18 @@ export const Social = new (class _Social {
     if (this.chatLogEndId !== null && this.chatLines[0].id > this.chatLogEndId) {
       this.chatLogEndId = null;
     }
+  }
+
+  /** Rows with a message's translation, right under it (chatTranslation.ts). Nothing when it left the log meanwhile. */
+  addTranslation(messageId: number, text: string): void {
+    const at = this.chatLines.findLastIndex(line => line.messageId === messageId);
+    if (at < 0) return;
+    const { sender, type, at: time } = this.chatLines[at];
+    const own = this.nextLineId;
+    const rows: ChatLine[] = splitChatLine('', text, CHAT_LOG_CLIENT_WIDTH, chatTextWidth).map(part => ({
+      id: this.nextLineId++, messageId: own, sender, type, at: time, text: part, continued: true, translated: true,
+    }));
+    this.chatLines = [...this.chatLines.slice(0, at + 1), ...rows, ...this.chatLines.slice(at + 1)].slice(-MAX_CHAT_LINES);
   }
 
   /**

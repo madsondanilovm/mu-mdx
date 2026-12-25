@@ -425,4 +425,6 @@ export default {
   'options.modules.notAsked': 'Nije upitano',
   'options.modules.notNeeded': 'Nije potrebno',
   'options.modules.forget': 'Zaboravi',
+  'options.chatTranslate': 'Automatski prevodi čet',
+  'options.help.chatTranslate': 'Prikazuje na tvom jeziku šta drugi pišu, ispod originalnog reda. Koristi prevodilac pregledača ili, ako ga nema, onlajn uslugu MyMemory. Šaputanja se prevode samo na klik.',
 } satisfies Partial<Record<keyof typeof en, string>>;

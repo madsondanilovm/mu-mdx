@@ -1,6 +1,6 @@
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import { PVP_SQUARE, inPvpSquare } from './pvpSquare';
+import { LETTERING, PVP_SQUARE, inPvpSquare } from './pvpSquare';
 
 describe('the PvP square of Lorencia', () => {
   it('holds the fountain and stops short of the planters', () => {
@@ -8,6 +8,12 @@ describe('the PvP square of Lorencia', () => {
     expect(inPvpSquare(144.9, 131.9)).toBe(true);
     expect(inPvpSquare(145, 130)).toBe(false);
     expect(inPvpSquare(136, 132)).toBe(false);
+  });
+
+  // An SVG failed to load on some machines and the square showed a red and black checkerboard.
+  it('writes MDx Arena with a picture every browser can load', () => {
+    expect(LETTERING.file).toMatch(/\.webp$/);
+    expect(existsSync(`public${LETTERING.file}`)).toBe(true);
   });
 
   // The server opens the tiles and forgives the kill: both sides must mean the same square.

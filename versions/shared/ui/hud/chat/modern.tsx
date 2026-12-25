@@ -3,6 +3,7 @@ import { observer } from 'mobx-react-lite';
 import { runInAction } from 'mobx';
 import { t, type TextKey } from '@/i18n';
 import { uiClick } from '@/controllers/sound/sfx';
+import { GameOptions, setGameOption } from '@/controllers/settings';
 import { Social } from '@/modules/social/social';
 import { Messenger } from '@/modules/friends/messenger';
 import { CHAT_FILTERS, CHAT_INPUT_MODES, ChatLineType, type ChatInputMode, type ChatLine } from '@/modules/chat/chat';
@@ -67,6 +68,7 @@ const GEAR = 'M8 10.500a2.500 2.500 0 1 0 0-5 2.500 2.500 0 0 0 0 5M8 1.500v2M8 
 const Settings = observer(() => (
   <div className="chat-settings">
     <button type="button" aria-pressed={Social.showSystemMessages} onClick={uiClick(() => Social.toggle('showSystemMessages'))}>{t('chat.system')}</button>
+    <button type="button" aria-pressed={GameOptions.chatTranslate} onClick={uiClick(() => setGameOption('chatTranslate', !GameOptions.chatTranslate))}>{t('options.chatTranslate')}</button>
     <button type="button" aria-pressed={Social.blockWhisper} onClick={uiClick(() => Social.toggle('blockWhisper'))}>{t('chat.blockWhisper')}</button>
     <button type="button" onClick={uiClick(() => Social.cycleChatLogSize())}>{t('chat.size')} · {Social.chatLogLines}</button>
     <button type="button" onClick={uiClick(() => Social.cycleChatLogAlpha())}>{t('chat.alpha')} · {Math.round(Social.chatLogAlpha * 100)}%</button>

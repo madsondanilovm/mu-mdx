@@ -443,4 +443,6 @@ export default {
   'options.modules.notAsked': 'Nie pytano',
   'options.modules.notNeeded': 'Niepotrzebna',
   'options.modules.forget': 'Zapomnij',
+  'options.chatTranslate': 'Tłumacz czat automatycznie',
+  'options.help.chatTranslate': 'Pokazuje pod oryginalną linią, co piszą inni, w twoim języku. Używa tłumacza przeglądarki, a gdy go nie ma, usługi online MyMemory. Szepty są tłumaczone tylko po kliknięciu.',
 } satisfies Partial<Record<keyof typeof en, string>>;

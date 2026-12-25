@@ -427,4 +427,6 @@ export default {
   'options.modules.notAsked': 'Nedotázáno',
   'options.modules.notNeeded': 'Není potřeba',
   'options.modules.forget': 'Zapomenout',
+  'options.chatTranslate': 'Překládat chat automaticky',
+  'options.help.chatTranslate': 'Pod původním řádkem ukáže ve tvém jazyce, co píší ostatní. Používá překladač prohlížeče, a když chybí, online službu MyMemory. Šepot se překládá jen po kliknutí.',
 } satisfies Partial<Record<keyof typeof en, string>>;

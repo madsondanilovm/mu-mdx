@@ -8,6 +8,7 @@ import { uiClick } from '@/controllers/sound/sfx';
 import { Social } from '@/modules/social/social';
 import { useIsMobile } from '@/controllers/interface/mobile';
 import { t } from '@/i18n';
+import { PkMode } from '../pk_mode';
 import { cornerPanelSpan } from '../minimap/corner';
 
 /** The party list's plates (77 stage px, 2 in from their edge), which this sits left of. */
@@ -73,6 +74,7 @@ export const CameraReset = observer(() => {
           </>
         )}
       </div>
+      <PkMode mobile={mobile} />
     </div>
   );
 });
