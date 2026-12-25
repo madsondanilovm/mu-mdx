@@ -26,4 +26,6 @@ export default {
   'mdShop.o.damageDecrease': 'Każdy cios zadaje ci mniej obrażeń.',
   'mdShop.o.reflect': 'Część obrażeń wraca do tego, kto cię uderzył.',
   'mdShop.o.ignoreDefense': 'Czasem cios przebija całą obronę.',
+  'mdShop.needs': 'Wymaga {count} zrobionych Master Resetów',
+  'mdShop.err.need': 'W MD Shop najlepsze części +13, doskonałe części i skrzydła poziomu 2 są za monety tylko dla tych, którzy zrobili już od 1 do 3 Master Resetów.',
 } satisfies Partial<Record<keyof typeof en, string>>;

@@ -22,6 +22,7 @@ describe('Master Reset', () => {
     const plugin = readFileSync('openmu/plugins/GameLogic/MdxMaster/MasterResetPlugIn.cs', 'utf8');
     const wings = Number(/ThirdWingMasters = (\d+);/.exec(readFileSync('openmu/plugins/GameLogic/MdxShop/ShopCatalogue.cs', 'utf8'))?.[1]);
     const rule = (name: string) => Number(new RegExp(`const int ${name} = ([\\d_]+);`).exec(plugin)?.[1].replaceAll('_', ''));
-    expect({ zen: rule('Zen'), options: rule('MaxOptions'), wings }).toEqual(MASTER_RESET);
+    const power = Number(/const int Most = (\d+);/.exec(readFileSync('openmu/plugins/GameLogic/MdxMaster/MasterPowerPlugIn.cs', 'utf8'))?.[1]);
+    expect({ zen: rule('Zen'), options: rule('MaxOptions'), wings, power }).toEqual(MASTER_RESET);
   });
 });

@@ -16,13 +16,13 @@ using MUnique.OpenMU.PlugIns;
 
 /// <summary>
 /// Gives OpenMU's bots a life: newbies on the starting maps, veterans on the hard ones and the rest levelling
-/// their way up; and shop keepers in the towns (<see cref="ShopKeepers"/>). They never speak and never attack
-/// first; OpenMU's own self defense and revenge hit back who attacks them. The hunters run only with MU_BOTS=on and the keepers only with MU_SHOPS=on, beside
+/// their way up. They never speak and never attack first; OpenMU's own self defense and revenge hit back who attacks
+/// them. They run only with MU_BOTS=on, beside
 /// OpenMU's own bot feature, which stays off: that one would spread them over all game servers.
 /// See ../../../readme.md.
 /// </summary>
 [PlugIn]
-[Display(Name = "MDx Bots", Description = "The server's bots and their shops: names, maps and goods (MU_BOTS, MU_SHOPS).")]
+[Display(Name = "MDx Bots", Description = "The server's bots: names and maps (MU_BOTS).")]
 [Guid("c1f2a6de-54b7-4b0e-9c39-0a7e6d2f8b15")]
 public class MdxBotsPlugIn : IPeriodicTaskPlugIn, IPlayerStateChangedPlugIn
 {
@@ -37,11 +37,9 @@ public class MdxBotsPlugIn : IPeriodicTaskPlugIn, IPlayerStateChangedPlugIn
     private static readonly TimeSpan RollCall = TimeSpan.FromMinutes(1);
 
     private static readonly bool HasHunters = Environment.GetEnvironmentVariable("MU_BOTS") == "on";
-    private static readonly bool HasShops = Environment.GetEnvironmentVariable("MU_SHOPS") == "on";
 
     private readonly ConditionalWeakTable<BotPlayer, Mind> _minds = new();
     private readonly BotManager _manager = new();
-    private readonly ShopKeepers _shops = new();
     private readonly DateTime _startUtc = DateTime.UtcNow + StartupDelay;
     private DateTime _nextRollCallUtc;
     private bool _created;
@@ -51,7 +49,7 @@ public class MdxBotsPlugIn : IPeriodicTaskPlugIn, IPlayerStateChangedPlugIn
     public async ValueTask ExecuteTaskAsync(GameContext gameContext)
     {
         // All of them on the first game server, the one the players are on.
-        if (!(HasHunters || HasShops) || gameContext is not IGameServerContext { Id: 0 } || DateTime.UtcNow < this._startUtc
+        if (!HasHunters || gameContext is not IGameServerContext { Id: 0 } || DateTime.UtcNow < this._startUtc
             || Interlocked.CompareExchange(ref this._running, 1, 0) != 0)
         {
             return;
@@ -60,17 +58,8 @@ public class MdxBotsPlugIn : IPeriodicTaskPlugIn, IPlayerStateChangedPlugIn
         var logger = gameContext.LoggerFactory.CreateLogger<MdxBotsPlugIn>();
         try
         {
-            if (HasHunters)
-            {
-                await this.CallRollAsync(gameContext, logger).ConfigureAwait(false);
-            }
-
+            await this.CallRollAsync(gameContext, logger).ConfigureAwait(false);
             var players = await gameContext.GetPlayersAsync().ConfigureAwait(false);
-            if (HasShops)
-            {
-                await this._shops.TickAsync(gameContext, players, logger).ConfigureAwait(false);
-            }
-
             foreach (var bot in players.OfType<BotPlayer>())
             {
                 if (this.MindOf(bot) is { } mind && bot.IsAlive && bot.CurrentMap is not null && bot.PlayerState.CurrentState == PlayerState.EnteredWorld)

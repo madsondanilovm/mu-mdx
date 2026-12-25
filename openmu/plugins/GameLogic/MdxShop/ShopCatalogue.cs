@@ -34,6 +34,14 @@ internal sealed record ShopProduct(string Id, string Category, ItemDefinition? I
     public long CoinsFor(ShopBuild build) =>
         (long)this.Price + (build.Level > 0 ? this.HighPrice : 0) + (build.Luck ? this.LuckPrice : 0) + (build.Options.Count > 0 ? this.ExcellentPrice : 0);
 
+    /// <summary>Master Resets a character must have done before coins buy the piece: plain, at the top level, with an excellent option.</summary>
+    public int[] Needs => this.Item is not { } item || this.Choice is ShopChoice.None ? [0, 0, 0]
+        : this.Choice is ShopChoice.ThirdWing ? [5, 5, 5]
+        : item.Group == 12 && ShopCatalogue.SecondWings.Contains(item.Number) ? [1, 2, 3]
+        : [0, ShopCatalogue.TierOf(item) - 1, this.Choice is ShopChoice.Excellent ? ShopCatalogue.TierOf(item) : 0];
+
+    public int NeedOf(ShopBuild build) => this.Needs[build.Options.Count > 0 ? 2 : build.Level > 0 ? 1 : 0];
+
     public ShopProduct With(ShopChange change) => this with
     {
         Price = change.Price, Daily = change.Daily, Tag = change.Tag, OnSale = change.OnSale,
@@ -87,6 +95,11 @@ internal static class ShopCatalogue
 
     private static readonly HashSet<string> Shown =
         ["vip-30", "vip-7", "14-162-0--0", "14-163-0--0", "13-37-0-black-30", "13-37-0-gold-30", "13-80-0--30", "13-64-0--30", "12-5-0--0", "12-4-0--0", "12-3-0--0", "14-13-0--0", "14-14-0--0", "14-16-0--0"];
+
+    internal static readonly HashSet<short> SecondWings = [3, 4, 5, 6, 42, 49];
+
+    /// <summary>How good a piece is, 1 to 3: what an option of it costs in Master Resets, and how many one must have done to buy it.</summary>
+    internal static int TierOf(ItemDefinition item) => item.MaximumSockets > 0 || item.DropLevel >= 100 ? 3 : item.DropLevel >= 60 ? 2 : 1;
 
     public static List<ShopProduct> Build(GameConfiguration configuration)
     {
@@ -144,7 +157,7 @@ internal static class ShopCatalogue
             HighPrice = product.Price,
             LuckPrice = Math.Max(10, product.Price / 50 * 10),
             ExcellentPrice = choice == ShopChoice.Excellent ? product.Price : 0,
-            MasterPrice = choice == ShopChoice.Excellent ? 1 : 0,
+            MasterPrice = choice == ShopChoice.Excellent ? TierOf(product.Item!) : 0,
         },
     };
 

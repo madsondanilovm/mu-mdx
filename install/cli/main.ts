@@ -8,6 +8,7 @@ import { adopt } from './commands/adopt';
 import { discord } from './commands/discord';
 import { mail } from './commands/mail';
 import { mailOn } from './render/mail';
+import { applyMdxRules } from './mdxRules';
 import { backupNow, configure, logs, restoreBackup, status, uninstall, update } from './commands/manage';
 
 const HELP = `mu [command]
@@ -18,6 +19,7 @@ const HELP = `mu [command]
   config       change address, passwords, features or the OpenMU version
   status       what is running and answering
   restart-game restart OpenMU and its proxy, then check status
+  rules        apply the MDx game rules again (update does it)
   logs [svc]   follow the logs (proxy, openmu-startup, cashshop, ...)
   backup       back up the database, all service data and the mail server
   restore [d]  put a backup back
@@ -82,6 +84,11 @@ try {
       const { Stack } = await import('./docker');
       await new Stack(c, p).restartGame();
       await status(c, p);
+      break;
+    }
+    case 'rules': {
+      const { Stack } = await import('./docker');
+      await applyMdxRules(new Stack(await needsConfig(), p));
       break;
     }
     case 'logs':

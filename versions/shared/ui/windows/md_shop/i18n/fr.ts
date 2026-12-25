@@ -26,4 +26,6 @@ export default {
   'mdShop.o.damageDecrease': 'Chaque coup vous fait moins de dégâts.',
   'mdShop.o.reflect': 'Une partie des dégâts retourne à l\'attaquant.',
   'mdShop.o.ignoreDefense': 'De temps en temps, un coup traverse toute la défense.',
+  'mdShop.needs': 'Il faut {count} Master Resets faits',
+  'mdShop.err.need': 'Au MD Shop, les meilleures pièces +13, les excellentes et les ailes de niveau 2 ne se vendent contre des pièces qu\'à ceux qui ont déjà fait 1 à 3 Master Resets.',
 } satisfies Partial<Record<keyof typeof en, string>>;

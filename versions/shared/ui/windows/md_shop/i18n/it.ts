@@ -26,4 +26,6 @@ export default {
   'mdShop.o.damageDecrease': 'Subisci meno danni da ogni colpo.',
   'mdShop.o.reflect': 'Parte del danno torna a chi ti ha colpito.',
   'mdShop.o.ignoreDefense': 'Ogni tanto un colpo attraversa tutta la difesa.',
+  'mdShop.needs': 'Servono {count} Master Reset fatti',
+  'mdShop.err.need': 'Nel MD Shop i migliori pezzi +13, gli eccellenti e le ali di livello 2 si vendono per monete solo a chi ha già fatto da 1 a 3 Master Reset.',
 } satisfies Partial<Record<keyof typeof en, string>>;

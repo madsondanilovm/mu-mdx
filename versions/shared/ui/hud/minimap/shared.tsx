@@ -8,6 +8,7 @@ import { MinimapMarkerKind, type MinimapMarker } from '@/controllers/terrain/min
 import { isNpcOrTrapType } from '@/ecs/systems/attackSystem';
 import { monsterRegistry } from '@/controllers/monsters';
 import { MDX_HUNT_SPOTS } from '@versions/shared/maps/mdxHuntSpots';
+import { ARENA_SPOTS } from '@versions/shared/maps/stadium/arena';
 import { useMuSprite } from '@/controllers/interface/components/mu_sprite';
 import { MuButton } from '@/controllers/interface/components/mu_button';
 import { mapRotation } from './rotation';
@@ -101,7 +102,7 @@ export function useHuntMarkers(active: boolean, map: number | undefined): Minima
   }, [active, map]);
   if (!active || map === undefined) return NO_MARKERS;
   return [
-    ...MDX_HUNT_SPOTS.filter(s => s.map === map).map(s => ({
+    ...[...MDX_HUNT_SPOTS, ...ARENA_SPOTS.map(s => ({ ...s, map: 6 }))].filter(s => s.map === map).map(s => ({
       kind: MinimapMarkerKind.HuntSpot, x: s.x, y: s.y, rotation: 0, name: 'Spot BK',
     })),
     ...live,

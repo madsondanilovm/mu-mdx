@@ -4,7 +4,6 @@ import { rmSync } from 'node:fs';
 import { backup, listBackups, restore } from '../backup';
 import type { Config } from '../config';
 import { Stack } from '../docker';
-import { applyMdxRules } from '../mdxRules';
 import { must, run } from '../exec';
 import { checks, settledChecks } from '../health';
 import { isWindows, type Paths } from '../paths';
@@ -69,7 +68,8 @@ export async function update(c: Config, p: Paths): Promise<void> {
     saveState(c, p);
     await buildAll(stack, logFile(p, 'update'));
     await ui.task('Restarting', () => stack.upAndRejoin());
-    await ui.task('Applying MDx game rules', () => applyMdxRules(stack));
+    // By the new version's own code: this one still has the list of rules from before the pull.
+    await ui.task('Applying MDx game rules', () => must(process.execPath, [join(p.repo, 'install', 'cli', 'main.ts'), 'rules']));
     const failed = (await ui.task('Waiting for every service to answer', () => settledChecks(() => checks(stack)))).filter(r => !r.ok);
     if (failed.length) throw new Error(`Not answering after the update: ${failed.map(f => f.name).join(', ')}`);
     ui.outro('Updated.');

@@ -26,4 +26,6 @@ export default {
   'mdShop.o.damageDecrease': 'คุณได้รับความเสียหายน้อยลงทุกครั้ง',
   'mdShop.o.reflect': 'ความเสียหายบางส่วนสะท้อนกลับไปหาผู้โจมตี',
   'mdShop.o.ignoreDefense': 'บางครั้งการโจมตีทะลุการป้องกันทั้งหมด',
+  'mdShop.needs': 'ต้องทำ Master Reset แล้ว {count} ครั้ง',
+  'mdShop.err.need': 'ใน MD Shop ของ +13 ที่ดีที่สุด ของ excellent และปีกเลเวล 2 ขายด้วยเหรียญเฉพาะผู้ที่ทำ Master Reset แล้ว 1 ถึง 3 ครั้ง',
 } satisfies Partial<Record<keyof typeof en, string>>;

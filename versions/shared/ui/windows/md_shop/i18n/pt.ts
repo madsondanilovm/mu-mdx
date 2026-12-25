@@ -137,4 +137,6 @@ export default {
   'mdShop.o.damageDecrease': 'Você recebe menos dano de cada golpe.',
   'mdShop.o.reflect': 'Parte do dano volta para quem bateu em você.',
   'mdShop.o.ignoreDefense': 'De vez em quando um golpe atravessa toda a defesa.',
+  'mdShop.needs': 'Precisa de {count} Master Resets feitos',
+  'mdShop.err.need': 'No MD Shop, as melhores peças +13, as excelentes e as asas level 2 só são vendidas por moedas a quem já fez de 1 a 3 Master Resets.',
 } satisfies Partial<Record<keyof typeof en, string>>;

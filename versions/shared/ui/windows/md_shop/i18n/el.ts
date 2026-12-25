@@ -26,4 +26,6 @@ export default {
   'mdShop.o.damageDecrease': 'Δέχεσαι λιγότερη ζημιά από κάθε χτύπημα.',
   'mdShop.o.reflect': 'Μέρος της ζημιάς επιστρέφει σε όποιον σε χτύπησε.',
   'mdShop.o.ignoreDefense': 'Πού και πού ένα χτύπημα περνά όλη την άμυνα.',
+  'mdShop.needs': 'Χρειάζονται {count} Master Resets',
+  'mdShop.err.need': 'Στο MD Shop τα καλύτερα κομμάτια +13, τα εξαιρετικά και τα φτερά επιπέδου 2 πωλούνται με νομίσματα μόνο σε όποιον έχει ήδη κάνει 1 έως 3 Master Resets.',
 } satisfies Partial<Record<keyof typeof en, string>>;

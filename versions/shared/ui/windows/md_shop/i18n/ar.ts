@@ -26,4 +26,6 @@ export default {
   'mdShop.o.damageDecrease': 'تتلقى ضررًا أقل من كل ضربة.',
   'mdShop.o.reflect': 'يعود جزء من الضرر إلى من ضربك.',
   'mdShop.o.ignoreDefense': 'من حين لآخر تخترق ضربة الدفاع كله.',
+  'mdShop.needs': 'يلزم إنجاز {count} Master Reset',
+  'mdShop.err.need': 'في MD Shop، أفضل قطع +13 والقطع الممتازة وأجنحة المستوى 2 تُباع بالعملات فقط لمن أنجز من 1 إلى 3 Master Reset.',
 } satisfies Partial<Record<keyof typeof en, string>>;

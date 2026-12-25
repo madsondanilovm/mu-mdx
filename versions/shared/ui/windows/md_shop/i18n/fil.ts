@@ -26,4 +26,6 @@ export default {
   'mdShop.o.damageDecrease': 'Mas kaunti ang pinsala sa iyo ng bawat hampas.',
   'mdShop.o.reflect': 'Bahagi ng pinsala ay bumabalik sa humampas sa iyo.',
   'mdShop.o.ignoreDefense': 'Paminsan-minsan, tumatagos ang hampas sa buong depensa.',
+  'mdShop.needs': 'Kailangan ng {count} nagawang Master Reset',
+  'mdShop.err.need': 'Sa MD Shop, ang pinakamagagandang +13, ang mga excellent at ang level 2 na pakpak ay ibinebenta sa coins sa nakagawa na ng 1 hanggang 3 Master Reset lamang.',
 } satisfies Partial<Record<keyof typeof en, string>>;

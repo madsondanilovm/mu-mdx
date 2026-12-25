@@ -5,7 +5,7 @@ import type { Item } from '@/ecs/world';
 import { t, type TextKey } from '@/i18n';
 import { Hero } from '@/modules/hero';
 import { master, showMasterPage } from '@/modules/mdx_master/master';
-import { buy, buyWithMasters, byOption, changeProduct, CHOICE, coinsFor, leftToday, NOT_FOR_COINS, PLAIN, shop, shopItem, type ShopBuild, type ShopProduct, type ShopTag } from '@/modules/mdx_shop/shop';
+import { buy, buyWithMasters, byOption, changeProduct, CHOICE, coinsFor, leftToday, needOf, NOT_FOR_COINS, PLAIN, shop, shopItem, type ShopBuild, type ShopProduct, type ShopTag } from '@/modules/mdx_shop/shop';
 import { gearOptions } from '../_shared/excellent_options';
 import { Compare } from './compare';
 import { Coin, MasterMark, MasterPrice, number, Picture, PriceLabel, productName } from './parts';
@@ -97,6 +97,8 @@ export const Detail = observer(({ product, onClose }: { product: ShopProduct; on
   const total = (masters ? product.master : coinsFor(product, build)) * count;
   const short = masters ? total > master.available : !shop.infinite && total > shop.coins;
   const over = left === 0;
+  const need = masters || shop.infinite ? 0 : needOf(product, build);
+  const early = need > master.done;
   const sold = masters ? product.master > 0 : product.price !== NOT_FOR_COINS;
   return (
     <aside className="mds-detail" data-no-drag>
@@ -116,6 +118,7 @@ export const Detail = observer(({ product, onClose }: { product: ShopProduct; on
       <ul>
         {product.width > 0 && <li>{t('mdShop.takes', { size: `${product.width}×${product.height}` })}</li>}
         {product.group >= 0 && <li>{product.days ? t('mdShop.rent', { count: product.days }) : t('mdShop.forGood')}</li>}
+        {need > 0 && <li className={early ? 'is-daily' : undefined}>{t('mdShop.needs', { count: need })}</li>}
         {left !== null && <li className="is-daily">{t('mdShop.perDay', { count: product.daily, left })}</li>}
       </ul>
       <div className="mds-buy">
@@ -128,8 +131,8 @@ export const Detail = observer(({ product, onClose }: { product: ShopProduct; on
             </div>
             <span className="mds-total"><small>{t('mdShop.total')}</small>{masters ? <MasterPrice value={total} /> : <PriceLabel value={total} />}</span>
           </div>
-          <button type="button" className="mds-gold" disabled={shop.busy || short || over || !sold} onClick={() => (masters ? buyWithMasters(product, count) : buy(product, count, build))}>
-            {over ? t('mdShop.tomorrow') : !sold ? t('mdShop.notCoins') : short ? t(masters ? 'master.short' : 'mdShop.short') : total === 0 ? t('mdShop.take') : `${t('mdShop.buy')} · ${number(total)}`}
+          <button type="button" className="mds-gold" disabled={shop.busy || short || over || !sold || early} onClick={() => (masters ? buyWithMasters(product, count) : buy(product, count, build))}>
+            {over ? t('mdShop.tomorrow') : !sold ? t('mdShop.notCoins') : early ? t('mdShop.needs', { count: need }) : short ? t(masters ? 'master.short' : 'mdShop.short') : total === 0 ? t('mdShop.take') : `${t('mdShop.buy')} · ${number(total)}`}
           </button>
         </>}
       </div>

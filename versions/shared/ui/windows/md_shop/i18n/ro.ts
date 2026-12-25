@@ -26,4 +26,6 @@ export default {
   'mdShop.o.damageDecrease': 'Primești mai puține daune de la fiecare lovitură.',
   'mdShop.o.reflect': 'O parte din daune se întoarce la cel care te-a lovit.',
   'mdShop.o.ignoreDefense': 'Din când în când o lovitură trece prin toată apărarea.',
+  'mdShop.needs': 'Sunt necesare {count} Master Reseturi făcute',
+  'mdShop.err.need': 'În MD Shop, cele mai bune piese +13, cele excelente și aripile de nivel 2 se vând pe monede doar cui a făcut deja 1 - 3 Master Reseturi.',
 } satisfies Partial<Record<keyof typeof en, string>>;

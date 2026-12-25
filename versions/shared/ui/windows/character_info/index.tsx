@@ -16,6 +16,7 @@ import { MsgBox } from '@/controllers/interface';
 import { GameOptions } from '@/controllers/settings';
 import { StatAllocation } from '@/modules/hero/statAllocation';
 import { clampAmount, needsConfirm } from '@/modules/hero/statAmounts';
+import { roomFor } from '@/modules/hero/statLimit';
 import { serverSetting } from '@/modules/servers/serverManifest';
 import { MsgWinCode } from '@/controllers/interface/msgWin';
 import { devQueryNumber } from '@/core/devSeams';
@@ -194,7 +195,7 @@ const StatRow = observer(
 
     const press = () => {
       if (!amounts) {
-        Hero.increaseStatRequest(stat);
+        if (roomFor(stat) > 0) Hero.increaseStatRequest(stat);
         return;
       }
       if (mine) {
@@ -209,7 +210,7 @@ const StatRow = observer(
       const typed = Number(amount || '1');
       const wanted = clampAmount(
         ctrl ? points : shift ? SHIFT_AMOUNT : typed,
-        points
+        Math.min(points, roomFor(stat))
       );
       if (wanted <= 0) return;
 

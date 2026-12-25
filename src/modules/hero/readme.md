@@ -140,3 +140,5 @@ the hero is a walk the client failed to stop; no walk at all means the server mo
 - `characterStats.test.ts`: the pet and transformation ring bonuses on damage, wizardry, curse and defense.
 - `experience_gained.test.ts`: a kill share feeds normal or master experience and says so in the system log;
   a master level-up swirls the twenty flare joints.
+
+`statLimit.ts`: a player's stat ends at 32000 points, as on the server (`MdxStatLimitPlugIn.cs`); game masters have no end.

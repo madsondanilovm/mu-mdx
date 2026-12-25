@@ -3,6 +3,8 @@ import { prefetchSignPlates } from '../../objects/signs/signPlates';
 import { SignObject } from '../../objects/signs/signObject';
 import { signTypes } from '../../objects/signs/signLabels';
 import type { World } from '@/ecs/world';
+import { TW_NOMOVE, TW_SAFEZONE } from '@/controllers/terrain/consts';
+import { ARENA_DOORS, ARENA_START } from './arena';
 import { StadiumBrazierObject } from './brazierObject';
 
 /**
@@ -37,6 +39,9 @@ import { StadiumBrazierObject } from './brazierObject';
 export async function createStadium(world: World) {
   const terrain = world.terrain;
   if (!terrain) return;
+
+  for (const door of ARENA_DOORS) world.setTerrainFlags(...door, TW_NOMOVE, false);
+  world.setTerrainFlags(ARENA_START.x, ARENA_START.y, ARENA_START.width, ARENA_START.height, TW_SAFEZONE, true);
 
   const tiles = terrain.MapTileObjects;
 

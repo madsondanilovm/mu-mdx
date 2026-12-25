@@ -26,4 +26,6 @@ export default {
   'mdShop.o.damageDecrease': '매번 받는 피해가 줄어듭니다.',
   'mdShop.o.reflect': '피해의 일부를 공격자에게 되돌려 줍니다.',
   'mdShop.o.ignoreDefense': '가끔 공격이 방어력을 모두 무시합니다.',
+  'mdShop.needs': '마스터 리셋 {count}회 필요',
+  'mdShop.err.need': 'MD Shop에서 최고급 +13 장비, 엑설런트 장비, 2단계 날개는 마스터 리셋을 1~3번 한 사람에게만 코인으로 판매됩니다.',
 } satisfies Partial<Record<keyof typeof en, string>>;

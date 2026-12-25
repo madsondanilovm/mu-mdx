@@ -26,4 +26,6 @@ export default {
   'mdShop.o.damageDecrease': 'از هر ضربه آسیب کمتری می‌بینی.',
   'mdShop.o.reflect': 'بخشی از آسیب به کسی که تو را زده برمی‌گردد.',
   'mdShop.o.ignoreDefense': 'گاهی یک ضربه از همهٔ دفاع می‌گذرد.',
+  'mdShop.needs': 'نیاز به {count} Master Reset انجام‌شده',
+  'mdShop.err.need': 'در MD Shop، بهترین قطعات +13، قطعات ممتاز و بال‌های سطح 2 با سکه فقط به کسی فروخته می‌شود که 1 تا 3 Master Reset انجام داده باشد.',
 } satisfies Partial<Record<keyof typeof en, string>>;

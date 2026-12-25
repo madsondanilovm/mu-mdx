@@ -26,4 +26,6 @@ export default {
   'mdShop.o.damageDecrease': 'Kolpe bakoitzak kalte gutxiago egiten dizu.',
   'mdShop.o.reflect': 'Kaltearen zati bat jo zaituenari itzultzen zaio.',
   'mdShop.o.ignoreDefense': 'Noizean behin kolpe batek defentsa osoa zeharkatzen du.',
+  'mdShop.needs': '{count} Master Reset eginda behar dira',
+  'mdShop.err.need': 'MD Shopen, +13 pieza onenak, bikainak eta 2. mailako hegoak txanponen truke 1 eta 3 Master Reset artean egin dituenari bakarrik saltzen zaizkio.',
 } satisfies Partial<Record<keyof typeof en, string>>;

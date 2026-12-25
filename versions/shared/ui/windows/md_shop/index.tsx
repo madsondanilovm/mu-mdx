@@ -67,7 +67,7 @@ const Notice = observer(() => {
   const { what, error } = shop.message;
   // Bought but kept is good news too.
   const good = !error || error === 'kept';
-  const known = ['kept', 'bag', 'coins', 'masters', 'daily', 'price', 'nobody', 'self', 'amount', 'slow', 'pixfailed'];
+  const known = ['kept', 'bag', 'coins', 'masters', 'need', 'daily', 'price', 'nobody', 'self', 'amount', 'slow', 'pixfailed'];
   if (!error && !['buy', 'send', 'price', 'collect'].includes(what)) return null;
   const key = error ? `mdShop.err.${error === 'nopix' ? 'pixfailed' : known.includes(error) ? error : 'failed'}` : `mdShop.ok.${what}`;
   return <p className={`mds-notice${good ? ' is-good' : ''}`} role="status">{t(key as TextKey)}</p>;

@@ -26,4 +26,6 @@ export default {
   'mdShop.o.damageDecrease': 'Получаваш по-малко щети от всеки удар.',
   'mdShop.o.reflect': 'Част от щетите се връщат на този, който те е ударил.',
   'mdShop.o.ignoreDefense': 'Понякога удар минава през цялата защита.',
+  'mdShop.needs': 'Нужни са {count} направени Master Reset',
+  'mdShop.err.need': 'В MD Shop най-добрите части +13, отличните части и крилата ниво 2 се продават за монети само на който вече е направил от 1 до 3 Master Reset.',
 } satisfies Partial<Record<keyof typeof en, string>>;

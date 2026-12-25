@@ -9,6 +9,7 @@ using MUnique.OpenMU.AttributeSystem;
 using MUnique.OpenMU.DataModel.Configuration.Items;
 using MUnique.OpenMU.DataModel.Entities;
 using MUnique.OpenMU.GameLogic.Attributes;
+using MUnique.OpenMU.GameLogic.MdxMaster;
 using MUnique.OpenMU.GameLogic.Modules;
 using MUnique.OpenMU.GameLogic.Offline;
 using MUnique.OpenMU.GameLogic.PlugIns;
@@ -273,7 +274,7 @@ public sealed class MdxShopPlugIn : IModulePacketPlugIn, IPlayerStateChangedPlug
     private static object[] Row(ShopProduct p) =>
         [p.Id, p.Category, p.Price, p.Daily, p.Classes, p.Tag, p.Featured ? 1 : 0, p.Item?.Width ?? 0, p.Item?.Height ?? 0, p.OnSale ? 1 : 0,
             p.HighPrice, p.LuckPrice, p.ExcellentPrice, p.MasterPrice, (int)p.Choice, p.Item is { } item && p.Choice is not ShopChoice.None ? ShopBuild.TopOf(item) : 0,
-            p.Item is { } lucky && ShopBuild.LuckOf(lucky) is not null ? 1 : 0];
+            p.Item is { } lucky && ShopBuild.LuckOf(lucky) is not null ? 1 : 0, p.Needs[0], p.Needs[1], p.Needs[2]];
 
     private static async ValueTask SendWalletAsync(Player player, Guid account, NpgsqlConnection db)
     {
@@ -435,6 +436,16 @@ public sealed class MdxShopPlugIn : IModulePacketPlugIn, IPlayerStateChangedPlug
         if (payer is null ? product.Price < 0 : product.MasterPrice == 0 || product.Choice is ShopChoice.Excellent or ShopChoice.ThirdWing)
         {
             return "gone";
+        }
+
+        // Good gear takes Master Resets done, whoever has the coins.
+        if (payer is null && product.NeedOf(build) is > 0 and var need && !MdxOwner.Is(player))
+        {
+            await using var books = await MasterStore.OpenAsync().ConfigureAwait(false);
+            if (player.SelectedCharacter is not IIdentifiable buyer || (await MasterStore.ReadAsync(books, buyer.Id).ConfigureAwait(false)).Done < need)
+            {
+                return "need";
+            }
         }
 
         // What the player saw is what he pays: a price changed meanwhile is shown first.

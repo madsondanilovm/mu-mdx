@@ -26,4 +26,6 @@ export default {
   'mdShop.o.damageDecrease': '每次受到的伤害减少。',
   'mdShop.o.reflect': '部分伤害返还给攻击者。',
   'mdShop.o.ignoreDefense': '偶尔有一击会无视全部防御。',
+  'mdShop.needs': '需要已做过{count}次大师重置',
+  'mdShop.err.need': '在MD Shop，最好的+13装备、卓越装备和2级翅膀，只卖给已做过1到3次大师重置的玩家（用金币购买时）。',
 } satisfies Partial<Record<keyof typeof en, string>>;

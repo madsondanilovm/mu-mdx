@@ -5,7 +5,7 @@ import { EventBus } from '@/core/eventBus';
 import type { InProcessApi } from '../_api/host';
 
 /** The server's rules (`MasterResetPlugIn.cs`, the wings' first price ShopCatalogue.cs), for what the page says before it has answered; `master.test.ts` compares them. */
-export const MASTER_RESET = { zen: 1_000_000_000, options: 3, wings: 10 } as const;
+export const MASTER_RESET = { zen: 1_000_000_000, options: 3, wings: 10, power: 50 } as const;
 
 /** "1" to "6": the excellent option (a wing's own, to "4") of that number. */
 export type RewardOption = '1' | '2' | '3' | '4' | '5' | '6' | 'luck';

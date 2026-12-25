@@ -26,4 +26,6 @@ export default {
   'mdShop.o.damageDecrease': 'Primaš manje štete od svakog udarca.',
   'mdShop.o.reflect': 'Deo štete se vraća onome ko te je udario.',
   'mdShop.o.ignoreDefense': 'Ponekad udarac prođe kroz celu odbranu.',
+  'mdShop.needs': 'Potrebno je {count} urađenih Master Resetova',
+  'mdShop.err.need': 'U MD Shopu se najbolji +13 delovi, odlični delovi i krila nivoa 2 prodaju za novčiće samo onima koji su već uradili 1 do 3 Master Reseta.',
 } satisfies Partial<Record<keyof typeof en, string>>;

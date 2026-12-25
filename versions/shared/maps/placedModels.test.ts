@@ -83,6 +83,7 @@ describe.skipIf(!existsSync(join(ROOT, 'Data', 'World1')))('every type a world p
           add: (entity: object) => entity,
           with: () => [],
           getTerrainHeight: () => 0,
+          setTerrainFlags: () => {},
         };
         await layer.create?.(world as never);
 

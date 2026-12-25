@@ -26,4 +26,6 @@ export default {
   'mdShop.o.damageDecrease': 'ہر وار سے آپ کو کم نقصان ہوتا ہے۔',
   'mdShop.o.reflect': 'نقصان کا کچھ حصہ مارنے والے کو واپس جاتا ہے۔',
   'mdShop.o.ignoreDefense': 'کبھی کبھی ایک وار پورا دفاع توڑ دیتا ہے۔',
+  'mdShop.needs': '{count} مکمل Master Reset درکار ہیں',
+  'mdShop.err.need': 'MD Shop میں بہترین +13 ٹکڑے، ایکسیلنٹ ٹکڑے اور لیول 2 پر سکوں سے صرف اسے ملتے ہیں جس نے 1 سے 3 Master Reset کر لیے ہوں۔',
 } satisfies Partial<Record<keyof typeof en, string>>;

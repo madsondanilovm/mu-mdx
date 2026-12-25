@@ -27,9 +27,11 @@ function itemOf(reward: Reward, options: readonly RewardOption[]) {
 /** What a Master Reset takes and gives, in the guide too. */
 export const masterRules = (): string[] => [
   t('master.need', { resets: master.need, level: master.level, zen: number(master.zen) }),
+  t('master.power', { count: Math.min(master.done, MASTER_RESET.power) }),
   t('master.price'),
   t('master.wings', { count: MASTER_RESET.wings }),
   t('master.item'),
+  t('master.gate'),
 ];
 
 /** The balance, and the button that makes a Master Reset of the resets. */

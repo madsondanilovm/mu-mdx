@@ -26,4 +26,6 @@ export default {
   'mdShop.o.damageDecrease': 'Reps menys dany de cada cop.',
   'mdShop.o.reflect': 'Part del dany torna a qui t\'ha colpejat.',
   'mdShop.o.ignoreDefense': 'De tant en tant un cop travessa tota la defensa.',
+  'mdShop.needs': 'Calen {count} Master Resets fets',
+  'mdShop.err.need': 'Al MD Shop, les millors peces +13, les excel·lents i les ales de nivell 2 només es venen per monedes a qui ja ha fet d\'1 a 3 Master Resets.',
 } satisfies Partial<Record<keyof typeof en, string>>;

@@ -13,6 +13,8 @@ export type ShopProduct = {
   featured: boolean; width: number; height: number; onSale: boolean;
   group: number; num: number; level: number; variant: string; days: number;
   high: number; luck: number; exc: number; master: number; choice: number; top: number; hasLuck: boolean;
+  /** Master Resets one must have done before coins buy it: plain, at the top level, with an option. */
+  needs: readonly [number, number, number];
 };
 /** A piece as ordered: +0 or the top level, luck, one excellent (or third wing's) option, 0 for none. */
 export type ShopBuild = { high: boolean; luck: boolean; option: number };
@@ -51,13 +53,13 @@ let api: InProcessApi | undefined;
 let parts: ShopProduct[][] = [];
 let busyTimer: ReturnType<typeof setTimeout> | undefined;
 
-/** `[id, category, price, daily, classes, tag, featured, width, height, onSale, high, luck, exc, master, choice, top, hasLuck]`, as `Row` in MdxShopPlugIn.cs writes it. */
+/** `[id, category, price, daily, classes, tag, featured, width, height, onSale, high, luck, exc, master, choice, top, hasLuck, need, needTop, needOption]`, as `Row` in MdxShopPlugIn.cs writes it. */
 export function parseProduct(row: unknown): ShopProduct | null {
   if (!Array.isArray(row) || typeof row[0] !== 'string' || typeof row[1] !== 'string') return null;
   const [id, category, price, daily, classes, tag, featured, width, height, onSale] = row as [string, string, number, number, number, ShopTag, number, number, number, number];
   if (![price, daily, classes].every(Number.isInteger)) return null;
-  const [high, luck, exc, master, choice, top, hasLuck] = Array.from({ length: 7 }, (_, i) => Number(row[10 + i]) || 0);
-  const common = { id, category, price, daily, classes, tag, featured: !!featured, width, height, onSale: !!onSale, high, luck, exc, master, choice, top, hasLuck: !!hasLuck };
+  const [high, luck, exc, master, choice, top, hasLuck, ...needs] = Array.from({ length: 10 }, (_, i) => Number(row[10 + i]) || 0);
+  const common = { id, category, price, daily, classes, tag, featured: !!featured, width, height, onSale: !!onSale, high, luck, exc, master, choice, top, hasLuck: !!hasLuck, needs: needs as [number, number, number] };
   const vip = /^vip-(\d+)$/.exec(id);
   if (vip) return { ...common, group: -1, num: -1, level: 0, variant: '', days: Number(vip[1]) };
   const item = /^(\d+)-(\d+)-(\d+)-([a-z]*)-(\d+)$/.exec(id);
@@ -77,6 +79,9 @@ export function shopItem(product: ShopProduct, build: ShopBuild = PLAIN): Item |
 /** MD Coins for one, as `CoinsFor` in ShopCatalogue.cs. */
 export const coinsFor = (product: ShopProduct, build: ShopBuild): number =>
   product.price + (build.high ? product.high : 0) + (build.luck ? product.luck : 0) + (build.option ? product.exc : 0);
+
+/** As `NeedOf` in ShopCatalogue.cs. */
+export const needOf = (product: ShopProduct, build: ShopBuild): number => product.needs[build.option ? 2 : build.high ? 1 : 0];
 
 /** The order as ShopBuild.cs reads it, "13le3"; empty for the plain piece. */
 export const buildText = (product: ShopProduct, build: ShopBuild): string =>

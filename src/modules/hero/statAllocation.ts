@@ -2,6 +2,7 @@ import { makeAutoObservable, observable } from 'mobx';
 import { EventBus } from '../../core/eventBus';
 import { Hero } from './state';
 import { clampAmount, nextStep } from './statAmounts';
+import { roomFor } from './statLimit';
 import type { StatType } from './characterStats';
 
 /**
@@ -60,7 +61,7 @@ export const StatAllocation = new (class _StatAllocation {
       return;
     }
 
-    const wanted = clampAmount(amount, Hero.points);
+    const wanted = clampAmount(amount, Math.min(Hero.points, roomFor(stat)));
     if (wanted <= 0) return;
 
     this.run = { stat, sent: 0, added: 0, wanted };
