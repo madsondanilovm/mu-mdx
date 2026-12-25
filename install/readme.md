@@ -144,8 +144,8 @@ everything the stack reads is rendered from `mu.env`, so `mu config` can change 
   supports that; stock OpenMU packs jewels only at Lahap. Off, jewels are packed at Lahap, as in the
   original.
 
-  `bots` (`mu config` > Features, `MU_BOTS`, default off) brings in sixty bots that hunt and level, and
-  `shops` (`MU_SHOPS`, default off) the keepers' stores in the towns (openmu/readme.md, "Bots"); they stay out of the website's ranking and counts.
+  `bots` (`mu config` > Features, `MU_BOTS`, default off) brings in sixty bots that hunt and level
+  (openmu/readme.md, "Bots"); they stay out of the website's ranking and counts.
   `pvpSquare` (`mu config` > Features, `MU_PVP_SQUARE`, default off) turns the fountain of Lorencia
   into a square where players may fight and a kill gives no PK. The client draws it and our OpenMU
   plugin opens the tiles; both read this one switch.

@@ -95,11 +95,6 @@ them over all game servers.
   New bots go at the end of the list, five to an account.
 - `MdxBotsPlugIn` runs their life each second. They never speak and never attack first; who attacks one is
   hit back by OpenMU's own self defense and revenge plug-ins, and hitting back never makes a bot an outlaw. Only newbies stay in Lorencia and Noria.
-- `ShopKeepers` (`MU_SHOPS=on`, with or without the bots) opens twenty-four ordinary player stores in Lorencia, Devias, Noria, Elveland and the Loren
-  Market (accounts `loja001`..`loja006`): excellent pieces, jewels, pets, feathers and first wings, for zen
-  only since OpenMU's stores know no other price. Titles, places, goods and prices are the tables at its
-  top. What sold comes back after six hours, while nobody is near; the zen a shop took leaves the game.
-- `Away` in `ShopKeepers` names the keepers that are not brought in (the ones round the MDx Arena looked like players).
 - `BotInternals` is the list of OpenMU's internal members we use, looked up by reflection: a renamed one
   stops the bots with an error in the log, not the server.
 
@@ -117,6 +112,8 @@ MD Shop (`GameLogic/MdxShop/`, client half `src/modules/mdx_shop`): items for MD
   are in `FirstPrices`; the owner sets five for each item in the shop: the piece, the level, luck, the option, and what
   it costs in Master Resets (0 is not at all, -1 MD Coins is not for coins). Gear that can be excellent goes for Master
   Resets by the option, on their own page; anything else is bought for them like for coins (`pay: "mr"`).
+- Good gear asks for Master Resets done, whatever pays: `Needs` in `ShopCatalogue` (an excellent piece 1 to 3 by `TierOf`, the top level
+  one less, second wings 1 to 3). An option costs as many as the piece's tier.
 - `Expansions` are the two boxes of `sql/mdx_vaults.sql`: 14/162 one more inventory sheet, 14/163 one more vault.
 - VIP adds 0.5 to `BonusExperienceRate`: 50% more experience.
 - `MdxOwner`: the account with the game master character `MU_OWNER` (default `MD`) pays nothing and sets prices.
@@ -126,18 +123,23 @@ billion zen, a character trades all its resets for one Master Reset (`/masterres
 They add up per character and buy equipment there: one per option, three options at most, luck being one; third wings
 cost ten. Those are the first prices, the owner sets each item's in the MD Shop. Pieces come at the highest level their item has, +15 at most. The constants are at the top of `MasterResetPlugIn`.
 
+- `MasterPowerPlugIn`: each one done, spent or not, is 1% more damage, health and shield for good, 50% at most.
 - `Rewards`: the MD Shop's weapons, armors and jewelry that can be excellent (so nothing that needs level 380), whether
   or not they are for sale there, plus the third wings.
 - `mu_plugins.master_reset` keeps `done` and `available`; `pending` marks one under way, settled at the next question by
   whether the character was saved reset. `master_reward` has a line for each item handed over; a failed one is refunded.
 
-PvP balance (`GameLogic/MdxPvp/`, `sql/mdx_pvp.sql`, `tools/balance/pvp.py`): OpenMU's formulas grow apart with the
+PvP balance (`GameLogic/MdxPvp/`, `sql/mdx_pvp.sql`, `sql/mdx_support.sql`, `tools/balance/pvp.py`): OpenMU's formulas grow apart with the
 points many resets give (a Soul Master took a tenth of a Blade Knight's blow and won five to one).
 
 - `MdxPvpBalancePlugIn` adds, from the character's own stats, only to what counts between players: attack and defense
   rate, PvP defense, PvP damage, and to the shield. Hunting is untouched but for the larger shield.
-- `mdx_pvp.sql` makes the class buffs last thirty minutes and ends Soul Barrier at 50%, Swell Life and Berserker at
-  double, Ignore Defense at 20% and the Rage Fighter's vitality multiplier at 6. The elf's buffs keep the original formula.
+  The damage goes by the stats a class fights with, so a build of all energy is a support and no fighter.
+- `mdx_pvp.sql` makes the class buffs last thirty minutes; `mdx_support.sql` spreads each buff over the caster's energy up
+  to a build of all energy, where the first resets used to fill it.
+- `MdxPvpGuardPlugIn`: from one attacker a player loses a tenth of shield and health a second at most.
+- `MdxShieldPotions`: 0.5 to 1% of the shield a potion. OpenMU's large one filled it whole, twice a second.
+- `pvp.py --check` says whether the classes are even and no fight is over in less than nine seconds; `--fit` finds the damage.
 - `MdxWideStatsPlugIn` (`GameServer/RemoteView/Character`) sends health, shield, mana and AG in 32 bits: over 65535 they wrapped.
 
 Vaults (`GameLogic/MdxVault/`, `GameServer/RemoteView/Vault/`, client half `src/modules/mdx_vaults`): fifty for an
@@ -148,6 +150,14 @@ account at most, all of 240 squares. `/bau` says how many it has, `/bau 3` opens
 - The inventory item (14/162) adds a sheet of 32 squares, four at most, without leaving the game.
 - `GmSkins` is the game masters' painted gear (`sql/mdx_gm_skins.sql`): `MastersOf` names who has it, all fifty vaults with
   it, and each vault is given its skin the first time it is opened (`vault_gift`). It is not for sale and never drops.
+
+Stat limit (`GameLogic/MdxStatLimitPlugIn.cs`, client `src/modules/hero/statLimit.ts`): 32000 points a stat for players, what
+is over goes back to the free points. Not OpenMU's own maximum, which would cut the game masters' when they are saved.
+
+Arena (`sql/mdx_arena.sql`, client `versions/shared/maps/stadium/arena.ts`): the fenced fields are open and hold sixteen
+hunting groups, the way in is a safe zone, and one wakes up there (two of its three spawn gates stood in a wall).
+
+Potions (`sql/mdx_potions.sql`): Lorencia's seller has a stack of 250 of large healing, large mana, antidote and large shield.
 
 Speed (`sql/mdx_speed.sql`): attack and magic speed end at 65535 and not at 200. The client shows what is past 200 slowly
 (`haste` in `src/controllers/anim/playSpeed.ts`), and `tools/balance/pvp.py` counts it.
@@ -180,6 +190,7 @@ in Zen for an item definition across merchants. Use `-1` for the original price.
 Prices persist in `mu_plugins.npc_price`. Reopen the shop to refresh its displayed prices.
 The server charges the configured amount directly.
 
+`mu rules` applies the files of `install/cli/mdxRules.ts` again; `mu update` runs it with the new version's own list.
 `mu restart-game` restarts OpenMU, then the proxy, and runs `mu status`.
 The updater applies the versioned drop and travel rules after taking a backup.
 Ordinary excellent drops use monster level for difficulty tiers, with item levels

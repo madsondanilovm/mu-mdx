@@ -26,4 +26,6 @@ export default {
   'mdShop.o.damageDecrease': 'Minden ütésből kevesebb sebzést kapsz.',
   'mdShop.o.reflect': 'A sebzés egy része visszaszáll arra, aki megütött.',
   'mdShop.o.ignoreDefense': 'Néha egy ütés áthatol a teljes védelmen.',
+  'mdShop.needs': '{count} megcsinált Master Reset kell hozzá',
+  'mdShop.err.need': 'Az MD Shopban a legjobb +13-as darabokat, a kiváló darabokat és a 2. szintű szárnyakat érmékért csak az veheti meg, aki már csinált 1-3 Master Resetet.',
 } satisfies Partial<Record<keyof typeof en, string>>;

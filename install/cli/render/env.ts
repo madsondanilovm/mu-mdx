@@ -34,7 +34,6 @@ export function serviceEnv(c: Config): Partial<Record<Service, Env>> {
       MARKETPLACE_ESCROW_SECRET: c.escrowSecret,
       MU_PVP_SQUARE: onOff(c.pvpSquare),
       MU_BOTS: onOff(c.bots),
-      MU_SHOPS: onOff(c.shops),
       MU_OWNER: c.owner,
       MU_PLAY_URL: origin,
       MU_BITFLOW_ID: c.bitflowId,

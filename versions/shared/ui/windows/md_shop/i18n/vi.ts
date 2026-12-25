@@ -26,4 +26,6 @@ export default {
   'mdShop.o.damageDecrease': 'Bạn nhận ít sát thương hơn từ mỗi đòn.',
   'mdShop.o.reflect': 'Một phần sát thương trả lại kẻ đánh bạn.',
   'mdShop.o.ignoreDefense': 'Thỉnh thoảng một đòn xuyên qua toàn bộ phòng thủ.',
+  'mdShop.needs': 'Cần đã làm {count} Master Reset',
+  'mdShop.err.need': 'Trong MD Shop, đồ +13 tốt nhất, đồ excellent và cánh cấp 2 chỉ bán bằng xu cho người đã làm từ 1 đến 3 Master Reset.',
 } satisfies Partial<Record<keyof typeof en, string>>;

@@ -1,15 +1,20 @@
 """Who beats whom between players: the numbers of openmu/plugins/GameLogic/MdxPvp/MdxPvpBalancePlugIn.cs.
 
 `python3 tools/balance/pvp.py` prints, for several amounts of stat points, the seconds the row's class needs to bring the
-column's down (no potions, both standing in reach) and the row's advantage (over 1 it wins). `--fit` works the damage out anew.
+column's down (both standing in reach) without and with shield potions, the row's advantage (over 1 it wins), what a build of
+all energy does in a fight, and what each support's buff is worth to a friend. `--fit` works the damage out anew.
+`--check` fails when a class strays from its aim or a fight is over too soon.
 The damage formulas are OpenMU 0.9.10's; the builds are one usual spread per class, all with the same gear.
 """
 import math
 import sys
 
-LEVEL, WEAPON, SHIELD = 600, 200, 7.8 + 1.2
+LEVEL, WEAPON = 600, 200
+SHIELD, SHIELD_OF_HEALTH = 10.8 + 1.2, 6  # a stat point (ours and OpenMU's own) and a point of health
 ATTACK_RATE, DEFENSE_RATE, DEFENSE = 4.5, 0.5, 1 / 3
-SOUL_BARRIER, SWELL_LIFE, VITALITY_MULTIPLIER = 0.5, 1, 6  # the ends in openmu/sql/mdx_pvp.sql
+VITALITY_MULTIPLIER = 3  # the end in openmu/sql/mdx_support.sql
+POTION = .01  # of the whole shield, twice a second (MdxShieldPotions.cs)
+MOST_A_SECOND = .10  # of shield and health together, from one attacker (MdxPvpGuardPlugIn.cs)
 POINTS = 25000
 # Agility points a point of the speed its blows go by, and `haste` of src/controllers/anim/playSpeed.ts: what speed past 200 adds.
 SPEED = {'BK': 15, 'SM': 10, 'ELF': 50, 'MG': 15, 'DL': 10, 'SUM': 20, 'RF': 9}
@@ -19,62 +24,129 @@ def haste(agility, by):
     return 1 + .3 * max(0, math.log2(max(1, agility / by) / 200))
 
 
+# The buffs as openmu/sql/mdx_support.sql has them, by the caster's points (str, agi, vit, ene, cmd): the start, what a point adds, the end.
+def swell_life(s): return min(1.2, .12 + s[3] / 25000 + s[2] / 50000)
+def soul_barrier(s): return min(.6, .1 + s[3] / 60000 + s[1] / 100000)
+def berserker(s): return min(1.2, s[3] / 25000), -min(.4, max(.1, .4 - s[3] / 60000))
+def greater_damage(s): return 60 + s[3] / 12
+def greater_defense(s): return 40 + s[3] / 16
+def critical_damage(s): return s[3] / 10 + s[4] / 25
+def more_vitality(s): return min(4000, 16 + s[3] / 8)
+def more_block(s): return 16 + s[3] / 8
+def reflection(s): return min(.3, .05 + s[3] / 100000)
+
+
 # name: points (str, agi, vit, ene, cmd), damage by stats (low, high), double wield, skill multiplier, staff, hits a cast, seconds a cast
-# (the client's clip at the speed cap), OpenMU's defense by agility, health a vitality point, the skill's own damage
+# (the client's clip at the speed cap), OpenMU's defense by agility, health a vitality point, the skill's own damage, the stats it fights with
 CLASSES = {
-    'BK': ((.42, .25, .25, .08, 0), lambda s: (s[0] / 6, s[0] / 4), 1.1, lambda s: 2 + s[3] / 1000, 1, 1, .50, 1 / 3, 3, 60),
-    'SM': ((.02, .23, .20, .55, 0), lambda s: (s[3] / 9, s[3] / 4), 1, lambda s: 1, 1.6, 1.5, .35, 1 / 4, 2, 45),
-    'ELF': ((.10, .65, .20, .05, 0), lambda s: (s[1] / 7 + s[0] / 14, s[1] / 4 + s[0] / 8), 1, lambda s: 1, 1, 2.5, .25, 1 / 10, 2, 0),
-    'MG': ((.50, .25, .17, .08, 0), lambda s: (s[0] / 6 + s[3] / 12, s[0] / 4 + s[3] / 8), 1.1, lambda s: 2, 1, 1, .27, 1 / 5, 2, 80),
-    'DL': ((.40, .18, .14, .13, .15), lambda s: (s[0] / 7 + s[3] / 14, s[0] / 5 + s[3] / 10), 1, lambda s: 2 + s[3] / 2000, 1, 1, .27, 1 / 7, 2, 130),
-    'SUM': ((.02, .23, .20, .55, 0), lambda s: (s[3] / 9, s[3] / 4), 1, lambda s: 1, 1.4, 1, .37, 1 / 3, 2, 70),
-    'RF': ((.35, .18, .35, .12, 0), lambda s: (s[0] / 7 + s[2] / 15, s[0] / 5 + s[2] / 12), 1, lambda s: min(VITALITY_MULTIPLIER, .5 + s[2] / 1000), 1, 4, .60, 1 / 8, 2, 0),
+    'BK': ((.42, .25, .25, .08, 0), lambda s: (s[0] / 6, s[0] / 4), 1.1, lambda s: 2 + s[3] / 1000, 1, 1, .50, 1 / 3, 3, 60, (0, 1)),
+    'SM': ((.02, .23, .20, .55, 0), lambda s: (s[3] / 9, s[3] / 4), 1, lambda s: 1, 1.6, 1.5, .35, 1 / 4, 2, 45, (1, 3)),
+    'ELF': ((.25, .50, .20, .05, 0), lambda s: (s[1] / 7 + s[0] / 14, s[1] / 4 + s[0] / 8), 1, lambda s: 1, 1, 2.5, .25, 1 / 10, 2, 0, (0, 1)),
+    'MG': ((.50, .25, .17, .08, 0), lambda s: (s[0] / 6 + s[3] / 12, s[0] / 4 + s[3] / 8), 1.1, lambda s: 2, 1, 1, .27, 1 / 5, 2, 80, (0, 1)),
+    'DL': ((.40, .18, .14, .13, .15), lambda s: (s[0] / 7 + s[3] / 14, s[0] / 5 + s[3] / 10), 1, lambda s: 2 + s[3] / 2000, 1, 1, .27, 1 / 7, 2, 130, (0, 1, 4)),
+    'SUM': ((.02, .23, .20, .55, 0), lambda s: (s[3] / 9, s[3] / 4), 1, lambda s: 1, 1.4, 1, .37, 1 / 3, 2, 70, (1, 3)),
+    'RF': ((.35, .18, .35, .12, 0), lambda s: (s[0] / 7 + s[2] / 15, s[0] / 5 + s[2] / 12), 1, lambda s: min(VITALITY_MULTIPLIER, .5 + s[2] / 1000), 1, 4, .60, 1 / 8, 2, 0, (0, 1, 2)),
 }
-# What the plugin adds to a blow for each stat point, and how a class should fare on average (the elf is a support: her buffs are her strength).
-DAMAGE = {'BK': .98, 'SM': .27, 'ELF': .02, 'MG': .43, 'DL': .55, 'SUM': .78, 'RF': .22}
-AIM = {'BK': 1.1, 'SM': 1, 'ELF': .85, 'MG': 1, 'DL': 1, 'SUM': 1, 'RF': 1.05}
+SUPPORT = (.02, .06, .06, .86, 0)
+# What the plugin adds to a blow for each point of the stats the class fights with, and how a class should fare on average.
+DAMAGE = {'BK': .44, 'SM': .08, 'ELF': 0, 'MG': .16, 'DL': .31, 'SUM': .37, 'RF': .08}
+AIM = {'BK': 1.08, 'SM': 1, 'ELF': .95, 'MG': 1, 'DL': 1, 'SUM': 1, 'RF': 1.05}
 
 
-def seconds(points, damage):
-    table = {}
-    for a, (split, base, double, multiplier, staff, hits, cast, _, _, skill) in CLASSES.items():
-        s = [points * part for part in split]
-        for d, (split2, _, _, _, _, _, _, defense, health, _) in CLASSES.items():
-            t = [points * part for part in split2]
-            swell = min(SWELL_LIFE, .12 + t[2] / 10000 + t[3] / 2000) if d == 'BK' else 0
-            barrier = min(SOUL_BARRIER, .1 + t[1] / 5000 + t[3] / 20000) if d == 'SM' else 0
-            armour = (t[1] * DEFENSE + 800) / 2
-            chance = max(.03, 1 - (DEFENSE_RATE * t[1] + 2 * LEVEL) / (ATTACK_RATE * s[1] + 3 * LEVEL))
-            low, high = base(s)
-            low, high = (low + WEAPON + skill) * staff, (high + WEAPON + skill * 1.5) * staff
-            blow = .6 * max((low + high) / 2 * double - armour, LEVEL / 10) + .4 * max(high * 1.2 * double - armour, LEVEL / 10)
-            blow = blow * .9 * multiplier(s) * (1 - barrier) + damage[a] * points
-            shield = (SHIELD * points + (t[1] * defense + 800) / 2 + LEVEL ** 2 / 30) / .9
-            life = shield + max(0, t[2] * health * (1 + swell) - shield * .1)
-            table[a, d] = life / (blow * hits * chance / cast * haste(s[1], SPEED[a]))
-    return table
+def spread(name, points, split=None):
+    return [points * part for part in split or CLASSES[name][0]]
 
 
-def average(table, a):
-    return math.exp(sum(math.log(table[d, a] / table[a, d]) for d in CLASSES) / len(CLASSES))
+def duel(a, d, points, damage, split=None, split2=None, power=0, armour=0, critical=0, swell=0, vitality=0, block=0):
+    """Seconds `a` needs for `d`, without and with shield potions. `power` and `critical` are a friend's buffs on `a`, the rest on `d`."""
+    _, base, double, multiplier, staff, hits, cast, _, _, skill, fights = CLASSES[a]
+    s, t = spread(a, points, split), spread(d, points, split2)
+    defense, health = CLASSES[d][7:9]
+    swell = max(swell, swell_life(t)) if d == 'BK' else swell
+    barrier = soul_barrier(t) if d == 'SM' else 0
+    frenzy = berserker(s)[0] if a == 'SUM' else 0
+    cut = berserker(t)[1] if d == 'SUM' else 0
+    guard = (t[1] * DEFENSE + 800) / 2 + armour
+    chance = max(.03, 1 - (DEFENSE_RATE * t[1] + 2 * LEVEL + block) / (ATTACK_RATE * s[1] + 3 * LEVEL))
+    low, high = base(s)
+    low, high = (low * (1 + frenzy) + WEAPON + skill) * staff, (high * (1 + frenzy) + WEAPON + skill * 1.5) * staff
+    blow = .6 * max((low + high) / 2 * double - guard, LEVEL / 10) + .4 * max((high * 1.2 + critical) * double - guard, LEVEL / 10)
+    blow = (blow + power) * .9 * multiplier(s) * (1 - barrier) + damage[a] * sum(s[i] for i in fights)
+    life = (t[2] + vitality) * health * (1 + swell) * (1 + cut)
+    shield = SHIELD * points + SHIELD_OF_HEALTH * life + (t[1] * defense + 800) / 2 + LEVEL ** 2 / 30
+    rate = min(blow * hits * chance / cast * haste(s[1], SPEED[a]), MOST_A_SECOND * (shield + life))
+    rest = max(0, life - shield / .9 * .1) / rate
+    return shield / .9 / rate + rest, shield / max(rate * .9 - 2 * POTION * shield, 1e-9) + rest
+
+
+def average(points, damage, a):
+    return math.exp(sum(math.log(duel(d, a, points, damage)[0] / duel(a, d, points, damage)[0]) for d in CLASSES) / len(CLASSES))
+
+
+SECONDS = 16
 
 
 def fit():
     damage = {a: .3 for a in CLASSES}
     middle = math.exp(sum(map(math.log, AIM.values())) / len(AIM))
-    for _ in range(5000):
-        tables = [seconds(points, damage) for points in (POINTS, POINTS * .6, POINTS * .3)]
+    spreads = (POINTS, POINTS * .6, POINTS * .3)
+    for _ in range(1500):
+        off = {a: sum(math.log(AIM[a] / middle / average(points, damage, a)) for points in spreads) for a in CLASSES}
+        # The whole of it, by how long the usual fight takes.
+        mean = math.exp(sum(math.log(duel(a, d, POINTS, damage)[0]) for a in CLASSES for d in CLASSES) / len(CLASSES) ** 2)
         for a in CLASSES:
-            damage[a] = max(.02, damage[a] + .001 * sum(math.log(AIM[a] / middle / average(table, a)) for table in tables))
+            damage[a] = max(0, damage[a] + .01 * off[a] + .01 * math.log(mean / SECONDS))
     return {a: round(value, 2) for a, value in damage.items()}
+
+
+def show(damage):
+    for points in (POINTS, POINTS * .6, POINTS * .3, POINTS * .12):
+        print(f'\n{points:.0f} points: seconds, with shield potions, advantage\n' + ' ' * 5 + '   |'.join(''.join(f'{d:>6}' for d in CLASSES) for _ in range(3)))
+        for a in CLASSES:
+            fights = [duel(a, d, points, damage) for d in CLASSES]
+            print(f'{a:>5}' + ''.join(f'{f[0]:6.1f}' for f in fights) + '   |' + ''.join(f'{min(f[1], 999):6.0f}' for f in fights) + '   |'
+                  + ''.join(f'{duel(d, a, points, damage)[0] / f[0]:6.2f}' for d, f in zip(CLASSES, fights)) + f'   {average(points, damage, a):.2f}')
+    print('\nall energy against the usual builds (advantage)')
+    for a in CLASSES:
+        print(f'{a:>5}' + ''.join(f'{duel(d, a, POINTS, damage, None, SUPPORT)[0] / duel(a, d, POINTS, damage, SUPPORT)[0]:6.2f}' for d in CLASSES))
+    print('\na friend of all energy: how much faster one kills, or how much longer one lives')
+    for name, buff in buffs(spread('BK', POINTS, SUPPORT)).items():
+        print(f'{name:>18}' + ''.join(f'{worth(c, buff, damage):6.2f}' for c in CLASSES))
+
+
+def buffs(s):
+    return {'elf damage': {'power': greater_damage(s)}, 'elf defense': {'armour': greater_defense(s)}, 'BK swell life': {'swell': swell_life(s)},
+            'DL critical': {'critical': critical_damage(s)}, 'RF vitality': {'vitality': more_vitality(s)}, 'RF block': {'block': more_block(s)}}
+
+
+def worth(c, buff, damage):
+    offensive = 'power' in buff or 'critical' in buff
+    pairs = [(c, d) if offensive else (d, c) for d in CLASSES]
+    ratios = [duel(a, d, POINTS, damage)[0] / duel(a, d, POINTS, damage, **buff)[0] for a, d in pairs]
+    mean = sum(ratios) / len(ratios)
+    return mean if offensive else 1 / mean
+
+
+def check(damage):
+    bad = []
+    for points in (POINTS, POINTS * .6):
+        for a in CLASSES:
+            if not .85 < average(points, damage, a) / AIM[a] < 1.2:
+                bad.append(f'{a} at {points:.0f}: {average(points, damage, a):.2f}')
+            for d in CLASSES:
+                if duel(a, d, points, damage)[0] < 9:
+                    bad.append(f'{a} brings {d} down in {duel(a, d, points, damage)[0]:.1f} s at {points:.0f}')
+                if not .6 < duel(d, a, points, damage)[0] / duel(a, d, points, damage)[0] < 1.67:
+                    bad.append(f'{a} against {d} at {points:.0f}: {duel(d, a, points, damage)[0] / duel(a, d, points, damage)[0]:.2f}')
+    return bad
 
 
 if __name__ == '__main__':
     if '--fit' in sys.argv:
         DAMAGE = fit()
         print('damage a point', DAMAGE)
-    for points in (POINTS, POINTS * .6, POINTS * .3, POINTS * .12):
-        result = seconds(points, DAMAGE)
-        print(f'\n{points:.0f} points\n' + ' ' * 5 + ''.join(f'{d:>6}' for d in CLASSES) + '   |' + ''.join(f'{d:>6}' for d in CLASSES))
-        for a in CLASSES:
-            print(f'{a:>5}' + ''.join(f'{result[a, d]:6.1f}' for d in CLASSES) + '   |' + ''.join(f'{result[d, a] / result[a, d]:6.2f}' for d in CLASSES) + f'   {average(result, a):.2f}')
+    show(DAMAGE)
+    if '--check' in sys.argv:
+        problems = check(DAMAGE)
+        print('\n' + ('\n'.join(problems) or 'even'))
+        sys.exit(bool(problems))

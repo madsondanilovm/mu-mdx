@@ -10,6 +10,7 @@ import { SessionResume } from '../session/sessionResume';
 import { Social } from '../social/social';
 import { StatType, masterExperienceActive } from './characterStats';
 import { Hero } from './state';
+import { limitStats } from './statLimit';
 import { addNotification } from '@/modules/chat';
 import { AppState, UIState } from '@/controllers/interface/uiState';
 import { Ecs } from '@/ecs/current';
@@ -461,6 +462,7 @@ export function installNet(): void {
       }
 
       if (playerData.points > 0) playerData.points--;
+      limitStats();
     });
 
     EventBus.emit('statPointAnswered', { stat: p.Attribute, added: 1 });
@@ -530,6 +532,7 @@ export function installNet(): void {
       playerData.maxSD = p.UpdatedMaximumShield;
       playerData.maxAG = p.UpdatedMaximumAbility;
       playerData.points = Math.max(0, playerData.points - added);
+      limitStats();
     });
 
     EventBus.emit('statPointAnswered', { stat: p.Attribute, added });

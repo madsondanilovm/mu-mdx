@@ -26,4 +26,6 @@ export default {
   'mdShop.o.damageDecrease': 'Kamu menerima lebih sedikit kerusakan dari setiap pukulan.',
   'mdShop.o.reflect': 'Sebagian kerusakan kembali ke penyerangmu.',
   'mdShop.o.ignoreDefense': 'Sesekali sebuah pukulan menembus seluruh pertahanan.',
+  'mdShop.needs': 'Perlu {count} Master Reset',
+  'mdShop.err.need': 'Di MD Shop, barang +13 terbaik, barang excellent dan sayap level 2 dijual dengan koin hanya untuk yang sudah melakukan 1 sampai 3 Master Reset.',
 } satisfies Partial<Record<keyof typeof en, string>>;

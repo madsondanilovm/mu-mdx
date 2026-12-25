@@ -6,6 +6,8 @@ import { t, type TextKey } from '@/i18n';
 import { starter, STARTER_WINDOW } from '@/modules/mdx_starter/starter';
 import { showMasterPage } from '@/modules/mdx_master/master';
 import { masterRules } from '../md_shop/master';
+import { MOST_POINTS } from '@/modules/hero/statLimit';
+import { ARENA_SPOTS } from '@versions/shared/maps/stadium/arena';
 import { BUFF_LEVEL, LEVEL_ROUTE, MASTER, PK_CLEAR_ZEN, RESET, RESET_ROWS } from './rules';
 
 const number = (value: number): string => value.toLocaleString(document.documentElement.lang || undefined);
@@ -21,13 +23,15 @@ const steps = (...lines: Line[]): ReactNode => <ol>{lines.map(line => <li key={t
 const Start = () => (
   <>
     <p className="guide-news">{t('guide.news')}</p>
+    <p>{t('guide.goal')}</p>
     {steps(
       'guide.kit',
       ['guide.points', { key: key('characterInfo') }],
-      'guide.speed',
+      ['guide.speed', { max: number(MOST_POINTS) }],
       'guide.spellsFree',
       ['guide.buff', { level: BUFF_LEVEL }],
       ['guide.travel', { key: key('warpList') }],
+      'guide.potions',
       ['guide.helper', { key: key('muHelper') }],
       'guide.chat',
     )}
@@ -35,6 +39,7 @@ const Start = () => (
   </>
 );
 
+const ARENA_LEVELS = ARENA_SPOTS.map(spot => spot.level);
 const Level = () => (
   <>
     <p>{t('guide.levelIntro', { key: key('minimap') })}</p>
@@ -45,6 +50,7 @@ const Level = () => (
       ))}</tbody>
     </table>
     <small>* {t('guide.wings')}</small>
+    <p className="guide-news">{t('guide.arenaMap', { count: ARENA_SPOTS.length, from: Math.min(...ARENA_LEVELS), to: Math.max(...ARENA_LEVELS) })}</p>
     <h4>{t('guide.byReset')}</h4>
     <dl>
       <dt>0</dt><dd>{t('guide.r0')}</dd>
@@ -87,7 +93,30 @@ const Spells = () => (
 
 const ClassChange = () => list('guide.class2', 'guide.class22', 'guide.class3', 'guide.classItems', 'guide.resetTip');
 const Shop = () => list('guide.coins', 'guide.pay', 'guide.build', 'guide.vaults', 'guide.vip', 'guide.online', 'guide.spellsFree', 'guide.classItems');
-const Pvp = () => list('guide.arena', ['guide.pk', { zen: number(PK_CLEAR_ZEN) }], 'guide.death', 'guide.pkMode', 'guide.fight', 'guide.buffs');
+const Pvp = () => list('guide.pvpTime', 'guide.pvpPots', 'guide.fight', 'guide.arena', ['guide.pk', { zen: number(PK_CLEAR_ZEN) }], 'guide.death', 'guide.pkMode');
+
+/** Each class: the stats that make a fighter of it (`Fights` in MdxPvpBalancePlugIn.cs) and what its energy gives as a support. */
+const BUILDS: readonly { name: string; fights: readonly TextKey[]; support?: TextKey }[] = [
+  { name: 'Blade Knight', fights: ['stat.short.strength', 'stat.short.agility'], support: 'guide.sup.bk' },
+  { name: 'Soul Master', fights: ['stat.short.energy', 'stat.short.agility'], support: 'guide.sup.sm' },
+  { name: 'Muse Elf', fights: ['stat.short.agility', 'stat.short.strength'], support: 'guide.sup.elf' },
+  { name: 'Magic Gladiator', fights: ['stat.short.strength', 'stat.short.agility'] },
+  { name: 'Dark Lord', fights: ['stat.short.strength', 'stat.short.agility', 'stat.command'], support: 'guide.sup.dl' },
+  { name: 'Summoner', fights: ['stat.short.energy', 'stat.short.agility'], support: 'guide.sup.sum' },
+  { name: 'Rage Fighter', fights: ['stat.short.strength', 'stat.short.vitality', 'stat.short.agility'], support: 'guide.sup.rf' },
+];
+const Builds = () => (
+  <>
+    <p>{t('guide.buildIntro')}</p>
+    <table>
+      <thead><tr><th /><th>PvP</th><th>{t('stat.energy')}</th></tr></thead>
+      <tbody>{BUILDS.map(({ name, fights, support }) => (
+        <tr key={name}><td>{name}</td><td>{fights.map(stat => t(stat)).join(' + ')}</td><td>{support ? t(support) : '-'}</td></tr>
+      ))}</tbody>
+    </table>
+    <p>{t('guide.speed', { max: number(MOST_POINTS) })}</p>
+  </>
+);
 
 const KEYS: readonly KeyAction[] = ['characterInfo', 'inventory', 'warpList', 'skillList', 'masterSkills', 'quests', 'minimap', 'party', 'guild', 'friends', 'muHelper', 'muHelperConfig', 'options'];
 const COMMANDS: readonly [string, TextKey][] = [
@@ -109,6 +138,7 @@ export const PAGES: readonly { id: string; title: TextKey; body: () => ReactNode
   { id: 'master', title: 'guide.s.master', body: Master },
   { id: 'spells', title: 'guide.s.spells', body: Spells },
   { id: 'class', title: 'guide.s.class', body: ClassChange },
+  { id: 'builds', title: 'guide.s.builds', body: Builds },
   { id: 'shop', title: 'guide.s.shop', body: Shop },
   { id: 'pvp', title: 'guide.s.pvp', body: Pvp },
   { id: 'keys', title: 'guide.s.keys', body: Keys },

@@ -26,4 +26,6 @@ export default {
   'mdShop.o.damageDecrease': 'Jeder Schlag macht dir weniger Schaden.',
   'mdShop.o.reflect': 'Ein Teil des Schadens geht an den Angreifer zurück.',
   'mdShop.o.ignoreDefense': 'Ab und zu durchdringt ein Schlag die ganze Verteidigung.',
+  'mdShop.needs': 'Braucht {count} gemachte Master Resets',
+  'mdShop.err.need': 'Im MD Shop gibt es die besten +13-Teile, exzellente Teile und Flügel der Stufe 2 für Münzen nur für Spieler, die schon 1 bis 3 Master Resets gemacht haben.',
 } satisfies Partial<Record<keyof typeof en, string>>;

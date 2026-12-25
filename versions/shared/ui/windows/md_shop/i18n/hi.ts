@@ -26,4 +26,6 @@ export default {
   'mdShop.o.damageDecrease': 'हर वार से आपको कम क्षति होती है।',
   'mdShop.o.reflect': 'क्षति का एक हिस्सा मारने वाले को लौटता है।',
   'mdShop.o.ignoreDefense': 'कभी-कभी एक वार पूरी रक्षा को भेद देता है।',
+  'mdShop.needs': '{count} Master Reset किए होने चाहिए',
+  'mdShop.err.need': 'MD Shop में सबसे अच्छे +13 टुकड़े, एक्सीलेंट टुकड़े और लेवल 2 पंख सिक्कों से सिर्फ़ उसे मिलते हैं जिसने 1 से 3 Master Reset कर लिए हों।',
 } satisfies Partial<Record<keyof typeof en, string>>;

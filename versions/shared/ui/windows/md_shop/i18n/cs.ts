@@ -26,4 +26,6 @@ export default {
   'mdShop.o.damageDecrease': 'Každá rána ti ublíží méně.',
   'mdShop.o.reflect': 'Část poškození se vrátí tomu, kdo tě zasáhl.',
   'mdShop.o.ignoreDefense': 'Občas rána projde celou obranou.',
+  'mdShop.needs': 'Vyžaduje {count} udělaných Master Resetů',
+  'mdShop.err.need': 'V MD Shopu se nejlepší kusy +13, excelentní kusy a křídla úrovně 2 prodávají za mince jen tomu, kdo už udělal 1 až 3 Master Resety.',
 } satisfies Partial<Record<keyof typeof en, string>>;

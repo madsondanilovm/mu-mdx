@@ -26,4 +26,6 @@ export default {
   'mdShop.o.damageDecrease': '受けるダメージが減ります。',
   'mdShop.o.reflect': 'ダメージの一部を相手に返します。',
   'mdShop.o.ignoreDefense': 'ときどき攻撃が防御力をすべて無視します。',
+  'mdShop.needs': 'マスターリセット{count}回が必要',
+  'mdShop.err.need': 'MD Shopでは、最高級の+13装備、エクセレント装備、レベル2の翼は、マスターリセットを1から3回行った人だけがコインで買えます。',
 } satisfies Partial<Record<keyof typeof en, string>>;

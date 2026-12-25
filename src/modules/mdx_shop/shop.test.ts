@@ -1,6 +1,6 @@
 import { beforeEach, describe, expect, it } from 'vitest';
 import { readFileSync } from 'node:fs';
-import { boughtItem, buildText, CHOICE, coinsFor, inClass, leftToday, parseProduct, receive, shop, shopItem } from './shop';
+import { boughtItem, buildText, CHOICE, coinsFor, inClass, leftToday, needOf, parseProduct, PLAIN, receive, shop, shopItem } from './shop';
 
 const FENRIR = ['13-37-0-gold-30', 'pets', 3800, 0, 127, 'limited', 1, 2, 2, 1];
 const QUEST = ['14-23-1--0', 'quest', 0, 5, 0b0100111, '', 0, 1, 1, 1];
@@ -25,8 +25,9 @@ describe('MD Shop', () => {
   });
 
   it('prices and writes the choices of a piece as the server does', () => {
-    const sword = parseProduct(['0-3-0--0', 'weapons', 500, 0, 2, '', 0, 1, 3, 1, 700, 100, 600, 1, 2, 13, 1])!;
+    const sword = parseProduct(['0-3-0--0', 'weapons', 500, 0, 2, '', 0, 1, 3, 1, 700, 100, 600, 1, 2, 13, 1, 0, 1, 2])!;
     expect(sword).toMatchObject({ high: 700, luck: 100, exc: 600, master: 1, choice: CHOICE.excellent, top: 13, hasLuck: true });
+    expect([PLAIN, { ...PLAIN, high: true }, { ...PLAIN, option: 1 }].map(b => needOf(sword, b))).toEqual([0, 1, 2]);
     const build = { high: true, luck: true, option: 3 };
     expect([coinsFor(sword, build), buildText(sword, build)]).toEqual([1900, '13le3']);
     expect(shopItem(sword, build)).toMatchObject({ lvl: 13, luck: true, excellentFlags: 0b100 });

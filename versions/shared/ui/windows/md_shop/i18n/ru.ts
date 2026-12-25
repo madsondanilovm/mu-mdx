@@ -26,4 +26,6 @@ export default {
   'mdShop.o.damageDecrease': 'Вы получаете меньше урона от каждого удара.',
   'mdShop.o.reflect': 'Часть урона возвращается тому, кто вас ударил.',
   'mdShop.o.ignoreDefense': 'Иногда удар проходит сквозь всю защиту.',
+  'mdShop.needs': 'Нужно сделанных Master Reset: {count}',
+  'mdShop.err.need': 'В MD Shop лучшие вещи +13, превосходные вещи и крылья 2 уровня продаются за монеты только тем, кто уже сделал от 1 до 3 Master Reset.',
 } satisfies Partial<Record<keyof typeof en, string>>;

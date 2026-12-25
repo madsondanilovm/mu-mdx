@@ -37,8 +37,8 @@ const TILES: readonly string[] = [
   'TileRock04',
 ];
 
-// OpenMU's spawn gate (VersionSeasonSix/Gates.cs, the `isSpawnGate: true` row), centred.
-const SPAWN = { x: 56, y: 85 } as const;
+// The middle of the way in (arena.ts).
+const SPAWN = { x: 95, y: 113 } as const;
 
 // Open sky: rain falls here when the weather byte says so.
 const OUTDOOR = true;

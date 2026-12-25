@@ -136,6 +136,8 @@ const en = {
   'mdShop.o.damageDecrease': 'You take less from every blow.',
   'mdShop.o.reflect': 'Part of the damage goes back to who hit you.',
   'mdShop.o.ignoreDefense': 'Now and then a blow goes through the whole defense.',
+  'mdShop.needs': 'Needs {count} Master Resets done',
+  'mdShop.err.need': 'In the MD Shop, the best +13 pieces, excellent pieces and level 2 wings are sold for coins only to who has already done 1 to 3 Master Resets.',
 };
 export default en;
 declare module '@/i18n' {

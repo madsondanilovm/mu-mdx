@@ -26,4 +26,6 @@ export default {
   'mdShop.o.damageDecrease': 'Her vuruştan daha az hasar alırsın.',
   'mdShop.o.reflect': 'Hasarın bir kısmı sana vurana geri döner.',
   'mdShop.o.ignoreDefense': 'Arada bir vuruş tüm savunmayı aşar.',
+  'mdShop.needs': '{count} Master Reset yapmış olmak gerekir',
+  'mdShop.err.need': 'MD Shop\'ta en iyi +13 parçalar, mükemmel parçalar ve 2. seviye kanatlar jetonla yalnızca 1 ila 3 Master Reset yapmış olanlara satılır.',
 } satisfies Partial<Record<keyof typeof en, string>>;

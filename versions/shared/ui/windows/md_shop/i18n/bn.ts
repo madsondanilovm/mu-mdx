@@ -26,4 +26,6 @@ export default {
   'mdShop.o.damageDecrease': 'প্রতিটি আঘাতে আপনার কম ক্ষতি হয়।',
   'mdShop.o.reflect': 'ক্ষতির একাংশ আঘাতকারীর কাছে ফিরে যায়।',
   'mdShop.o.ignoreDefense': 'মাঝে মাঝে একটি আঘাত পুরো প্রতিরক্ষা ভেদ করে।',
+  'mdShop.needs': '{count}টি Master Reset করা থাকতে হবে',
+  'mdShop.err.need': 'MD Shop-এ সেরা +13 টুকরো, এক্সিলেন্ট টুকরো ও লেভেল 2 ডানা কয়েনে শুধু তাদের কাছে বিক্রি হয় যারা 1 থেকে 3টি Master Reset করেছে।',
 } satisfies Partial<Record<keyof typeof en, string>>;

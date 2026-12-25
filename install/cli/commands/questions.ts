@@ -68,7 +68,6 @@ export async function ask(c: Config, group: Group): Promise<Config> {
       next.jewelBundling = await ui.confirm('Let players bundle and unbundle jewels with a right click, without Lahap? Only if this server supports it; stock OpenMU packs only at Lahap (off = the original)', c.jewelBundling);
       next.pvpSquare = await ui.confirm('Turn the fountain of Lorencia into a square where players fight without PK? (off = the original)', c.pvpSquare);
       next.bots = await ui.confirm('Fill the maps with sixty bots which hunt and level? (off = the original)', c.bots);
-      next.shops = await ui.confirm('Open stores of the server\'s own keepers in the towns? (off = the original)', c.shops);
       next.liteAssets = await ui.confirm('Serve lighter assets (WebP textures, Opus music)? Smaller downloads, slightly lower quality; the originals stay available and players can choose them (off = the originals only)', c.liteAssets);
       next.modulesOff = await ui.text('Client modules to turn off (comma separated, like events,marketplace; blank for none)', { initial: c.modulesOff, validate: v => (/^\s*([a-z_]+\s*(,\s*[a-z_]+\s*)*)?$/.test(v) ? undefined : 'Module names separated by commas.') });
       next.moduleSigningKey = (await ui.text('Public key that signs your first-party streamed modules (tools/modules/sign.ts pubkey; blank: every module runs sandboxed)', { initial: c.moduleSigningKey, validate: v => check.moduleSigningKey(v.trim()) })).trim();
