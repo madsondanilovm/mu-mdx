@@ -234,4 +234,10 @@ export default {
   'msgWin.cancelBuff': '%s\nDa li želiš da ga otkažeš?',
   'item.packedJewel': '{name}: spojeno komada {count}',
   'item.packedJewelHint': 'Može da se koristi posle rastavljanja',
+  'item.expansion.use': 'Desni klik u inventaru za upotrebu.',
+  'item.inventoryExpansion.1': 'Trajno otvara još 32 polja za ovog lika.',
+  'item.inventoryExpansion.2': 'Radi do 4 puta (128 polja). Otvori ih dugmetom + u inventaru.',
+  'item.vaultExpansion.1': 'Trajno daje tvom nalogu još jedan sanduk od 240 polja.',
+  'item.vaultExpansion.2': 'Prvi upotrebljen otvara /bau 2, sledeći /bau 3, sve do /bau 50.',
+  'item.vaultExpansion.3': '/bau pokazuje koliko sanduka imaš. /bau i broj otvara jedan, bilo gde.',
 } satisfies Partial<Record<keyof typeof en, string>>;

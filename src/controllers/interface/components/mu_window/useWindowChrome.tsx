@@ -25,6 +25,8 @@ type WindowChromeOptions = {
   height: number;
   /** What Escape does while this is the top window. */
   onClose?: WindowCloser;
+  /** Pixels from the right and the bottom of the screen where it stands until it is moved. */
+  corner?: (scale: number) => { right: number; bottom: number };
 };
 
 /**
@@ -50,9 +52,8 @@ export function useWindowStackEntry(
 
 export function useWindowChrome(
   id: string,
-  { width, height, onClose }: WindowChromeOptions
+  { width, height, onClose, corner }: WindowChromeOptions
 ): WindowChrome {
-  const placement = MuWindows.placement(id);
   const dragging = useRef<{
     pointerId: number;
     offsetX: number;
@@ -117,11 +118,17 @@ export function useWindowChrome(
     root.addEventListener('pointercancel', onUp);
   };
 
-  const anchored = placement.x === null || placement.y === null;
-
   // The saved scale capped so the whole window fits the viewport, so a
   // resized window can never leave the screen bounds.
   const scale = MuWindows.scaleOf(id);
+  const stands = corner?.(scale);
+  const at = MuWindows.shownAt(id, stands);
+  const anchored = at === null;
+
+  // What is docked to it stands beside it.
+  useEffect(() => {
+    if (stands) MuWindows.setCorner(id, stands);
+  });
 
   const style: CSSProperties = {
     width,
@@ -129,7 +136,7 @@ export function useWindowChrome(
     zIndex: MuWindows.zIndexOf(id),
     transform: `scale(${scale})`,
     transformOrigin: anchored ? '100% 100%' : '0 0',
-    ...(anchored ? {} : { left: placement.x!, top: placement.y!, right: 'auto', bottom: 'auto' }),
+    ...(anchored ? {} : { left: at.x, top: at.y, right: 'auto', bottom: 'auto' }),
   };
 
   return { style, onPointerDown, ref, scale, anchored };

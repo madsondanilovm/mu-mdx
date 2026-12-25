@@ -1,3 +1,5 @@
+import { lookNum } from '@/controllers/items';
+
 /**
  * How a dropped item lies on the ground: `ItemAngle` / `ItemAngleRF`
  * (ZzzObject.cpp:5338 / :5302) plus the resting height `MoveItems` (:6244)
@@ -103,9 +105,10 @@ const DEFAULT_POSE: RestPose = { angle: [0, 0, -45] };
  * `POSE_TABLE`, the long tail of per-item tweaks after them.
  */
 export function itemRestPose(group: number, num: number): ItemRestPose {
-  const pose = restPose(group, num);
+  const look = lookNum(group, num);
+  const pose = restPose(group, look);
 
-  return { angle: pose.angle, scale: pose.scale ?? baseScale(group, num) };
+  return { angle: pose.angle, scale: pose.scale ?? baseScale(group, look) };
 }
 
 /** `o->Scale` as `ItemObjectAttribute` leaves it, before `ItemAngle` runs. */

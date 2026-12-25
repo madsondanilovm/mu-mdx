@@ -24,6 +24,7 @@ const Start = () => (
     {steps(
       'guide.kit',
       ['guide.points', { key: key('characterInfo') }],
+      'guide.speed',
       'guide.spellsFree',
       ['guide.buff', { level: BUFF_LEVEL }],
       ['guide.travel', { key: key('warpList') }],
@@ -85,7 +86,7 @@ const Spells = () => (
 );
 
 const ClassChange = () => list('guide.class2', 'guide.class22', 'guide.class3', 'guide.classItems', 'guide.resetTip');
-const Shop = () => list('guide.coins', 'guide.pay', 'guide.build', 'guide.vip', 'guide.online', 'guide.spellsFree', 'guide.classItems');
+const Shop = () => list('guide.coins', 'guide.pay', 'guide.build', 'guide.vaults', 'guide.vip', 'guide.online', 'guide.spellsFree', 'guide.classItems');
 const Pvp = () => list('guide.arena', ['guide.pk', { zen: number(PK_CLEAR_ZEN) }], 'guide.death', 'guide.pkMode', 'guide.fight', 'guide.buffs');
 
 const KEYS: readonly KeyAction[] = ['characterInfo', 'inventory', 'warpList', 'skillList', 'masterSkills', 'quests', 'minimap', 'party', 'guild', 'friends', 'muHelper', 'muHelperConfig', 'options'];

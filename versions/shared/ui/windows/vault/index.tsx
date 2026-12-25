@@ -1,4 +1,5 @@
-import { MuWindows } from '@/controllers/interface/windowManager';
+import { uiClick } from '@/controllers/sound/sfx';
+import { MOST_VAULTS, openVault, vaults } from '@/modules/mdx_vaults/vaults';
 import './style.less';
 import { masterLevel } from '@/modules/skills/masterLevel';
 import { t } from '@/i18n';
@@ -6,7 +7,7 @@ import { observer } from 'mobx-react-lite';
 import { Bag } from '@/modules/inventory';
 import { Hero } from '@/modules/hero';
 import { Economy, vaultOpenCost } from '@/modules/economy/economy';
-import { StorageKind, isVaultBanned } from '@/modules/inventory/itemStorage';
+import { StorageKind, VAULT_SLOTS, isVaultBanned } from '@/modules/inventory/itemStorage';
 import { MuSpriteFrame } from '@/controllers/interface/components/mu_sprite';
 import { MuButton } from '@/controllers/interface/components/mu_button';
 import { MuItemWindow } from '@/controllers/interface/components/mu_window';
@@ -49,6 +50,7 @@ import {
   MONEY_WIDTH,
   MONEY_X,
   MONEY_Y,
+  PICKER_Y,
   ROWS,
   TITLE,
   TITLE_LOCKED,
@@ -61,6 +63,25 @@ import {
 } from './layout';
 
 const WINDOW_ID = 'vault';
+const SHEET_ID = 'vault_2';
+
+/** Ours: which of the account's vaults is open, the arrows to the others, and where one more comes from. */
+const Picker = observer(() => {
+  const { open, count } = vaults;
+  return (
+    <div className="vault-picker" data-no-drag="true" style={{ top: PICKER_Y }}>
+      <button type="button" disabled={open <= 1} aria-label={`${t(TITLE)} ${open - 1}`} onClick={uiClick(() => openVault(open - 1))}>‹</button>
+      <select value={open} aria-label={t(TITLE)} onChange={event => openVault(Number(event.target.value))}>
+        {Array.from({ length: count }, (_, i) => <option key={i} value={i + 1}>{`${t(TITLE)} ${i + 1}`}</option>)}
+      </select>
+      <button type="button" disabled={open >= count} aria-label={`${t(TITLE)} ${open + 1}`} onClick={uiClick(() => openVault(open + 1))}>›</button>
+      <p title={t('vault.hint', { count })}>
+        {`${count}/${MOST_VAULTS} · /bau 1${count > 1 ? ` ... /bau ${count}` : ''}`}
+        {count < MOST_VAULTS && <><br />+1: MD Shop</>}
+      </p>
+    </div>
+  );
+});
 
 /**
  * `CNewUIStorageInventory`: the warehouse. Items cross by drag or by the
@@ -92,22 +113,48 @@ export const Vault = observer(() => {
     return false;
   };
 
-  // The original parks each item window left of the last one.
-  const column = 1 + (MuWindows.isOpen('inventory') ? 1 : 0) + (MuWindows.isOpen('character_info') ? 1 : 0);
+  const sheet = (first: number) => (
+    <ItemGrid
+      items={Economy.vaultItems}
+      columns={COLUMNS}
+      rows={ROWS}
+      offset={first}
+      left={GRID_X}
+      top={GRID_Y}
+      disabled={!!Bag.pendingItemMove}
+      dropTint={picked ? (banned ? 'ban' : 'ok') : 'none'}
+      dimmed={search.active ? item => !search.matches(item) : undefined}
+      onPick={square => {
+        if (!unlock()) return;
+        Bag.pickItem(StorageKind.Vault, square);
+      }}
+      onPlace={square => Bag.placePickedItem(square, StorageKind.Vault)}
+      onUse={square => {
+        if (!unlock()) return;
+        Bag.autoMoveItem(StorageKind.Vault, square, StorageKind.Inventory);
+      }}
+      onQuickAction={square => {
+        if (!unlock()) return;
+        QuickItemActions.toInventory(StorageKind.Vault, square);
+      }}
+    />
+  );
+  const name = `${t(TITLE)} ${vaults.open}`;
 
   return (
+    <>
     <MuItemWindow
       id={WINDOW_ID}
       className="vault"
-      column={column}
-      label={t(TITLE)}
+      column={1}
+      label={name}
       onClose={() => Economy.closeVault()}
     >
       <div
         className={`window-title${locked ? ' locked' : ''}`}
         style={{ top: TITLE_Y }}
       >
-        {`${t(TITLE)} (${t(locked ? TITLE_LOCKED : TITLE_UNLOCKED)})`}
+        {name}
       </div>
 
       <div
@@ -122,49 +169,7 @@ export const Vault = observer(() => {
         onClick={() => Economy.closeVault()}
       />
 
-      <ItemSearchBox search={search} left={SEARCH_X} top={SEARCH_Y} width={SEARCH_WIDTH} />
-
-      {/* Everything the chaos machine eats, out of the way in one click. */}
-      <div
-        className="vault-bulk"
-        data-no-drag="true"
-        title={t('vault.depositJewelsHint')}
-        style={{ left: SEARCH_X + SEARCH_WIDTH + 4, top: SEARCH_Y, width: BULK_WIDTH }}
-        onClick={() => {
-          if (!unlock()) return;
-          BulkMove.start(StorageKind.Inventory, StorageKind.Vault, item => {
-            const def = itemDef(item.group, item.num);
-            return !!def && isJewel(def);
-          });
-        }}
-      >
-        {t('vault.depositJewels')}
-      </div>
-
-      {}
-      <ItemGrid
-        items={Economy.vaultItems}
-        columns={COLUMNS}
-        rows={ROWS}
-        left={GRID_X}
-        top={GRID_Y}
-        disabled={!!Bag.pendingItemMove}
-        dropTint={picked ? (banned ? 'ban' : 'ok') : 'none'}
-        dimmed={search.active ? item => !search.matches(item) : undefined}
-        onPick={square => {
-          if (!unlock()) return;
-          Bag.pickItem(StorageKind.Vault, square);
-        }}
-        onPlace={square => Bag.placePickedItem(square, StorageKind.Vault)}
-        onUse={square => {
-          if (!unlock()) return;
-          Bag.autoMoveItem(StorageKind.Vault, square, StorageKind.Inventory);
-        }}
-        onQuickAction={square => {
-          if (!unlock()) return;
-          QuickItemActions.toInventory(StorageKind.Vault, square);
-        }}
-      />
+      {sheet(0)}
 
       <MuSpriteFrame
         file={MONEY_SPRITE}
@@ -246,9 +251,33 @@ export const Vault = observer(() => {
             })
           }
         >
-          <span className="button-tooltip">{t(LOCK_TOOLTIP)}</span>
+          <span className="button-tooltip">{`${t(LOCK_TOOLTIP)}: ${t(locked ? TITLE_LOCKED : TITLE_UNLOCKED)}`}</span>
         </MuButton>
       </div>
     </MuItemWindow>
+
+    <MuItemWindow id={SHEET_ID} className="vault" column={2} label={`${name} · 2`} onClose={() => Economy.closeVault()}>
+      <div className="window-title" style={{ top: TITLE_Y }}>{t('vault.more')}</div>
+      {sheet(VAULT_SLOTS / 2)}
+      <ItemSearchBox search={search} left={SEARCH_X} top={SEARCH_Y} width={SEARCH_WIDTH} />
+      {/* Everything the chaos machine eats, out of the way in one click. */}
+      <div
+        className="vault-bulk"
+        data-no-drag="true"
+        title={t('vault.depositJewelsHint')}
+        style={{ left: SEARCH_X + SEARCH_WIDTH + 8, top: SEARCH_Y, width: BULK_WIDTH }}
+        onClick={() => {
+          if (!unlock()) return;
+          BulkMove.start(StorageKind.Inventory, StorageKind.Vault, item => {
+            const def = itemDef(item.group, item.num);
+            return !!def && isJewel(def);
+          });
+        }}
+      >
+        {t('vault.depositJewels')}
+      </div>
+      <Picker />
+    </MuItemWindow>
+    </>
   );
 });

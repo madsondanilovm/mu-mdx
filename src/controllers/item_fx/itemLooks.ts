@@ -1,6 +1,7 @@
 import type { Scene, Vector3 } from '../render/babylon/exports';
 import type { MeshPass, MeshPassSet } from '../render/meshPasses';
 import type { HeldTexture } from '../fx/effectParticles';
+import { lookNum } from '../items';
 import { legacyItemEffectsOn } from './itemEffectMode';
 
 export type { MeshPass } from '../render/meshPasses';
@@ -141,23 +142,23 @@ export function registerItemLooks(looks: readonly ItemLook[]): void {
 
 /** The passes the item's model draws over its lit body, or null. */
 export function itemBodyPasses(group: number, num: number): MeshPassSet | null {
-  return bodies.get(key(group, num)) ?? null;
+  return bodies.get(key(group, num)) ?? bodies.get(key(group, lookNum(group, num))) ?? null;
 }
 
 /** The sprites and emitters a character carrying the item draws on it, or null. */
 export function itemHeldSet(group: number, num: number): HeldSet | null {
-  return helds.get(key(group, num)) ?? null;
+  return helds.get(key(group, lookNum(group, num))) ?? null;
 }
 
 /** The sprites a character carrying the item draws on it, or null when it draws none. */
 export function itemHeldSprites(group: number, num: number): readonly HeldSprite[] | null {
-  const sprites = helds.get(key(group, num))?.sprites;
+  const sprites = helds.get(key(group, lookNum(group, num)))?.sprites;
   return sprites?.length ? sprites : null;
 }
 
 /** The emitters a character carrying the item runs, or null. */
 export function itemHeldEmitters(group: number, num: number): readonly HeldEmitter[] | null {
-  const emitters = helds.get(key(group, num))?.emitters;
+  const emitters = helds.get(key(group, lookNum(group, num)))?.emitters;
   return emitters?.length ? emitters : null;
 }
 

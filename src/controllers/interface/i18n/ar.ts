@@ -234,4 +234,10 @@ export default {
   'msgWin.cancelBuff': '%s\nهل تريد إلغاءه؟',
   'item.packedJewel': 'تم دمج {count} من {name}',
   'item.packedJewelHint': 'يمكن استخدامه بعد التفكيك',
+  'item.expansion.use': 'انقر بالزر الأيمن في الحقيبة لاستخدامها.',
+  'item.inventoryExpansion.1': 'تفتح 32 خانة إضافية لهذه الشخصية إلى الأبد.',
+  'item.inventoryExpansion.2': 'تعمل حتى 4 مرات (128 خانة). افتحها بزر + في الحقيبة.',
+  'item.vaultExpansion.1': 'تمنح حسابك خزنة إضافية من 240 خانة إلى الأبد.',
+  'item.vaultExpansion.2': 'الأولى تفتح /bau 2 والتالية /bau 3 حتى /bau 50.',
+  'item.vaultExpansion.3': '/bau يعرض عدد خزناتك. و/bau مع رقم يفتح واحدة من أي مكان.',
 } satisfies Partial<Record<keyof typeof en, string>>;

@@ -42,7 +42,9 @@ export const SEED_WIRE_STORAGES: readonly number[] = [11, 12, 13, 14];
 /** `COLUMN_*_INVENTORY` / `ROW_*_INVENTORY` (_define.h:150-155). */
 export const VAULT_COLUMNS = InventoryConstants.RowSize;
 export const VAULT_ROWS = InventoryConstants.WarehouseRows;
-export const VAULT_SLOTS = VAULT_COLUMNS * VAULT_ROWS;
+/** Ours: every vault is OpenMU's extended one, two sheets of it. */
+export const VAULT_SHEETS = 2;
+export const VAULT_SLOTS = VAULT_COLUMNS * VAULT_ROWS * VAULT_SHEETS;
 
 
 export const MIX_COLUMNS = 8;
@@ -112,6 +114,17 @@ export function storageRows(storage: StorageKind): number {
     case StorageKind.PersonalShop:
       return PERSONAL_SHOP_ROWS;
   }
+}
+
+/**
+ * The rows of each sheet a storage is drawn in, one behind the other in its slots: `storageRows` is the first. An item
+ * never lies across two of them (the server keeps the inventory's apart itself).
+ */
+export function storageSheets(storage: StorageKind, extensions = 0): number[] {
+  const rows = storageRows(storage);
+  if (storage === StorageKind.Vault) return Array<number>(VAULT_SHEETS).fill(rows);
+  if (storage === StorageKind.Inventory) return [rows, ...Array<number>(extensions).fill(InventoryConstants.RowsOfOneExtension)];
+  return [rows];
 }
 
 const is = (item: Item, group: number, num: number) =>

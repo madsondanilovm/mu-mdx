@@ -21,9 +21,8 @@ export const ItemsDatabase = {
  * only what the player reads.
  */
 export function itemBaseName(group: number, index: number): string {
-  return (
-    localisedItemName(group, index) ??
-    ItemsDatabase.getItem(group, index)?.ItemName ??
-    ''
-  );
+  const item = ItemsDatabase.getItem(group, index);
+  // Painted gear is ours: a pack's row of that number is another item's.
+  if (item?.Skin !== undefined) return item.ItemName;
+  return localisedItemName(group, index) ?? item?.ItemName ?? '';
 }

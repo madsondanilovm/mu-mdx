@@ -233,4 +233,10 @@ export default {
   'msgWin.cancelBuff': '%s\nBạn có muốn hủy không?',
   'item.packedJewel': '{count} {name} được kết hợp',
   'item.packedJewelHint': 'Có thể dùng sau khi tách ra',
+  'item.expansion.use': 'Nhấp chuột phải trong túi đồ để dùng.',
+  'item.inventoryExpansion.1': 'Mở vĩnh viễn thêm 32 ô cho nhân vật này.',
+  'item.inventoryExpansion.2': 'Dùng được tối đa 4 lần (128 ô). Mở bằng nút + của túi đồ.',
+  'item.vaultExpansion.1': 'Cho tài khoản vĩnh viễn thêm một rương 240 ô.',
+  'item.vaultExpansion.2': 'Cái đầu tiên mở /bau 2, cái tiếp theo /bau 3, tới /bau 50.',
+  'item.vaultExpansion.3': '/bau cho biết bạn có bao nhiêu rương. /bau kèm số sẽ mở một rương, ở bất cứ đâu.',
 } satisfies Partial<Record<keyof typeof en, string>>;

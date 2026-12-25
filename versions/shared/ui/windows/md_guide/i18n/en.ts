@@ -60,6 +60,8 @@ const en = {
   'guide.pkMode': 'PK mode (the button on the top right): while it is on, a click attacks players without Ctrl. Outside the arena, killing still makes you a PK.',
   'guide.buffs': 'Class buffs last 30 minutes. The Elf is the support: the more energy she has, the more damage and defense she gives, so take one with you.',
   'guide.fight': 'With equal strength the better player wins. The Blade Knight wins up close, so close the gap, use the shield and keep drinking potions. The Soul Master wins from afar: keep your distance and teleport away.',
+  'guide.vaults': 'Need room? The MD Shop sells the Inventory Expansion (32 more squares, up to 4 times) and the Vault Expansion (one more vault, up to 50). Right-click the item to use it. In the chat, /bau tells how many vaults you have and /bau 2 opens the second.',
+  'guide.speed': 'The more agility, the faster you attack, all the way to 65535.',
 };
 
 export default en;

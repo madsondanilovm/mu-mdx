@@ -13,4 +13,6 @@ export default {
   'vault.deposit': '젠 맡기기',
   'vault.withdraw': '젠 찾기',
   'vault.pin': '창고 비밀번호',
+  'vault.more': '추가 공간',
+  'vault.hint': '창고 {count}/50. /bau 1부터 /bau {count}까지 어디서나 열 수 있습니다. 하나 더: MD Shop의 창고 확장.',
 } satisfies Partial<Record<keyof typeof en, string>>;

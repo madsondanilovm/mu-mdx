@@ -12,4 +12,6 @@ export default {
   'vault.deposit': 'Gorde Zen',
   'vault.withdraw': 'Atera Zen',
   'vault.pin': 'Biltegiaren PINa',
+  'vault.more': 'Leku gehiago',
+  'vault.hint': '50 kutxatik {count}. Ireki edonondik: /bau 1etik /bau {count}ra. Beste bat: Kutxaren hedapena, MD Shop-en.',
 } satisfies Partial<Record<keyof typeof en, string>>;

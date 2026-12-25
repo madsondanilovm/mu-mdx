@@ -96,7 +96,7 @@ describe('a spell lands with its clip', () => {
   });
 
   it('leaves on key 5 at a high magic speed, with the clip', () => {
-    expect(at(1400)).toEqual({ key: 2, release: 2 });
+    expect(at(1400)).toEqual({ key: 4, release: 4 });
   });
 });
 
@@ -105,7 +105,7 @@ describe('a Dark Lord strike lands on key 3 of its clip', () => {
 
   it('on the key at a low and a high attack speed', () => {
     expect(at(0)).toEqual({ key: 12, release: 12 });
-    expect(at(600)).toEqual({ key: 3, release: 3 });
+    expect(at(600)).toEqual({ key: 2, release: 2 });
   });
 
   it('on the first frame past the key at 60 fps', () => {
@@ -126,7 +126,7 @@ describe("the elf buffs land at the cast's release", () => {
   it('14 ticks after the packet at a low magic speed, on key 5 at a high one', () => {
     for (const skill of [26, 27, 28]) {
       expect(at(skill, 0)).toEqual({ key: 18, release: 14 });
-      expect(at(skill, 1400)).toEqual({ key: 2, release: 2 });
+      expect(at(skill, 1400)).toEqual({ key: 4, release: 4 });
     }
   });
 });
@@ -166,7 +166,7 @@ describe('Penetration', () => {
 describe('the release-block common skills', () => {
   it('Improve AG on key 5 of an attack clip, or 14 ticks after the packet (ZzzCharacter.cpp:2859-2864, :4343-4363)', () => {
     expect(timeline(53, CLIP, playerPlaySpeed(CLIP, 0, 0), 5)).toEqual({ key: 18, release: 14 });
-    expect(timeline(53, CLIP, playerPlaySpeed(CLIP, 0, 1400), 5)).toEqual({ key: 2, release: 2 });
+    expect(timeline(53, CLIP, playerPlaySpeed(CLIP, 0, 1400), 5)).toEqual({ key: 4, release: 4 });
   });
 
   it('Stun and Swell Mana 14 ticks after the packet however fast the clip: their AttackStage case forces nothing (:2917-2918)', () => {
@@ -195,7 +195,7 @@ describe('the release-block sounds play at the release, not at the packet', () =
     expect(timeline(67, vitality, 1, 5, 25, { area: true, sound: 'Sound/battlecastle/sDStun' }).release).toBe(14);
     expect(timeline(69, vitality, 1, 5, 25, { sound: 'Sound/battlecastle/sDSwellMana' }).release).toBe(14);
     expect(timeline(53, CLIP, playerPlaySpeed(CLIP, 0, 0), 5, 25, { sound: 'Sound/eSwellLife' })).toEqual({ key: 18, release: 14 });
-    expect(timeline(53, CLIP, playerPlaySpeed(CLIP, 0, 1400), 5, 25, { sound: 'Sound/eSwellLife' })).toEqual({ key: 2, release: 2 });
+    expect(timeline(53, CLIP, playerPlaySpeed(CLIP, 0, 1400), 5, 25, { sound: 'Sound/eSwellLife' })).toEqual({ key: 4, release: 4 });
   });
 });
 

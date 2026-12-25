@@ -239,4 +239,10 @@ export default {
   'msgWin.cancelBuff': '%s\nVoulez-vous l’annuler ?',
   'item.packedJewel': '{count} {name} sont combinés',
   'item.packedJewelHint': 'Utilisable après démontage',
+  'item.expansion.use': 'Clic droit dans l\'inventaire pour l\'utiliser.',
+  'item.inventoryExpansion.1': 'Ouvre 32 cases de plus pour ce personnage, pour toujours.',
+  'item.inventoryExpansion.2': 'Fonctionne jusqu\'à 4 fois (128 cases). Ouvrez-les avec le bouton + de l\'inventaire.',
+  'item.vaultExpansion.1': 'Donne à votre compte un coffre de plus de 240 cases, pour toujours.',
+  'item.vaultExpansion.2': 'Le premier utilisé ouvre /bau 2, le suivant /bau 3, jusqu\'à /bau 50.',
+  'item.vaultExpansion.3': '/bau indique combien de coffres vous avez. /bau et un numéro en ouvre un, partout.',
 } satisfies Partial<Record<keyof typeof en, string>>;

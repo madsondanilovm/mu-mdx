@@ -3,6 +3,8 @@
  * before the render-level cap. Applies on the body, the ground and in the bag alike. See readme.md.
  */
 
+import { likeNum } from '@/controllers/items';
+
 type Rule = number | ((level: number) => number);
 
 const key = (group: number, num: number) => group * 512 + num;
@@ -66,7 +68,7 @@ export function itemDrawLevel(group: number, num: number, level: number, ground 
     const swapped = groundLevel(group, num, level);
     if (swapped !== null) return swapped;
   }
-  const rule = RULES.get(key(group, num));
+  const rule = RULES.get(key(group, likeNum(group, num)));
   if (rule === undefined) return level;
   return typeof rule === 'number' ? rule : rule(level);
 }

@@ -7,5 +7,5 @@ export default {
   'inventory.close': '关闭（I、V）',
   'inventory.repair': '修理（L）',
   'inventory.personalShop': '个人商店',
-  'inventory.expand': '打开扩展背包（K）',
+  'inventory.expand': '打开扩展背包',
 } satisfies Partial<Record<keyof typeof en, string>>;

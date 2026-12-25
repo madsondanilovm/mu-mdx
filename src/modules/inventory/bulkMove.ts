@@ -3,7 +3,7 @@ import { t } from '../../i18n';
 import { Bag } from './state';
 import { Session } from '../session';
 import { addNotification } from '../chat';
-import { gridFirstIndex, StorageKind, storageColumns, storageRows } from './itemStorage';
+import { gridFirstIndex, StorageKind } from './itemStorage';
 import type { Item } from '../../ecs/world';
 
 /**
@@ -89,7 +89,7 @@ export const BulkMove = new (class _BulkMove {
   private nextSlot(wanted: (item: Item) => boolean): number {
     const items = Bag.itemsOfStorage(this.from);
     const first = gridFirstIndex(this.from);
-    const count = storageColumns(this.from) * storageRows(this.from);
+    const count = items.length - first;
 
     for (let square = 0; square < count; square++) {
       const item = items[first + square];

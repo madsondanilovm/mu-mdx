@@ -62,4 +62,6 @@ export default {
   'guide.pkMode': 'Mode PK (bouton en haut à droite) : tant qu\'il est activé, un clic attaque les joueurs sans Ctrl. Hors de l\'arène, tuer fait toujours de vous un PK.',
   'guide.buffs': 'Les buffs de classe durent 30 minutes. L\'Elfe est le soutien : plus elle a d\'énergie, plus elle donne de dégâts et de défense, alors emmenez-en une.',
   'guide.fight': 'À force égale, le meilleur joueur gagne. Le Blade Knight gagne au corps à corps : rapprochez-vous, utilisez le bouclier et buvez sans cesse des potions. Le Soul Master gagne de loin : gardez vos distances et fuyez par téléportation.',
+  'guide.vaults': 'Manque de place ? Le MD Shop vend l\'Extension d\'inventaire (32 cases de plus, jusqu\'à 4 fois) et l\'Extension de coffre (un coffre de plus, jusqu\'à 50). Clic droit sur l\'objet pour l\'utiliser. Dans le chat, /bau indique combien de coffres vous avez et /bau 2 ouvre le deuxième.',
+  'guide.speed': 'Plus vous avez d\'agilité, plus vous attaquez vite, jusqu\'à 65535.',
 } satisfies Partial<Record<keyof typeof en, string>>;

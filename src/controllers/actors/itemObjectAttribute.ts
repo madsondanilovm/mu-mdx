@@ -9,6 +9,8 @@
  * and modules/drops/dropObject.ts, the model a drop shows (`CreateItemDrop`, ZzzObject.cpp:6153).
  */
 
+import { lookNum } from '@/controllers/items';
+
 interface ItemMeshRule {
   /** `o->BlendMesh`: the additive mesh, -2 for every mesh, -1 none. */
   blendMesh: number;
@@ -67,5 +69,5 @@ const RULES = new Map<number, ItemMeshRule>([
 
 /** `ItemObjectAttribute`'s mesh rules for item `group`, `num`. */
 export function itemObjectAttribute(group: number, num: number): ItemMeshRule {
-  return RULES.get(group * 512 + num) ?? NONE;
+  return RULES.get(group * 512 + lookNum(group, num)) ?? NONE;
 }

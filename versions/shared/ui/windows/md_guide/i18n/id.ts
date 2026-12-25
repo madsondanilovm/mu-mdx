@@ -62,4 +62,6 @@ export default {
   'guide.pkMode': 'Mode PK (tombol di kanan atas): selama aktif, klik menyerang pemain tanpa Ctrl. Di luar arena, membunuh tetap menjadikanmu PK.',
   'guide.buffs': 'Buff kelas bertahan 30 menit. Elf adalah pendukung: makin banyak energinya, makin besar kerusakan dan pertahanan yang ia berikan, jadi ajaklah satu.',
   'guide.fight': 'Dengan kekuatan setara, pemain yang lebih baik menang. Blade Knight menang dari dekat: perpendek jarak, gunakan perisai, dan terus minum ramuan. Soul Master menang dari jauh: jaga jarak dan kabur dengan teleport.',
+  'guide.vaults': 'Kurang ruang? MD Shop menjual Perluasan Inventaris (32 kotak lagi, sampai 4 kali) dan Perluasan Peti (satu peti lagi, sampai 50). Klik kanan itemnya untuk memakainya. Di obrolan, /bau menunjukkan jumlah petimu dan /bau 2 membuka yang kedua.',
+  'guide.speed': 'Makin tinggi agility, makin cepat seranganmu, sampai 65535.',
 } satisfies Partial<Record<keyof typeof en, string>>;

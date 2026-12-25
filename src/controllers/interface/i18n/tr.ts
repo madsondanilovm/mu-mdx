@@ -234,4 +234,10 @@ export default {
   'msgWin.cancelBuff': '%s\nİptal etmek istiyor musun?',
   'item.packedJewel': '{name}: {count} adet birleştirilmiş',
   'item.packedJewelHint': 'Paket açıldıktan sonra kullanılabilir',
+  'item.expansion.use': 'Kullanmak için envanterde sağ tıkla.',
+  'item.inventoryExpansion.1': 'Bu karaktere kalıcı olarak 32 kare daha açar.',
+  'item.inventoryExpansion.2': 'En fazla 4 kez çalışır (128 kare). Envanterdeki + düğmesiyle aç.',
+  'item.vaultExpansion.1': 'Hesabına kalıcı olarak 240 karelik bir sandık daha verir.',
+  'item.vaultExpansion.2': 'İlk kullanılan /bau 2\'yi açar, sonraki /bau 3\'ü, /bau 50\'ye kadar.',
+  'item.vaultExpansion.3': '/bau kaç sandığın olduğunu gösterir. /bau ve bir sayı, her yerden birini açar.',
 } satisfies Partial<Record<keyof typeof en, string>>;

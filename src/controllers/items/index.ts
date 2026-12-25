@@ -2,3 +2,4 @@
 export { defineItem } from './item';
 export type { ItemRecord } from './item';
 export { ItemRegistry } from './registry';
+export { likeNum, lookNum, skinOf } from './lookAlike';

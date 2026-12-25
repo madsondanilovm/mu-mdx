@@ -31,7 +31,6 @@ import {
   playerFrameSpeedScale,
   debuffSlowsClip,
   playerPlaySpeed,
-  SPEED_MAX,
   wingsPlaySpeed,
 } from '../../controllers/anim/playSpeed';
 import { debuffSlow } from '../../controllers/actors/debuffBody';
@@ -315,8 +314,8 @@ export const AnimationSystem: ISystemFactory = world => {
         // The original plays every body at the hero's speeds (one MODEL_PLAYER table, ZzzCharacter.cpp:812-1028);
         // another player with speeds from the scope packet plays at its own (controllers/anim/readme.md).
         const own = entity.localPlayer || !ownSpeeds ? undefined : entity.speeds;
-        attributeSystem.setValue('attackSpeed', Math.min(own?.attack ?? heroAttackSpeed, SPEED_MAX));
-        attributeSystem.setValue('magicSpeed', Math.min(own?.magic ?? heroMagicSpeed, SPEED_MAX));
+        attributeSystem.setValue('attackSpeed', own?.attack ?? heroAttackSpeed);
+        attributeSystem.setValue('magicSpeed', own?.magic ?? heroMagicSpeed);
 
         const inSafeZone = attributeSystem.isAboveZero('inSafeZone');
         const hands = entity.charAppearance;

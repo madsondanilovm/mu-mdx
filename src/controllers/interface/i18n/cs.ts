@@ -234,4 +234,10 @@ export default {
   'msgWin.cancelBuff': '%s\nChceš to zrušit?',
   'item.packedJewel': '{name}: spojeno {count} ks',
   'item.packedJewelHint': 'Lze použít po rozložení',
+  'item.expansion.use': 'Použiješ pravým kliknutím v inventáři.',
+  'item.inventoryExpansion.1': 'Natrvalo otevře této postavě dalších 32 polí.',
+  'item.inventoryExpansion.2': 'Funguje až 4krát (128 polí). Otevřeš je tlačítkem + v inventáři.',
+  'item.vaultExpansion.1': 'Natrvalo dá tvému účtu další truhlu s 240 poli.',
+  'item.vaultExpansion.2': 'První použití otevře /bau 2, další /bau 3, až po /bau 50.',
+  'item.vaultExpansion.3': '/bau ukáže, kolik máš truhel. /bau a číslo jednu otevře, kdekoli.',
 } satisfies Partial<Record<keyof typeof en, string>>;

@@ -7,5 +7,5 @@ export default {
   'inventory.close': 'بند کریں (I,V)',
   'inventory.repair': 'مرمت (L)',
   'inventory.personalShop': 'ذاتی دکان',
-  'inventory.expand': 'توسیعی سامان کھولیں (K)',
+  'inventory.expand': 'توسیعی سامان کھولیں',
 } satisfies Partial<Record<keyof typeof en, string>>;

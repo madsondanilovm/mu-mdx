@@ -12,4 +12,6 @@ export default {
   'vault.deposit': 'Desa Zen',
   'vault.withdraw': 'Retira Zen',
   'vault.pin': 'PIN del magatzem',
+  'vault.more': 'Més espai',
+  'vault.hint': '{count} de 50 baguls. Obre\'ls des de qualsevol lloc amb /bau 1 fins a /bau {count}. Un més: l\'Expansió de bagul, a l\'MD Shop.',
 } satisfies Partial<Record<keyof typeof en, string>>;

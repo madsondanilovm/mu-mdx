@@ -62,4 +62,6 @@ export default {
   'guide.pkMode': 'PK režim (dugme gore desno): dok je uključen, klik napada igrače bez tastera Ctrl. Van arene te ubistvo i dalje čini PK igračem.',
   'guide.buffs': 'Bafovi klasa traju 30 minuta. Vilenjakinja je podrška: što više energije ima, to više štete i odbrane daje, zato povedi jednu.',
   'guide.fight': 'Pri jednakoj snazi pobeđuje bolji igrač. Blade Knight pobeđuje izbliza: priđi, koristi štit i stalno pij napitke. Soul Master pobeđuje izdaleka: drži odstojanje i beži teleportom.',
+  'guide.vaults': 'Nemaš mesta? MD Shop prodaje Proširenje inventara (još 32 polja, do 4 puta) i Proširenje sanduka (još jedan sanduk, do 50). Desni klik na predmet za upotrebu. U četu /bau pokazuje koliko sanduka imaš, a /bau 2 otvara drugi.',
+  'guide.speed': 'Što više agilnosti, to brže napadaš, sve do 65535.',
 } satisfies Partial<Record<keyof typeof en, string>>;

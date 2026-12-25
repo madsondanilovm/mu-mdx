@@ -30,13 +30,13 @@ public class MdxPvpBalancePlugIn : IPlayerStateChangedPlugIn
     /// <summary>By class family (class number / 4), DW DK Elf MG DL Summoner RF: OpenMU's own rates by agility, and the damage we add for each stat point.</summary>
     private static readonly (float AttackRate, float DefenseRate, float Defense, float Damage)[] Families =
     [
-        (4f, 0.25f, 1f / 8, 0.24f),
-        (4.5f, 0.5f, 1f / 6, 0.95f),
+        (4f, 0.25f, 1f / 8, 0.27f),
+        (4.5f, 0.5f, 1f / 6, 0.98f),
         (0.6f, 0.1f, 1f / 20, 0.02f),
-        (3.5f, 0.25f, 1f / 10, 0.38f),
-        (4f, 0.5f, 1f / 14, 0.50f),
-        (3.5f, 0.5f, 1f / 6, 0.63f),
-        (3.6f, 0.2f, 1f / 16, 0.18f),
+        (3.5f, 0.25f, 1f / 10, 0.43f),
+        (4f, 0.5f, 1f / 14, 0.55f),
+        (3.5f, 0.5f, 1f / 6, 0.78f),
+        (3.6f, 0.2f, 1f / 16, 0.22f),
     ];
 
     private static readonly AttributeDefinition[] Points = [Stats.TotalStrength, Stats.TotalAgility, Stats.TotalVitality, Stats.TotalEnergy, Stats.TotalLeadership];

@@ -62,4 +62,6 @@ export default {
   'guide.pkMode': 'PK-Modus (Knopf oben rechts): Solange er an ist, greift ein Klick Spieler ohne Strg an. Außerhalb der Arena macht dich ein Mord weiterhin zum PK.',
   'guide.buffs': 'Klassen-Buffs halten 30 Minuten. Die Elfe ist die Unterstützung: Je mehr Energie sie hat, desto mehr Schaden und Verteidigung gibt sie, also nimm eine mit.',
   'guide.fight': 'Bei gleicher Stärke gewinnt der bessere Spieler. Der Blade Knight gewinnt im Nahkampf: Geh nah heran, nutze den Schild und trinke ständig Tränke. Der Soul Master gewinnt aus der Ferne: Halte Abstand und teleportiere dich weg.',
+  'guide.vaults': 'Kein Platz? Der MD Shop verkauft die Inventarerweiterung (32 weitere Felder, bis zu 4 Mal) und die Truhenerweiterung (eine weitere Truhe, bis zu 50). Zum Benutzen rechtsklicken. Im Chat zeigt /bau, wie viele Truhen du hast, und /bau 2 öffnet die zweite.',
+  'guide.speed': 'Je mehr Beweglichkeit, desto schneller greifst du an, bis 65535.',
 } satisfies Partial<Record<keyof typeof en, string>>;

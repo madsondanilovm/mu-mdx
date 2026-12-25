@@ -238,4 +238,10 @@ export default {
   'msgWin.cancelBuff': '%s\nต้องการยกเลิกหรือไม่?',
   'item.packedJewel': '{name} {count} ชิ้นถูกรวมไว้',
   'item.packedJewelHint': 'ใช้ได้หลังจากแยกออก',
+  'item.expansion.use': 'คลิกขวาในกระเป๋าเพื่อใช้',
+  'item.inventoryExpansion.1': 'เปิดช่องเพิ่ม 32 ช่องให้ตัวละครนี้ถาวร',
+  'item.inventoryExpansion.2': 'ใช้ได้สูงสุด 4 ครั้ง (128 ช่อง) เปิดด้วยปุ่ม + ของกระเป๋า',
+  'item.vaultExpansion.1': 'ให้บัญชีของคุณมีคลังเพิ่มอีกหนึ่ง ขนาด 240 ช่อง ถาวร',
+  'item.vaultExpansion.2': 'ชิ้นแรกเปิด /bau 2 ชิ้นต่อไป /bau 3 จนถึง /bau 50',
+  'item.vaultExpansion.3': '/bau บอกว่าคุณมีคลังกี่อัน /bau ตามด้วยตัวเลขเปิดคลังนั้นได้ทุกที่',
 } satisfies Partial<Record<keyof typeof en, string>>;

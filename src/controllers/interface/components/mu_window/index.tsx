@@ -48,6 +48,7 @@ export const MuItemWindow = observer(
       width: WINDOW_WIDTH,
       height: WINDOW_HEIGHT,
       onClose,
+      corner: scale => ({ right: column * WINDOW_WIDTH * scale, bottom: bottomBarScreenHeight() }),
     });
     const stackRef = chrome.ref as (el: HTMLElement | null) => void;
     // Joins the stack and takes the focus, so the window is the keyboard's

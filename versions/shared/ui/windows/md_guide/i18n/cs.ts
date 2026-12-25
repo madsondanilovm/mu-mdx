@@ -62,4 +62,6 @@ export default {
   'guide.pkMode': 'Režim PK (tlačítko vpravo nahoře): dokud je zapnutý, kliknutí útočí na hráče bez Ctrl. Mimo arénu z tebe zabití pořád udělá PK.',
   'guide.buffs': 'Buffy povolání trvají 30 minut. Elfka je podpora: čím víc má energie, tím víc dává poškození a obrany, tak si jednu vezmi s sebou.',
   'guide.fight': 'Při stejné síle vyhrává lepší hráč. Blade Knight vyhrává zblízka: zkrať vzdálenost, používej štít a stále pij lektvary. Soul Master vyhrává z dálky: drž si odstup a unikej teleportem.',
+  'guide.vaults': 'Nemáš místo? MD Shop prodává Rozšíření inventáře (dalších 32 polí, až 4krát) a Rozšíření truhly (další truhla, až 50). Předmět použiješ pravým kliknutím. V chatu /bau ukáže, kolik máš truhel, a /bau 2 otevře druhou.',
+  'guide.speed': 'Čím víc obratnosti, tím rychleji útočíš, až do 65535.',
 } satisfies Partial<Record<keyof typeof en, string>>;

@@ -62,4 +62,6 @@ export default {
   'guide.pkMode': 'PK modu (sağ üstteki düğme): açıkken bir tıklama Ctrl olmadan oyunculara saldırır. Arena dışında öldürmek seni yine PK yapar.',
   'guide.buffs': 'Sınıf güçlendirmeleri 30 dakika sürer. Elf destektir: enerjisi ne kadar çoksa o kadar hasar ve savunma verir, bu yüzden yanına bir tane al.',
   'guide.fight': 'Güçler eşitken daha iyi oynayan kazanır. Blade Knight yakından kazanır: mesafeyi kapat, kalkanı kullan ve sürekli iksir iç. Soul Master uzaktan kazanır: mesafeni koru ve ışınlanarak kaç.',
+  'guide.vaults': 'Yer mi kalmadı? MD Shop, Envanter Genişletmesi (32 kare daha, en fazla 4 kez) ve Sandık Genişletmesi (bir sandık daha, en fazla 50) satar. Kullanmak için eşyaya sağ tıkla. Sohbette /bau kaç sandığın olduğunu gösterir, /bau 2 ikincisini açar.',
+  'guide.speed': 'Çeviklik ne kadar çoksa o kadar hızlı saldırırsın, 65535\'e kadar.',
 } satisfies Partial<Record<keyof typeof en, string>>;

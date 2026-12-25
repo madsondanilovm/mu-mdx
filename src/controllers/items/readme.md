@@ -10,6 +10,9 @@ The items controller: what an item is and where items are kept. Each item is its
 - `ItemRegistry`: items by group and index (`get`, `all` in (group, index) order, `add`, where a
   later item with the same key replaces the earlier one, for a version's own file).
 
+- `lookNum`, `likeNum`, `skinOf` (`lookAlike.ts`): a painted item (`Skin`) is drawn as `Look` and as strong as `Like`;
+  code that knows items by number asks these first.
+
 ## How it works
 - Pure data, no engine imports, so the Bun servers use it too.
 - The client's item rules (stats, values, the wire format, compare) are `controllers/item_rules`:

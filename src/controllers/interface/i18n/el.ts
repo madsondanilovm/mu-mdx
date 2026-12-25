@@ -234,4 +234,10 @@ export default {
   'msgWin.cancelBuff': '%s\nΘέλετε να το ακυρώσετε;',
   'item.packedJewel': 'Ενωμένα: {name} ×{count}',
   'item.packedJewelHint': 'Χρησιμοποιείται μετά τη διάλυση',
+  'item.expansion.use': 'Δεξί κλικ στο σακίδιο για χρήση.',
+  'item.inventoryExpansion.1': 'Ανοίγει για πάντα 32 θέσεις ακόμα για αυτόν τον χαρακτήρα.',
+  'item.inventoryExpansion.2': 'Λειτουργεί έως 4 φορές (128 θέσεις). Άνοιξέ τες με το κουμπί + του σακιδίου.',
+  'item.vaultExpansion.1': 'Δίνει για πάντα στον λογαριασμό σου ένα ακόμα μπαούλο 240 θέσεων.',
+  'item.vaultExpansion.2': 'Το πρώτο ανοίγει το /bau 2, το επόμενο το /bau 3, έως το /bau 50.',
+  'item.vaultExpansion.3': 'Το /bau δείχνει πόσα μπαούλα έχεις. Το /bau με έναν αριθμό ανοίγει ένα, παντού.',
 } satisfies Partial<Record<keyof typeof en, string>>;

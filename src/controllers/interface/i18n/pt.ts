@@ -239,4 +239,10 @@ export default {
   'msgWin.cancelBuff': '%s\nDeseja cancelá-lo?',
   'item.packedJewel': '{count} {name} estão combinadas',
   'item.packedJewelHint': 'Pode ser usado após desmontar',
+  'item.expansion.use': 'Clique com o botão direito no inventário para usar.',
+  'item.inventoryExpansion.1': 'Abre mais 32 espaços para este personagem, para sempre.',
+  'item.inventoryExpansion.2': 'Funciona até 4 vezes (128 espaços). Abra pelo botão + do inventário.',
+  'item.vaultExpansion.1': 'Dá mais um baú de 240 espaços para a sua conta, para sempre.',
+  'item.vaultExpansion.2': 'O primeiro usado abre o /bau 2, o próximo o /bau 3, até o /bau 50.',
+  'item.vaultExpansion.3': '/bau mostra quantos baús você tem. /bau e um número abre o baú, de qualquer lugar.',
 } satisfies Partial<Record<keyof typeof en, string>>;

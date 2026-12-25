@@ -12,4 +12,6 @@ export default {
   'vault.deposit': 'Zen berakása',
   'vault.withdraw': 'Zen kivétele',
   'vault.pin': 'Raktár-PIN',
+  'vault.more': 'Több hely',
+  'vault.hint': '{count} láda az 50-ből. Bárhol megnyithatod: /bau 1 – /bau {count}. Még egy: Ládabővítés az MD Shopban.',
 } satisfies Partial<Record<keyof typeof en, string>>;

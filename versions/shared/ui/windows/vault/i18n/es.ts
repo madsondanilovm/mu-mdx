@@ -13,4 +13,6 @@ export default {
   'vault.deposit': 'Guardar Zen',
   'vault.withdraw': 'Retirar Zen',
   'vault.pin': 'PIN de la bóveda',
+  'vault.more': 'Más espacio',
+  'vault.hint': '{count} de 50 baúles. Ábrelos desde cualquier lugar con /bau 1 a /bau {count}. ¿Uno más? Expansión de Baúl, en la MD Shop.',
 } satisfies Partial<Record<keyof typeof en, string>>;

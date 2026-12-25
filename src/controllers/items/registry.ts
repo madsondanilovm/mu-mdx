@@ -1,4 +1,5 @@
 import type { ItemRecord } from './item';
+import { noteLookAlike } from './lookAlike';
 
 /** Every item, by group and index, in (group, index) order. Filled once from the item files. */
 export class ItemRegistry {
@@ -11,7 +12,10 @@ export class ItemRegistry {
 
   /** Adds or replaces items; a later item with the same group and index wins (a version's own file). */
   add(items: Iterable<ItemRecord>): void {
-    for (const item of items) this.byKey.set(item.Group * 512 + item.Index, item);
+    for (const item of items) {
+      this.byKey.set(item.Group * 512 + item.Index, item);
+      noteLookAlike(item);
+    }
     this.list = [...this.byKey.values()].sort((a, b) => a.Group - b.Group || a.Index - b.Index);
   }
 

@@ -12,4 +12,6 @@ export default {
   'vault.deposit': '存入金幣',
   'vault.withdraw': '取出金幣',
   'vault.pin': '倉庫密碼',
+  'vault.more': '更多空間',
+  'vault.hint': '倉庫 {count}/50。在任何地方用 /bau 1 到 /bau {count} 開啟。想再要一個：MD Shop 的倉庫擴充。',
 } satisfies Partial<Record<keyof typeof en, string>>;

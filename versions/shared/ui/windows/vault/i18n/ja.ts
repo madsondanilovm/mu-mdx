@@ -13,4 +13,6 @@ export default {
   'vault.deposit': 'Zen を預ける',
   'vault.withdraw': 'Zen を引き出す',
   'vault.pin': '倉庫の暗証番号',
+  'vault.more': '追加スペース',
+  'vault.hint': '倉庫 {count}/50。/bau 1 から /bau {count} でどこでも開けます。増やすには MD Shop の「倉庫拡張」。',
 } satisfies Partial<Record<keyof typeof en, string>>;

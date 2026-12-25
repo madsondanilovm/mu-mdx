@@ -62,4 +62,6 @@ export default {
   'guide.pkMode': 'Mode PK (el botó de dalt a la dreta): mentre està activat, un clic ataca jugadors sense Ctrl. Fora de l\'arena, matar encara et converteix en PK.',
   'guide.buffs': 'Els buffs de classe duren 30 minuts. L\'Elfa és el suport: com més energia té, més dany i defensa dóna, així que porta\'n una amb tu.',
   'guide.fight': 'Amb la mateixa força guanya qui juga millor. El Blade Knight guanya de prop: acosta\'t, fes servir l\'escut i no paris de beure pocions. El Soul Master guanya de lluny: mantén la distància i fuig amb el teletransport.',
+  'guide.vaults': 'Falta espai? L\'MD Shop ven l\'Expansió d\'inventari (32 caselles més, fins a 4 vegades) i l\'Expansió de bagul (un bagul més, fins a 50). Fes clic dret a l\'objecte per fer-lo servir. Al xat, /bau mostra quants baguls tens i /bau 2 obre el segon.',
+  'guide.speed': 'Com més agilitat, més ràpid ataques, fins a 65535.',
 } satisfies Partial<Record<keyof typeof en, string>>;

@@ -1,3 +1,4 @@
+import { lookNum } from '@/controllers/items';
 import { Matrix } from '../render/babylon/exports';
 import {
   angleLinkMatrix,
@@ -125,7 +126,7 @@ function backLink(
   leftItem: boolean,
   rageCommon: boolean
 ): Matrix {
-  const key = `${item.group}:${item.num}`;
+  const key = `${item.group}:${lookNum(item.group, item.num)}`;
   const base = isCrossbow(item)
     ? BACK_CROSSBOW
     : (BACK_SPECIALS.get(key) ??
@@ -256,7 +257,7 @@ function handPose(
   action: PlayerAction,
   playerSpeed: number
 ): PartPose {
-  const key = `${item.group}:${item.num}`;
+  const key = `${item.group}:${lookNum(item.group, item.num)}`;
 
   if (isBowDrawAction(action)) {
     // The draw runs for as long as the swing does; a Stinger Bow draws on

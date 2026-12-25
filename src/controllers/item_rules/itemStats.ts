@@ -1,3 +1,4 @@
+import { likeNum } from '@/controllers/items';
 import type { Item } from '../../ecs/world';
 import { ItemsDatabase } from '@versions/shared/items/itemsDatabase';
 import { learnableSkillNumber } from './skillItems';
@@ -194,12 +195,8 @@ export function isSecondWing(def: ItemDef): boolean {
 
 /** Storm / Eternal / Illusion / Ruin / Cape of Emperor / Wing of Dimension / Cape of Overrule. */
 export function isThirdWing(def: ItemDef): boolean {
-  return (
-    def.group === ItemGroup.Wing &&
-    ((def.index >= 36 && def.index <= 40) ||
-      def.index === 43 ||
-      def.index === 50)
-  );
+  const index = likeNum(def.group, def.index);
+  return def.group === ItemGroup.Wing && ((index >= 36 && index <= 40) || index === 43 || index === 50);
 }
 
 /**

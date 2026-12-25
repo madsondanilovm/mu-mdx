@@ -125,7 +125,7 @@ public class MarketplaceEscrowAction
     /// The typed loader hands back shallow copies of configuration rows. The game compares those by
     /// reference, so every one is swapped for the instance the game configuration already holds.
     /// </summary>
-    private static void Rehome(Item item, GameConfiguration configuration)
+    internal static void Rehome(Item item, GameConfiguration configuration)
     {
         if (item.Definition is { } definition)
         {

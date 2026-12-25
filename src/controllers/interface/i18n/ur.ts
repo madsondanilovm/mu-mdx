@@ -234,4 +234,10 @@ export default {
   'msgWin.cancelBuff': '%s\nکیا آپ اسے منسوخ کرنا چاہتے ہیں؟',
   'item.packedJewel': 'ملائے گئے: {count} عدد {name}',
   'item.packedJewelHint': 'کھولنے کے بعد استعمال ہو سکتا ہے',
+  'item.expansion.use': 'استعمال کے لیے انوینٹری میں رائٹ کلک کریں۔',
+  'item.inventoryExpansion.1': 'اس کردار کے لیے ہمیشہ کے لیے 32 مزید خانے کھولتا ہے۔',
+  'item.inventoryExpansion.2': '4 بار تک (128 خانے)۔ انوینٹری کے + بٹن سے کھولیں۔',
+  'item.vaultExpansion.1': 'آپ کے اکاؤنٹ کو ہمیشہ کے لیے 240 خانوں کی ایک اور تجوری دیتا ہے۔',
+  'item.vaultExpansion.2': 'پہلا /bau 2 کھولتا ہے، اگلا /bau 3، /bau 50 تک۔',
+  'item.vaultExpansion.3': '/bau بتاتا ہے کہ آپ کے پاس کتنی تجوریاں ہیں۔ /bau اور نمبر کہیں سے بھی ایک کھولتا ہے۔',
 } satisfies Partial<Record<keyof typeof en, string>>;

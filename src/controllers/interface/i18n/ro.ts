@@ -239,4 +239,10 @@ export default {
   'msgWin.cancelBuff': '%s\nDorești să îl anulezi?',
   'item.packedJewel': '{count} {name} sunt combinate',
   'item.packedJewelHint': 'Se poate folosi după dezasamblare',
+  'item.expansion.use': 'Clic dreapta în inventar pentru a-l folosi.',
+  'item.inventoryExpansion.1': 'Deschide definitiv încă 32 de pătrate pentru acest personaj.',
+  'item.inventoryExpansion.2': 'Merge de până la 4 ori (128 de pătrate). Deschide-le cu butonul + din inventar.',
+  'item.vaultExpansion.1': 'Îi dă contului tău definitiv încă un cufăr de 240 de pătrate.',
+  'item.vaultExpansion.2': 'Primul folosit deschide /bau 2, următorul /bau 3, până la /bau 50.',
+  'item.vaultExpansion.3': '/bau arată câte cufere ai. /bau și un număr deschide unul, oriunde.',
 } satisfies Partial<Record<keyof typeof en, string>>;

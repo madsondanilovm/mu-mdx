@@ -46,7 +46,7 @@ function placeEmblem(world: World): void {
   const { scene } = world;
   const mesh = CreatePlane('mdxEmblem', { width, height: width / EMBLEM_RATIO }, scene);
   const material = new StandardMaterial('mdxEmblem', scene);
-  const texture = new Texture('/backdrops/mdx-arena.svg', scene);
+  const texture = new Texture('/backdrops/mdx-arena.webp', scene);
   texture.hasAlpha = true;
   material.diffuseTexture = texture;
   material.useAlphaFromDiffuseTexture = true;

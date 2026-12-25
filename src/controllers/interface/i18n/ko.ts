@@ -238,4 +238,10 @@ export default {
   'msgWin.cancelBuff': '%s\n취소하시겠습니까?',
   'item.packedJewel': '{name} {count}개가 결합되어 있습니다',
   'item.packedJewelHint': '해체 후 사용할 수 있습니다',
+  'item.expansion.use': '인벤토리에서 우클릭하면 사용합니다.',
+  'item.inventoryExpansion.1': '이 캐릭터의 칸을 영구히 32칸 늘립니다.',
+  'item.inventoryExpansion.2': '최대 4번(128칸). 인벤토리의 + 버튼으로 엽니다.',
+  'item.vaultExpansion.1': '계정에 240칸짜리 창고를 영구히 하나 더 줍니다.',
+  'item.vaultExpansion.2': '첫 번째는 /bau 2, 다음은 /bau 3, 최대 /bau 50까지 엽니다.',
+  'item.vaultExpansion.3': '/bau는 창고 개수를 보여 줍니다. /bau와 번호로 어디서나 엽니다.',
 } satisfies Partial<Record<keyof typeof en, string>>;

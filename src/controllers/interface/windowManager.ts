@@ -26,6 +26,15 @@ const DEFAULT_SCALES: Record<string, number> = {
   marketplace: 1,
 };
 
+/**
+ * Windows that stand side by side at the left of another, in this order, as big as it and moved with it: the
+ * original's item windows, which it parks in a row. Those not open leave no gap.
+ */
+const DOCKS: Readonly<Record<string, readonly string[]>> = {
+  inventory: ['inventory_ext', 'vault', 'vault_2'],
+};
+const ANCHORS = new Map(Object.entries(DOCKS).flatMap(([anchor, ids]) => ids.map(id => [id, anchor] as const)));
+
 const defaultScaleOf = (id: string): number =>
   DEFAULT_SCALES[id] ?? DEFAULT_SCALE;
 
@@ -96,7 +105,8 @@ export const MuWindows = new (class _MuWindows {
     if (!size) return MAX_SCALE;
     const { width, height } = this.viewport;
     const fit = Math.min(
-      (width - FIT_MARGIN * 2) / size.width,
+      // The whole row has to fit.
+      (width - FIT_MARGIN * 2) / (size.width * (1 + this.docked(id).length)),
       (height - FIT_MARGIN * 2) / size.height
     );
     return Math.min(MAX_SCALE, Math.max(fit, 0.25));
@@ -107,8 +117,56 @@ export const MuWindows = new (class _MuWindows {
    * scale from the options, capped so the whole window still fits.
    */
   scaleOf(id: string): number {
+    const dock = this.dockOf(id);
+    if (dock) return this.scaleOf(dock.anchor);
     const wanted = this.placement(id).scale * uiScaleFactor(GameOptions.uiScale);
     return Math.min(wanted, this.fitScaleOf(id));
+  }
+
+  /** The open windows docked to `id`, nearest first. */
+  private docked(id: string): readonly string[] {
+    return DOCKS[id]?.filter(other => this.order.includes(other)) ?? [];
+  }
+
+  /** The window `id` is docked to and its place in the row, 1 the nearest; null when it stands alone. */
+  dockOf(id: string): { anchor: string; place: number } | null {
+    const anchor = ANCHORS.get(id);
+    if (!anchor || !this.order.includes(anchor)) return null;
+    const row = this.docked(anchor);
+    const at = row.indexOf(id);
+    return { anchor, place: at < 0 ? row.length + 1 : at + 1 };
+  }
+
+  /**
+   * Where a window is drawn, in screen pixels: where the player left it, or null while it stands in its corner. One
+   * with others docked to it gives way to the right until the row fits, and they follow it.
+   */
+  shownAt(id: string, corner?: { right: number; bottom: number }): { x: number; y: number } | null {
+    const dock = this.dockOf(id);
+    if (dock) {
+      const at = this.shownAt(dock.anchor, this.corners.get(dock.anchor));
+      const width = (this.sizes.get(id)?.width ?? 0) * this.scaleOf(dock.anchor);
+      return at && { x: at.x - dock.place * width, y: at.y };
+    }
+    const row = this.docked(id).length;
+    const { x, y } = this.placement(id);
+    if (!row && !DOCKS[id]) return x === null || y === null ? null : { x, y };
+    const size = this.sizes.get(id);
+    if (!size) return null;
+    const [width, height] = [size.width * this.scaleOf(id), size.height * this.scaleOf(id)];
+    const [right, bottom] = [corner?.right ?? 0, corner?.bottom ?? 0];
+    return {
+      x: Math.max(row * width, x ?? this.viewport.width - right - width),
+      y: y ?? Math.max(0, this.viewport.height - bottom - height),
+    };
+  }
+
+  /** The corner a window stands in while nobody has moved it: how far from the right and the bottom. */
+  private corners = new Map<string, { right: number; bottom: number }>();
+
+  setCorner(id: string, corner: { right: number; bottom: number }): void {
+    const known = this.corners.get(id);
+    if (DOCKS[id] && (known?.right !== corner.right || known.bottom !== corner.bottom)) this.corners.set(id, corner);
   }
 
   /** Every window back to its default corner and size. */
@@ -219,6 +277,11 @@ export const MuWindows = new (class _MuWindows {
   // ---- placement ----------------------------------------------------------
 
   moveTo(id: string, x: number, y: number): void {
+    const dock = this.dockOf(id);
+    if (dock) {
+      this.moveTo(dock.anchor, x + dock.place * (this.sizes.get(id)?.width ?? 0) * this.scaleOf(id), y);
+      return;
+    }
     const current = this.placement(id);
 
     runInAction(() => {
@@ -229,6 +292,11 @@ export const MuWindows = new (class _MuWindows {
   }
 
   setScale(id: string, scale: number): void {
+    const dock = this.dockOf(id);
+    if (dock) {
+      this.setScale(dock.anchor, scale);
+      return;
+    }
     const current = this.placement(id);
     // A viewport smaller than MIN_SCALE * size wins: fitting beats the floor.
     const max = Math.min(MAX_SCALE, this.fitScaleOf(id));

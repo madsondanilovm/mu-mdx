@@ -11,6 +11,8 @@ const en = {
   'vault.deposit': 'Store Zen',
   'vault.withdraw': 'Take Zen',
   'vault.pin': 'Vault pin',
+  'vault.more': 'More room',
+  'vault.hint': '{count} of 50 vaults. /bau 1 to /bau {count} opens them anywhere. One more: the Vault Expansion, in the MD Shop.',
 };
 
 export default en;

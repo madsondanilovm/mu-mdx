@@ -7,5 +7,5 @@ export default {
   'inventory.close': 'Затвори (I,V)',
   'inventory.repair': 'Поправи (L)',
   'inventory.personalShop': 'Личен магазин',
-  'inventory.expand': 'Отвори разширената раница (K)',
+  'inventory.expand': 'Отвори разширената раница',
 } satisfies Partial<Record<keyof typeof en, string>>;

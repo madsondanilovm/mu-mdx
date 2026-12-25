@@ -156,7 +156,11 @@ export async function prepareTerrain(scene: Scene, map: ENUM_WORLD) {
 
   try {
     const lightPacked = await lightReady;
-    const terrainLight = unpackTerrainLight(isOn('brightMaps') ? liftDarkLight(lightPacked) : lightPacked);
+    const lift = maps.rowFor(map, l => l.lighting?.bakeLift);
+    // Less of the tile's own hue than usual: a map so tinted lights a body in one colour.
+    if (lift) liftDarkLight(lightPacked, lift, 1.25);
+    else if (isOn('brightMaps')) liftDarkLight(lightPacked);
+    const terrainLight = unpackTerrainLight(lightPacked);
 
     // The ground's vertex arrays, built in the worker while the tiles pack
     // and the water frames load; `getTerrainData` only uploads them.

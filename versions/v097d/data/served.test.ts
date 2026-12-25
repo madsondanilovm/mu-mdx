@@ -153,7 +153,7 @@ describe('0.97d characters and items', () => {
   it('serves the model of every item, class body, monster and NPC', () => {
     const files = [
       ...ItemsDatabase.all()
-        .filter(item => item.szModelFolder !== 'Empty')
+        .filter(item => item.szModelFolder !== 'Empty' && item.Skin === undefined)
         .map(item => `${item.szModelFolder}${item.szModelName}`),
       'Player/player.glb',
       ...['Helm', 'Armor', 'Pant', 'Glove', 'Boot'].flatMap(part =>

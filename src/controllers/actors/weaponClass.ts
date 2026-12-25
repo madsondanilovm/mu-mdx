@@ -1,3 +1,4 @@
+import { lookNum } from '@/controllers/items';
 import type { Item } from '../../ecs/world';
 import { BaseClass } from '../../core/types';
 import { ItemsDatabase } from '@versions/shared/items/itemsDatabase';
@@ -221,18 +222,18 @@ export function chooseIdleAction(pose: CharacterPose): PlayerAction {
       case GROUP_AXE:
       case GROUP_MACE:
         if (!isTwoHanded(main)) return PlayerAction.PLAYER_STOP_SWORD;
-        return main.group === GROUP_SWORD && TWO_HAND_SWORD_TWO_INDICES.has(main.num)
+        return main.group === GROUP_SWORD && TWO_HAND_SWORD_TWO_INDICES.has(lookNum(main.group, main.num))
           ? PlayerAction.PLAYER_STOP_TWO_HAND_SWORD_TWO
           : PlayerAction.PLAYER_STOP_TWO_HAND_SWORD;
       case GROUP_SPEAR:
-        return SPEAR_POSE_INDICES.has(main.num)
+        return SPEAR_POSE_INDICES.has(lookNum(main.group, main.num))
           ? PlayerAction.PLAYER_STOP_SPEAR
           : PlayerAction.PLAYER_STOP_SCYTHE;
       case GROUP_STAFF:
-        if (main.num >= MISTERY_STICK && main.num <= ETERNAL_WING_STICK) {
+        if (lookNum(main.group, main.num) >= MISTERY_STICK && lookNum(main.group, main.num) <= ETERNAL_WING_STICK) {
           return PlayerAction.PLAYER_STOP_WAND;
         }
-        if (main.num >= BOOK_OF_SAHAMUTT) break;
+        if (lookNum(main.group, main.num) >= BOOK_OF_SAHAMUTT) break;
         return isTwoHanded(main)
           ? PlayerAction.PLAYER_STOP_SCYTHE
           : PlayerAction.PLAYER_STOP_SWORD;
@@ -260,19 +261,19 @@ export function chooseWalkAction(pose: CharacterPose): PlayerAction {
       case GROUP_AXE:
       case GROUP_MACE:
         if (!isTwoHanded(main)) return PlayerAction.PLAYER_WALK_SWORD;
-        return main.group === GROUP_SWORD && TWO_HAND_SWORD_TWO_INDICES.has(main.num)
+        return main.group === GROUP_SWORD && TWO_HAND_SWORD_TWO_INDICES.has(lookNum(main.group, main.num))
           ? PlayerAction.PLAYER_WALK_TWO_HAND_SWORD_TWO
           : PlayerAction.PLAYER_WALK_TWO_HAND_SWORD;
       case GROUP_STAFF:
-        if (main.num >= MISTERY_STICK && main.num <= ETERNAL_WING_STICK) {
+        if (lookNum(main.group, main.num) >= MISTERY_STICK && lookNum(main.group, main.num) <= ETERNAL_WING_STICK) {
           return PlayerAction.PLAYER_WALK_WAND;
         }
-        if (main.num >= BOOK_OF_SAHAMUTT) break;
+        if (lookNum(main.group, main.num) >= BOOK_OF_SAHAMUTT) break;
         return isTwoHanded(main)
           ? PlayerAction.PLAYER_WALK_SCYTHE
           : PlayerAction.PLAYER_WALK_SWORD;
       case GROUP_SPEAR:
-        return SPEAR_POSE_INDICES.has(main.num)
+        return SPEAR_POSE_INDICES.has(lookNum(main.group, main.num))
           ? PlayerAction.PLAYER_WALK_SPEAR
           : PlayerAction.PLAYER_WALK_SCYTHE;
     }
@@ -312,14 +313,14 @@ export function chooseRunAction(pose: CharacterPose): PlayerAction {
             : PlayerAction.PLAYER_RUN_TWO_SWORD;
         }
         if (!isTwoHanded(main)) return PlayerAction.PLAYER_RUN_SWORD;
-        return main.group === GROUP_SWORD && TWO_HAND_SWORD_TWO_INDICES.has(main.num)
+        return main.group === GROUP_SWORD && TWO_HAND_SWORD_TWO_INDICES.has(lookNum(main.group, main.num))
           ? PlayerAction.PLAYER_RUN_TWO_HAND_SWORD_TWO
           : PlayerAction.PLAYER_RUN_TWO_HAND_SWORD;
       case GROUP_STAFF:
-        if (main.num >= MISTERY_STICK && main.num <= ETERNAL_WING_STICK) {
+        if (lookNum(main.group, main.num) >= MISTERY_STICK && lookNum(main.group, main.num) <= ETERNAL_WING_STICK) {
           return PlayerAction.PLAYER_RUN_WAND;
         }
-        if (main.num >= BOOK_OF_SAHAMUTT) break;
+        if (lookNum(main.group, main.num) >= BOOK_OF_SAHAMUTT) break;
         return isTwoHanded(main)
           ? PlayerAction.PLAYER_RUN_SPEAR
           : PlayerAction.PLAYER_RUN_SWORD;
@@ -522,7 +523,7 @@ function fenrirAttack(pose: AttackPose, main: Item | null, off: Item | null): Pl
   if (pose.baseClass === BaseClass.DarkLord) {
     return PlayerAction.PLAYER_FENRIR_ATTACK_DARKLORD_SWORD;
   }
-  if (main && main.group === GROUP_SPEAR && main.num < DOUBLE_POLEAXE) {
+  if (main && main.group === GROUP_SPEAR && lookNum(main.group, main.num) < DOUBLE_POLEAXE) {
     return PlayerAction.PLAYER_FENRIR_ATTACK_SPEAR;
   }
   const bow = attackBowType(pose.hands);
@@ -542,7 +543,7 @@ function fenrirAttack(pose: AttackPose, main: Item | null, off: Item | null): Pl
 /** Horn of Uniria / Dinorant (:1030-1067). */
 function hornAttack(pose: AttackPose, main: Item | null): PlayerAction {
   if (main && main.group === GROUP_SPEAR) {
-    return main.num < DOUBLE_POLEAXE
+    return lookNum(main.group, main.num) < DOUBLE_POLEAXE
       ? PlayerAction.PLAYER_ATTACK_RIDE_SPEAR
       : PlayerAction.PLAYER_ATTACK_RIDE_SCYTHE;
   }
@@ -574,7 +575,7 @@ function groundAttack(pose: AttackPose, main: Item | null, off: Item | null): Pl
       if (isMelee(off)) return DUAL_WIELD_CYCLE[n % 4];
       return PlayerAction.PLAYER_ATTACK_SWORD_RIGHT1 + (n % 2);
     }
-    if (main.group === GROUP_SWORD && TWO_HAND_SWORD_TWO_INDICES.has(main.num)) {
+    if (main.group === GROUP_SWORD && TWO_HAND_SWORD_TWO_INDICES.has(lookNum(main.group, main.num))) {
       return PlayerAction.PLAYER_ATTACK_TWO_HAND_SWORD_TWO;
     }
     return PlayerAction.PLAYER_ATTACK_TWO_HAND_SWORD1 + (n % 3);
@@ -591,7 +592,7 @@ function groundAttack(pose: AttackPose, main: Item | null, off: Item | null): Pl
   }
 
   if (main && main.group === GROUP_SPEAR) {
-    return SPEAR_POSE_INDICES.has(main.num)
+    return SPEAR_POSE_INDICES.has(lookNum(main.group, main.num))
       ? PlayerAction.PLAYER_ATTACK_SPEAR1
       : PlayerAction.PLAYER_ATTACK_SCYTHE1 + (n % 3);
   }

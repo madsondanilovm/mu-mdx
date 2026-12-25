@@ -239,4 +239,10 @@ export default {
   'msgWin.cancelBuff': '%s\nИскате ли да го отмените?',
   'item.packedJewel': '{count} {name} са комбинирани',
   'item.packedJewelHint': 'Може да се използва след разделяне',
+  'item.expansion.use': 'Щракни с десен бутон в инвентара, за да го използваш.',
+  'item.inventoryExpansion.1': 'Отваря завинаги още 32 клетки за този герой.',
+  'item.inventoryExpansion.2': 'Работи до 4 пъти (128 клетки). Отвори ги с бутона + в инвентара.',
+  'item.vaultExpansion.1': 'Дава завинаги на акаунта ти още един сандък с 240 клетки.',
+  'item.vaultExpansion.2': 'Първото отваря /bau 2, следващото /bau 3, до /bau 50.',
+  'item.vaultExpansion.3': '/bau показва колко сандъка имаш. /bau и номер отваря един, навсякъде.',
 } satisfies Partial<Record<keyof typeof en, string>>;

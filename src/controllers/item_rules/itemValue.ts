@@ -1,3 +1,4 @@
+import { likeNum } from '@/controllers/items';
 import type { Item } from '../../ecs/world';
 import { ItemsDatabase } from '@versions/shared/items/itemsDatabase';
 import {
@@ -171,7 +172,7 @@ export function itemValue(item: Item, goldType: GoldType): number {
     return gold;
   } else if (value > 0) {
     gold = idiv(value * value * 10, 12);
-  } else if ((group === ItemGroup.Wing && !onWingScale(index)) || group === ItemGroup.Helper || group === ItemGroup.Etc) {
+  } else if ((group === ItemGroup.Wing && !onWingScale(likeNum(group, index))) || group === ItemGroup.Helper || group === ItemGroup.Etc) {
     // Orbs, seeds, the Cape of Fighter, rings / pendants, scrolls: 100 + Level2³ (ZzzInfomation.cpp:1867-1871).
     gold = 100 + level2 * level2 * level2;
   } else {

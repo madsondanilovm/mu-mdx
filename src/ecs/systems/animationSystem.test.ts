@@ -45,17 +45,17 @@ function step(...players: ReturnType<typeof player>[]): void {
   AnimationSystem(world as unknown as World).update!(1 / 25);
 }
 
-/** `SPEED_MAX`: the server's own end, whatever the agility. */
-const MOST = 200;
+/** The hero's, past the original's 200 too: `playerPlaySpeed` eases what is over it (`haste`). */
+const HERO = [600, 900];
 const speedsOf = (p: ReturnType<typeof player>) => [p.attributeSystem.getValue('attackSpeed'), p.attributeSystem.getValue('magicSpeed')];
 
 describe('player clip speeds', () => {
-  it("play the hero, and a player the scope packet gave no speeds, at the hero's speeds, no faster than the server lets him (SetAttackSpeed, ZzzCharacter.cpp:812)", () => {
+  it("play the hero, and a player the scope packet gave no speeds, at the hero's speeds (SetAttackSpeed, ZzzCharacter.cpp:812)", () => {
     const hero = player(true, { attack: 20, magic: 30 });
     const classic = player(false);
     step(hero, classic);
-    expect(speedsOf(hero)).toEqual([MOST, MOST]);
-    expect(speedsOf(classic)).toEqual([MOST, MOST]);
+    expect(speedsOf(hero)).toEqual(HERO);
+    expect(speedsOf(classic)).toEqual(HERO);
   });
 
   it('play another player at its own speeds from the extended scope packet', () => {

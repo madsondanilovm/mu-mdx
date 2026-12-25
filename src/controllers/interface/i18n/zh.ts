@@ -238,4 +238,10 @@ export default {
   'msgWin.cancelBuff': '%s\n要取消吗？',
   'item.packedJewel': '已合成 {count} 个{name}',
   'item.packedJewelHint': '拆分后可使用',
+  'item.expansion.use': '在背包中右键点击即可使用。',
+  'item.inventoryExpansion.1': '永久为该角色增加 32 格。',
+  'item.inventoryExpansion.2': '最多使用 4 次（128 格）。用背包的 + 按钮打开。',
+  'item.vaultExpansion.1': '永久为你的账号增加一个 240 格的仓库。',
+  'item.vaultExpansion.2': '第一个打开 /bau 2，下一个打开 /bau 3，直到 /bau 50。',
+  'item.vaultExpansion.3': '/bau 显示你有几个仓库。/bau 加数字可在任何地方打开。',
 } satisfies Partial<Record<keyof typeof en, string>>;

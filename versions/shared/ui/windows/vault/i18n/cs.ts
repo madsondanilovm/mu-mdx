@@ -12,4 +12,6 @@ export default {
   'vault.deposit': 'Uložit Zen',
   'vault.withdraw': 'Vybrat Zen',
   'vault.pin': 'PIN skladu',
+  'vault.more': 'Více místa',
+  'vault.hint': '{count} z 50 truhel. Otevřeš je kdekoli: /bau 1 až /bau {count}. Ještě jedna: Rozšíření truhly v MD Shopu.',
 } satisfies Partial<Record<keyof typeof en, string>>;

@@ -12,4 +12,6 @@ export default {
   'vault.deposit': 'Zen জমা দিন',
   'vault.withdraw': 'Zen তুলুন',
   'vault.pin': 'ভান্ডারের PIN',
+  'vault.more': 'আরও জায়গা',
+  'vault.hint': '৫০টির মধ্যে {count}টি ভল্ট। যেকোনো জায়গা থেকে খুলুন: /bau 1 থেকে /bau {count}। আরও একটি: MD Shop-এ ভল্ট সম্প্রসারণ।',
 } satisfies Partial<Record<keyof typeof en, string>>;

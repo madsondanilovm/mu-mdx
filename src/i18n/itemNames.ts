@@ -78,7 +78,8 @@ export const SPANISH_ITEM_NAMES: ItemNameFixes = {
   '13/138': '1er Boleto Guantes de la Suerte',
   '13/140': '2º Boleto Armadura de la Suerte',
   '13/141': '2º Boleto Pantalones de la Suerte',
-  '14/163': 'Certificado de Expansión de Bóveda',
+  '14/162': 'Expansión de Inventario',
+  '14/163': 'Expansión de Baúl',
   '15/33': 'Pergamino Aniquilador de Dragón',
 
   // --- typos and wrong words --------------------------------------------
@@ -118,6 +119,9 @@ export const SPANISH_ITEM_NAMES: ItemNameFixes = {
 
 /** Names left in English, missing, cut off by the 30-byte field, or wrong. */
 export const PORTUGUESE_ITEM_NAMES: ItemNameFixes = {
+  // Ours, for what `/bau` and the bag call them.
+  '14/162': 'Expansão de Inventário',
+  '14/163': 'Expansão de Baú',
   '0/0': 'Cris',
   '0/2': 'Rapieira',
   '0/6': 'Gládio',

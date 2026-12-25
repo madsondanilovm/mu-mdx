@@ -7,5 +7,5 @@ export default {
   'inventory.close': 'Tutup (I,V)',
   'inventory.repair': 'Perbaiki (L)',
   'inventory.personalShop': 'Toko Pribadi',
-  'inventory.expand': 'Buka Inventaris Tambahan (K)',
+  'inventory.expand': 'Buka Inventaris Tambahan',
 } satisfies Partial<Record<keyof typeof en, string>>;

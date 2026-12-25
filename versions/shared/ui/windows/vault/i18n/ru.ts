@@ -13,4 +13,6 @@ export default {
   'vault.deposit': 'Положить Zen',
   'vault.withdraw': 'Забрать Zen',
   'vault.pin': 'PIN хранилища',
+  'vault.more': 'Больше места',
+  'vault.hint': 'Сундуков: {count} из 50. Открывайте где угодно: от /bau 1 до /bau {count}. Ещё один: Расширение сундука в MD Shop.',
 } satisfies Partial<Record<keyof typeof en, string>>;

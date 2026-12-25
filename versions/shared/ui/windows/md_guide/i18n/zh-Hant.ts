@@ -62,4 +62,6 @@ export default {
   'guide.pkMode': 'PK 模式（右上角按鈕）：開啟時，點擊即可攻擊玩家，無需 Ctrl。在競技場之外殺人仍會讓你成為 PK。',
   'guide.buffs': '職業增益持續 30 分鐘。精靈是輔助：能量越高，給予的傷害和防禦越多，所以帶上一位吧。',
   'guide.fight': '實力相同時，技術更好的人獲勝。Blade Knight 近戰取勝：拉近距離、使用盾牌並不斷喝藥。Soul Master 遠程取勝：保持距離並用瞬移脫身。',
+  'guide.vaults': '空間不夠？MD Shop 販售背包擴充（增加 32 格，最多 4 次）和倉庫擴充（增加一個倉庫，最多 50 個）。在物品上按右鍵即可使用。在聊天中，/bau 顯示你有幾個倉庫，/bau 2 開啟第二個。',
+  'guide.speed': '敏捷越高，攻擊越快，一直到 65535。',
 } satisfies Partial<Record<keyof typeof en, string>>;

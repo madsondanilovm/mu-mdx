@@ -238,4 +238,10 @@ export default {
   'msgWin.cancelBuff': '%s\n¿Quieres cancelarlo?',
   'item.packedJewel': '{count} {name} están combinadas',
   'item.packedJewelHint': 'Se puede usar después de desarmar',
+  'item.expansion.use': 'Haz clic derecho en el inventario para usarlo.',
+  'item.inventoryExpansion.1': 'Abre 32 casillas más para este personaje, para siempre.',
+  'item.inventoryExpansion.2': 'Funciona hasta 4 veces (128 casillas). Ábrelas con el botón + del inventario.',
+  'item.vaultExpansion.1': 'Da a tu cuenta un baúl más de 240 casillas, para siempre.',
+  'item.vaultExpansion.2': 'El primero que uses abre /bau 2, el siguiente /bau 3, hasta /bau 50.',
+  'item.vaultExpansion.3': '/bau muestra cuántos baúles tienes. /bau y un número abre uno, desde cualquier lugar.',
 } satisfies Partial<Record<keyof typeof en, string>>;

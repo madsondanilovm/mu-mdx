@@ -7,5 +7,5 @@ export default {
   'inventory.close': 'Kapat (I,V)',
   'inventory.repair': 'Onar (L)',
   'inventory.personalShop': 'Kişisel Dükkan',
-  'inventory.expand': 'Genişletilmiş Envanteri Aç (K)',
+  'inventory.expand': 'Genişletilmiş Envanteri Aç',
 } satisfies Partial<Record<keyof typeof en, string>>;

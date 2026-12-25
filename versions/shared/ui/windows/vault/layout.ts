@@ -13,17 +13,18 @@ export const ROWS = VAULT_ROWS;
 export const GRID_X = 15;
 export const GRID_Y = 36;
 
-export const TITLE_Y = 11;
+export const TITLE_Y = 12;
 /** GlobalText[234] + GlobalText[240] / [241]. */
 export const TITLE: TextKey = 'vault.title';
 export const TITLE_UNLOCKED: TextKey = 'vault.unlocked';
 export const TITLE_LOCKED: TextKey = 'vault.locked';
 
-/** The find box and the jewel button share the strip under the title. */
+/** The second sheet has the zen's place free: the find box, the jewel button and the account's other vaults go there. */
 export const SEARCH_X = GRID_X;
-export const SEARCH_Y = 21;
-export const SEARCH_WIDTH = 106;
-export const BULK_WIDTH = 46;
+export const SEARCH_Y = 349;
+export const SEARCH_WIDTH = 100;
+export const BULK_WIDTH = 52;
+export const PICKER_Y = 371;
 
 export const MONEY_SPRITE = 'newui_item_money3.OZT';
 export const MONEY_X = 10;

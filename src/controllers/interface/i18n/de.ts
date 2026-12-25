@@ -239,4 +239,10 @@ export default {
   'msgWin.cancelBuff': '%s\nMöchtest du es abbrechen?',
   'item.packedJewel': '{count} {name} sind kombiniert',
   'item.packedJewelHint': 'Nach dem Zerlegen verwendbar',
+  'item.expansion.use': 'Zum Benutzen im Inventar rechtsklicken.',
+  'item.inventoryExpansion.1': 'Öffnet dauerhaft 32 weitere Felder für diesen Charakter.',
+  'item.inventoryExpansion.2': 'Geht bis zu 4 Mal (128 Felder). Öffne sie mit der +-Taste im Inventar.',
+  'item.vaultExpansion.1': 'Gibt deinem Konto dauerhaft eine weitere Truhe mit 240 Feldern.',
+  'item.vaultExpansion.2': 'Die erste öffnet /bau 2, die nächste /bau 3, bis /bau 50.',
+  'item.vaultExpansion.3': '/bau zeigt, wie viele Truhen du hast. /bau und eine Zahl öffnet eine, überall.',
 } satisfies Partial<Record<keyof typeof en, string>>;
