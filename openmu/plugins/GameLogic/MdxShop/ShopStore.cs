@@ -1,13 +1,14 @@
 // Licensed under the MIT License. See LICENSE in the project root for full license information.
 namespace MUnique.OpenMU.GameLogic.MdxShop;
 
+using MUnique.OpenMU.GameLogic.MdxMaster;
 using Npgsql;
 
 /// <summary>A purchase as "Minhas compras" lists it.</summary>
-internal sealed record ShopPurchase(long Id, string Product, int Price, DateTime At, bool Delivered, DateTime? Until);
+internal sealed record ShopPurchase(long Id, string Product, string Build, int Price, bool Masters, DateTime At, bool Delivered, DateTime? Until);
 
-/// <summary>What the owner changed about a product.</summary>
-internal sealed record ShopChange(int Price, int Daily, string Tag, bool OnSale);
+/// <summary>What the owner changed about a product; null for what he never touched.</summary>
+internal sealed record ShopChange(int Price, int Daily, string Tag, bool OnSale, int? High, int? Luck, int? Excellent, int? Master);
 
 /// <summary>The shop's books: MD Coins, purchases, rentals, VIP, Pix orders and the owner's prices. Every coin moves with a line in `coin_log`.</summary>
 internal static class ShopStore
@@ -40,11 +41,18 @@ internal static class ShopStore
                     CREATE INDEX IF NOT EXISTS shop_purchase_account ON mu_plugins.shop_purchase(account_id, day);
                     CREATE INDEX IF NOT EXISTS shop_purchase_until ON mu_plugins.shop_purchase(until) WHERE item_id IS NOT NULL AND until IS NOT NULL;
                     CREATE TABLE IF NOT EXISTS mu_plugins.shop_price (
-                        product text PRIMARY KEY, price integer NOT NULL CHECK (price >= 0), daily integer NOT NULL, tag text NOT NULL, on_sale boolean NOT NULL);
+                        product text PRIMARY KEY, price integer NOT NULL, daily integer NOT NULL, tag text NOT NULL, on_sale boolean NOT NULL);
                     CREATE TABLE IF NOT EXISTS mu_plugins.vip (account_id uuid PRIMARY KEY, until timestamptz NOT NULL);
                     CREATE TABLE IF NOT EXISTS mu_plugins.pix_order (
                         id text PRIMARY KEY, account_id uuid NOT NULL, coins integer NOT NULL, cents integer NOT NULL, status text NOT NULL DEFAULT 'pending',
                         at timestamptz NOT NULL DEFAULT now(), paid_at timestamptz);
+                    ALTER TABLE mu_plugins.shop_price DROP CONSTRAINT IF EXISTS shop_price_price_check;
+                    ALTER TABLE mu_plugins.shop_price ADD COLUMN IF NOT EXISTS high integer, ADD COLUMN IF NOT EXISTS luck integer,
+                        ADD COLUMN IF NOT EXISTS excellent integer, ADD COLUMN IF NOT EXISTS master integer;
+                    ALTER TABLE mu_plugins.shop_purchase ADD COLUMN IF NOT EXISTS build text NOT NULL DEFAULT '', ADD COLUMN IF NOT EXISTS masters boolean NOT NULL DEFAULT false;
+                    -- Gear was one product at +7 with luck; now the level and luck are the buyer's.
+                    UPDATE mu_plugins.shop_purchase SET product = regexp_replace(product, '-7--0$', '-0--0'), build = '7l' WHERE product ~ '^([0-9]|1[01])-[0-9]+-7--0$';
+                    UPDATE mu_plugins.shop_price SET product = regexp_replace(product, '-7--0$', '-0--0') WHERE product ~ '^([0-9]|1[01])-[0-9]+-7--0$';
                     """).ConfigureAwait(false);
                 Volatile.Write(ref ready, true);
             }
@@ -74,17 +82,23 @@ internal static class ShopStore
             r => KeyValuePair.Create(r.GetString(0), r.GetInt32(1)), ("a", account)).ConfigureAwait(false)).ToDictionary();
 
     public static async ValueTask<Dictionary<string, ShopChange>> ChangesAsync(NpgsqlConnection db) =>
-        (await db.ListAsync("SELECT product, price, daily, tag, on_sale FROM mu_plugins.shop_price",
-            r => KeyValuePair.Create(r.GetString(0), new ShopChange(r.GetInt32(1), r.GetInt32(2), r.GetString(3), r.GetBoolean(4)))).ConfigureAwait(false)).ToDictionary();
+        (await db.ListAsync("SELECT product, price, daily, tag, on_sale, high, luck, excellent, master FROM mu_plugins.shop_price",
+            r => KeyValuePair.Create(r.GetString(0), new ShopChange(r.GetInt32(1), r.GetInt32(2), r.GetString(3), r.GetBoolean(4), Maybe(r, 5), Maybe(r, 6), Maybe(r, 7), Maybe(r, 8)))).ConfigureAwait(false)).ToDictionary();
 
     public static ValueTask<int> ChangeAsync(NpgsqlConnection db, string product, ShopChange change) => db.RunAsync("""
-        INSERT INTO mu_plugins.shop_price(product, price, daily, tag, on_sale) VALUES (@p,@c,@d,@t,@s)
-        ON CONFLICT (product) DO UPDATE SET price=EXCLUDED.price, daily=EXCLUDED.daily, tag=EXCLUDED.tag, on_sale=EXCLUDED.on_sale
-        """, ("p", product), ("c", change.Price), ("d", change.Daily), ("t", change.Tag), ("s", change.OnSale));
+        INSERT INTO mu_plugins.shop_price(product, price, daily, tag, on_sale, high, luck, excellent, master) VALUES (@p,@c,@d,@t,@s,@h,@l,@e,@m)
+        ON CONFLICT (product) DO UPDATE SET price=EXCLUDED.price, daily=EXCLUDED.daily, tag=EXCLUDED.tag, on_sale=EXCLUDED.on_sale,
+            high=EXCLUDED.high, luck=EXCLUDED.luck, excellent=EXCLUDED.excellent, master=EXCLUDED.master
+        """, ("p", product), ("c", change.Price), ("d", change.Daily), ("t", change.Tag), ("s", change.OnSale), ("h", change.High), ("l", change.Luck), ("e", change.Excellent), ("m", change.Master));
 
-    /// <summary>Takes the coins and writes the purchases, all or nothing. Empty with the reason when it cannot be.</summary>
-    public static async ValueTask<(List<long> Ids, string Error)> BuyAsync(NpgsqlConnection db, Guid account, ShopProduct product, int count, bool infinite)
+    /// <summary>Takes the MD Coins, or the Master Resets of `payer`, and writes the purchases, all or nothing. Empty with the reason when it cannot be.</summary>
+    public static async ValueTask<(List<long> Ids, string Error)> BuyAsync(NpgsqlConnection db, Guid account, ShopProduct product, ShopBuild build, int count, bool infinite, Guid? payer)
     {
+        if (payer is not null)
+        {
+            await MasterStore.EnsureAsync(db).ConfigureAwait(false);
+        }
+
         await using var transaction = await db.BeginTransactionAsync().ConfigureAwait(false);
 
         // The wallet row is the lock: two purchases of one account wait for each other.
@@ -98,14 +112,24 @@ internal static class ShopStore
             }
         }
 
-        var total = (long)product.Price * count;
-        if (!infinite && total > 0 && !await TakeAsync(db, account, total, "buy", product.Id).ConfigureAwait(false))
+        var price = payer is null ? product.CoinsFor(build) : product.MasterPrice;
+        if (payer is { } character)
+        {
+            var spent = await MasterStore.SpendAsync(db, character, product.Id, "shop", product.MasterPrice * count).ConfigureAwait(false);
+            if (spent == 0)
+            {
+                return ([], "masters");
+            }
+
+            await MasterStore.DeliveredAsync(db, spent).ConfigureAwait(false);
+        }
+        else if (!infinite && price > 0 && !await TakeAsync(db, account, price * count, "buy", product.Id).ConfigureAwait(false))
         {
             return ([], "coins");
         }
 
-        var ids = await db.ListAsync($"INSERT INTO mu_plugins.shop_purchase(account_id, product, price, day) SELECT @a,@p,@c,{Today} FROM generate_series(1,@n) RETURNING id",
-            r => r.GetInt64(0), ("a", account), ("p", product.Id), ("c", product.Price), ("n", count)).ConfigureAwait(false);
+        var ids = await db.ListAsync($"INSERT INTO mu_plugins.shop_purchase(account_id, product, build, price, masters, day) SELECT @a,@p,@b,@c,@m,{Today} FROM generate_series(1,@n) RETURNING id",
+            r => r.GetInt64(0), ("a", account), ("p", product.Id), ("b", build.ToString()), ("c", (int)price), ("m", payer is not null), ("n", count)).ConfigureAwait(false);
         await transaction.CommitAsync().ConfigureAwait(false);
         return (ids, string.Empty);
     }
@@ -120,12 +144,13 @@ internal static class ShopStore
     public static ValueTask<int> RentAsync(NpgsqlConnection db, long purchase, Guid item, int days) =>
         db.RunAsync("UPDATE mu_plugins.shop_purchase SET item_id=@g, until=now() + make_interval(days => @d) WHERE id=@i", ("i", purchase), ("g", item), ("d", days));
 
-    public static async ValueTask<string?> ProductOfAsync(NpgsqlConnection db, Guid account, long purchase) =>
-        await db.OneAsync<string>("SELECT product FROM mu_plugins.shop_purchase WHERE id=@i AND account_id=@a AND NOT delivered", ("i", purchase), ("a", account)).ConfigureAwait(false);
+    public static async ValueTask<(string Product, string Build)> ProductOfAsync(NpgsqlConnection db, Guid account, long purchase) =>
+        (await db.ListAsync("SELECT product, build FROM mu_plugins.shop_purchase WHERE id=@i AND account_id=@a AND NOT delivered",
+            r => (r.GetString(0), r.GetString(1)), ("i", purchase), ("a", account)).ConfigureAwait(false)).FirstOrDefault();
 
     public static ValueTask<List<ShopPurchase>> PurchasesAsync(NpgsqlConnection db, Guid account) => db.ListAsync("""
-        SELECT id, product, price, at, delivered, until FROM mu_plugins.shop_purchase WHERE account_id=@a ORDER BY delivered, id DESC LIMIT 60
-        """, r => new ShopPurchase(r.GetInt64(0), r.GetString(1), r.GetInt32(2), r.GetDateTime(3), r.GetBoolean(4), r.IsDBNull(5) ? null : r.GetDateTime(5)), ("a", account));
+        SELECT id, product, build, price, masters, at, delivered, until FROM mu_plugins.shop_purchase WHERE account_id=@a ORDER BY delivered, id DESC LIMIT 60
+        """, r => new ShopPurchase(r.GetInt64(0), r.GetString(1), r.GetString(2), r.GetInt32(3), r.GetBoolean(4), r.GetDateTime(5), r.GetBoolean(6), r.IsDBNull(7) ? null : r.GetDateTime(7)), ("a", account));
 
     /// <summary>A VIP bought while one runs is added to its end.</summary>
     public static ValueTask<int> AddVipAsync(NpgsqlConnection db, Guid account, int days) => db.RunAsync("""
@@ -199,6 +224,8 @@ internal static class ShopStore
         await transaction.CommitAsync().ConfigureAwait(false);
         return true;
     }
+
+    private static int? Maybe(NpgsqlDataReader row, int column) => row.IsDBNull(column) ? null : row.GetInt32(column);
 
     private static async ValueTask LockAsync(NpgsqlConnection db, Guid account)
     {

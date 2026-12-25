@@ -4,7 +4,7 @@ export { HIGH_DROP_LEVEL, dropTier } from './dropTier';
 export { dropLabel } from './dropLabel';
 export type { DropLabel } from './dropLabel';
 export type { DropTier } from './dropTier';
-export { equipDestination, isEquipable } from './equipSlots';
+export { equipDestination, equipSlots, isEquipable } from './equipSlots';
 export { goldColor } from './goldColor';
 export { COMPARE_TOOLTIP_LABEL_KEYS, COMPARE_TOOLTIP_MAX, CompareTooltips, compareTooltipsOn, comparedItem } from './itemCompare';
 export { itemLevelLook, itemLevelName } from './itemLevelLook';

@@ -2,8 +2,9 @@ import { useEffect, useMemo, useState } from 'react';
 import { observer } from 'mobx-react-lite';
 import qrcode from 'qrcode-generator';
 import { t } from '@/i18n';
-import { closeCharge, collect, loadPurchases, parseProduct, payPackage, sendCoins, shop, type ShopCharge } from '@/modules/mdx_shop/shop';
-import { Coin, date, number, Picture, PriceLabel, productName } from './parts';
+import { itemDisplayName } from '@/controllers/interface/itemTooltip';
+import { boughtItem, closeCharge, collect, loadPurchases, parseProduct, payPackage, sendCoins, shop, type ShopCharge } from '@/modules/mdx_shop/shop';
+import { Coin, date, MasterPrice, number, Picture, PriceLabel, productName } from './parts';
 
 const money = (cents: number): string => (cents / 100).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
 
@@ -103,12 +104,13 @@ export const Purchases = observer(() => {
       {shop.purchases.map(purchase => {
         const product = shop.products.find(p => p.id === purchase.product) ?? parseProduct([purchase.product, '', 0, 0, 0, '', 0, 0, 0, 0]);
         if (!product) return null;
+        const item = boughtItem(product, purchase.build);
         return (
           <li key={purchase.id}>
-            <Picture product={product} />
-            <span><strong>{productName(product)}</strong>
+            <Picture product={product} item={item} />
+            <span><strong>{item ? itemDisplayName(item) : productName(product)}</strong>
               <small>{date(purchase.at)}{purchase.until ? ` · ${t('mdShop.until', { date: date(purchase.until) })}` : ''}</small></span>
-            <PriceLabel value={purchase.price} />
+            {purchase.masters ? <MasterPrice value={purchase.price} /> : <PriceLabel value={purchase.price} />}
             {purchase.delivered ? <em>{t('mdShop.delivered')}</em>
               : <button type="button" className="mds-gold" disabled={shop.busy} onClick={() => collect(purchase.id)}>{t('mdShop.collect')}</button>}
           </li>

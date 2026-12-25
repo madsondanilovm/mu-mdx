@@ -57,4 +57,9 @@ export default {
   'guide.pk': 'Hortik kanpo, hiltzeak PK egiten zaitu: ezin duzu resetik egin eta, 3 hildakotik aurrera, ezin duzu bidaiatu. /pkclear komandoak garbitzen du, hildako bakoitzeko {zen} zen.',
   'guide.death': '50. mailatik aurrera, munstro batek hiltzeak mailako esperientziaren %10 kostatzen du (%20 PKrekin).',
   'guide.openKit': 'Hartu nire hasierako kita',
+  'guide.pay': 'MD Shopeko gauza bakoitzak bere prezioa erakusten du MD Coinetan, Master Resetetan edo bietan: aukeratu nola ordaindu erosi aurretik.',
+  'guide.build': 'Armak, armadurak, bitxiak eta hegoak +0 edo maila altuan datoz, zortearekin edo gabe, eta bikainak zuk aukeratutako aukerarekin. Aukera bakoitzak prezioa aldatzen du, eta dendak pieza daramazunarekin alderatzen du.',
+  'guide.pkMode': 'PK modua (goiko eskuineko botoia): piztuta dagoen bitartean, klik batek jokalariak Ctrl gabe erasotzen ditu. Arenatik kanpo, hiltzeak PK bihurtzen zaitu oraindik.',
+  'guide.buffs': 'Klaseen buffek 30 minutu irauten dute. Elfa laguntzailea da: zenbat eta energia gehiago izan, orduan eta kalte eta defentsa gehiago ematen du, beraz eraman bat zurekin.',
+  'guide.fight': 'Indar berarekin hobeto jokatzen duenak irabazten du. Blade Knightek gertutik irabazten du: hurbildu, erabili ezkutua eta edan edabeak etengabe. Soul Masterrek urrutitik irabazten du: mantendu distantzia eta ihes egin teleportazioarekin.',
 } satisfies Partial<Record<keyof typeof en, string>>;

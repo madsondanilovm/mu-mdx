@@ -57,4 +57,9 @@ export default {
   'guide.pk': 'En dehors, tuer vous rend PK : pas de reset et, dès 3 victimes, pas de voyage. /pkclear l\'efface pour {zen} zen par victime.',
   'guide.death': 'Dès le niveau 50, mourir face à un monstre coûte 10% de l\'expérience du niveau (20% en PK).',
   'guide.openKit': 'Prendre mon kit de départ',
+  'guide.pay': 'Chaque objet du MD Shop affiche son prix en MD Coins, en Master Resets ou les deux : choisissez comment payer avant d\'acheter.',
+  'guide.build': 'Armes, armures, bijoux et ailes existent en +0 ou au niveau élevé, avec ou sans chance, et excellents avec l\'option de votre choix. Chaque choix change le prix, et la boutique compare la pièce à celle que vous portez.',
+  'guide.pkMode': 'Mode PK (bouton en haut à droite) : tant qu\'il est activé, un clic attaque les joueurs sans Ctrl. Hors de l\'arène, tuer fait toujours de vous un PK.',
+  'guide.buffs': 'Les buffs de classe durent 30 minutes. L\'Elfe est le soutien : plus elle a d\'énergie, plus elle donne de dégâts et de défense, alors emmenez-en une.',
+  'guide.fight': 'À force égale, le meilleur joueur gagne. Le Blade Knight gagne au corps à corps : rapprochez-vous, utilisez le bouclier et buvez sans cesse des potions. Le Soul Master gagne de loin : gardez vos distances et fuyez par téléportation.',
 } satisfies Partial<Record<keyof typeof en, string>>;

@@ -73,7 +73,7 @@ const Master = () => (
     <h4>Master Reset</h4>
     <p className="guide-news">{t('guide.masterReset', { max: RESET.max, level: RESET.level })}</p>
     <ul>{masterRules().map(rule => <li key={rule}>{rule}</li>)}</ul>
-    <button type="button" className="guide-gold" onClick={uiClick(showMasterPage)}>Master Reset</button>
+    <button type="button" className="guide-gold" onClick={uiClick(() => showMasterPage())}>Master Reset</button>
   </>
 );
 
@@ -85,8 +85,8 @@ const Spells = () => (
 );
 
 const ClassChange = () => list('guide.class2', 'guide.class22', 'guide.class3', 'guide.classItems', 'guide.resetTip');
-const Shop = () => list('guide.coins', 'guide.vip', 'guide.online', 'guide.spellsFree', 'guide.classItems');
-const Pvp = () => list('guide.arena', ['guide.pk', { zen: number(PK_CLEAR_ZEN) }], 'guide.death');
+const Shop = () => list('guide.coins', 'guide.pay', 'guide.build', 'guide.vip', 'guide.online', 'guide.spellsFree', 'guide.classItems');
+const Pvp = () => list('guide.arena', ['guide.pk', { zen: number(PK_CLEAR_ZEN) }], 'guide.death', 'guide.pkMode', 'guide.fight', 'guide.buffs');
 
 const KEYS: readonly KeyAction[] = ['characterInfo', 'inventory', 'warpList', 'skillList', 'masterSkills', 'quests', 'minimap', 'party', 'guild', 'friends', 'muHelper', 'muHelperConfig', 'options'];
 const COMMANDS: readonly [string, TextKey][] = [

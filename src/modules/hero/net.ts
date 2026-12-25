@@ -1,3 +1,4 @@
+import { setPkMode } from '@/controllers/combat/pkMode';
 import { BaseStatsExtendedPacket, CharacterInformationExtendedPacket, CharacterInformationPacket, CharacterLevelUpdateExtendedPacket, CharacterLevelUpdatePacket, CharacterStatIncreaseResponseExtendedPacket, CharacterStatIncreaseResponsePacket, CurrentHealthAndShieldPacket, CurrentManaAndAbilityPacket, CurrentStatsExtendedPacket, ExperienceGainedExtendedPacket, ExperienceGainedPacket, FruitConsumptionResponseFruitConsumptionResultEnum, FruitConsumptionResponseFruitStatTypeEnum, FruitConsumptionResponsePacket, HeroStateChangedPacket, MasterCharacterLevelUpdateExtendedPacket, MasterCharacterLevelUpdatePacket, MaximumHealthAndShieldPacket, MaximumManaAndAbilityPacket, MaximumStatsExtendedPacket, PoisonDamagePacket, RespawnAfterDeath075Packet, RespawnAfterDeath095Packet, RespawnAfterDeathExtendedPacket, RespawnAfterDeathPacket } from '@versions/shared/packets/ServerToClientPackets';
 import { Commands } from '../chat/commands';
 import { Economy } from '../economy/economy';
@@ -73,6 +74,7 @@ function applyCharacterInformation(p: CharacterInformationView) {
   Economy.reset();
   GmPanel.reset();
   wideStats = false;
+  setPkMode(false);
 
   runInAction(() => {
     playerData.money = p.Money;

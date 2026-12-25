@@ -1,0 +1,23 @@
+.pk-mode {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 8px 6px 9px;
+  font: 700 11px/1.3 'Trebuchet MS', 'Segoe UI', Arial, sans-serif;
+  color: #f0dfbd;
+  background: linear-gradient(180deg, #2a2119e6, #14100ce6);
+  border: 1px solid #8a6a38;
+  border-radius: 6px;
+  cursor: pointer;
+  pointer-events: auto;
+
+  svg { width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  b { min-width: 24px; padding: 2px 6px; text-align: center; border-radius: 9px; color: #c9b48c; background: #0b0907; }
+  &:hover { border-color: #ffdc8a; color: #fff3d4; }
+
+  &[aria-checked='true'] {
+    color: #ffe3d6; border-color: #ff7a5c; background: linear-gradient(180deg, #a02c1ce6, #541109e6); box-shadow: 0 0 12px #ff3b1f66;
+    b { color: #2b0703; background: #ffb09c; }
+  }
+  &.is-mobile { padding: 9px 11px; }
+}

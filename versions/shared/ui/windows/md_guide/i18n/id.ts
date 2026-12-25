@@ -57,4 +57,9 @@ export default {
   'guide.pk': 'Di luar arena, membunuh membuatmu PK: tidak bisa reset dan, mulai 3 pembunuhan, tidak bisa bepergian. /pkclear menghapusnya seharga {zen} zen per pembunuhan.',
   'guide.death': 'Mulai level 50, mati oleh monster mengurangi 10% pengalaman level (20% dengan PK).',
   'guide.openKit': 'Ambil kit pemulaku',
+  'guide.pay': 'Setiap barang di MD Shop menampilkan harga dalam MD Coins, Master Reset, atau keduanya: pilih cara membayar sebelum membeli.',
+  'guide.build': 'Senjata, zirah, perhiasan, dan sayap tersedia di +0 atau level tinggi, dengan atau tanpa luck, dan excellent dengan opsi pilihanmu. Setiap pilihan mengubah harga, dan toko membandingkannya dengan yang kamu pakai.',
+  'guide.pkMode': 'Mode PK (tombol di kanan atas): selama aktif, klik menyerang pemain tanpa Ctrl. Di luar arena, membunuh tetap menjadikanmu PK.',
+  'guide.buffs': 'Buff kelas bertahan 30 menit. Elf adalah pendukung: makin banyak energinya, makin besar kerusakan dan pertahanan yang ia berikan, jadi ajaklah satu.',
+  'guide.fight': 'Dengan kekuatan setara, pemain yang lebih baik menang. Blade Knight menang dari dekat: perpendek jarak, gunakan perisai, dan terus minum ramuan. Soul Master menang dari jauh: jaga jarak dan kabur dengan teleport.',
 } satisfies Partial<Record<keyof typeof en, string>>;

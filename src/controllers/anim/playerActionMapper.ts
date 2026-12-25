@@ -32,6 +32,12 @@ export function isOneShotPlayerAction(action: PlayerAction): boolean {
   return !!d && !!(d.attack || d.skill || d.emote || d.oneShot);
 }
 
+/** A blow or a cast, neither an emote nor a flinch. */
+export function isBlowOrCast(action: PlayerAction): boolean {
+  const d = animations.get(action);
+  return !!d && !!(d.attack || d.skill);
+}
+
 /** A rest pose (sit, heal, pose) held until the character moves (`rest`). */
 export function isRestAction(action: PlayerAction): boolean {
   return !!animations.get(action)?.rest;

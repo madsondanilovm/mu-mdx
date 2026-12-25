@@ -57,4 +57,9 @@ export default {
   'guide.pk': 'A fora, matar et fa PK: no pots fer reset i, a partir de 3 morts, no pots viatjar. /pkclear ho neteja per {zen} de zen per mort.',
   'guide.death': 'A partir del nivell 50, morir per un monstre costa el 10% de l\'experiència del nivell (20% amb PK).',
   'guide.openKit': 'Agafar el meu kit inicial',
+  'guide.pay': 'Cada objecte de l\'MD Shop mostra el preu en MD Coins, en Master Resets o en tots dos: tria com pagar abans de comprar.',
+  'guide.build': 'Armes, armadures, joies i ales vénen a +0 o al nivell alt, amb sort o sense, i excel·lents amb l\'opció que triïs. Cada tria canvia el preu, i la botiga compara la peça amb la que portes.',
+  'guide.pkMode': 'Mode PK (el botó de dalt a la dreta): mentre està activat, un clic ataca jugadors sense Ctrl. Fora de l\'arena, matar encara et converteix en PK.',
+  'guide.buffs': 'Els buffs de classe duren 30 minuts. L\'Elfa és el suport: com més energia té, més dany i defensa dóna, així que porta\'n una amb tu.',
+  'guide.fight': 'Amb la mateixa força guanya qui juga millor. El Blade Knight guanya de prop: acosta\'t, fes servir l\'escut i no paris de beure pocions. El Soul Master guanya de lluny: mantén la distància i fuig amb el teletransport.',
 } satisfies Partial<Record<keyof typeof en, string>>;

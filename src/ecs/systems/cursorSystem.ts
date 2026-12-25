@@ -12,7 +12,7 @@ import { pickGround } from '../../controllers/terrain/terrainPick';
 import { Bag } from '../../modules/inventory';
 import type { CursorHover } from '@/controllers/interface/components/game_cursor';
 import type { Entity, ISystemFactory, World } from '../world';
-import { isAttackableEntity, isNpcOrTrapType } from './attackSystem';
+import { canAttackPlayer, isAttackableEntity, isNpcOrTrapType } from './attackSystem';
 
 const SAMPLE_INTERVAL = 0.05;
 
@@ -96,7 +96,7 @@ export const CursorSystem: ISystemFactory = world => {
     if (target) {
       if (target.droppedItem) return Bag.pickedItem ? null : 'get';
       if (isNpcEntity(target)) return 'talk';
-      if (isAttackableEntity(world, target)) return 'attack';
+      if (isAttackableEntity(world, target) || canAttackPlayer(world, target, false)) return 'attack';
 
       return null;
     }

@@ -57,4 +57,9 @@ export default {
   'guide.pk': 'Sa labas nito, magiging PK ka kapag pumatay: hindi ka makakapag-reset at, mula 3 pagpatay, hindi makakapaglakbay. Nililinis ito ng /pkclear sa halagang {zen} zen bawat pagpatay.',
   'guide.death': 'Mula level 50, ang mamatay sa halimaw ay bawas na 10% ng experience ng level (20% kung may PK).',
   'guide.openKit': 'Kunin ang starter kit ko',
+  'guide.pay': 'Ipinapakita ng bawat item sa MD Shop ang presyo sa MD Coins, sa Master Reset, o pareho: piliin kung paano magbabayad bago bumili.',
+  'guide.build': 'Ang mga sandata, baluti, alahas at pakpak ay nasa +0 o mataas na level, may luck o wala, at excellent sa opsyong pipiliin mo. Binabago ng bawat pili ang presyo, at ikinukumpara ng tindahan ang piraso sa suot mo.',
+  'guide.pkMode': 'PK mode (button sa kanang itaas): habang naka-on, umaatake ang click sa mga manlalaro nang walang Ctrl. Sa labas ng arena, nagiging PK ka pa rin kapag pumatay.',
+  'guide.buffs': 'Tumatagal nang 30 minuto ang mga buff ng klase. Ang Elf ang suporta: mas maraming energy, mas malaking pinsala at depensa ang ibinibigay niya, kaya magsama ng isa.',
+  'guide.fight': 'Kung pantay ang lakas, panalo ang mas magaling. Panalo ang Blade Knight sa malapitan: lumapit, gamitin ang kalasag at patuloy na uminom ng potion. Panalo ang Soul Master sa malayo: panatilihin ang distansya at tumakas gamit ang teleport.',
 } satisfies Partial<Record<keyof typeof en, string>>;

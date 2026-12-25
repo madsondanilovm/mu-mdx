@@ -26,6 +26,7 @@ using Npgsql;
 /// <summary>
 /// Master Reset: a character trades all its resets for one, saves them up and swaps them for equipment of its
 /// choice. One option costs one, three (the most) cost three; third wings cost ten. Luck is an option like any other.
+/// Those are the first prices: the owner sets each piece's in the MD Shop.
 /// The client half is `src/modules/mdx_master`.
 /// </summary>
 [PlugIn]
@@ -37,17 +38,13 @@ public sealed class MasterResetPlugIn : IModulePacketPlugIn
     internal const int Zen = 1_000_000_000;
 
     internal const int MaxOptions = 3;
-    internal const int WingCost = 10;
     internal const byte ItemLevel = 15;
 
     /// <summary>Resets it takes where the reset rules name no limit.</summary>
     private const int DefaultResets = 50;
     private const string Luck = "luck";
 
-    private static readonly HashSet<short> ThirdWings = [36, 37, 38, 39, 40, 43, 50];
-    private static readonly HashSet<string> Gear = ["weapons", "armors", "jewelry"];
     private static readonly ConditionalWeakTable<Player, SemaphoreSlim> Gates = new();
-    private static Dictionary<string, (ItemDefinition Item, int Classes)>? rewards;
 
     /// <inheritdoc />
     public string Key => "mdx_master";
@@ -67,7 +64,8 @@ public sealed class MasterResetPlugIn : IModulePacketPlugIn
             var op = ask.ValueKind == JsonValueKind.Object ? Text(ask, "op") : null;
             if (op == "list")
             {
-                await SendAsync(player, new { op, rows = Rewards(player.GameContext.Configuration).Values.Select(Row) }).ConfigureAwait(false);
+                await using var db = await ShopStore.OpenAsync().ConfigureAwait(false);
+                await SendAsync(player, new { op, rows = (await RewardsAsync(player, db).ConfigureAwait(false)).Values.Select(Row) }).ConfigureAwait(false);
                 return;
             }
 
@@ -211,18 +209,31 @@ public sealed class MasterResetPlugIn : IModulePacketPlugIn
     private static async ValueTask<string> ClaimAsync(Player player, JsonElement ask)
     {
         if (player is OfflinePlayer || player.SelectedCharacter is not IIdentifiable known || Text(ask, "item") is not { } id
-            || !Rewards(player.GameContext.Configuration).TryGetValue(id, out var reward)
-            || player.GameContext.Configuration.Items.FirstOrDefault(i => i.Group == reward.Item.Group && i.Number == reward.Item.Number) is not { } definition
             || !ask.TryGetProperty("options", out var list) || list.ValueKind != JsonValueKind.Array || list.GetArrayLength() is < 1 or > MaxOptions)
         {
             return "failed";
         }
 
+        await using var db = await MasterStore.OpenAsync().ConfigureAwait(false);
+        await using var shop = await ShopStore.OpenAsync().ConfigureAwait(false);
+        if (!(await RewardsAsync(player, shop).ConfigureAwait(false)).TryGetValue(id, out var reward)
+            || player.GameContext.Configuration.Items.FirstOrDefault(i => i.Group == reward.Item!.Group && i.Number == reward.Item.Number) is not { } definition)
+        {
+            return "failed";
+        }
+
         var picks = list.EnumerateArray().Select(p => p.ValueKind == JsonValueKind.String ? p.GetString()! : string.Empty).Distinct().ToList();
-        var options = picks.Select(pick => OptionOf(definition, pick)).ToList();
+        var options = picks.Select(pick => pick == Luck ? ShopBuild.LuckOf(definition) : int.TryParse(pick, out var number) ? ShopBuild.OptionOf(definition, number) : null).ToList();
         if (picks.Count != list.GetArrayLength() || options.Any(o => o is null))
         {
             return "failed";
+        }
+
+        // What the player saw is what he pays.
+        var cost = reward.Choice == ShopChoice.ThirdWing ? reward.MasterPrice : reward.MasterPrice * picks.Count;
+        if (!ask.TryGetProperty("cost", out var seen) || !seen.TryGetInt32(out var agreed) || agreed != cost)
+        {
+            return "price";
         }
 
         var gate = Gates.GetValue(player, _ => new SemaphoreSlim(1));
@@ -240,8 +251,6 @@ public sealed class MasterResetPlugIn : IModulePacketPlugIn
                 return "bag";
             }
 
-            await using var db = await MasterStore.OpenAsync().ConfigureAwait(false);
-            var cost = IsWing(definition) ? WingCost : picks.Count;
             var spent = await MasterStore.SpendAsync(db, known.Id, id, string.Join(',', picks), cost).ConfigureAwait(false);
             if (spent == 0)
             {
@@ -284,40 +293,14 @@ public sealed class MasterResetPlugIn : IModulePacketPlugIn
         }
     }
 
-    private static bool IsWing(ItemDefinition item) => item.Group == 12 && ThirdWings.Contains(item.Number);
+    /// <summary>The MD Shop's gear that has options and a price in Master Resets.</summary>
+    private static async ValueTask<Dictionary<string, ShopProduct>> RewardsAsync(Player player, NpgsqlConnection db) =>
+        (await MdxShopPlugIn.CatalogueAsync(player, db).ConfigureAwait(false)).Values
+            .Where(p => p is { OnSale: true, MasterPrice: > 0, Choice: ShopChoice.Excellent or ShopChoice.ThirdWing })
+            .ToDictionary(p => $"{p.Item!.Group}-{p.Item.Number}");
 
-    /// <summary>"1" to "6" is the excellent (a wing's own) option of that number, "luck" is luck.</summary>
-    private static IncreasableItemOption? OptionOf(ItemDefinition item, string pick)
-    {
-        var options = item.PossibleItemOptions.SelectMany(o => o.PossibleOptions);
-        if (pick == Luck)
-        {
-            return options.FirstOrDefault(o => Equals(o.OptionType, ItemOptionTypes.Luck));
-        }
-
-        var type = IsWing(item) ? ItemOptionTypes.Wing : ItemOptionTypes.Excellent;
-        return int.TryParse(pick, out var number) ? options.FirstOrDefault(o => Equals(o.OptionType, type) && o.Number == number) : null;
-    }
-
-    /// <summary>The gear the MD Shop has that can be excellent, whatever its price there, and the third wings.</summary>
-    private static Dictionary<string, (ItemDefinition Item, int Classes)> Rewards(GameConfiguration configuration)
-    {
-        if (Volatile.Read(ref rewards) is { } known)
-        {
-            return known;
-        }
-
-        var gear = ShopCatalogue.Build(configuration)
-            .Where(p => p.Item is { IsAmmunition: false } item && Gear.Contains(p.Category) && OptionOf(item, "1") is not null)
-            .Select(p => (Item: p.Item!, p.Classes));
-        var wings = configuration.Items.Where(IsWing).Select(w => (Item: w, Classes: ShopCatalogue.ClassesOf(w)));
-        var all = wings.Concat(gear).DistinctBy(r => (r.Item.Group, r.Item.Number)).ToDictionary(r => $"{r.Item.Group}-{r.Item.Number}");
-        Volatile.Write(ref rewards, all);
-        return all;
-    }
-
-    private static int[] Row((ItemDefinition Item, int Classes) reward) =>
-        [reward.Item.Group, reward.Item.Number, reward.Classes, Math.Min(ItemLevel, reward.Item.MaximumItemLevel), IsWing(reward.Item) ? WingCost : 0, OptionOf(reward.Item, Luck) is null ? 0 : 1];
+    private static int[] Row(ShopProduct reward) =>
+        [reward.Item!.Group, reward.Item.Number, reward.Classes, Math.Min(ItemLevel, reward.Item.MaximumItemLevel), reward.Choice == ShopChoice.ThirdWing ? 1 : 0, ShopBuild.LuckOf(reward.Item) is null ? 0 : 1, reward.MasterPrice];
 
     private static string? Text(JsonElement ask, string name) =>
         ask.TryGetProperty(name, out var value) && value.ValueKind == JsonValueKind.String ? value.GetString() : null;

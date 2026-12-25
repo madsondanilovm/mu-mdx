@@ -57,4 +57,9 @@ export default {
   'guide.pk': 'Azon kívül az öléstől PK leszel: nem resetelhetsz, és 3 öléstől nem utazhatsz. A /pkclear ölésenként {zen} zenért törli.',
   'guide.death': 'Az 50. szinttől a szörny általi halál a szint tapasztalatának 10%-ába kerül (PK-val 20%).',
   'guide.openKit': 'Kérem a kezdőcsomagom',
+  'guide.pay': 'Az MD Shop minden tárgya mutatja az árát MD Coinban, Master Resetben vagy mindkettőben: vásárlás előtt válaszd ki, mivel fizetsz.',
+  'guide.build': 'A fegyverek, páncélok, ékszerek és szárnyak +0-n vagy magas szinten kaphatók, szerencsével vagy anélkül, és kiválóként az általad választott opcióval. Minden választás módosítja az árat, a bolt pedig összeveti a darabot azzal, amit viselsz.',
+  'guide.pkMode': 'PK mód (gomb jobbra fent): amíg be van kapcsolva, a kattintás Ctrl nélkül támadja a játékosokat. Az arénán kívül az ölés továbbra is PK-vá tesz.',
+  'guide.buffs': 'A kasztok buffjai 30 percig tartanak. Az Elf a támogató: minél több az energiája, annál több sebzést és védelmet ad, ezért vigyél magaddal egyet.',
+  'guide.fight': 'Egyenlő erőnél a jobb játékos nyer. A Blade Knight közelről nyer: csökkentsd a távolságot, használd a pajzsot és folyamatosan igyál bájitalt. A Soul Master távolról nyer: tarts távolságot és menekülj teleporttal.',
 } satisfies Partial<Record<keyof typeof en, string>>;

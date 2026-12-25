@@ -57,4 +57,9 @@ export default {
   'guide.pk': 'Außerhalb macht dich Töten zum PK: kein Reset und ab 3 Kills kein Reisen. /pkclear löscht es für {zen} Zen pro Kill.',
   'guide.death': 'Ab Stufe 50 kostet der Tod durch ein Monster 10% der Erfahrung der Stufe (20% mit PK).',
   'guide.openKit': 'Mein Starterset holen',
+  'guide.pay': 'Jeder Gegenstand im MD Shop zeigt seinen Preis in MD Coins, in Master Resets oder beidem: Wähle vor dem Kauf, wie du zahlst.',
+  'guide.build': 'Waffen, Rüstungen, Schmuck und Flügel gibt es auf +0 oder der hohen Stufe, mit oder ohne Glück und exzellent mit der Option deiner Wahl. Jede Wahl ändert den Preis, und der Shop vergleicht das Teil mit dem, das du trägst.',
+  'guide.pkMode': 'PK-Modus (Knopf oben rechts): Solange er an ist, greift ein Klick Spieler ohne Strg an. Außerhalb der Arena macht dich ein Mord weiterhin zum PK.',
+  'guide.buffs': 'Klassen-Buffs halten 30 Minuten. Die Elfe ist die Unterstützung: Je mehr Energie sie hat, desto mehr Schaden und Verteidigung gibt sie, also nimm eine mit.',
+  'guide.fight': 'Bei gleicher Stärke gewinnt der bessere Spieler. Der Blade Knight gewinnt im Nahkampf: Geh nah heran, nutze den Schild und trinke ständig Tränke. Der Soul Master gewinnt aus der Ferne: Halte Abstand und teleportiere dich weg.',
 } satisfies Partial<Record<keyof typeof en, string>>;

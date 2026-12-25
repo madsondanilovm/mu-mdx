@@ -57,4 +57,9 @@ export default {
   'guide.pk': 'Mimo ni z tebe zabití udělá PK: nemůžeš resetovat a od 3 zabití ani cestovat. /pkclear ho smaže za {zen} zenu za zabití.',
   'guide.death': 'Od úrovně 50 stojí smrt od příšery 10% zkušeností úrovně (20% s PK).',
   'guide.openKit': 'Vzít si startovní sadu',
+  'guide.pay': 'Každá věc v MD Shopu ukazuje cenu v MD Coins, v Master Resetech nebo v obojím: před nákupem si vyber, jak zaplatíš.',
+  'guide.build': 'Zbraně, zbroje, šperky a křídla jsou na +0 nebo na vysoké úrovni, se štěstím i bez, a excelentní s vlastností, kterou si vybereš. Každá volba mění cenu a obchod porovná kus s tím, který nosíš.',
+  'guide.pkMode': 'Režim PK (tlačítko vpravo nahoře): dokud je zapnutý, kliknutí útočí na hráče bez Ctrl. Mimo arénu z tebe zabití pořád udělá PK.',
+  'guide.buffs': 'Buffy povolání trvají 30 minut. Elfka je podpora: čím víc má energie, tím víc dává poškození a obrany, tak si jednu vezmi s sebou.',
+  'guide.fight': 'Při stejné síle vyhrává lepší hráč. Blade Knight vyhrává zblízka: zkrať vzdálenost, používej štít a stále pij lektvary. Soul Master vyhrává z dálky: drž si odstup a unikej teleportem.',
 } satisfies Partial<Record<keyof typeof en, string>>;

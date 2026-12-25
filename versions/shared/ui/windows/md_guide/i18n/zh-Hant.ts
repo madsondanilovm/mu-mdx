@@ -57,4 +57,9 @@ export default {
   'guide.pk': '在競技場外擊殺會成為 PK：無法轉生，達到 3 次擊殺後無法傳送。/pkclear 可清除，每次擊殺 {zen} 金幣。',
   'guide.death': '從 50 級起，被怪物殺死會損失該等級 10% 的經驗（有 PK 時為 20%）。',
   'guide.openKit': '領取我的新手禮包',
+  'guide.pay': 'MD Shop 的每件物品都會顯示 MD Coins、Master Reset 或兩者的價格：購買前請選擇付款方式。',
+  'guide.build': '武器、防具、飾品和翅膀可選 +0 或高等級、有無幸運，以及帶你所選屬性的卓越。每個選擇都會改變價格，商店還會與你目前的裝備進行比較。',
+  'guide.pkMode': 'PK 模式（右上角按鈕）：開啟時，點擊即可攻擊玩家，無需 Ctrl。在競技場之外殺人仍會讓你成為 PK。',
+  'guide.buffs': '職業增益持續 30 分鐘。精靈是輔助：能量越高，給予的傷害和防禦越多，所以帶上一位吧。',
+  'guide.fight': '實力相同時，技術更好的人獲勝。Blade Knight 近戰取勝：拉近距離、使用盾牌並不斷喝藥。Soul Master 遠程取勝：保持距離並用瞬移脫身。',
 } satisfies Partial<Record<keyof typeof en, string>>;

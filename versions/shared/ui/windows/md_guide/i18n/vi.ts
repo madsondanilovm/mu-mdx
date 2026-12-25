@@ -57,4 +57,9 @@ export default {
   'guide.pk': 'Bên ngoài, giết người khiến bạn thành PK: không thể reset và từ 3 mạng thì không thể di chuyển. /pkclear xóa với giá {zen} zen mỗi mạng.',
   'guide.death': 'Từ cấp 50, chết vì quái mất 10% kinh nghiệm của cấp (20% nếu có PK).',
   'guide.openKit': 'Nhận bộ tân thủ của tôi',
+  'guide.pay': 'Mỗi món trong MD Shop hiện giá bằng MD Coins, bằng Master Reset hoặc cả hai: hãy chọn cách trả trước khi mua.',
+  'guide.build': 'Vũ khí, giáp, trang sức và cánh có ở +0 hoặc cấp cao, có hoặc không may mắn, và hoàn hảo với dòng bạn chọn. Mỗi lựa chọn làm đổi giá, và cửa hàng so món đó với món bạn đang mặc.',
+  'guide.pkMode': 'Chế độ PK (nút ở góc trên bên phải): khi bật, nhấp chuột sẽ tấn công người chơi mà không cần Ctrl. Ngoài đấu trường, giết người vẫn khiến bạn thành PK.',
+  'guide.buffs': 'Buff của các lớp kéo dài 30 phút. Elf là hỗ trợ: càng nhiều năng lượng thì càng cho nhiều sát thương và phòng thủ, vì vậy hãy đi cùng một người.',
+  'guide.fight': 'Khi sức mạnh ngang nhau, người chơi giỏi hơn sẽ thắng. Blade Knight thắng khi áp sát: rút ngắn khoảng cách, dùng khiên và uống thuốc liên tục. Soul Master thắng từ xa: giữ khoảng cách và dịch chuyển để thoát.',
 } satisfies Partial<Record<keyof typeof en, string>>;

@@ -57,4 +57,9 @@ export default {
   'guide.pk': 'Van nje te ubistvo čini PK: ne možeš da resetuješ, a od 3 ubistva ne možeš da putuješ. /pkclear ga briše za {zen} zena po ubistvu.',
   'guide.death': 'Od nivoa 50, smrt od čudovišta košta 10% iskustva nivoa (20% sa PK).',
   'guide.openKit': 'Uzmi moj početni komplet',
+  'guide.pay': 'Svaki predmet u MD Shopu prikazuje cenu u MD Coins, u Master Resetovima ili u oba: izaberi kako plaćaš pre kupovine.',
+  'guide.build': 'Oružje, oklopi, nakit i krila dolaze na +0 ili na visokom nivou, sa srećom ili bez nje, i izvrsni sa opcijom koju izabereš. Svaki izbor menja cenu, a prodavnica poredi komad s onim koji nosiš.',
+  'guide.pkMode': 'PK režim (dugme gore desno): dok je uključen, klik napada igrače bez tastera Ctrl. Van arene te ubistvo i dalje čini PK igračem.',
+  'guide.buffs': 'Bafovi klasa traju 30 minuta. Vilenjakinja je podrška: što više energije ima, to više štete i odbrane daje, zato povedi jednu.',
+  'guide.fight': 'Pri jednakoj snazi pobeđuje bolji igrač. Blade Knight pobeđuje izbliza: priđi, koristi štit i stalno pij napitke. Soul Master pobeđuje izdaleka: drži odstojanje i beži teleportom.',
 } satisfies Partial<Record<keyof typeof en, string>>;

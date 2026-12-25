@@ -57,4 +57,9 @@ export default {
   'guide.pk': 'Dışında öldürmek seni PK yapar: reset atamazsın, 3 öldürmeden sonra seyahat edemezsin. /pkclear öldürme başına {zen} zene temizler.',
   'guide.death': '50. seviyeden itibaren bir canavara ölmek seviye deneyiminin %10\'una mal olur (PK ile %20).',
   'guide.openKit': 'Başlangıç setimi al',
+  'guide.pay': 'MD Shop\'taki her eşya fiyatını MD Coins, Master Reset ya da ikisiyle gösterir: satın almadan önce nasıl ödeyeceğini seç.',
+  'guide.build': 'Silahlar, zırhlar, takılar ve kanatlar +0 ya da yüksek seviyede, şanslı veya şanssız ve seçtiğin özellikle mükemmel olarak gelir. Her seçim fiyatı değiştirir ve mağaza parçayı giydiğinle karşılaştırır.',
+  'guide.pkMode': 'PK modu (sağ üstteki düğme): açıkken bir tıklama Ctrl olmadan oyunculara saldırır. Arena dışında öldürmek seni yine PK yapar.',
+  'guide.buffs': 'Sınıf güçlendirmeleri 30 dakika sürer. Elf destektir: enerjisi ne kadar çoksa o kadar hasar ve savunma verir, bu yüzden yanına bir tane al.',
+  'guide.fight': 'Güçler eşitken daha iyi oynayan kazanır. Blade Knight yakından kazanır: mesafeyi kapat, kalkanı kullan ve sürekli iksir iç. Soul Master uzaktan kazanır: mesafeni koru ve ışınlanarak kaç.',
 } satisfies Partial<Record<keyof typeof en, string>>;

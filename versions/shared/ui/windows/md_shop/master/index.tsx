@@ -1,35 +1,27 @@
 import './style.less';
 import { useEffect, useState } from 'react';
+import { runInAction } from 'mobx';
 import { observer } from 'mobx-react-lite';
 import { ItemIcon } from '@/controllers/interface/components/item_icon';
 import { itemDisplayName } from '@/controllers/interface/itemTooltip';
 import { t } from '@/i18n';
 import { Hero } from '@/modules/hero';
-import { claimReward, costOf, doMasterReset, isWing, loadMaster, master, MASTER_RESET, type Reward, type RewardOption } from '@/modules/mdx_master/master';
-import { attackOptions, defenseOptions, wingOptions, type OptionLine } from '../../_shared/excellent_options';
-import { number } from '../parts';
+import { claimReward, costOf, doMasterReset, loadMaster, master, MASTER_RESET, type Reward, type RewardOption } from '@/modules/mdx_master/master';
+import { gearOptions } from '../../_shared/excellent_options';
+import { Compare } from '../compare';
+import { MasterPrice, number } from '../parts';
 
 const CLASSES = ['DW', 'DK', 'ELF', 'MG', 'DL', 'SUM', 'RF'];
 const KINDS = [
-  { id: 'wings', key: 'mdShop.cat.wings', has: isWing },
+  { id: 'wings', key: 'mdShop.cat.wings', has: (r: Reward) => r.wing },
   { id: 'weapons', key: 'mdShop.cat.weapons', has: (r: Reward) => r.group <= 5 },
   { id: 'armors', key: 'mdShop.cat.armors', has: (r: Reward) => r.group >= 6 && r.group <= 11 },
   { id: 'jewelry', key: 'mdShop.cat.jewelry', has: (r: Reward) => r.group === 13 },
 ] as const;
 
-const PENDANTS = [12, 13, 25, 26, 27, 28];
-/** Pendants of Lightning, Ice and Water. */
-const WIZARDRY_PENDANTS = [12, 25, 27];
-
-function linesOf(reward: Reward): OptionLine[] {
-  if (isWing(reward)) return wingOptions();
-  if (reward.group <= 5) return attackOptions(reward.group === 5);
-  return reward.group === 13 && PENDANTS.includes(reward.num) ? attackOptions(WIZARDRY_PENDANTS.includes(reward.num)) : defenseOptions();
-}
-
 function itemOf(reward: Reward, options: readonly RewardOption[]) {
   const bits = options.filter(o => o !== 'luck').reduce((all, o) => all | (1 << (Number(o) - 1)), 0);
-  return { group: reward.group, num: reward.num, lvl: reward.level, luck: options.includes('luck'), ...(isWing(reward) ? { wingOptions: bits } : { excellentFlags: bits }) };
+  return { group: reward.group, num: reward.num, lvl: reward.level, luck: options.includes('luck'), ...(reward.wing ? { wingOptions: bits } : { excellentFlags: bits }) };
 }
 
 /** What a Master Reset takes and gives, in the guide too. */
@@ -72,21 +64,22 @@ const Choice = observer(({ reward }: { reward: Reward }) => {
     setSure(false);
     setOptions(options.includes(option) ? options.filter(o => o !== option) : [...options, option]);
   };
-  const lines: [RewardOption, string][] = linesOf(reward).map(([n, text]) => [`${n}` as RewardOption, text]);
-  if (reward.luck) lines.push(['luck', t('master.luck')]);
+  const lines: [RewardOption, string, string][] = gearOptions(reward, reward.wing).map(([n, text, help]) => [`${n}` as RewardOption, text, help]);
+  if (reward.luck) lines.push(['luck', t('master.luck'), `${t('item.luckSoul')} · ${t('item.luckCritical')}`]);
   const item = itemOf(reward, options);
   return (
     <aside className="msr-choice">
       <header><ItemIcon item={item} /><strong>{itemDisplayName(item)}</strong></header>
       <div className="msr-options">
         <small>{options.length}/{MASTER_RESET.options}</small>
-        {lines.map(([option, text]) => (
+        {lines.map(([option, text, help]) => (
           <label key={option}>
             <input type="checkbox" checked={options.includes(option)} disabled={!options.includes(option) && options.length >= MASTER_RESET.options} onChange={() => toggle(option)} />
-            <span>{text}</span>
+            <span>{text}{help && <em>{help}</em>}</span>
           </label>
         ))}
       </div>
+      <Compare item={item} />
       <button type="button" className="mds-gold" disabled={!options.length || short || master.busy} onClick={() => {
         if (sure) claimReward(reward, options);
         setSure(!sure);
@@ -101,6 +94,15 @@ export const MasterPage = observer(() => {
   const [family, setFamily] = useState(Hero.charClass >> 2);
   const [picked, setPicked] = useState<string | null>(null);
   useEffect(() => loadMaster(), []);
+  const { wantedItem } = master;
+  useEffect(() => {
+    const wanted = master.rewards.find(r => r.id === wantedItem);
+    if (!wanted) return;
+    setKind(KINDS.find(k => k.has(wanted))!.id);
+    if (!(wanted.classes & (1 << family))) setFamily(Math.log2(wanted.classes & -wanted.classes));
+    setPicked(wanted.id);
+    runInAction(() => { master.wantedItem = null; });
+  }, [wantedItem, master.rewards]);
   const { has } = KINDS.find(k => k.id === kind)!;
   const listed = master.rewards.filter(r => has(r) && (r.classes & (1 << family)) !== 0);
   const reward = listed.find(r => r.id === picked);
@@ -118,14 +120,14 @@ export const MasterPage = observer(() => {
         <div className="msr-grid">
           {listed.map(r => (
             <button key={r.id} type="button" aria-pressed={r.id === picked} onClick={() => setPicked(r.id === picked ? null : r.id)}>
-              <ItemIcon item={itemOf(r, [])} /><span>{itemDisplayName(itemOf(r, []))}</span>
+              <ItemIcon item={itemOf(r, [])} /><span>{itemDisplayName(itemOf(r, []))}</span><MasterPrice value={r.price} />
             </button>
           ))}
         </div>
         {reward && <Choice key={reward.id} reward={reward} />}
       </div>
       {result && <p className={`mds-notice${result === 'ok' ? ' is-good' : ''}`} role="status">
-        {t(result === 'ok' ? 'master.ok' : result === 'bag' ? 'master.bag' : result === 'short' ? 'master.short' : 'master.failed')}
+        {t(result === 'ok' ? 'master.ok' : result === 'bag' ? 'master.bag' : result === 'short' ? 'master.short' : result === 'price' ? 'mdShop.err.price' : 'master.failed')}
       </p>}
     </div>
   );

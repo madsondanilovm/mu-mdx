@@ -273,7 +273,7 @@
   .mds-gold { border-color: #f6d991; background: linear-gradient(180deg, #f6d58a 0%, #d6a64d 53%, #a96b28 100%); box-shadow: inset 0 1px #fff9, 0 3px 10px #0006; &:hover:not(:disabled) { filter: brightness(1.08); transform: translateY(-1px); box-shadow: inset 0 1px #fff9, 0 6px 15px #0008; } }
   .mds-close { width: 36px; height: 36px; border-color: #57402d; border-radius: 50%; color: #d4bc91; background: #17110f; &:hover { color: #fff0d2; border-color: #a94b37; background: #57251f; } }
   .mds-divider { margin: 14px 2px 16px; background: linear-gradient(90deg, transparent, #9b723c 14%, #d4a858 50%, #9b723c 86%, transparent); i { width: 8px; height: 8px; top: -4px; border-color: #f4dc9d; background: #b9853d; box-shadow: 0 0 10px #e2b86680; } }
-  .mds-body { grid-template-columns: 196px minmax(0, 1fr); gap: 17px; &.has-detail { grid-template-columns: 196px minmax(0, 1fr) 278px; } }
+  .mds-body { grid-template-columns: 196px minmax(0, 1fr); gap: 17px; &.has-detail { grid-template-columns: 196px minmax(0, 1fr) 330px; } }
   nav { gap: 3px; padding: 7px; border: 1px solid #403126; border-radius: 12px; background: linear-gradient(180deg, #14110ff0, #0c0a09f5); box-shadow: inset 0 1px #ffffff0a;
     hr { margin: auto 0 5px; border-top-color: #392b20; }
     button { min-height: 36px; gap: 11px; padding: 8px 10px; border-radius: 8px; color: #c5b69f;
@@ -348,4 +348,51 @@
     .mds-card-level { margin: -2px 0 3px; }
     .mds-grid { grid-template-columns: repeat(auto-fill, minmax(125px, 1fr)); }
   }
+}
+
+// The piece at hand: how to pay, what to choose and what it changes.
+.md-shop {
+  .mds-master-mark { flex: none; width: 15px; height: 15px; vertical-align: -3px; fill: none; stroke: #ff9b7a; stroke-width: 1.4; stroke-linejoin: round; stroke-linecap: round; }
+  .mds-price.is-master { color: #ffb79d; }
+  .mds-card-foot { flex-wrap: wrap; row-gap: 2px; }
+  .mds-detail { overflow-x: hidden; > * { flex: none; } }
+  .mds-stage { height: 132px; .mds-picture { width: 124px; height: 124px; } }
+
+  .mds-currency { display: grid; grid-template-columns: 1fr 1fr; gap: 6px;
+    > small { grid-column: 1 / -1; }
+    button { display: flex; align-items: center; justify-content: center; gap: 6px; padding: 8px 6px; font-weight: 600; color: #c7b99f; border: 1px solid #4a3826; border-radius: 8px; background: #15110e;
+      &[aria-pressed='true'] { color: #fff1d0; border-color: #d7aa5d; background: linear-gradient(180deg, #6b4a22, #3d2913); }
+      &:disabled { opacity: .45; } }
+  }
+
+  .mds-build { display: grid; gap: 7px; padding: 10px; border: 1px solid #403126; border-radius: 10px; background: #0c0a08;
+    small { margin-inline-start: auto; color: #f4d995; font-weight: 700; }
+    label { display: flex; align-items: flex-start; gap: 8px; line-height: 1.3; cursor: pointer; }
+    input { flex: none; width: 15px; height: 15px; margin: 1px 0 0; padding: 0; accent-color: #d9a84e; }
+    fieldset { display: grid; gap: 5px; margin: 0; padding: 8px 0 0; border: 0; border-top: 1px solid #33271d; }
+    legend { float: left; display: flex; width: 100%; padding: 0; color: #93e6a2; font-weight: 700; }
+  }
+  .mds-build em, .msr-options em { display: block; color: #a5967d; font-size: 11px; font-style: normal; }
+  .mds-levels { display: grid; grid-template-columns: 1fr 1fr; gap: 6px;
+    button { display: flex; align-items: center; justify-content: center; gap: 8px; padding: 7px; font: 700 15px Georgia, serif; color: #cbb893; border: 1px solid #4a3826; border-radius: 8px; background: #17120f;
+      small { margin: 0; font: 700 11px Inter, Arial, sans-serif; }
+      &[aria-pressed='true'] { color: #fff1d0; border-color: #d7aa5d; background: linear-gradient(180deg, #6b4a22, #3d2913); } }
+  }
+
+  .mds-compare { padding: 9px 11px; border: 1px solid #403126; border-radius: 10px; background: #100d0bf2; font-size: 12px;
+    &.is-no { margin: 0; color: #ff9b86; }
+    h4 { margin: 0; color: #f2e1c2; font: 600 13px Cinzel, Georgia, serif; }
+    p { margin: 2px 0 6px; color: #a5967d; }
+    dl { display: grid; gap: 5px; margin: 0; }
+    dt { color: #cbb893; }
+    dd { display: flex; align-items: baseline; gap: 6px; margin: 0 0 3px; font-variant-numeric: tabular-nums; span { color: #8d8069; } i { font-style: normal; font-size: 9px; } }
+    .is-up { i, b { color: #7fe08a; } } .is-down { i, b { color: #ff8a73; } }
+  }
+
+  // What he is about to pay stays in sight while he reads.
+  .mds-buy { position: sticky; bottom: -15px; z-index: 1; display: grid; gap: 8px; margin: 0 -15px -15px; padding: 10px 15px 14px; border-top: 1px solid #4a3826; background: #14100dfa; }
+  .mds-owner { margin-top: 14px; }
+  .msr .msr-grid button { height: 128px; }
+  .msr .msr-choice .mds-gold { position: sticky; bottom: 0; }
+  &.is-mobile .mds-buy { bottom: -14px; margin: 0 -14px -14px; }
 }

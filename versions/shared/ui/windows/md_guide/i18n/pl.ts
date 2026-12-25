@@ -57,4 +57,9 @@ export default {
   'guide.pk': 'Poza nią zabicie robi z ciebie PK: nie możesz zrobić resetu, a od 3 zabójstw także podróżować. /pkclear czyści to za {zen} zen od zabójstwa.',
   'guide.death': 'Od poziomu 50 śmierć z rąk potwora kosztuje 10% doświadczenia poziomu (20% z PK).',
   'guide.openKit': 'Odbierz mój zestaw startowy',
+  'guide.pay': 'Każdy przedmiot w MD Shop pokazuje cenę w MD Coins, w Master Resetach lub w obu: wybierz sposób zapłaty przed zakupem.',
+  'guide.build': 'Bronie, zbroje, biżuteria i skrzydła są na +0 albo na wysokim poziomie, ze szczęściem lub bez, i excellent z wybraną opcją. Każdy wybór zmienia cenę, a sklep porównuje przedmiot z tym, który nosisz.',
+  'guide.pkMode': 'Tryb PK (przycisk w prawym górnym rogu): gdy jest włączony, kliknięcie atakuje graczy bez Ctrl. Poza areną zabicie nadal robi z ciebie PK.',
+  'guide.buffs': 'Buffy klas trwają 30 minut. Elfka to wsparcie: im więcej ma energii, tym więcej daje obrażeń i obrony, więc zabierz jedną ze sobą.',
+  'guide.fight': 'Przy równej sile wygrywa lepszy gracz. Blade Knight wygrywa z bliska: skróć dystans, używaj tarczy i stale pij mikstury. Soul Master wygrywa z daleka: trzymaj dystans i uciekaj teleportem.',
 } satisfies Partial<Record<keyof typeof en, string>>;

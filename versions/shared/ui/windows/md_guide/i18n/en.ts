@@ -55,6 +55,11 @@ const en = {
   'guide.pk': 'Outside it, killing makes you a PK: you cannot reset and, from 3 kills on, you cannot travel. /pkclear clears it for {zen} zen per kill.',
   'guide.death': 'From level 50, dying to a monster costs 10% of the level\'s experience (20% with PK).',
   'guide.openKit': 'Take my starter kit',
+  'guide.pay': 'Each item in the MD Shop shows its price in MD Coins, in Master Resets, or both: choose how to pay before you buy.',
+  'guide.build': 'Weapons, armor, jewelry and wings come at +0 or at the high level, with or without luck, and excellent with the option you pick. Each choice changes the price, and the shop compares the piece with the one you wear.',
+  'guide.pkMode': 'PK mode (the button on the top right): while it is on, a click attacks players without Ctrl. Outside the arena, killing still makes you a PK.',
+  'guide.buffs': 'Class buffs last 30 minutes. The Elf is the support: the more energy she has, the more damage and defense she gives, so take one with you.',
+  'guide.fight': 'With equal strength the better player wins. The Blade Knight wins up close, so close the gap, use the shield and keep drinking potions. The Soul Master wins from afar: keep your distance and teleport away.',
 };
 
 export default en;

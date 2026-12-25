@@ -7,11 +7,11 @@ import { useIsMobile } from '@/controllers/interface/mobile';
 import { t, type TextKey } from '@/i18n';
 import { Hero } from '@/modules/hero';
 import { inClass, leftToday, openShop, shop, type ShopProduct } from '@/modules/mdx_shop/shop';
-import { master } from '@/modules/mdx_master/master';
+import { loadMaster, master } from '@/modules/mdx_master/master';
 import { Detail } from './detail';
 import { MasterPage } from './master';
 import { Packages, Purchases, Send } from './pages';
-import { BrandMark, Coin, date, number, Picture, PriceLabel, productName } from './parts';
+import { BrandMark, Coin, date, number, Picture, ProductPrice, productName } from './parts';
 import './style.less';
 
 const ID = 'md_shop';
@@ -57,7 +57,7 @@ const Card = observer(({ product, picked, onPick }: { product: ShopProduct; pick
       <Picture product={product} />
       {product.level > 0 && product.group < 12 && <small className="mds-card-level">+{product.level}</small>}
       <strong>{productName(product)}</strong>
-      <span className="mds-card-foot"><PriceLabel value={product.price} />{product.days > 0 && <small>{t('mdShop.days', { count: product.days })}</small>}</span>
+      <span className="mds-card-foot"><ProductPrice product={product} />{product.days > 0 && <small>{t('mdShop.days', { count: product.days })}</small>}</span>
     </button>
   );
 });
@@ -67,7 +67,7 @@ const Notice = observer(() => {
   const { what, error } = shop.message;
   // Bought but kept is good news too.
   const good = !error || error === 'kept';
-  const known = ['kept', 'bag', 'coins', 'daily', 'price', 'nobody', 'self', 'amount', 'slow', 'pixfailed'];
+  const known = ['kept', 'bag', 'coins', 'masters', 'daily', 'price', 'nobody', 'self', 'amount', 'slow', 'pixfailed'];
   if (!error && !['buy', 'send', 'price', 'collect'].includes(what)) return null;
   const key = error ? `mdShop.err.${error === 'nopix' ? 'pixfailed' : known.includes(error) ? error : 'failed'}` : `mdShop.ok.${what}`;
   return <p className={`mds-notice${good ? ' is-good' : ''}`} role="status">{t(key as TextKey)}</p>;
@@ -86,7 +86,11 @@ export const MdShopWindow = observer(() => {
   const chrome = useWindowChrome(ID, { width: WIDTH, height: HEIGHT, onClose: close });
 
   const { wanted } = master;
-  useEffect(() => { if (open) openShop(); }, [open]);
+  useEffect(() => {
+    if (!open) return;
+    openShop();
+    loadMaster();
+  }, [open]);
   useEffect(() => {
     if (!open || !wanted) return;
     setPage('master');
@@ -101,6 +105,10 @@ export const MdShopWindow = observer(() => {
     return products.filter(p => (needle ? true : isIn(p, category)) && (family === null || inClass(p, family))
       && (!needle || productName(p).toLowerCase().includes(needle)));
   }, [products, category, family, query]);
+
+  // Bought with Master Resets: what is left of them.
+  const bought = shop.message?.what === 'buy';
+  useEffect(() => { if (open && bought) loadMaster(); }, [open, bought]);
 
   if (!open) return null;
   const product = products.find(p => p.id === picked) ?? null;
@@ -138,7 +146,7 @@ export const MdShopWindow = observer(() => {
             <strong>{productName(spotlight)}</strong>
             <p>{t('mdShop.spotlightHint')}</p>
           </div>
-          <span className="mds-spotlight-price"><PriceLabel value={spotlight.price} />{spotlight.days > 0 && <small>{t('mdShop.days', { count: spotlight.days })}</small>}</span>
+          <span className="mds-spotlight-price"><ProductPrice product={spotlight} />{spotlight.days > 0 && <small>{t('mdShop.days', { count: spotlight.days })}</small>}</span>
           <button type="button" className="mds-gold" onClick={() => setPicked(spotlight.id)}>{t('mdShop.viewDetails')}</button>
         </section>}
         <div className="mds-grid" onScroll={e => {

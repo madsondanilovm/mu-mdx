@@ -57,4 +57,9 @@ export default {
   'guide.pk': 'În afara ei, uciderea te face PK: nu poți face reset și, de la 3 ucideri, nu poți călători. /pkclear îl șterge pentru {zen} zen de ucidere.',
   'guide.death': 'De la nivelul 50, moartea cauzată de un monstru costă 10% din experiența nivelului (20% cu PK).',
   'guide.openKit': 'Ia kitul meu de început',
+  'guide.pay': 'Fiecare obiect din MD Shop își arată prețul în MD Coins, în Master Resets sau în ambele: alege cum plătești înainte să cumperi.',
+  'guide.build': 'Armele, armurile, bijuteriile și aripile vin la +0 sau la nivelul înalt, cu sau fără noroc, și excelente cu opțiunea aleasă de tine. Fiecare alegere schimbă prețul, iar magazinul compară piesa cu cea pe care o porți.',
+  'guide.pkMode': 'Mod PK (butonul din dreapta sus): cât timp este pornit, un clic atacă jucătorii fără Ctrl. În afara arenei, dacă ucizi devii tot PK.',
+  'guide.buffs': 'Buff-urile claselor țin 30 de minute. Elfa este suportul: cu cât are mai multă energie, cu atât dă mai multe daune și apărare, așa că ia una cu tine.',
+  'guide.fight': 'La putere egală câștigă cel care joacă mai bine. Blade Knight câștigă de aproape: apropie-te, folosește scutul și bea poțiuni continuu. Soul Master câștigă de la distanță: păstrează distanța și fugi cu teleportarea.',
 } satisfies Partial<Record<keyof typeof en, string>>;

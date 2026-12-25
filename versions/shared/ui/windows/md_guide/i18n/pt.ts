@@ -57,4 +57,9 @@ export default {
   'guide.pk': 'Fora dela, matar te deixa PK: você não pode resetar e, a partir de 3 mortes, não pode viajar. /pkclear limpa por {zen} de zen por morte.',
   'guide.death': 'A partir do nível 50, morrer para um monstro custa 10% da experiência do nível (20% com PK).',
   'guide.openKit': 'Pegar meu kit de iniciante',
+  'guide.pay': 'Cada item do MD Shop mostra o preço em MD Coins, em Master Resets ou nos dois: escolha como pagar antes de comprar.',
+  'guide.build': 'Armas, armaduras, acessórios e asas vêm +0 ou no nível alto, com ou sem sorte, e excelentes com o opcional que você escolher. Cada escolha muda o preço, e a loja compara a peça com a que você está usando.',
+  'guide.pkMode': 'Modo PK (botão no canto superior direito): com ele ligado, o clique ataca jogadores sem Ctrl. Fora da arena, matar ainda te deixa PK.',
+  'guide.buffs': 'Os buffs das classes duram 30 minutos. A Elfa é o suporte: quanto mais energia ela tem, mais dano e defesa ela dá, então leve uma com você.',
+  'guide.fight': 'Com a mesma força, vence quem joga melhor. O Blade Knight ganha de perto: encurte a distância, use o escudo e não pare de tomar poção. O Soul Master ganha de longe: mantenha distância e fuja com o teleporte.',
 } satisfies Partial<Record<keyof typeof en, string>>;

@@ -4,13 +4,13 @@ import { MuWindows } from '@/controllers/interface/windowManager';
 import { EventBus } from '@/core/eventBus';
 import type { InProcessApi } from '../_api/host';
 
-/** The server's rules (`MasterResetPlugIn.cs`), for what the page says before it has answered; `master.test.ts` compares them. */
+/** The server's rules (`MasterResetPlugIn.cs`, the wings' first price ShopCatalogue.cs), for what the page says before it has answered; `master.test.ts` compares them. */
 export const MASTER_RESET = { zen: 1_000_000_000, options: 3, wings: 10 } as const;
 
 /** "1" to "6": the excellent option (a wing's own, to "4") of that number. */
 export type RewardOption = '1' | '2' | '3' | '4' | '5' | '6' | 'luck';
-/** `cost` 0: as many Master Resets as options. */
-export type Reward = { id: string; group: number; num: number; classes: number; level: number; cost: number; luck: boolean };
+/** `price`: Master Resets for each option, for a third wing (`wing`) whatever it carries. */
+export type Reward = { id: string; group: number; num: number; classes: number; level: number; wing: boolean; luck: boolean; price: number };
 
 const empty = () => ({
   ready: false,
@@ -27,14 +27,15 @@ const empty = () => ({
   rewards: [] as Reward[],
   /** The MD Shop is to open on this page. */
   wanted: false,
+  /** The reward the page is to show first. */
+  wantedItem: null as string | null,
 });
 
 export const master = observable(empty(), { rewards: observable.ref });
 
 let api: InProcessApi | undefined;
 
-export const isWing = (reward: Reward): boolean => reward.cost > 0;
-export const costOf = (reward: Reward, options: number): number => reward.cost || Math.max(1, options);
+export const costOf = (reward: Reward, options: number): number => reward.price * (reward.wing ? 1 : Math.max(1, options));
 
 function send(data: object, busy = false): void {
   runInAction(() => { master.busy = busy; if (busy) master.result = ''; });
@@ -43,13 +44,14 @@ function send(data: object, busy = false): void {
 
 export function loadMaster(): void {
   send({ op: 'state' });
-  if (!master.rewards.length) send({ op: 'list' });
+  // Always: the owner may have changed a price.
+  send({ op: 'list' });
 }
 export const doMasterReset = (): void => send({ op: 'reset' }, true);
-export const claimReward = (reward: Reward, options: readonly RewardOption[]): void => send({ op: 'claim', item: reward.id, options }, true);
+export const claimReward = (reward: Reward, options: readonly RewardOption[]): void => send({ op: 'claim', item: reward.id, options, cost: costOf(reward, options.length) }, true);
 
-export function showMasterPage(): void {
-  runInAction(() => { master.wanted = true; });
+export function showMasterPage(item: string | null = null): void {
+  runInAction(() => { master.wanted = true; master.wantedItem = item; });
   MuWindows.setOpen('md_shop', true);
 }
 
@@ -57,8 +59,8 @@ export function showMasterPage(): void {
 export function receive(answer: Record<string, unknown>): void {
   runInAction(() => {
     if (answer.op === 'list' && Array.isArray(answer.rows)) {
-      master.rewards = (answer.rows as number[][]).filter(row => Array.isArray(row) && row.length === 6 && row.every(Number.isInteger))
-        .map(([group, num, classes, level, cost, luck]) => ({ id: `${group}-${num}`, group, num, classes, level, cost, luck: luck === 1 }));
+      master.rewards = (answer.rows as number[][]).filter(row => Array.isArray(row) && row.length === 7 && row.every(Number.isInteger))
+        .map(([group, num, classes, level, wing, luck, price]) => ({ id: `${group}-${num}`, group, num, classes, level, wing: wing === 1, luck: luck === 1, price }));
       return;
     }
     if (answer.op !== 'state' && answer.op !== 'result') return;

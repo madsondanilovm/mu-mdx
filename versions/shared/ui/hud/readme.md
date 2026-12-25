@@ -33,6 +33,7 @@ Always-on interface elements, one folder per element, same shape as a window. Re
 | `soccer_score` | soccer_score (hud, 420) | Battle Soccer scoreboard (its clock line is `soccerBoardClock`) | GuildMarks, social, options |
 | `match_time` | match_time (hud, 425) | the soccer time at the screen centre (`RenderTournamentInterface`); off with `soccerBoardClock` | social, options |
 | `minimap` | minimap (hud, 450) | full world map on TAB and the corner minimap, turned by the camera heading (`rotation.ts`: the original's 45 degrees counter-clockwise) | Ecs.world, hero, options, social |
+| `pk_mode` | in the `camera_reset` column | PK mode (ours): attack players without Ctrl, the party aside | combat (`pkMode`) |
 | `camera_reset` | camera_reset (hud, 455) | Reset camera while the view is off the map's frame (ours, `cameraKeepsView`); left of the corner minimap and the party list | camera, social, options |
 | `mu_helper_buttons` | mu_helper_buttons (hud, 456) | MU Helper Start / Stop and Settings under the event timers (ours, `muHelperButtons`); only with the `mu_helper` module | mu_helper, events, options |
 | `mobile_controls` | mobile_controls (hud, 490) | touch HUD: warp button, thumb stick, attack button, skill pad, menu cluster | AppState, hero, skills, warp, social |

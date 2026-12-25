@@ -49,6 +49,14 @@ export function magicSpeedFactor(magicSpeed: number): number {
 
 const A = PlayerAction;
 
+/**
+ * The server caps both speeds here ("Attack Speed", "Magic Speed": MaximumValue 200 in the Season 6 data). Worked out
+ * from agility alone a character with many resets has 1000 and more: his clips ended in two ticks, before the blow or
+ * the turn could be seen, and casts went out faster than they could be drawn.
+ * `AnimationSystem` caps what it gives the bodies.
+ */
+export const SPEED_MAX = 200;
+
 /** A rule's rate at these stats (see `SpeedRule`). */
 function ruleSpeed(rule: SpeedRule, attackSpeed: number, magicSpeed: number, isRageFighter: boolean): number {
   if (typeof rule === 'number') return rule;
@@ -194,19 +202,10 @@ const SERVER_ATTACK_BASE_DELAY_MS = 450;
 const SERVER_ATTACK_SCALING_FACTOR = 1.2;
 const SERVER_ATTACK_MIN_INTERVAL_MS = 60;
 const SERVER_ATTACK_SAFETY_MARGIN = 1.1;
-/**
- * The server caps the attack speed it checks with at the "Attack Speed"
- * attribute's MaximumValue, 200 in the Season 6 data, while the client - which the server does not
- * send the value to - works it out from agility uncapped (a Grand Master with 32767 agility: 1638).
- * Uncapped, the floor came out at 66 ms against the server's 210 ms and a held Evil Spirit drew a
- * speed-check warning every 5 s (10 in an hour disconnect).
- */
-const SERVER_ATTACK_SPEED_MAX = 200;
-
 export function serverMinAttackInterval(attackSpeed: number): number {
   const ms = Math.max(
     SERVER_ATTACK_MIN_INTERVAL_MS,
-    SERVER_ATTACK_BASE_DELAY_MS - Math.min(attackSpeed, SERVER_ATTACK_SPEED_MAX) * SERVER_ATTACK_SCALING_FACTOR
+    SERVER_ATTACK_BASE_DELAY_MS - Math.min(attackSpeed, SPEED_MAX) * SERVER_ATTACK_SCALING_FACTOR
   );
   return (ms / 1000) * SERVER_ATTACK_SAFETY_MARGIN;
 }

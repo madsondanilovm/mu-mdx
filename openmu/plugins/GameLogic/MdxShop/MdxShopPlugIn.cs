@@ -33,6 +33,8 @@ public sealed class MdxShopPlugIn : IModulePacketPlugIn, IPlayerStateChangedPlug
     private const int MaxTransfer = 10_000_000;
     private const int MaxOpenOrders = 5;
     private const int RowsPerPacket = 200;
+    private const int MaxPrice = 1_000_000;
+    private const int MaxMasters = 1_000;
 
     /// <summary>Coin packages: coins with the bonus in them, bonus, price in cents.</summary>
     private static readonly (int Coins, int Bonus, int Cents)[] Packages = [(500, 0, 500), (1000, 0, 1000), (2750, 250, 2500), (5750, 750, 5000), (12000, 2000, 10000)];
@@ -229,7 +231,7 @@ public sealed class MdxShopPlugIn : IModulePacketPlugIn, IPlayerStateChangedPlug
         }
     }
 
-    private static async ValueTask<Dictionary<string, ShopProduct>> CatalogueAsync(Player player, NpgsqlConnection db)
+    internal static async ValueTask<Dictionary<string, ShopProduct>> CatalogueAsync(Player player, NpgsqlConnection db)
     {
         if (Volatile.Read(ref catalogue) is { } known)
         {
@@ -243,7 +245,7 @@ public sealed class MdxShopPlugIn : IModulePacketPlugIn, IPlayerStateChangedPlug
             {
                 var changes = await ShopStore.ChangesAsync(db).ConfigureAwait(false);
                 Volatile.Write(ref catalogue, ShopCatalogue.Build(player.GameContext.Configuration)
-                    .Select(p => changes.TryGetValue(p.Id, out var c) ? p with { Price = c.Price, Daily = c.Daily, Tag = c.Tag, OnSale = c.OnSale } : p).ToDictionary(p => p.Id));
+                    .Select(p => changes.TryGetValue(p.Id, out var c) ? p.With(c) : p).ToDictionary(p => p.Id));
             }
 
             return catalogue!;
@@ -269,7 +271,9 @@ public sealed class MdxShopPlugIn : IModulePacketPlugIn, IPlayerStateChangedPlug
     }
 
     private static object[] Row(ShopProduct p) =>
-        [p.Id, p.Category, p.Price, p.Daily, p.Classes, p.Tag, p.Featured ? 1 : 0, p.Item?.Width ?? 0, p.Item?.Height ?? 0, p.OnSale ? 1 : 0];
+        [p.Id, p.Category, p.Price, p.Daily, p.Classes, p.Tag, p.Featured ? 1 : 0, p.Item?.Width ?? 0, p.Item?.Height ?? 0, p.OnSale ? 1 : 0,
+            p.HighPrice, p.LuckPrice, p.ExcellentPrice, p.MasterPrice, (int)p.Choice, p.Item is { } item && p.Choice is not ShopChoice.None ? ShopBuild.TopOf(item) : 0,
+            p.Item is { } lucky && ShopBuild.LuckOf(lucky) is not null ? 1 : 0];
 
     private static async ValueTask SendWalletAsync(Player player, Guid account, NpgsqlConnection db)
     {
@@ -292,7 +296,9 @@ public sealed class MdxShopPlugIn : IModulePacketPlugIn, IPlayerStateChangedPlug
         {
             id = p.Id,
             product = p.Product,
+            build = p.Build,
             price = p.Price,
+            masters = p.Masters,
             at = new DateTimeOffset(p.At).ToUnixTimeMilliseconds(),
             delivered = p.Delivered,
             until = p.Until is { } until ? new DateTimeOffset(until).ToUnixTimeMilliseconds() : 0,
@@ -377,14 +383,16 @@ public sealed class MdxShopPlugIn : IModulePacketPlugIn, IPlayerStateChangedPlug
         }
 
         var (price, daily, tag) = (Number(ask, "price"), Number(ask, "daily"), Text(ask, "tag") ?? string.Empty);
-        if (price is < 0 or > 1_000_000 || daily is < 0 or > 100 || !Tags.Contains(tag))
+        var extras = new[] { "high", "luck", "exc", "mr" }.Select(name => Number(ask, name)).ToArray();
+        if (price is < ShopProduct.NotForCoins or > MaxPrice || !ask.TryGetProperty("price", out _) || daily is < 0 or > 100 || !Tags.Contains(tag)
+            || extras.Take(3).Any(e => e is < 0 or > MaxPrice) || extras[3] is < 0 or > MaxMasters)
         {
             return "amount";
         }
 
-        var change = new ShopChange((int)price, (int)daily, tag, Number(ask, "sale") != 0);
+        var change = new ShopChange((int)price, (int)daily, tag, Number(ask, "sale") != 0, (int)extras[0], (int)extras[1], (int)extras[2], (int)extras[3]);
         await ShopStore.ChangeAsync(db, id, change).ConfigureAwait(false);
-        product = product with { Price = change.Price, Daily = change.Daily, Tag = change.Tag, OnSale = change.OnSale };
+        product = product.With(change);
         await CatalogueGate.WaitAsync().ConfigureAwait(false);
         try
         {
@@ -416,29 +424,37 @@ public sealed class MdxShopPlugIn : IModulePacketPlugIn, IPlayerStateChangedPlug
     {
         var count = Number(ask, "count");
         if (count is < 1 or > MaxAtOnce || Text(ask, "id") is not { } id
-            || !(await CatalogueAsync(player, db).ConfigureAwait(false)).TryGetValue(id, out var product) || !product.OnSale)
+            || !(await CatalogueAsync(player, db).ConfigureAwait(false)).TryGetValue(id, out var product) || !product.OnSale
+            || ShopBuild.Parse(Text(ask, "build")) is not { } build || !build.IsFor(product.Choice is ShopChoice.None ? null : product.Item))
+        {
+            return "gone";
+        }
+
+        // Gear with options goes for Master Resets on their own page, by the option (MasterResetPlugIn).
+        var payer = Text(ask, "pay") == "mr" ? (player.SelectedCharacter as IIdentifiable)?.Id : null;
+        if (payer is null ? product.Price < 0 : product.MasterPrice == 0 || product.Choice is ShopChoice.Excellent or ShopChoice.ThirdWing)
         {
             return "gone";
         }
 
         // What the player saw is what he pays: a price changed meanwhile is shown first.
-        if (Number(ask, "price") != product.Price)
+        if (Number(ask, "price") != (payer is null ? product.CoinsFor(build) : product.MasterPrice))
         {
             await AnswerAsync(player, new { op = "changed", row = Row(product) }).ConfigureAwait(false);
             return "price";
         }
 
-        var (purchases, error) = await ShopStore.BuyAsync(db, account, product, (int)count, MdxOwner.Is(player)).ConfigureAwait(false);
+        var (purchases, error) = await ShopStore.BuyAsync(db, account, product, build, (int)count, MdxOwner.Is(player), payer).ConfigureAwait(false);
         if (error.Length > 0)
         {
             return error;
         }
 
-        player.Logger.LogInformation("MD Shop: {Player} bought {Count} x {Product} for {Price}.", player.Name, count, id, product.Price);
+        player.Logger.LogInformation("MD Shop: {Player} bought {Count} x {Product} {Build} for {Price} {Currency}.", player.Name, count, id, build, payer is null ? product.CoinsFor(build) : product.MasterPrice, payer is null ? "coins" : "Master Resets");
         var kept = string.Empty;
         foreach (var purchase in purchases)
         {
-            if (await HandOverAsync(player, account, db, product, purchase).ConfigureAwait(false) is { Length: > 0 } reason)
+            if (await HandOverAsync(player, account, db, product, build, purchase).ConfigureAwait(false) is { Length: > 0 } reason)
             {
                 kept = reason == "bag" ? "kept" : reason;
             }
@@ -449,19 +465,19 @@ public sealed class MdxShopPlugIn : IModulePacketPlugIn, IPlayerStateChangedPlug
 
     private static async ValueTask<string?> CollectAsync(Player player, Guid account, NpgsqlConnection db, long purchase)
     {
-        var id = await ShopStore.ProductOfAsync(db, account, purchase).ConfigureAwait(false);
-        if (id is null || !(await CatalogueAsync(player, db).ConfigureAwait(false)).TryGetValue(id, out var product))
+        var (id, ordered) = await ShopStore.ProductOfAsync(db, account, purchase).ConfigureAwait(false);
+        if (id is null || !(await CatalogueAsync(player, db).ConfigureAwait(false)).TryGetValue(id, out var product) || ShopBuild.Parse(ordered) is not { } build)
         {
             return "gone";
         }
 
-        var error = await HandOverAsync(player, account, db, product, purchase).ConfigureAwait(false);
+        var error = await HandOverAsync(player, account, db, product, build, purchase).ConfigureAwait(false);
         await SendHistoryAsync(player, account, db).ConfigureAwait(false);
         return error;
     }
 
     /// <summary>Puts a purchase into the bag, or leaves it waiting in "Minhas compras".</summary>
-    private static async ValueTask<string> HandOverAsync(Player player, Guid account, NpgsqlConnection db, ShopProduct product, long purchase)
+    private static async ValueTask<string> HandOverAsync(Player player, Guid account, NpgsqlConnection db, ShopProduct product, ShopBuild build, long purchase)
     {
         if (product.Item is null)
         {
@@ -499,7 +515,7 @@ public sealed class MdxShopPlugIn : IModulePacketPlugIn, IPlayerStateChangedPlug
             return "gone";
         }
 
-        var item = NewItem(player, definition, product);
+        var item = NewItem(player, definition, product, build);
         item.ItemSlot = slot;
         if (!await inventory.AddItemAsync(slot, item).ConfigureAwait(false))
         {
@@ -525,11 +541,11 @@ public sealed class MdxShopPlugIn : IModulePacketPlugIn, IPlayerStateChangedPlug
         return string.Empty;
     }
 
-    private static Item NewItem(Player player, ItemDefinition definition, ShopProduct product)
+    private static Item NewItem(Player player, ItemDefinition definition, ShopProduct product, ShopBuild build)
     {
         var item = player.PersistenceContext.CreateNew<Item>();
         item.Definition = definition;
-        item.Level = product.Level;
+        item.Level = Math.Max(product.Level, build.Level);
         item.HasSkill = definition.Skill is not null && definition.ItemSlot is not null;
         var options = definition.PossibleItemOptions.SelectMany(o => o.PossibleOptions).ToList();
         var wanted = product.Variant switch
@@ -538,7 +554,9 @@ public sealed class MdxShopPlugIn : IModulePacketPlugIn, IPlayerStateChangedPlug
             "blue" => options.Where(o => Equals(o.OptionType, ItemOptionTypes.BlueFenrir)),
             "gold" => options.Where(o => Equals(o.OptionType, ItemOptionTypes.GoldFenrir)),
             "red" => [],
-            _ => options.Where(o => Equals(o.OptionType, ItemOptionTypes.DarkHorse)).Concat(options.Where(o => Equals(o.OptionType, ItemOptionTypes.Luck)).Take(1)),
+            _ => options.Where(o => Equals(o.OptionType, ItemOptionTypes.DarkHorse))
+                .Concat(build.Luck && ShopBuild.LuckOf(definition) is { } luck ? [luck] : [])
+                .Concat(build.Options.Select(o => ShopBuild.OptionOf(definition, o)!).Where(o => o is not null)),
         };
         foreach (var option in wanted)
         {
