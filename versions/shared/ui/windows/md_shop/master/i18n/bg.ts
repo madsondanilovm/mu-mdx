@@ -3,7 +3,7 @@ import type en from './en';
 export default {
   'master.saved': 'Събрани Master Reset',
   'master.total': 'Направени общо: {count}',
-  'master.need': 'Иска {resets} ресета, ниво {level}, {zen} зен и да нямаш PK. Ресетите, нивото и точките се връщат в началото. Предметите, магиите, класът и Master Level остават.',
+  'master.need': 'Всеки 50 ресета струват 1 Master Reset. Следващият изисква общо {resets} ресета, ниво {level}, {zen} зен и без PK. Връщаш се на ниво 1, но ресетите, точките, предметите, магиите, класът и Master Level остават.',
   'master.now': 'Твоите ресети: {resets} от {max}',
   'master.do': 'Направи Master Reset',
   'master.sure': 'Сигурен ли си? Няма връщане назад.',

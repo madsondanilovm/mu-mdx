@@ -3,7 +3,7 @@ import type en from './en';
 export default {
   'master.saved': 'Master Reset đang có',
   'master.total': 'Tổng số đã làm: {count}',
-  'master.need': 'Cần {resets} lần reset, cấp {level}, {zen} zen và không có PK. Số reset, cấp và điểm trở về ban đầu. Đồ, phép thuật, lớp và Master Level vẫn giữ.',
+  'master.need': 'Cứ 50 lần reset được 1 Master Reset. Lần tiếp theo cần tổng cộng {resets} reset, cấp {level}, {zen} zen và không có PK. Bạn trở về cấp 1, nhưng số reset, điểm, vật phẩm, phép, lớp nhân vật và Master Level được giữ nguyên.',
   'master.now': 'Số reset của bạn: {resets} trên {max}',
   'master.do': 'Thực hiện Master Reset',
   'master.sure': 'Bạn chắc chứ? Không thể hoàn tác.',

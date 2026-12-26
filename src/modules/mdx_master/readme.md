@@ -1,6 +1,6 @@
 # mdx_master
 
-The client half of the Master Reset: a character trades all its resets for one, saves them up and swaps them for
+The client half of the Master Reset: every 50 resets are worth one. A character saves them up and swaps them for
 equipment. The rules and the books are the server's: `openmu/plugins/GameLogic/MdxMaster/`
 ([openmu/readme.md](../../../openmu/readme.md)). The page is in the MD Shop (`versions/shared/ui/windows/md_shop/master`).
 

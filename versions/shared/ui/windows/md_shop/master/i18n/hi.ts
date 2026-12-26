@@ -3,7 +3,7 @@ import type en from './en';
 export default {
   'master.saved': 'जमा Master Reset',
   'master.total': 'कुल किए गए: {count}',
-  'master.need': '{resets} रीसेट, लेवल {level}, {zen} ज़ेन और कोई PK नहीं चाहिए। रीसेट, लेवल और अंक शुरुआत पर लौटते हैं। चीज़ें, जादू, क्लास और Master Level रहते हैं।',
+  'master.need': 'हर 50 रीसेट 1 Master Reset के बराबर हैं। अगले के लिए कुल {resets} रीसेट, लेवल {level}, {zen} ज़ेन और बिना PK होना ज़रूरी है। आप लेवल 1 पर लौटते हैं, लेकिन रीसेट, पॉइंट, आइटम, जादू, क्लास और Master Level बने रहते हैं।',
   'master.now': 'आपके रीसेट: {max} में से {resets}',
   'master.do': 'Master Reset करें',
   'master.sure': 'क्या आप निश्चित हैं? वापसी नहीं है।',

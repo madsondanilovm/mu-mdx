@@ -3,7 +3,7 @@ import type en from './en';
 export default {
   'master.saved': 'Master Reseturi strânse',
   'master.total': 'Făcute în total: {count}',
-  'master.need': 'Cere {resets} reseturi, nivelul {level}, {zen} zen și fără PK. Reseturile, nivelul și punctele revin la început. Obiectele, vrăjile, clasa și Master Level rămân.',
+  'master.need': 'Fiecare 50 de reseturi valorează 1 Master Reset. Următorul cere {resets} reseturi în total, nivelul {level}, {zen} zen și fără PK. Revii la nivelul 1, dar păstrezi reseturile, punctele, obiectele, vrăjile, clasa și Master Level.',
   'master.now': 'Reseturile tale: {resets} din {max}',
   'master.do': 'Fă Master Reset',
   'master.sure': 'Ești sigur? Nu există cale de întoarcere.',

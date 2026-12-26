@@ -3,7 +3,7 @@ import type en from './en';
 export default {
   'master.saved': 'Συγκεντρωμένα Master Reset',
   'master.total': 'Έγιναν συνολικά: {count}',
-  'master.need': 'Θέλει {resets} reset, επίπεδο {level}, {zen} zen και να μην έχεις PK. Τα reset, το επίπεδο και οι πόντοι γυρίζουν στην αρχή. Αντικείμενα, ξόρκια, κλάση και Master Level μένουν.',
+  'master.need': 'Κάθε 50 reset αξίζουν 1 Master Reset. Το επόμενο χρειάζεται συνολικά {resets} reset, επίπεδο {level}, {zen} zen και κανένα PK. Επιστρέφεις στο επίπεδο 1, αλλά κρατάς τα reset, τους πόντους, τα αντικείμενα, τα ξόρκια, την κλάση και το Master Level.',
   'master.now': 'Τα reset σου: {resets} από {max}',
   'master.do': 'Κάνε Master Reset',
   'master.sure': 'Είσαι σίγουρος; Δεν υπάρχει επιστροφή.',

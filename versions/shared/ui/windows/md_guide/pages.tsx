@@ -5,7 +5,7 @@ import { uiClick } from '@/controllers/sound/sfx';
 import { t, type TextKey } from '@/i18n';
 import { starter, STARTER_WINDOW } from '@/modules/mdx_starter/starter';
 import { HOUR_COINS } from '@/modules/mdx_rewards/rewards';
-import { showMasterPage } from '@/modules/mdx_master/master';
+import { MASTER_RESET, showMasterPage } from '@/modules/mdx_master/master';
 import { masterRules } from '../md_shop/master';
 import { MOST_POINTS } from '@/modules/hero/statLimit';
 import { ARENA_SPOTS } from '@versions/shared/maps/stadium/arena';
@@ -59,7 +59,7 @@ const Level = () => (
       <dt>0</dt><dd>{t('guide.r0')}</dd>
       <dt>1 - 10</dt><dd>{t('guide.r1')}</dd>
       <dt>11 - 30</dt><dd>{t('guide.r2')}</dd>
-      <dt>31 - {RESET.max}</dt><dd>{t('guide.r3')}</dd>
+      <dt>31+</dt><dd>{t('guide.r3')}</dd>
     </dl>
     <small>{t('guide.rNote')}</small>
   </>
@@ -71,9 +71,9 @@ const Reset = () => (
     {steps('guide.resetChat', ['guide.resetButton', { key: key('characterInfo') }], 'guide.resetNpc')}
     <table>
       <thead><tr><th>{t('guide.s.reset')}</th><th>Zen</th><th>{t('guide.colPoints')}</th></tr></thead>
-      <tbody>{RESET_ROWS.map(n => <tr key={n}><td>{n}</td><td>{number(n * RESET.zen)}</td><td>{number(n * RESET.points)}</td></tr>)}</tbody>
+      <tbody>{RESET_ROWS.map(n => <tr key={n}><td>{n}</td><td>{number(RESET.zen)}</td><td>{number(n * RESET.points)}</td></tr>)}</tbody>
     </table>
-    {list('guide.resetAfter', ['guide.resetPoints', { points: RESET.points }], ['guide.resetMax', { max: RESET.max }], 'guide.resetInfo', 'guide.resetTip')}
+    {list('guide.resetAfter', ['guide.resetPoints', { points: RESET.points }], ['guide.resetMax', { max: number(RESET.most) }], 'guide.resetInfo', 'guide.resetTip')}
   </>
 );
 
@@ -81,8 +81,8 @@ const Master = () => (
   <>
     {list(['guide.masterWhat', { mob: MASTER.monster, max: MASTER.max }], ['guide.masterPoints', { key: key('masterSkills') }], 'guide.masterKeep')}
     <h4>Master Reset</h4>
-    <p className="guide-news">{t('guide.masterReset', { max: RESET.max, level: RESET.level })}</p>
-    <ul>{masterRules().map(rule => <li key={rule}>{rule}</li>)}</ul>
+    <p className="guide-news">{t('guide.masterReset', { max: MASTER.resets, level: RESET.level, zen: number(MASTER_RESET.zen) })}</p>
+    <ul>{masterRules().slice(1).map(rule => <li key={rule}>{rule}</li>)}</ul>
     <button type="button" className="guide-gold" onClick={uiClick(() => showMasterPage())}>Master Reset</button>
   </>
 );

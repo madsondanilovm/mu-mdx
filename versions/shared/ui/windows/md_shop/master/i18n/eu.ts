@@ -3,7 +3,7 @@ import type en from './en';
 export default {
   'master.saved': 'Pilatutako Master Resetak',
   'master.total': 'Guztira eginak: {count}',
-  'master.need': '{resets} reset, {level}. maila, {zen} zen eta PKrik ez izatea eskatzen du. Resetak, maila eta puntuak hasierara itzultzen dira. Objektuak, sorginkeriak, klasea eta Master Level geratzen dira.',
+  'master.need': '50 reset bakoitzak Master Reset 1 balio du. Hurrengoak guztira {resets} reset, {level}. maila, {zen} zen eta PK gabe egotea eskatzen ditu. 1. mailara itzultzen zara, baina resetak, puntuak, objektuak, magiak, klasea eta Master Level gordetzen dituzu.',
   'master.now': 'Zure resetak: {resets} / {max}',
   'master.do': 'Egin Master Reset',
   'master.sure': 'Ziur zaude? Ez dago atzera bueltarik.',

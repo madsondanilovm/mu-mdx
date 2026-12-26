@@ -3,7 +3,7 @@ import type en from './en';
 export default {
   'master.saved': '모은 마스터 리셋',
   'master.total': '총 횟수: {count}',
-  'master.need': '리셋 {resets}회, {level}레벨, {zen} 젠, PK 없음이 필요합니다. 리셋, 레벨, 포인트는 처음으로 돌아갑니다. 아이템, 마법, 직업, 마스터 레벨은 유지됩니다.',
+  'master.need': '리셋 50회마다 Master Reset 1회가 됩니다. 다음에는 누적 {resets}회 리셋, 레벨 {level}, {zen} 젠이 필요하며 PK 상태가 아니어야 합니다. 레벨 1로 돌아가지만 리셋, 포인트, 아이템, 마법, 클래스, Master Level은 유지됩니다.',
   'master.now': '내 리셋: {resets} / {max}',
   'master.do': '마스터 리셋 하기',
   'master.sure': '정말 하시겠습니까? 되돌릴 수 없습니다.',

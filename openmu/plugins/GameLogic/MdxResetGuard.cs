@@ -2,10 +2,13 @@
 namespace MUnique.OpenMU.GameLogic;
 
 using MUnique.OpenMU.DataModel.Entities;
+using MUnique.OpenMU.GameLogic.Attributes;
 using MUnique.OpenMU.GameLogic.NPC;
+using MUnique.OpenMU.GameLogic.PlayerActions;
 using MUnique.OpenMU.GameLogic.PlugIns;
 using MUnique.OpenMU.GameLogic.PlugIns.ChatCommands;
 using MUnique.OpenMU.GameLogic.Resets;
+using MUnique.OpenMU.GameLogic.Views.Login;
 using MUnique.OpenMU.PlugIns;
 
 [PlugIn]
@@ -24,7 +27,7 @@ internal class MdxResetCommand : IChatCommandPlugIn
             await player.ShowBlueMessageAsync("Limpe seu PK antes de resetar. Use /pkclear.").ConfigureAwait(false);
             return;
         }
-        await new ResetCharacterAction(player).ResetCharacterAsync().ConfigureAwait(false);
+        await MdxResets.ResetAsync(player, null).ConfigureAwait(false);
     }
 }
 
@@ -55,6 +58,49 @@ internal class MdxResetNpc : IPlayerTalkToNpcPlugIn
             return;
         }
         Asked.Remove(player);
-        await new ResetCharacterAction(player, npc).ResetCharacterAsync().ConfigureAwait(false);
+        await MdxResets.ResetAsync(player, npc).ConfigureAwait(false);
+    }
+}
+
+/// <summary>OpenMU's reset, but one who has all the points there are keeps them where he put them: his resets only go on counting.</summary>
+internal static class MdxResets
+{
+    public static async ValueTask ResetAsync(Player player, NonPlayerCharacter? npc)
+    {
+        if (player.Attributes is not { } attributes || player.GameContext.FeaturePlugIns.GetPlugIn<ResetFeaturePlugIn>()?.Configuration is not { } rules
+            || MdxStatLimitPlugIn.Placed(player) < MdxStatLimitPlugIn.MostInAll || player.Level < rules.RequiredLevel
+            || (npc is null && player.PlayerState.CurrentState != PlayerState.EnteredWorld)
+            || (rules.ResetLimit is > 0 and var limit && attributes[Stats.Resets] >= limit))
+        {
+            // Also says what is missing.
+            await new ResetCharacterAction(player, npc).ResetCharacterAsync().ConfigureAwait(false);
+            return;
+        }
+
+        var zen = ResetProgressionCalculator.Calculate((int)attributes[Stats.Resets], (int)attributes[Stats.PointsPerReset], rules).RequiredZen;
+        if (zen > 0 && !player.TryRemoveMoney(zen))
+        {
+            await player.ShowBlueMessageAsync($"Reset: precisa de {zen} de zen.").ConfigureAwait(false);
+            return;
+        }
+
+        attributes[Stats.Resets]++;
+        await StartAgainAsync(player, rules.LevelAfterReset).ConfigureAwait(false);
+        await new LogoutAction().LogoutAsync(player, LogoutType.BackToCharacterSelection).ConfigureAwait(false);
+    }
+
+    /// <summary>Back to the first level and home, as OpenMU's own reset: no level 1 wakes up on the hardest map.</summary>
+    public static async ValueTask StartAgainAsync(Player player, int level)
+    {
+        var character = player.SelectedCharacter!;
+        player.Attributes![Stats.Level] = level;
+        character.Experience = 0;
+        if (character.CharacterClass!.HomeMap is { } home
+            && await player.GameContext.GetMapAsync((ushort)home.Number).ConfigureAwait(false) is { SafeZoneSpawnGate: { } gate })
+        {
+            character.PositionX = (byte)Rand.NextInt(gate.X1, gate.X2);
+            character.PositionY = (byte)Rand.NextInt(gate.Y1, gate.Y2);
+            character.CurrentMap = gate.Map;
+        }
     }
 }

@@ -9,15 +9,24 @@ using MUnique.OpenMU.GameLogic.PlugIns;
 using MUnique.OpenMU.PlugIns;
 
 /// <summary>
-/// At most 32000 points in a stat; what is over goes back to the free points. OpenMU's own maximum would hold for the
+/// At most 32000 points in a stat, what is over goes back to the free points; and at most 120000 in all, free ones too,
+/// where more resets only count. OpenMU's own maximum would hold for the
 /// game masters too, and cut their stats when they are saved. The client's is `MOST_POINTS` in `src/modules/hero`.
 /// </summary>
 [PlugIn]
-[Display(Name = "MDx stat limit", Description = "At most 32000 points in each stat, game masters aside.")]
+[Display(Name = "MDx stat limit", Description = "At most 32000 points in each stat and 120000 in all, game masters aside.")]
 [Guid("5c7d2f1e-94ab-4e63-8a0d-b6f3c1d8e247")]
-public class MdxStatLimitPlugIn : IPlayerStateChangedPlugIn
+public class MdxStatLimitPlugIn : IPlayerStateChangedPlugIn, ICharacterLevelUpPlugIn
 {
     internal const int Most = 32000;
+    internal const int MostInAll = 120000;
+
+    /// <summary>The points in the stats a player raises himself.</summary>
+    internal static int Placed(Player player) =>
+        player.SelectedCharacter?.CharacterClass?.StatAttributes.Where(s => s.IncreasableByPlayer).Sum(s => (int)player.Attributes![s.Attribute]) ?? 0;
+
+    /// <inheritdoc />
+    public void CharacterLeveledUp(Player player) => LimitAll(player);
 
     /// <inheritdoc />
     public ValueTask PlayerStateChangedAsync(Player player, State previousState, State currentState)
@@ -49,6 +58,15 @@ public class MdxStatLimitPlugIn : IPlayerStateChangedPlugIn
             }
         }
 
+        LimitAll(player);
         return ValueTask.CompletedTask;
+    }
+
+    private static void LimitAll(Player player)
+    {
+        if (player.Attributes is not null && player.SelectedCharacter is { CharacterStatus: < CharacterStatus.GameMaster } character)
+        {
+            character.LevelUpPoints = Math.Min(character.LevelUpPoints, Math.Max(0, MostInAll - Placed(player)));
+        }
     }
 }

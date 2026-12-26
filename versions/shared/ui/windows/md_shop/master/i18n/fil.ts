@@ -3,7 +3,7 @@ import type en from './en';
 export default {
   'master.saved': 'Naipong Master Reset',
   'master.total': 'Kabuuang nagawa: {count}',
-  'master.need': 'Kailangan ng {resets} reset, level {level}, {zen} zen at walang PK. Babalik sa simula ang reset, level at puntos mo. Mananatili ang mga gamit, mahika, klase at Master Level.',
+  'master.need': 'Bawat 50 reset ay katumbas ng 1 Master Reset. Ang susunod mo ay nangangailangan ng {resets} reset sa kabuuan, level {level}, {zen} zen at walang PK. Babalik ka sa level 1, pero mananatili ang iyong mga reset, puntos, item, spell, class at Master Level.',
   'master.now': 'Mga reset mo: {resets} sa {max}',
   'master.do': 'Gawin ang Master Reset',
   'master.sure': 'Sigurado ka ba? Hindi na ito mababawi.',

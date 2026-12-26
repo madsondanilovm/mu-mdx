@@ -3,7 +3,7 @@ import type en from './en';
 export default {
   'master.saved': 'Összegyűjtött Master Resetek',
   'master.total': 'Összesen megtett: {count}',
-  'master.need': 'Kell hozzá {resets} reset, {level}. szint, {zen} zen, és ne legyen PK. A resetek, a szint és a pontok visszaállnak az elejére. A tárgyak, varázslatok, kaszt és Master Level megmarad.',
+  'master.need': 'Minden 50 reset 1 Master Resetet ér. A következőhöz összesen {resets} reset, {level}. szint, {zen} zen kell, PK nélkül. Visszakerülsz az 1. szintre, de a resetjeid, pontjaid, tárgyaid, varázslataid, kasztod és Master Leveled megmarad.',
   'master.now': 'Resetjeid: {resets} / {max}',
   'master.do': 'Master Reset végrehajtása',
   'master.sure': 'Biztos vagy benne? Nincs visszaút.',

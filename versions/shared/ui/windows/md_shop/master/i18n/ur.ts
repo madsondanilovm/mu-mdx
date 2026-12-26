@@ -3,7 +3,7 @@ import type en from './en';
 export default {
   'master.saved': 'جمع شدہ Master Reset',
   'master.total': 'کل کیے گئے: {count}',
-  'master.need': '{resets} ری سیٹ، لیول {level}، {zen} زین اور PK نہ ہونا ضروری ہے۔ ری سیٹ، لیول اور پوائنٹس شروع پر آ جاتے ہیں۔ چیزیں، جادو، کلاس اور Master Level رہتے ہیں۔',
+  'master.need': 'ہر 50 ری سیٹ 1 Master Reset کے برابر ہیں۔ اگلے کے لیے کل {resets} ری سیٹ، لیول {level}، {zen} زین اور بغیر PK ہونا ضروری ہے۔ آپ لیول 1 پر واپس جاتے ہیں، مگر ری سیٹ، پوائنٹس، آئٹمز، جادو، کلاس اور Master Level برقرار رہتے ہیں۔',
   'master.now': 'آپ کے ری سیٹ: {max} میں سے {resets}',
   'master.do': 'Master Reset کریں',
   'master.sure': 'کیا آپ کو یقین ہے؟ واپسی ممکن نہیں۔',

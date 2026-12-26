@@ -3,7 +3,7 @@ import type en from './en';
 export default {
   'master.saved': 'Накопичено Master Reset',
   'master.total': 'Усього зроблено: {count}',
-  'master.need': 'Потрібні {resets} скидань, рівень {level}, {zen} зен і відсутність PK. Скидання, рівень і очки повернуться на початок. Речі, закляття, клас і Master Level залишаться.',
+  'master.need': 'Кожні 50 ресетів дають 1 Master Reset. Для наступного потрібно всього {resets} ресетів, рівень {level}, {zen} зен і без PK. Ви повернетеся на рівень 1, але ресети, очки, предмети, закляття, клас і Master Level залишаться.',
   'master.now': 'Ваші скидання: {resets} з {max}',
   'master.do': 'Зробити Master Reset',
   'master.sure': 'Ви впевнені? Вороття немає.',

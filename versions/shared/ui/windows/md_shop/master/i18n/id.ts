@@ -3,7 +3,7 @@ import type en from './en';
 export default {
   'master.saved': 'Master Reset terkumpul',
   'master.total': 'Total dilakukan: {count}',
-  'master.need': 'Butuh {resets} reset, level {level}, {zen} zen, dan tanpa PK. Reset, level, dan poinmu kembali ke awal. Barang, sihir, kelas, dan Master Level tetap ada.',
+  'master.need': 'Setiap 50 reset bernilai 1 Master Reset. Yang berikutnya butuh total {resets} reset, level {level}, {zen} zen, dan tanpa PK. Kamu kembali ke level 1, tetapi reset, poin, item, sihir, kelas, dan Master Level tetap ada.',
   'master.now': 'Resetmu: {resets} dari {max}',
   'master.do': 'Lakukan Master Reset',
   'master.sure': 'Kamu yakin? Tidak bisa dibatalkan.',
