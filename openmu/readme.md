@@ -148,6 +148,8 @@ points many resets give (a Soul Master took a tenth of a Blade Knight's blow and
 - `MdxPvpBalancePlugIn` adds, from the character's own stats, only to what counts between players: attack and defense
   rate, PvP defense, PvP damage, and to the shield. Hunting is untouched but for the larger shield.
   The damage goes by the stats a class fights with, so a build of all energy is a support and no fighter.
+- `MdxPvpGuardPlugIn` paces what one player takes from another in a second and gives each class its part: a fighter in reach
+  brings a caster or an archer down fast and stands their blows longer; a raised shield (the Defense skill) all but stops them.
 - `mdx_shield.sql` makes the 380 helm's "SD auto recovery +20" 20 points: OpenMU has twenty times the whole shield every three seconds.
 - `mdx_pvp.sql` makes the class buffs last thirty minutes; `mdx_support.sql` spreads each buff over the caster's energy up
   to a build of all energy, where the first resets used to fill it.

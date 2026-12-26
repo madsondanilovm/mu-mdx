@@ -68,7 +68,7 @@ export default {
   'guide.sup.sum': 'Berserker și reflectarea daunelor mai puternice',
   'guide.sup.rf': 'Mai multă vitalitate și eschivă pentru prieteni',
   'guide.sup.dl': 'Mai multe daune critice pentru prieteni',
-  'guide.pvpTime': 'Nimeni nu moare dintr-o singură lovitură: alt jucător îți ia cel mult 10% din viață și scut pe secundă.',
+  'guide.pvpTime': 'Nimeni nu moare dintr-o singură lovitură: alt jucător îți ia cel mult 15% din viață și scut pe secundă.',
   'guide.pvpPots': 'Scutul (SD) cade primul. Alternează mereu poțiuni de viață și de SD: cea de SD dă înapoi 1% de fiecare dată, deci doar câștigă timp. Folosește vraja potrivită la distanța potrivită.',
   'guide.arenaMap': 'Arena: toate câmpurile îngrădite sunt deschise, cu {count} spoturi de grup pentru nivelurile {from} - {to}. Dacă mori acolo, renaști la intrare, care este zonă sigură.',
   'guide.potions': 'Vânzătoarea de poțiuni din Lorencia vinde pachete de 250: viață, mana, antidot și SD.',

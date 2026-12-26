@@ -21,6 +21,11 @@ it('the PvP simulation has the numbers the server runs', () => {
   const [, free, most] = /^FREE_A_SECOND, MOST_A_SECOND = ([\d.]+), ([\d.]+)/m.exec(script)!;
   expect(guard).toContain(`FreeASecond = 0${free}f;`);
   expect(guard).toContain(`MostASecond = 0${most}f;`);
+  const parts = [...guard.matchAll(/^ {8}\(([\d.]+)f, ([\d.]+)f, ([\d.]+)f\),$/gm)].map(row => row.slice(1).map(Number));
+  const ours = /^PARTS = \{(.*)\}/m.exec(script)![1];
+  expect(parts).toEqual(['SM', 'BK', 'ELF', 'MG', 'DL', 'SUM', 'RF'].map(of => new RegExp(`'${of}': \\(([^)]*)\\)`).exec(ours)![1].split(', ').map(Number)));
+  const shield = /^SHIELD_FROM_AFAR, .* = ([\d.]+), ([\d.]+), ([\d.]+)/m.exec(script)!;
+  ['ShieldFromAfar', 'ShieldFromFighter', 'ShieldStrikes'].forEach((name, at) => expect(guard).toContain(`${name} = 0${shield[at + 1]}f;`));
   expect(Number(/RecoverPercentage => ([\d.]+);/.exec(read('openmu/plugins/GameLogic/MdxPvp/MdxShieldPotions.cs'))?.[1]) / 100).toBe(Number(/^POTION = ([\d.]+)/m.exec(script)![1]));
   expect(Number(/Large = (\d+);/.exec(read('openmu/plugins/GameLogic/MdxPvp/MdxFightPotions.cs'))?.[1]) / 100).toBe(Number(/^HEAL = ([\d.]+)/m.exec(script)![1]));
   expect(read('openmu/sql/mdx_support.sql')).toContain(`"MaximumValue" = ${/^VITALITY_MULTIPLIER = (\d+)/m.exec(script)![1]} WHERE`);

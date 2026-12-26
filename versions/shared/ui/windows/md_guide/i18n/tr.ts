@@ -68,7 +68,7 @@ export default {
   'guide.sup.sum': 'Daha güçlü Berserker ve hasar yansıtma',
   'guide.sup.rf': 'Arkadaşlara daha çok canlılık ve kaçınma',
   'guide.sup.dl': 'Arkadaşlara daha çok kritik hasar',
-  'guide.pvpTime': 'Kimse tek vuruşta ölmez: başka bir oyuncu saniyede canının ve kalkanının en fazla %10\'unu alabilir.',
+  'guide.pvpTime': 'Kimse tek vuruşta ölmez: başka bir oyuncu saniyede canının ve kalkanının en fazla %15\'unu alabilir.',
   'guide.pvpPots': 'Önce kalkan (SD) düşer. Can ve SD iksirlerini durmadan sırayla iç: SD iksiri her seferinde %1 geri verir, yani sadece zaman kazandırır. Doğru büyüyü doğru mesafeden kullan.',
   'guide.arenaMap': 'Arena: çitle çevrili tüm alanlar açık, {from} - {to} seviyeleri için {count} grup spotu var. Orada ölen, güvenli bölge olan girişte dirilir.',
   'guide.potions': 'Lorencia\'daki iksir satıcısı 250\'lik paketler satar: can, mana, panzehir ve SD.',

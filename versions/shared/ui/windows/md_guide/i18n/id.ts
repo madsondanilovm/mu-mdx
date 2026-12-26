@@ -68,7 +68,7 @@ export default {
   'guide.sup.sum': 'Berserker dan pantulan damage lebih kuat',
   'guide.sup.rf': 'Vitality dan hindaran lebih untuk teman',
   'guide.sup.dl': 'Damage kritikal lebih untuk teman',
-  'guide.pvpTime': 'Tidak ada yang mati sekali pukul: pemain lain mengambil paling banyak 10% HP dan perisaimu per detik.',
+  'guide.pvpTime': 'Tidak ada yang mati sekali pukul: pemain lain mengambil paling banyak 15% HP dan perisaimu per detik.',
   'guide.pvpPots': 'Perisai (SD) habis lebih dulu. Terus minum potion HP dan SD bergantian: potion SD mengembalikan 1% tiap kali, jadi hanya mengulur waktu. Pakai skill yang tepat di jarak yang tepat.',
   'guide.arenaMap': 'Arena: semua area berpagar terbuka, dengan {count} spot grup untuk level {from} sampai {to}. Yang mati di sana bangkit di pintu masuk, yang merupakan zona aman.',
   'guide.potions': 'Penjual potion di Lorencia menjual paket 250: HP, mana, antidote dan SD.',

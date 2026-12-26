@@ -68,7 +68,7 @@ export default {
   'guide.sup.sum': 'Berserker e reflexo de dano mais fortes',
   'guide.sup.rf': 'Mais vitalidade e esquiva para os amigos',
   'guide.sup.dl': 'Mais dano crítico para os amigos',
-  'guide.pvpTime': 'Ninguém morre com um golpe só: outro jogador tira no máximo 10% da sua vida e escudo por segundo.',
+  'guide.pvpTime': 'Ninguém morre com um golpe só: outro jogador tira no máximo 15% da sua vida e escudo por segundo.',
   'guide.pvpPots': 'O escudo (SD) cai primeiro. Alterne poções de vida e de SD sem parar: a de SD devolve 1% por vez, então só ganha tempo. Use a magia certa no alcance certo.',
   'guide.arenaMap': 'Arena: todos os campos cercados estão abertos, com {count} spots de grupo para os níveis {from} a {to}. Quem morre lá renasce na entrada, que é área segura.',
   'guide.potions': 'A vendedora de poções de Lorencia vende pacotes de 250: vida, mana, antídoto e SD.',

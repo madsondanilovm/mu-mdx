@@ -68,7 +68,7 @@ export default {
   'guide.sup.sum': 'Berserker i reflex de dany més forts',
   'guide.sup.rf': 'Més vitalitat i esquiva per als amics',
   'guide.sup.dl': 'Més dany crític per als amics',
-  'guide.pvpTime': 'Ningú mor d\'un sol cop: un altre jugador et treu com a màxim el 10% de la vida i l\'escut per segon.',
+  'guide.pvpTime': 'Ningú mor d\'un sol cop: un altre jugador et treu com a màxim el 15% de la vida i l\'escut per segon.',
   'guide.pvpPots': 'L\'escut (SD) cau primer. Alterna pocions de vida i de SD sense parar: la de SD torna un 1% cada vegada, així que només guanya temps. Fes servir l\'encanteri correcte a la distància correcta.',
   'guide.arenaMap': 'Arena: tots els camps tancats són oberts, amb {count} spots de grup per a nivells {from} a {to}. Si hi mors, renaixes a l\'entrada, que és zona segura.',
   'guide.potions': 'La venedora de pocions de Lorencia ven paquets de 250: vida, mana, antídot i SD.',

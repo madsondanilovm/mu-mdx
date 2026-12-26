@@ -68,7 +68,7 @@ export default {
   'guide.sup.sum': 'Erősebb Berserker és sebzés-visszaverés',
   'guide.sup.rf': 'Több vitalitás és kitérés a barátoknak',
   'guide.sup.dl': 'Több kritikus sebzés a barátoknak',
-  'guide.pvpTime': 'Senki sem hal meg egyetlen ütéstől: egy másik játékos másodpercenként legfeljebb az életed és pajzsod 10%-át veheti el.',
+  'guide.pvpTime': 'Senki sem hal meg egyetlen ütéstől: egy másik játékos másodpercenként legfeljebb az életed és pajzsod 15%-át veheti el.',
   'guide.pvpPots': 'Először a pajzs (SD) fogy el. Igyál folyamatosan felváltva élet- és SD-italt: az SD-ital mindig 1%-ot ad vissza, tehát csak időt nyer. Használd a megfelelő varázslatot a megfelelő távolságból.',
   'guide.arenaMap': 'Arena: minden bekerített mező nyitva van, {count} csoportos spottal a {from} - {to}. szintekhez. Aki ott meghal, a bejáratnál éled újra, ami biztonságos zóna.',
   'guide.potions': 'A lorenciai italárus 250-es csomagokat árul: élet, mana, ellenszer és SD.',
