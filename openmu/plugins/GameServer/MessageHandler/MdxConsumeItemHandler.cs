@@ -99,7 +99,7 @@ internal class MdxConsumeItemHandler : IPacketHandlerPlugIn
     }
 
     /// <summary>As OpenMU's `ItemConsumeAction`, with a handler of ours.</summary>
-    private static async ValueTask DrinkAsync(Player player, Item item, IItemConsumeHandlerPlugIn handler)
+    private static async ValueTask DrinkAsync(Player player, Item item, BaseConsumeHandlerPlugIn handler)
     {
         if (!await handler.ConsumeItemAsync(player, item, null, FruitUsage.Undefined).ConfigureAwait(false))
         {

@@ -19,7 +19,7 @@ internal static class MdxFightPotions
 
     private static readonly ConditionalWeakTable<Player, StrongBox<long>> LastBlow = new();
 
-    private static readonly Dictionary<short, IItemConsumeHandlerPlugIn> Handlers = new()
+    private static readonly Dictionary<short, BaseConsumeHandlerPlugIn> Handlers = new()
     {
         [1] = Weak(new SmallHealthPotionConsumeHandlerPlugIn(), Large / 3),
         [2] = Weak(new MediumHealthPotionConsumeHandlerPlugIn(), Large * 2 / 3),
@@ -38,7 +38,7 @@ internal static class MdxFightPotions
     }
 
     /// <summary>What drinks the potion for a player who fights another one; null when he does not, or it is no life potion.</summary>
-    public static IItemConsumeHandlerPlugIn? For(Player player, ItemDefinition? item) =>
+    public static BaseConsumeHandlerPlugIn? For(Player player, ItemDefinition? item) =>
         item is { Group: 14 } && Handlers.TryGetValue(item.Number, out var handler)
         && LastBlow.TryGetValue(player, out var last) && Environment.TickCount64 - last.Value < FightMs ? handler : null;
 
