@@ -176,6 +176,8 @@ is over goes back to the free points. Not OpenMU's own maximum, which would cut 
 Arena (`sql/mdx_arena.sql`, client `versions/shared/maps/stadium/arena.ts`): the fenced fields are open and hold sixteen
 hunting groups, the way in is a safe zone, and one wakes up there (two of its three spawn gates stood in a wall).
 
+Items do not wear out (`sql/mdx_no_wear.sql`); `MdxNoWearPlugIn` mends for free what already had.
+
 Potions (`sql/mdx_potions.sql`): Lorencia's seller has a stack of 250 of large healing, large mana, antidote and large shield.
 
 Speed (`sql/mdx_speed.sql`): attack and magic speed end at 65535 and not at 200. The client shows what is past 200 slowly
