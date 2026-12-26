@@ -15,8 +15,13 @@ ATTACK_RATE, DEFENSE_RATE, DEFENSE = 4.5, 0.5, 1 / 3
 VITALITY_MULTIPLIER = 3  # the end in openmu/sql/mdx_support.sql
 POTION = .01  # of the whole shield, twice a second (MdxShieldPotions.cs)
 HEAL = .15  # of the whole life, twice a second, while one fights a player (MdxFightPotions.cs)
-MOST_A_SECOND = .10  # of shield and health together, from one attacker (MdxPvpGuardPlugIn.cs)
+# Of shield and health together, what one attacker takes in a second: all of it up to the first, then less and less of the rest, never the second (MdxPvpGuardPlugIn.cs).
+FREE_A_SECOND, MOST_A_SECOND = .055, .085
 POINTS = 25000
+LIFETIME = 28000  # the points 50 resets give; what each class adds to a blow for every point past it, so characters full of points are even too
+# Far past what a second can take: how fast one's hand or connection is no longer decides.
+EXTRA = {'BK': 2.5, 'SM': 1.5, 'ELF': 1.0, 'MG': 1.8, 'DL': 0.7, 'SUM': 2.6, 'RF': 0.9}
+FULL = 30000
 # Agility points a point of the speed its blows go by, and `haste` of src/controllers/anim/playSpeed.ts: what speed past 200 adds.
 SPEED = {'BK': 15, 'SM': 10, 'ELF': 50, 'MG': 15, 'DL': 10, 'SUM': 20, 'RF': 9}
 
@@ -54,7 +59,14 @@ DAMAGE = {'BK': .44, 'SM': .08, 'ELF': 0, 'MG': .16, 'DL': .31, 'SUM': .37, 'RF'
 AIM = {'BK': 1.08, 'SM': 1, 'ELF': .95, 'MG': 1, 'DL': 1, 'SUM': 1, 'RF': 1.05}
 
 
+def paced(rate):
+    room = MOST_A_SECOND - FREE_A_SECOND
+    return rate if rate <= FREE_A_SECOND else FREE_A_SECOND + room * (1 - math.exp((FREE_A_SECOND - rate) / room))
+
+
 def spread(name, points, split=None):
+    if points == FULL:  # in each stat
+        return [FULL] * (5 if name == 'DL' else 4) + [0] * (name != 'DL')
     return [points * part for part in split or CLASSES[name][0]]
 
 
@@ -72,12 +84,12 @@ def duel(a, d, points, damage, split=None, split2=None, power=0, armour=0, criti
     low, high = base(s)
     low, high = (low * (1 + frenzy) + WEAPON + skill) * staff, (high * (1 + frenzy) + WEAPON + skill * 1.5) * staff
     blow = .6 * max((low + high) / 2 * double - guard, LEVEL / 10) + .4 * max((high * 1.2 + critical) * double - guard, LEVEL / 10)
-    blow = (blow + power) * .9 * multiplier(s) * (1 - barrier) + damage[a] * sum(s[i] for i in fights)
+    blow = (blow + power) * .9 * multiplier(s) * (1 - barrier) + damage[a] * sum(s[i] for i in fights) + EXTRA[a] * max(0, sum(s) - LIFETIME)
     life = (t[2] + vitality) * health * (1 + swell) * (1 + cut)
-    shield = SHIELD * points + SHIELD_OF_HEALTH * life + (t[1] * defense + 800) / 2 + LEVEL ** 2 / 30
-    rate = min(blow * hits * chance / cast * haste(s[1], SPEED[a]), MOST_A_SECOND * (shield + life))
-    rest = max(0, life - shield / .9 * .1) / rate
-    return shield / .9 / rate + rest, shield / max(rate * .9 - 2 * POTION * shield, 1e-9) + rest
+    shield = SHIELD * sum(t) + SHIELD_OF_HEALTH * life + (t[1] * defense + 800) / 2 + LEVEL ** 2 / 30
+    rate = paced(blow * hits * chance / cast * haste(s[1], SPEED[a]) / (shield + life)) * (shield + life)
+    # The guard lets the shield and the health run out together.
+    return (shield + life) / rate, (shield + life) / max(rate - 2 * POTION * shield, 1e-9)
 
 
 def average(points, damage, a):
@@ -101,8 +113,8 @@ def fit():
 
 
 def show(damage):
-    for points in (POINTS, POINTS * .6, POINTS * .3, POINTS * .12):
-        print(f'\n{points:.0f} points: seconds, with shield potions, advantage\n' + ' ' * 5 + '   |'.join(''.join(f'{d:>6}' for d in CLASSES) for _ in range(3)))
+    for points in (FULL, POINTS, POINTS * .6, POINTS * .3, POINTS * .12):
+        print(f'\n{points:.0f} {"in each stat" if points == FULL else "points"}: seconds, with shield potions, advantage\n' + ' ' * 5 + '   |'.join(''.join(f'{d:>6}' for d in CLASSES) for _ in range(3)))
         for a in CLASSES:
             fights = [duel(a, d, points, damage) for d in CLASSES]
             print(f'{a:>5}' + ''.join(f'{f[0]:6.1f}' for f in fights) + '   |' + ''.join(f'{min(f[1], 999):6.0f}' for f in fights) + '   |'
@@ -133,12 +145,16 @@ def outheals(a, d, points, damage, split=(.15, .2, .6, .05, 0)):
     t = spread(d, points, split)
     life = t[2] * CLASSES[d][8] * (1 + (swell_life(t) if d == 'BK' else 0)) * (1 + (berserker(t)[1] if d == 'SUM' else 0))
     shield = SHIELD * points + SHIELD_OF_HEALTH * life + (t[1] * CLASSES[d][7] + 800) / 2 + LEVEL ** 2 / 30
-    rate = (shield / .9 + max(0, life - shield / 9)) / duel(a, d, points, damage, None, split)[0]
+    rate = (shield + life) / duel(a, d, points, damage, None, split)[0]
     return rate < 2 * HEAL * life
 
 
 def check(damage):
     bad = [f'{a} cannot bring a {d} of vitality down at {points:.0f}' for points in (POINTS, POINTS * .3) for a in CLASSES for d in CLASSES if outheals(a, d, points, damage)]
+    for a in CLASSES:
+        for d in CLASSES:
+            if not .85 < duel(d, a, FULL, damage)[0] / duel(a, d, FULL, damage)[0] < 1.18:
+                bad.append(f'{a} against {d} with {FULL} in each stat: {duel(d, a, FULL, damage)[0] / duel(a, d, FULL, damage)[0]:.2f}')
     for points in (POINTS, POINTS * .6):
         for a in CLASSES:
             if not .85 < average(points, damage, a) / AIM[a] < 1.2:
