@@ -14,6 +14,7 @@ SHIELD, SHIELD_OF_HEALTH = 10.8 + 1.2, 6  # a stat point (ours and OpenMU's own)
 ATTACK_RATE, DEFENSE_RATE, DEFENSE = 4.5, 0.5, 1 / 3
 VITALITY_MULTIPLIER = 3  # the end in openmu/sql/mdx_support.sql
 POTION = .01  # of the whole shield, twice a second (MdxShieldPotions.cs)
+HEAL = .15  # of the whole life, twice a second, while one fights a player (MdxFightPotions.cs)
 MOST_A_SECOND = .10  # of shield and health together, from one attacker (MdxPvpGuardPlugIn.cs)
 POINTS = 25000
 # Agility points a point of the speed its blows go by, and `haste` of src/controllers/anim/playSpeed.ts: what speed past 200 adds.
@@ -127,8 +128,17 @@ def worth(c, buff, damage):
     return mean if offensive else 1 / mean
 
 
+def outheals(a, d, points, damage, split=(.15, .2, .6, .05, 0)):
+    """Whether `d`, all vitality and drinking without a pause, gets back more life than `a` takes once the shield is gone."""
+    t = spread(d, points, split)
+    life = t[2] * CLASSES[d][8] * (1 + (swell_life(t) if d == 'BK' else 0)) * (1 + (berserker(t)[1] if d == 'SUM' else 0))
+    shield = SHIELD * points + SHIELD_OF_HEALTH * life + (t[1] * CLASSES[d][7] + 800) / 2 + LEVEL ** 2 / 30
+    rate = (shield / .9 + max(0, life - shield / 9)) / duel(a, d, points, damage, None, split)[0]
+    return rate < 2 * HEAL * life
+
+
 def check(damage):
-    bad = []
+    bad = [f'{a} cannot bring a {d} of vitality down at {points:.0f}' for points in (POINTS, POINTS * .3) for a in CLASSES for d in CLASSES if outheals(a, d, points, damage)]
     for points in (POINTS, POINTS * .6):
         for a in CLASSES:
             if not .85 < average(points, damage, a) / AIM[a] < 1.2:

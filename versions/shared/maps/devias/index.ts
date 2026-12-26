@@ -37,6 +37,9 @@ const OUTDOOR = true;
 // `CreateDeviasSnow` gates on the world alone: the sky belongs to snow.
 const SNOW = true;
 
+// Ours: the owner wants no flakes and no settled snow on any map; the ground keeps its white art.
+const SNOWFALL = false;
+
 // `SetWorldClearColor` (SceneManager.cpp:433): the dark navy void past the map edge.
 const CLEAR_COLOR = [0, 0, 10] as const;
 
@@ -52,6 +55,7 @@ export const deviasLayer: MapLayer = {
   spawn: SPAWN,
   outdoor: OUTDOOR,
   snow: SNOW,
+  snowfall: SNOWFALL,
   clearColor: CLEAR_COLOR,
   rooms: DEVIAS_ROOMS,
   blendMeshes: DEVIAS_BLEND_MESHES,

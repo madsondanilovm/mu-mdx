@@ -68,6 +68,7 @@ export function serverManifest(c: Config, modules: readonly ModuleEntry[] = []):
       // `mdxRules.ts` turns OpenMU's reset on in every install.
       resets: true,
       liteAssets: c.liteAssets,
+      discordInvite: c.discordInvite,
     },
     modulesOff: manifestModulesOff(c),
     // Our OpenMU plugin issues them, and it is in every OpenMU image the installer builds (openmu/Dockerfile).

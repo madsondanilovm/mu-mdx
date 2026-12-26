@@ -1,15 +1,19 @@
 import { readFileSync } from 'node:fs';
 import { beforeEach, describe, expect, it } from 'vitest';
 import { MuWindows } from '@/controllers/interface/windowManager';
-import { KITS, STARTER_WINDOW, kitParts, receive, starter } from './starter';
+import { closeWelcome, KIT_POTIONS, KITS, STARTER_WINDOW, WELCOME_WINDOW, kitParts, receive, starter } from './starter';
 
 describe('the starter kit', () => {
   beforeEach(() => { MuWindows.setOpen(STARTER_WINDOW, false); receive({ open: false, family: 0, result: '' }); });
 
-  it('tells a new account about its kit, and an old one nothing', () => {
-    expect(MuWindows.isOpen(STARTER_WINDOW)).toBe(false);
+  it('welcomes a new account, then shows its kit, and tells an old one nothing', () => {
+    MuWindows.setOpen(WELCOME_WINDOW, false);
+    receive({ open: false, family: 1, result: '' });
+    expect(MuWindows.isOpen(WELCOME_WINDOW)).toBe(false);
     receive({ open: true, family: 1, result: '' });
-    expect(MuWindows.isOpen(STARTER_WINDOW)).toBe(true);
+    expect([WELCOME_WINDOW, STARTER_WINDOW].map(id => MuWindows.isOpen(id))).toEqual([true, false]);
+    closeWelcome();
+    expect([WELCOME_WINDOW, STARTER_WINDOW].map(id => MuWindows.isOpen(id))).toEqual([false, true]);
     expect(starter.family).toBe(1);
   });
 
@@ -35,5 +39,7 @@ describe('the starter kit', () => {
         return groups.map(group => ['armor', group, num]);
       }));
     expect(kits).toEqual(KITS);
+    const potions = /Potions = \[(.*)\];/.exec(plugin)![1];
+    expect([...potions.matchAll(/"(\w+)", (\d+), (\d+)/g)].map(m => [m[1], Number(m[2]), Number(m[3])])).toEqual(KIT_POTIONS);
   });
 });

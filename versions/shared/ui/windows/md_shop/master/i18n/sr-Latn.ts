@@ -9,7 +9,7 @@ export default {
   'master.sure': 'Da li si siguran? Nema povratka.',
   'master.price': 'Svaka opcija košta 1, 2 ili 3 Master Reseta, prema snazi predmeta, najviše 3 opcije. Sreća se računa kao opcija.',
   'master.power': 'Svaki urađen Master Reset, potrošen ili ne, zauvek čini lika 1% jačim u šteti, životu i štitu, do 50%. Tvoj bonus sada: {count}%.',
-  'master.gate': 'U MD Shopu se najbolji +13 delovi, odlični delovi i krila nivoa 2 prodaju za novčiće samo onima koji su već uradili 1 do 3 Master Reseta.',
+  'master.gate': 'U MD Shopu se najbolji +10 ~ +13 delovi, odlični delovi i krila nivoa 2 prodaju za novčiće samo onima koji su već uradili 1 do 3 Master Reseta.',
   'master.wings': 'Krila nivoa 3 koštaju {count} Master Reseta, sa najviše 3 opcije.',
   'master.item': 'Oružje, oklopi, štitovi i krila dolaze +15, prstenje i ogrlice +4.',
   'master.pick': 'Izaberi predmet i njegove opcije',

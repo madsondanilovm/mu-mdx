@@ -385,9 +385,9 @@ export default {
   'options.help.fidelity':
     'Cổ điển là client gốc, y nguyên. Nâng cao và Ultra bật các cải tiến bên dưới; đổi một mục thì thiết lập thành Tùy chỉnh.',
   'options.section.improvements': 'Cải tiến',
-  'options.autoManaPotion': 'Tự uống bình mana',
-  'options.help.autoManaPotion':
-    'Uống bình mana lớn nhất trong túi khi mana xuống dưới một phần mười, tối đa một bình mỗi giây. Chỉ trên máy chủ cho phép.',
+  'options.autoPotion': 'Thuốc tự động',
+  'options.help.autoPotion':
+    'Tự uống bình lớn nhất trong túi: máu dưới một nửa, mana dưới một phần năm, khiên (SD) dưới một phần ba. Không uống khi đang mở cửa hàng, kho hoặc giao dịch. Chỉ trên máy chủ cho phép.',
   'options.needs.server': 'Máy chủ này không cho phép.',
   'options.autoQuiver': 'Tự thay ống tên',
   'options.help.autoQuiver':

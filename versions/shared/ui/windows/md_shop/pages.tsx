@@ -3,8 +3,9 @@ import { observer } from 'mobx-react-lite';
 import qrcode from 'qrcode-generator';
 import { t } from '@/i18n';
 import { itemDisplayName } from '@/controllers/interface/itemTooltip';
-import { boughtItem, closeCharge, collect, loadPurchases, parseProduct, payPackage, sendCoins, shop, type ShopCharge } from '@/modules/mdx_shop/shop';
-import { Coin, date, MasterPrice, number, Picture, PriceLabel, productName } from './parts';
+import { loadMaster, master } from '@/modules/mdx_master/master';
+import { boughtItem, changeRate, closeCharge, collect, exchange, loadPurchases, parseProduct, payPackage, sendCoins, shop, type ShopCharge } from '@/modules/mdx_shop/shop';
+import { Coin, date, MasterMark, MasterPrice, number, Picture, PriceLabel, productName } from './parts';
 
 const money = (cents: number): string => (cents / 100).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
 
@@ -46,12 +47,50 @@ const Charge = observer(({ charge }: { charge: ShopCharge }) => {
   );
 });
 
-export const Packages = observer(() => {
+/** Master Resets into MD Coins: the only way to get them, besides another player. */
+export const Exchange = observer(() => {
+  const [count, setCount] = useState(1);
+  const [sure, setSure] = useState(false);
+  const [rate, setRate] = useState(shop.rate);
+  const { available } = master;
+  const { rate: now, coins: balance } = shop;
+  useEffect(() => loadMaster(), [balance]);
+  useEffect(() => setRate(now), [now]);
+  const pick = (value: number) => { setSure(false); setCount(Math.max(1, Math.min(available || 1, Math.floor(value) || 1))); };
+  const short = count > available;
+  const coins = number(count * now);
+  return (
+    <div className="mds-exchange">
+      <div className="mds-rate"><MasterMark /><b>1</b><i>=</i><Coin size={44} /><b>{number(now)}</b></div>
+      <h3>{t('mdShop.getCoins')}</h3>
+      <p>{t('mdShop.how')}</p>
+      <p className="mds-saved">{t('master.saved')}: <b>{available}</b></p>
+      <div className="mds-count">
+        <button type="button" disabled={count <= 1} onClick={() => pick(count - 1)} aria-label="-">−</button>
+        <input type="number" min={1} max={Math.max(1, available)} value={count} aria-label="Master Resets" onChange={e => pick(Number(e.target.value))} />
+        <button type="button" disabled={count >= available} onClick={() => pick(count + 1)} aria-label="+">+</button>
+      </div>
+      <button type="button" className="mds-gold" disabled={short || shop.busy} onClick={() => {
+        if (sure) exchange(count);
+        setSure(!sure);
+      }}>{short ? t('master.short') : sure ? t('master.sure') : `${count} Master Reset → ${coins} MD Coins`}</button>
+      {shop.owner && (
+        <form className="mds-owner" onSubmit={event => { event.preventDefault(); changeRate(rate); }}>
+          <label>1 Master Reset = MD Coins<input type="number" min={1} max={1_000_000} value={rate} onChange={e => setRate(Math.max(1, Math.min(1_000_000, Math.floor(Number(e.target.value) || 1))))} /></label>
+          <button type="submit" disabled={shop.busy}>{t('mdShop.save')}</button>
+        </form>
+      )}
+      {shop.pix && <Packages />}
+    </div>
+  );
+});
+
+const Packages = observer(() => {
   if (shop.charge) return <Charge charge={shop.charge} />;
   return (
     <div className="mds-packages">
       <h3>{t('mdShop.pickPackage')}</h3>
-      <p>{shop.pix ? t('mdShop.pickPackageHint') : t('mdShop.noPix')}</p>
+      <p>{t('mdShop.pickPackageHint')}</p>
       <div className="mds-packs">
         {shop.packages.map(([coins, bonus, cents], index) => (
           <article key={coins} className={index === 3 ? 'is-best' : ''}>

@@ -9,7 +9,7 @@ export default {
   'master.sure': 'Bist du sicher? Es gibt kein Zurück.',
   'master.price': 'Jede Option kostet 1, 2 oder 3 Master Resets, je nach Stärke des Gegenstands, höchstens 3 Optionen. Glück zählt als Option.',
   'master.power': 'Jeder gemachte Master Reset, ausgegeben oder nicht, macht den Charakter für immer 1 % stärker bei Schaden, Leben und Schild, bis 50 %. Dein Bonus jetzt: {count} %.',
-  'master.gate': 'Im MD Shop gibt es die besten +13-Teile, exzellente Teile und Flügel der Stufe 2 für Münzen nur für Spieler, die schon 1 bis 3 Master Resets gemacht haben.',
+  'master.gate': 'Im MD Shop gibt es die besten +10 ~ +13-Teile, exzellente Teile und Flügel der Stufe 2 für Münzen nur für Spieler, die schon 1 bis 3 Master Resets gemacht haben.',
   'master.wings': 'Flügel der Stufe 3 kosten {count} Master Resets, mit bis zu 3 Optionen.',
   'master.item': 'Waffen, Rüstungen, Schilde und Flügel kommen auf +15, Ringe und Anhänger auf +4.',
   'master.pick': 'Wähle einen Gegenstand und seine Optionen',

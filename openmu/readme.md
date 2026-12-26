@@ -99,6 +99,8 @@ them over all game servers.
   stops the bots with an error in the log, not the server.
 
 MD Shop (`GameLogic/MdxShop/`, client half `src/modules/mdx_shop`): items for MD Coins, over module packets.
+Coins come from Master Resets only, never from money: `ExchangeAsync` gives `MasterCoins` (1000) each, or what the owner set
+in the shop (`mu_plugins.shop_setting`), to the account. The first prices are made for that rate.
 
 - `ShopCatalogue` builds the list from the game's item table: everything but what needs level 380 or more, and the third wings.
   The ten class quest items (five a day) and the spells (one a day) are free. The owner changes price,
@@ -107,13 +109,15 @@ MD Shop (`GameLogic/MdxShop/`, client half `src/modules/mdx_shop`): items for MD
   line), `shop_purchase`, `vip`, `pix_order`. Coins are taken first; what does not fit into the bag waits in
   "Minhas compras". Days are Brazilian ones. Rented items are taken back from the bag when their days are over.
 - `BitFlow` makes the Pix charges and asks how they stand every few seconds; there is no webhook, so nobody
-  can claim a payment. The keys come from `mu bitflow`. Without them the shop works, only coins cannot be bought.
-- `ShopBuild` is how a buyer orders gear: +0 or +13 (jewelry its highest), luck, one excellent option. The first prices
-  are in `FirstPrices`; the owner sets five for each item in the shop: the piece, the level, luck, the option, and what
+  can claim a payment. The keys come from `mu bitflow`. Off for now: nothing is sold for money until `SellsCoins` in `MdxShopPlugIn` says so.
+- `ShopBuild` is how a buyer orders gear: a level from +0 to +13 (jewelry its highest), luck and up to two options (excellent, or a
+  second or third wing's own). A level costs `LevelPrice`, luck and an option `OptionPrice`, for every piece until the owner changes it. The first prices
+  are in `FirstPrices`; the owner sets five for each item in the shop: the piece, each level, luck, each option, and what
   it costs in Master Resets (0 is not at all, -1 MD Coins is not for coins). Gear that can be excellent goes for Master
   Resets by the option, on their own page; anything else is bought for them like for coins (`pay: "mr"`).
-- Good gear asks for Master Resets done, whatever pays: `Needs` in `ShopCatalogue` (an excellent piece 1 to 3 by `TierOf`, the top level
+- Good gear asks for Master Resets done, whatever pays: `Needs` in `ShopCatalogue` (an excellent piece 1 to 3 by `TierOf`, +10 and up
   one less, second wings 1 to 3). An option costs as many as the piece's tier.
+- `ZenPacks`: zen for coins, straight into the bag (`HandOverAsync`); what the bag cannot count waits in "Minhas compras".
 - `Expansions` are the two boxes of `sql/mdx_vaults.sql`: 14/162 one more inventory sheet, 14/163 one more vault.
 - VIP adds 0.5 to `BonusExperienceRate`: 50% more experience.
 - `MdxOwner`: the account with the game master character `MU_OWNER` (default `MD`) pays nothing and sets prices.
@@ -129,9 +133,18 @@ cost ten. Those are the first prices, the owner sets each item's in the MD Shop.
 - `mu_plugins.master_reset` keeps `done` and `available`; `pending` marks one under way, settled at the next question by
   whether the character was saved reset. `master_reward` has a line for each item handed over; a failed one is refunded.
 
+Online reward (`GameLogic/Rewards/`, client half `src/modules/mdx_rewards`): each full hour in the world a Jewel of Bless and
+`HourCoins` MD Coins, ten hours in a week a feather. The server counts the time from the client's pulses.
+
+Item use (`GameServer/MessageHandler/MdxConsumeItemHandler.cs`): OpenMU refuses potions and scrolls in any player state but
+"entered world", so a dialog the server still thought open, or an unanswered invitation, kept a player from drinking. Ours closes
+the dialog first, lets the invitation wait, gives life, mana and shield potions a pause each instead of one for all, and logs the state when a use is still refused (a trade).
+
 PvP balance (`GameLogic/MdxPvp/`, `sql/mdx_pvp.sql`, `sql/mdx_support.sql`, `tools/balance/pvp.py`): OpenMU's formulas grow apart with the
 points many resets give (a Soul Master took a tenth of a Blade Knight's blow and won five to one).
 
+- `MdxFightPotions`: for ten seconds after a blow between players, life potions give both of them half (15% for the large one).
+  `pvp.py --check` fails when a build of vitality could outdrink an attacker.
 - `MdxPvpBalancePlugIn` adds, from the character's own stats, only to what counts between players: attack and defense
   rate, PvP defense, PvP damage, and to the shield. Hunting is untouched but for the larger shield.
   The damage goes by the stats a class fights with, so a build of all energy is a support and no fighter.
@@ -143,7 +156,7 @@ points many resets give (a Soul Master took a tenth of a Blade Knight's blow and
 - `MdxWideStatsPlugIn` (`GameServer/RemoteView/Character`) sends health, shield, mana and AG in 32 bits: over 65535 they wrapped.
 
 Vaults (`GameLogic/MdxVault/`, `GameServer/RemoteView/Vault/`, client half `src/modules/mdx_vaults`): fifty for an
-account at most, all of 240 squares. `/bau` says how many it has, `/bau 3` opens the third from anywhere.
+account at most, all of 240 squares. `/bau` says how many it has, `/bau 3` chooses the third: it is the one every vault keeper opens until the player leaves the game (`Vaults.ChooseAsync`).
 
 - The first is OpenMU's own. The others are item storages like it, by account and number in `mu_plugins.vault`;
   `vault_count` has how many were bought. A vault item (14/163) used from the bag adds one.
@@ -168,6 +181,7 @@ every one has the single excellent option the player picked, no luck and no addi
 
 - A new account is one whose characters are all level 10 or less, without a reset, when one of them enters the
   world: it then gets a row in `mu_plugins.starter_kit`, and the kit waits there until it is taken, at any level.
+- `Potions`: with every kit, 250 large life and 250 large mana potions, since a new character has no zen for the seller's packs.
 - The row is marked claimed before the items are made, and freed again when they do not fit or cannot be saved.
 
 `/movenpc id x y` (`MoveNpcCommand`): only the owner's character may; the place is kept in

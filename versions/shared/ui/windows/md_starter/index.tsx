@@ -8,7 +8,7 @@ import { itemDisplayName } from '@/controllers/interface/itemTooltip';
 import { useIsMobile } from '@/controllers/interface/mobile';
 import { uiClick } from '@/controllers/sound/sfx';
 import { t } from '@/i18n';
-import { claimKit, kitParts, KITS, starter, STARTER_WINDOW, type KitPart, type KitPicks } from '@/modules/mdx_starter/starter';
+import { claimKit, kitParts, KIT_POTIONS, KITS, starter, STARTER_WINDOW, type KitPart, type KitPicks } from '@/modules/mdx_starter/starter';
 import { attackOptions, defenseOptions } from '../_shared/excellent_options';
 
 const WIDTH = 640;
@@ -50,8 +50,8 @@ export const StarterWindow = observer(() => {
       <div className="kit-body" data-no-drag>
         <p>{t('kit.intro')}</p>
         <div className="kit-pieces">
-          {(KITS[family] ?? []).map(([part, group, num]) => {
-            const item = { group, num, lvl: 0, excellentFlags: part === 'arrows' ? 0 : 1 << (chosen[part]! - 1) };
+          {[...(KITS[family] ?? []), ...KIT_POTIONS].map(([part, group, num]) => {
+            const item = { group, num, lvl: 0, excellentFlags: part === 'arrows' || part === 'potions' ? 0 : 1 << (chosen[part]! - 1) };
             return <figure key={`${group}-${num}`}><ItemIcon item={item} /><figcaption>{itemDisplayName(item)}</figcaption></figure>;
           })}
         </div>

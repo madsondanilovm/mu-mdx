@@ -27,5 +27,11 @@ export default {
   'mdShop.o.reflect': 'A sebzés egy része visszaszáll arra, aki megütött.',
   'mdShop.o.ignoreDefense': 'Néha egy ütés áthatol a teljes védelmen.',
   'mdShop.needs': '{count} megcsinált Master Reset kell hozzá',
-  'mdShop.err.need': 'Az MD Shopban a legjobb +13-as darabokat, a kiváló darabokat és a 2. szintű szárnyakat érmékért csak az veheti meg, aki már csinált 1-3 Master Resetet.',
+  'mdShop.err.need': 'Az MD Shopban a legjobb +10 ~ +13-as darabokat, a kiváló darabokat és a 2. szintű szárnyakat érmékért csak az veheti meg, aki már csinált 1-3 Master Resetet.',
+  'mdShop.getCoins': 'Csere MD Coinsra',
+  'mdShop.noMoney': 'Itt semmi sem pénzért kapható: mindent Master Resettel lehet megvenni. 1 Master Reset = {coins} MD Coins.',
+  'mdShop.how': 'Gyűjts Master Reseteket játékkal, cseréld be itt MD Coinsra, és vedd meg, amit szeretnél. Az érmék az egész fiókra szólnak. A Master Resetekkel kapott erőd megmarad. A csere nem vonható vissza.',
+  'mdShop.ok.exchange': 'Kész! Az érmék a fiókodban vannak.',
+  'reward.hourly': 'Minden online óra után',
+  'mdShop.cat.zen': 'Zen',
 } satisfies Partial<Record<keyof typeof en, string>>;

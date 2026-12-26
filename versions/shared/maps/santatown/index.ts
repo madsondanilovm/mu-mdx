@@ -48,6 +48,8 @@ export const santatownLayer: MapLayer = {
   spawn: SPAWN,
   outdoor: OUTDOOR,
   snow: SNOW,
+  // Ours, as Devias: no flakes and no settled snow.
+  snowfall: false,
   blendMeshes: SANTA_TOWN_BLEND_MESHES,
   effectOnly: SANTA_TOWN_EFFECT_ONLY_TYPES,
   emissions: SANTA_TOWN_EMISSIONS,

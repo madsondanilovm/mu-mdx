@@ -27,5 +27,11 @@ export default {
   'mdShop.o.reflect': 'Část poškození se vrátí tomu, kdo tě zasáhl.',
   'mdShop.o.ignoreDefense': 'Občas rána projde celou obranou.',
   'mdShop.needs': 'Vyžaduje {count} udělaných Master Resetů',
-  'mdShop.err.need': 'V MD Shopu se nejlepší kusy +13, excelentní kusy a křídla úrovně 2 prodávají za mince jen tomu, kdo už udělal 1 až 3 Master Resety.',
+  'mdShop.err.need': 'V MD Shopu se nejlepší kusy +10 ~ +13, excelentní kusy a křídla úrovně 2 prodávají za mince jen tomu, kdo už udělal 1 až 3 Master Resety.',
+  'mdShop.getCoins': 'Vyměnit za MD Coins',
+  'mdShop.noMoney': 'Nic se tu neprodává za peníze: vše se kupuje za Master Resety. 1 Master Reset = {coins} MD Coins.',
+  'mdShop.how': 'Dělej hraním Master Resety, vyměň je tu za MD Coins a kup si, co chceš. Mince platí pro celý účet. Síla z každého Master Resetu ti zůstane. Výměnu nelze vrátit.',
+  'mdShop.ok.exchange': 'Hotovo! Mince jsou na tvém účtu.',
+  'reward.hourly': 'Za každou hodinu online',
+  'mdShop.cat.zen': 'Zen',
 } satisfies Partial<Record<keyof typeof en, string>>;

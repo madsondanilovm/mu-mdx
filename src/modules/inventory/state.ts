@@ -13,6 +13,7 @@ import { ItemSerializer, itemStats, learnableSkill } from '@/controllers/item_ru
 import { ItemsDatabase } from '@versions/shared/items/itemsDatabase';
 import { skillDefinition } from '@versions/shared/skills/skillsDatabase';
 import { addNotification } from '../chat';
+import { POTION_PAUSE_MS, potionKind } from './potions';
 import { Session } from '../session';
 import { Hero } from '../hero';
 import { HeroSkills } from '../skills';
@@ -100,6 +101,10 @@ export const Bag = new (class {
   private pendingItemMoveTimer: ReturnType<typeof setTimeout> | null = null;
 
   private consumeBlockedUntil = 0;
+  /** By potion kind: when the next one may go, and the press that waits for it. */
+  private potionReadyAt = [0, 0, 0];
+  private potionWaiting: (ReturnType<typeof setTimeout> | null)[] = [null, null, null];
+  private noPotionSaidAt = 0;
 
   /** The economy's grids, handed in by `economy/economy.ts` when it loads (see `EconomyGrids`). */
   grids: EconomyGrids | null = null;
@@ -357,6 +362,11 @@ export const Bag = new (class {
   useItemHotkey(hotkey: number): void {
     const slot = this.hotkeyItemSlot(hotkey);
     if (slot >= 0) this.consumeItemRequest(slot);
+    // Ours: the original says nothing, and a new player takes it for a broken key. Not at each repeat of a held key.
+    else if (Date.now() - this.noPotionSaidAt > 5000) {
+      this.noPotionSaidAt = Date.now();
+      addNotification(t('notify.noPotion'), 'info');
+    }
   }
 
   /**
@@ -453,11 +463,25 @@ export const Bag = new (class {
     // ItemConsumptionFailed. The original closes the shop on the use click.
     this.beforeConsume?.();
 
-    const now = Date.now();
-    if (now < this.consumeBlockedUntil) return;
-    this.consumeBlockedUntil = now + 300;
-
     const consumed = Hero.items[slot];
+    const now = Date.now();
+    const kind = potionKind(consumed);
+    if (kind === null) {
+      if (now < this.consumeBlockedUntil) return;
+      this.consumeBlockedUntil = now + 300;
+    } else {
+      const wait = this.potionReadyAt[kind] - now;
+      if (wait > 0) {
+        // Pressed too early: the server would refuse it, so it goes as soon as it may.
+        this.potionWaiting[kind] ??= setTimeout(() => {
+          this.potionWaiting[kind] = null;
+          if (potionKind(Hero.items[slot]) === kind) this.consumeItemRequest(slot);
+        }, wait);
+        return;
+      }
+      this.potionReadyAt[kind] = now + POTION_PAUSE_MS;
+    }
+
     const used = consumed ? consumeSound(consumed.group, consumed.num) : null;
     if (used) playUiSound(used);
 
@@ -645,6 +669,14 @@ export const Bag = new (class {
     clearTimeout(this.pendingItemMoveTimer);
     this.pendingItemMoveTimer = null;
   }
+
+  /** Whether a potion of the kind may go out now. */
+  potionReady(kind: number): boolean {
+    return Date.now() >= this.potionReadyAt[kind] && !this.potionWaiting[kind];
+  }
+
+  /** A window a use would close is open: nothing is drunk by itself then (set by the npc_shop module). */
+  shopOpen: (() => boolean) | null = null;
 
   /** Runs before a use goes out: the merchant closes its window (set by the npc_shop module). */
   beforeConsume: (() => void) | null = null;

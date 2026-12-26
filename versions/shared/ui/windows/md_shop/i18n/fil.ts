@@ -27,5 +27,11 @@ export default {
   'mdShop.o.reflect': 'Bahagi ng pinsala ay bumabalik sa humampas sa iyo.',
   'mdShop.o.ignoreDefense': 'Paminsan-minsan, tumatagos ang hampas sa buong depensa.',
   'mdShop.needs': 'Kailangan ng {count} nagawang Master Reset',
-  'mdShop.err.need': 'Sa MD Shop, ang pinakamagagandang +13, ang mga excellent at ang level 2 na pakpak ay ibinebenta sa coins sa nakagawa na ng 1 hanggang 3 Master Reset lamang.',
+  'mdShop.err.need': 'Sa MD Shop, ang pinakamagagandang +10 ~ +13, ang mga excellent at ang level 2 na pakpak ay ibinebenta sa coins sa nakagawa na ng 1 hanggang 3 Master Reset lamang.',
+  'mdShop.getCoins': 'Ipalit sa MD Coins',
+  'mdShop.noMoney': 'Walang ibinebenta rito kapalit ng pera: lahat ay binibili gamit ang Master Reset. 1 Master Reset = {coins} MD Coins.',
+  'mdShop.how': 'Mag-Master Reset sa paglalaro, ipalit dito sa MD Coins at bilhin ang gusto mo. Para sa buong account ang coins. Mananatili sa iyo ang lakas na bigay ng bawat Master Reset. Hindi na mababawi ang palitan.',
+  'mdShop.ok.exchange': 'Tapos na! Nasa account mo na ang coins.',
+  'reward.hourly': 'Bawat oras online',
+  'mdShop.cat.zen': 'Zen',
 } satisfies Partial<Record<keyof typeof en, string>>;

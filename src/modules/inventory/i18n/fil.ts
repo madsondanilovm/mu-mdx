@@ -21,4 +21,5 @@ export default {
   'notify.itemsBought': '{count} ang nabili',
   'notify.cannotMoveItem': 'Hindi mailipat doon ang item na iyan',
   'notify.cannotUseItem': 'Hindi magagamit nang ganyan ang item na iyan',
+  'notify.noPotion': 'Wala kang ganitong potion. Ibinebenta ito ni Potion Girl Amy sa Lorencia (127, 86).',
 } satisfies Partial<Record<keyof typeof en, string>>;

@@ -394,9 +394,9 @@ export default {
   'options.help.fidelity':
     'Classique est le client d\'origine, à l\'identique. Améliorée et Ultra activent les améliorations ci-dessous ; changez-en une et le préréglage devient Personnalisée.',
   'options.section.improvements': 'Améliorations',
-  'options.autoManaPotion': 'Potion de mana automatique',
-  'options.help.autoManaPotion':
-    'Boit la plus grande potion de mana de votre sac quand votre mana passe sous un dixième, au plus une par seconde. Seulement sur les serveurs qui l’autorisent.',
+  'options.autoPotion': 'Potions automatiques',
+  'options.help.autoPotion':
+    'Boit tout seul la plus grande potion du sac : vie sous la moitié, mana sous un cinquième, bouclier (SD) sous un tiers. Pas avec une boutique, un coffre ou un échange ouvert. Seulement sur les serveurs qui le permettent.',
   'options.needs.server': 'Ce serveur ne l’autorise pas.',
   'options.autoQuiver': 'Carquois automatique',
   'options.help.autoQuiver':

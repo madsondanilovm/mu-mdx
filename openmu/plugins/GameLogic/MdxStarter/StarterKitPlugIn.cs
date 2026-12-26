@@ -42,6 +42,9 @@ public sealed class StarterKitPlugIn : IModulePacketPlugIn
         [("weapon", 0, 32), .. Set(5, 7, 8, 9, 11), ("ring", 13, 8), ("pendant", 13, 13)],
     ];
 
+    /// <summary>A full stack of large life and of large mana potions for everybody: a new character has no zen for the seller's.</summary>
+    private static readonly (string Part, byte Group, short Number)[] Potions = [("potions", 14, 3), ("potions", 14, 6)];
+
     private static readonly ConditionalWeakTable<Player, SemaphoreSlim> Gates = new();
     private static readonly SemaphoreSlim TableGate = new(1);
     private static bool ready;
@@ -83,7 +86,7 @@ public sealed class StarterKitPlugIn : IModulePacketPlugIn
                     await OfferAsync(player, db, account.Id).ConfigureAwait(false);
                     break;
                 case "claim":
-                    result = await ClaimAsync(player, db, account.Id, Kits[family], ask).ConfigureAwait(false);
+                    result = await ClaimAsync(player, db, account.Id, [.. Kits[family], .. Potions], ask).ConfigureAwait(false);
                     break;
                 default:
                     return;
@@ -127,7 +130,7 @@ public sealed class StarterKitPlugIn : IModulePacketPlugIn
     private static async ValueTask<string> ClaimAsync(Player player, NpgsqlConnection db, Guid account, (string Part, byte Group, short Number)[] kit, JsonElement ask)
     {
         var picks = new Dictionary<string, int>();
-        foreach (var part in kit.Select(k => k.Part).Where(p => p != "arrows").Distinct())
+        foreach (var part in kit.Select(k => k.Part).Where(p => p is not ("arrows" or "potions")).Distinct())
         {
             if (!ask.TryGetProperty(part, out var value) || value.ValueKind != JsonValueKind.Number || !value.TryGetInt32(out var pick) || pick is < 1 or > Options)
             {
@@ -202,7 +205,7 @@ public sealed class StarterKitPlugIn : IModulePacketPlugIn
         }
     }
 
-    /// <summary>+0, no luck, no additional option: just the excellent option picked (0 for arrows, which have none).</summary>
+    /// <summary>+0, no luck, no additional option: just the excellent option picked (0 for arrows and potions, which have none).</summary>
     private static Item NewItem(Player player, ItemDefinition definition, int pick)
     {
         var item = player.PersistenceContext.CreateNew<Item>();
@@ -216,7 +219,7 @@ public sealed class StarterKitPlugIn : IModulePacketPlugIn
             item.ItemOptions.Add(link);
         }
 
-        item.Durability = definition.IsAmmunition ? definition.Durability : item.GetMaximumDurabilityOfOnePiece();
+        item.Durability = definition.IsAmmunition || definition.ItemSlot is null ? definition.Durability : item.GetMaximumDurabilityOfOnePiece();
         return item;
     }
 

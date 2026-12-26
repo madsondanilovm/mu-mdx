@@ -5,7 +5,7 @@ import type { Item } from '@/ecs/world';
 import { t, type TextKey } from '@/i18n';
 import { Hero } from '@/modules/hero';
 import { master, showMasterPage } from '@/modules/mdx_master/master';
-import { buy, buyWithMasters, byOption, changeProduct, CHOICE, coinsFor, leftToday, needOf, NOT_FOR_COINS, PLAIN, shop, shopItem, type ShopBuild, type ShopProduct, type ShopTag } from '@/modules/mdx_shop/shop';
+import { buy, buyWithMasters, byOption, changeProduct, CHOICE, coinsFor, hasOptions, inMasters, leftToday, MOST_OPTIONS, needOf, NOT_FOR_COINS, PLAIN, shop, shopItem, type ShopBuild, type ShopProduct, type ShopTag } from '@/modules/mdx_shop/shop';
 import { gearOptions } from '../_shared/excellent_options';
 import { Compare } from './compare';
 import { Coin, MasterMark, MasterPrice, number, Picture, PriceLabel, productName } from './parts';
@@ -14,8 +14,8 @@ const MAX_AT_ONCE = 10;
 const TAGS: ShopTag[] = ['', 'new', 'promo', 'limited', 'best'];
 
 /** What the item does, in the words of its own tooltip, without the name. */
-function description(item: Item | null): string[] {
-  if (!item) return [t('mdShop.vipDesc')];
+function description(item: Item | null, zen: boolean): string[] {
+  if (!item) return [t(zen ? 'mdShop.delivery' : 'mdShop.vipDesc')];
   const lines = buildItemTooltip(item, Hero.heroStats())?.lines ?? [];
   // Who can wear it is the class filter's business, and what the hero lacks changes from day to day.
   const told = [t('item.canBeEquippedBy', { name: '' }), t('item.moreNeeded', { value: '' }).replace(/\s*\)$/, '')].map(text => text.trim());
@@ -36,9 +36,9 @@ const OwnerForm = observer(({ product }: { product: ShopProduct }) => {
     <form className="mds-owner" onSubmit={event => { event.preventDefault(); changeProduct(product, { ...values, tag, onSale }); }}>
       <strong>{t('mdShop.owner')}</strong>
       {field('price', `${t('mdShop.ownerCoins')}${gear ? ' · +0' : ''}`)}
-      {gear && field('high', t('mdShop.extra', { what: `+${product.top}` }))}
+      {gear && field('high', t('mdShop.extra', { what: '+1' }))}
       {gear && product.hasLuck && field('luck', t('mdShop.extra', { what: t('master.luck') }))}
-      {byOption(product) && field('exc', t('mdShop.extra', { what: t('mdShop.excellent') }))}
+      {hasOptions(product) && field('exc', t('mdShop.extra', { what: t('mdShop.excellent') }))}
       {field('master', t(product.choice === CHOICE.excellent ? 'mdShop.ownerOption' : 'mdShop.ownerMaster'), 1000)}
       {field('daily', t('mdShop.daily'), 100)}
       <label>{t('mdShop.tag')}
@@ -52,16 +52,20 @@ const OwnerForm = observer(({ product }: { product: ShopProduct }) => {
   );
 });
 
-/** The buyer's choices: the level, luck and one option, each with what it adds to the price. */
+/** The buyer's choices: the level, luck and the options, each with what it adds to the price. */
 const Build = ({ product, build, onChange }: { product: ShopProduct; build: ShopBuild; onChange: (build: ShopBuild) => void }) => {
   const plus = (value: number) => value > 0 && <small>+{number(value)}</small>;
-  const options = byOption(product) ? gearOptions(product, product.choice === CHOICE.thirdWing) : [];
+  const wing = product.choice === CHOICE.thirdWing ? 'third' : product.choice === CHOICE.secondWing ? 'second' : null;
+  const options = hasOptions(product) ? gearOptions(product, wing, build.level) : [];
+  const full = build.options.length >= MOST_OPTIONS;
+  const toggle = (option: number) => onChange({ ...build, options: build.options.includes(option) ? build.options.filter(o => o !== option) : [...build.options, option].sort() });
   return (
     <div className="mds-build">
       <div className="mds-levels">
-        {[false, true].map(high => (
-          <button key={`${high}`} type="button" aria-pressed={build.high === high} onClick={() => onChange({ ...build, high })}>+{high ? product.top : 0}{high && plus(product.high)}</button>
+        {Array.from({ length: product.top + 1 }, (_, level) => (
+          <button key={level} type="button" aria-pressed={build.level === level} title={`+${number(level * product.high)} MD Coins`} onClick={() => onChange({ ...build, level })}>+{level}</button>
         ))}
+        {plus(build.level * product.high)}
       </div>
       {product.hasLuck && (
         <label className="mds-luck"><input type="checkbox" checked={build.luck} onChange={e => onChange({ ...build, luck: e.target.checked })} />
@@ -69,10 +73,9 @@ const Build = ({ product, build, onChange }: { product: ShopProduct; build: Shop
       )}
       {options.length > 0 && (
         <fieldset>
-          <legend>{t('mdShop.excellent')}{plus(product.exc)}</legend>
-          <label><input type="radio" checked={!build.option} onChange={() => onChange({ ...build, option: 0 })} /><span>{t('mdShop.noOption')}</span></label>
+          <legend>{t('mdShop.excellent')} · {build.options.length}/{MOST_OPTIONS}{plus(product.exc)}</legend>
           {options.map(([option, text, help]) => (
-            <label key={option}><input type="radio" checked={build.option === option} onChange={() => onChange({ ...build, option })} /><span>{text}{help && <em>{help}</em>}</span></label>
+            <label key={option}><input type="checkbox" checked={build.options.includes(option)} disabled={full && !build.options.includes(option)} onChange={() => toggle(option)} /><span>{text}{help && <em>{help}</em>}</span></label>
           ))}
         </fieldset>
       )}
@@ -113,7 +116,7 @@ export const Detail = observer(({ product, onClose }: { product: ShopProduct; on
         </div>
       )}
       {gear && <Build product={product} build={build} onChange={setBuild} />}
-      <div className="mds-about">{description(item).map((line, i) => <p key={i}>{line}</p>)}</div>
+      <div className="mds-about">{description(item, product.zen > 0).map((line, i) => <p key={i}>{line}</p>)}</div>
       {item && product.choice !== CHOICE.none && <Compare item={item} />}
       <ul>
         {product.width > 0 && <li>{t('mdShop.takes', { size: `${product.width}×${product.height}` })}</li>}
@@ -129,7 +132,7 @@ export const Detail = observer(({ product, onClose }: { product: ShopProduct; on
               <output>{count}</output>
               <button type="button" disabled={count >= most} onClick={() => setCount(count + 1)} aria-label="+">+</button>
             </div>
-            <span className="mds-total"><small>{t('mdShop.total')}</small>{masters ? <MasterPrice value={total} /> : <PriceLabel value={total} />}</span>
+            <span className="mds-total"><small>{t('mdShop.total')}</small>{masters ? <MasterPrice value={total} /> : <><PriceLabel value={total} />{total > 0 && <small className="mds-worth">= <MasterPrice value={inMasters(total)} /></small>}</>}</span>
           </div>
           <button type="button" className="mds-gold" disabled={shop.busy || short || over || !sold || early} onClick={() => (masters ? buyWithMasters(product, count) : buy(product, count, build))}>
             {over ? t('mdShop.tomorrow') : !sold ? t('mdShop.notCoins') : early ? t('mdShop.needs', { count: need }) : short ? t(masters ? 'master.short' : 'mdShop.short') : total === 0 ? t('mdShop.take') : `${t('mdShop.buy')} · ${number(total)}`}

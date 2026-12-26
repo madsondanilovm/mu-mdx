@@ -27,5 +27,11 @@ export default {
   'mdShop.o.reflect': 'بخشی از آسیب به کسی که تو را زده برمی‌گردد.',
   'mdShop.o.ignoreDefense': 'گاهی یک ضربه از همهٔ دفاع می‌گذرد.',
   'mdShop.needs': 'نیاز به {count} Master Reset انجام‌شده',
-  'mdShop.err.need': 'در MD Shop، بهترین قطعات +13، قطعات ممتاز و بال‌های سطح 2 با سکه فقط به کسی فروخته می‌شود که 1 تا 3 Master Reset انجام داده باشد.',
+  'mdShop.err.need': 'در MD Shop، بهترین قطعات +10 ~ +13، قطعات ممتاز و بال‌های سطح 2 با سکه فقط به کسی فروخته می‌شود که 1 تا 3 Master Reset انجام داده باشد.',
+  'mdShop.getCoins': 'تبدیل به MD Coins',
+  'mdShop.noMoney': 'اینجا هیچ چیز با پول فروخته نمی‌شود: همه چیز با Master Reset خریده می‌شود. 1 Master Reset = {coins} MD Coins.',
+  'mdShop.how': 'با بازی کردن Master Reset بگیر، اینجا به MD Coins تبدیل کن و هر چه می‌خواهی بخر. سکه‌ها برای کل حساب است. قدرتی که هر Master Reset داده با تو می‌ماند. تبدیل برگشت ندارد.',
+  'mdShop.ok.exchange': 'انجام شد! سکه‌ها در حساب توست.',
+  'reward.hourly': 'هر ساعت آنلاین',
+  'mdShop.cat.zen': 'Zen',
 } satisfies Partial<Record<keyof typeof en, string>>;

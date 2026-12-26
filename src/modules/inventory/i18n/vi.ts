@@ -21,4 +21,5 @@ export default {
   'notify.itemsBought': 'Đã mua {count}',
   'notify.cannotMoveItem': 'Không thể đặt vật phẩm vào đó',
   'notify.cannotUseItem': 'Không thể dùng vật phẩm theo cách đó',
+  'notify.noPotion': 'Bạn không có thuốc này. Potion Girl Amy bán ở Lorencia (127, 86).',
 } satisfies Partial<Record<keyof typeof en, string>>;

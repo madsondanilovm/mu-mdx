@@ -439,11 +439,11 @@ export type GameOptions = {
    */
   confirmValuableItems: boolean;
   /**
-   * Under a tenth of the mana, drink the mana potion the W key would (ours,
-   * `modules/inventory/autoMana.ts`). Only where the world's `server.json`
+   * Low life, mana or shield drinks the potion its key would (ours,
+   * `modules/inventory/autoPotion.ts`). Only where the world's `server.json`
    * sets `autoManaPotion`; the original never drinks by itself.
    */
-  autoManaPotion: boolean;
+  autoPotion: boolean;
   /**
    * Put the next quiver in as soon as the server takes the empty one (ours,
    * `ecs/systems/attackSystem.ts`). Only where the world's `server.json` sets
@@ -725,7 +725,7 @@ const DEFAULTS: GameOptions = {
   minimapCorner: true,
   quickItemActions: true,
   confirmValuableItems: true,
-  autoManaPotion: false,
+  autoPotion: true,
   autoQuiver: false,
   performanceReadout: false,
   compareTooltips: 2,

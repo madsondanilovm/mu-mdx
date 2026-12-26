@@ -21,4 +21,5 @@ export default {
   'notify.cannotUseItem': 'Item itu tidak dapat dipakai seperti itu',
   'notify.cannotStore': 'Item ini tidak dapat disimpan',
   'notify.cannotTrade': 'Item ini tidak dapat ditukar',
+  'notify.noPotion': 'Kamu tidak punya potion itu. Potion Girl Amy menjualnya di Lorencia (127, 86).',
 } satisfies Partial<Record<keyof typeof en, string>>;

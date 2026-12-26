@@ -24,4 +24,5 @@ export default {
   'notify.itemsBought': 'Bucăți cumpărate: {count}',
   'notify.cannotMoveItem': 'Nu poți muta acel obiect acolo',
   'notify.cannotUseItem': 'Acel obiect nu se folosește așa',
+  'notify.noPotion': 'Nu ai această poțiune. Potion Girl Amy o vinde în Lorencia (127, 86).',
 } satisfies Partial<Record<keyof typeof en, string>>;

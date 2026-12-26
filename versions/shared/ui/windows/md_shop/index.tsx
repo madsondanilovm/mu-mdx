@@ -10,8 +10,8 @@ import { inClass, leftToday, openShop, shop, type ShopProduct } from '@/modules/
 import { loadMaster, master } from '@/modules/mdx_master/master';
 import { Detail } from './detail';
 import { MasterPage } from './master';
-import { Packages, Purchases, Send } from './pages';
-import { BrandMark, Coin, date, number, Picture, ProductPrice, productName } from './parts';
+import { Exchange, Purchases, Send } from './pages';
+import { BrandMark, Coin, date, MasterMark, number, Picture, ProductPrice, productName } from './parts';
 import './style.less';
 
 const ID = 'md_shop';
@@ -38,6 +38,7 @@ const CATEGORIES: { id: string; icon: string }[] = [
   { id: 'weapons', icon: 'M13 2 5.500 9.500M13 2v3L7 11M4 8l4 4M5 11l-3 3' },
   { id: 'jewelry', icon: 'M8 14a4 4 0 1 0 0-8 4 4 0 0 0 0 8M6 2h4l1 2-3 2-3-2z' },
   { id: 'others', icon: 'M3 6h10v8H3zM2 4h12v2H2zM8 4v10M5 4c0-3 3-2 3 0 0-2 3-3 3 0' },
+  { id: 'zen', icon: 'M8 7c3.500 0 5.500-1 5.500-2.500S11.500 2 8 2 2.500 3 2.500 4.500 4.500 7 8 7M2.500 4.500v7C2.500 13 4.500 14 8 14s5.500-1 5.500-2.500v-7M2.500 8c0 1.500 2 2.500 5.500 2.500s5.500-1 5.500-2.500' },
   { id: 'vip', icon: 'M2 12 1.500 5 5 8l3-5 3 5 3.500-3-.500 7zM2 14h12' },
 ];
 const CLASSES = ['DW', 'DK', 'ELF', 'MG', 'DL', 'SUM', 'RF'];
@@ -68,8 +69,8 @@ const Notice = observer(() => {
   // Bought but kept is good news too.
   const good = !error || error === 'kept';
   const known = ['kept', 'bag', 'coins', 'masters', 'need', 'daily', 'price', 'nobody', 'self', 'amount', 'slow', 'pixfailed'];
-  if (!error && !['buy', 'send', 'price', 'collect'].includes(what)) return null;
-  const key = error ? `mdShop.err.${error === 'nopix' ? 'pixfailed' : known.includes(error) ? error : 'failed'}` : `mdShop.ok.${what}`;
+  if (!error && !['buy', 'send', 'price', 'collect', 'exchange', 'rate'].includes(what)) return null;
+  const key = error ? `mdShop.err.${error === 'nopix' ? 'pixfailed' : known.includes(error) ? error : 'failed'}` : `mdShop.ok.${what === 'rate' ? 'price' : what}`;
   return <p className={`mds-notice${good ? ' is-good' : ''}`} role="status">{t(key as TextKey)}</p>;
 });
 
@@ -119,7 +120,7 @@ export const MdShopWindow = observer(() => {
   const go = (id: string) => { setCategory(id); setPage(null); setQuery(''); setPicked(null); };
 
   let body: ReactNode;
-  if (page === 'coins') body = <Packages />;
+  if (page === 'coins') body = <Exchange />;
   else if (page === 'send') body = <Send />;
   else if (page === 'purchases') body = <Purchases />;
   else if (page === 'master') body = <MasterPage />;
@@ -174,7 +175,7 @@ export const MdShopWindow = observer(() => {
         <p className="mds-exclusive"><span>{t('mdShop.headerLine')}</span>{shop.vip > 0 && <em>{t('mdShop.vipUntil', { date: date(shop.vip) })}</em>}</p>
         <div className="mds-balance" data-no-drag>
           <Coin size={20} /><b>{shop.infinite ? '∞' : number(shop.coins)}</b>
-          <button type="button" className="mds-gold" onClick={() => setPage('coins')}>+ {t('mdShop.buyCoins')}</button>
+          <button type="button" className="mds-gold" onClick={() => setPage('coins')}>{t('mdShop.getCoins')}</button>
         </div>
         <button type="button" data-no-drag className="mds-close" onClick={close} aria-label={t('mdShop.close')}>×</button>
       </header>
@@ -191,7 +192,13 @@ export const MdShopWindow = observer(() => {
           <button type="button" aria-pressed={page === 'send'} onClick={() => setPage('send')}><Icon path="M2 8 14 2l-4 12-3-5zM7 9l7-7" /><span>{t('mdShop.send')}</span></button>
           <button type="button" aria-pressed={page === 'purchases'} onClick={() => setPage('purchases')}><Icon path="M3 5h10l1 9H2zM5.500 7V4a2.500 2.500 0 0 1 5 0v3" /><span>{t('mdShop.purchases')}</span></button>
         </nav>
-        <main>{body}<Notice /></main>
+        <main>
+          {page !== 'coins' && (
+            <p className="mds-rule"><MasterMark /><span>{t('mdShop.noMoney', { coins: number(shop.rate) })}</span>
+              <button type="button" onClick={() => setPage('coins')}>{t('mdShop.getCoins')}</button></p>
+          )}
+          {body}<Notice />
+        </main>
         {product && !page && <Detail product={product} onClose={() => setPicked(null)} />}
       </div>
       <footer>{t('mdShop.delivery')}</footer>

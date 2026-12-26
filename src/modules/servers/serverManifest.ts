@@ -18,7 +18,7 @@ type ServerSettings = {
   readonly retryLoginWhenConnected: boolean;
   /** Ask for the MU Helper again after an automatic reconnect when it was running (ours: the original has no resume). */
   readonly muHelperAfterReconnect: boolean;
-  /** Drink a mana potion from the bag when mana runs low (ours: the original never drinks by itself). */
+  /** Drink a potion from the bag when life, mana or shield runs low (ours: the original never drinks by itself). */
   readonly autoManaPotion: boolean;
   /** Put the next quiver in as soon as one runs out (the original waits for the next shot's CheckArrow, ZzzInterface.cpp:1206). */
   readonly autoQuiver: boolean;
@@ -34,6 +34,8 @@ type ServerSettings = {
   readonly resets: boolean;
   /** The client served here has lighter copies of its files (ours: WebP, Opus; `tools/liteAssets.ts`); the original reads the originals. */
   readonly liteAssets: boolean;
+  /** The game's Discord, for the button on the chat (ours); empty: no button. Only Discord's own invite addresses count. */
+  readonly discordInvite: string;
 };
 
 /** One module the world streams to its players (docs/module_streaming.md, phase 5). */
@@ -83,6 +85,7 @@ export const ORIGINAL_SETTINGS: ServerSettings = {
   pvpSquare: false,
   resets: false,
   liteAssets: false,
+  discordInvite: '',
 };
 
 const ORIGINAL: InForce = { settings: ORIGINAL_SETTINGS, loginTokens: false };
@@ -96,7 +99,7 @@ const SHA256 = /^[0-9a-f]{64}$/;
 const SIGNATURE = /^[A-Za-z0-9_-]{85}[AQgw]$/;
 
 /** The type each known setting must have; a key not listed here is ignored. */
-const SETTING_TYPES: { readonly [K in keyof ServerSettings]: 'boolean' } = {
+const SETTING_TYPES: { readonly [K in keyof ServerSettings]: ServerSettings[K] extends boolean ? 'boolean' : 'string' } = {
   heldHitRequest: 'boolean',
   retryLoginWhenConnected: 'boolean',
   muHelperAfterReconnect: 'boolean',
@@ -108,7 +111,10 @@ const SETTING_TYPES: { readonly [K in keyof ServerSettings]: 'boolean' } = {
   pvpSquare: 'boolean',
   resets: 'boolean',
   liteAssets: 'boolean',
+  discordInvite: 'string',
 };
+
+const DISCORD_INVITE = /^https:\/\/(?:discord\.gg|discord\.com\/invite)\/[\w-]{2,64}$/;
 
 const CACHE_KEY = 'mu_server_manifests';
 const MAX_BYTES = 16 * 1024;
@@ -181,6 +187,7 @@ export function parseServerManifest(raw: unknown): ServerManifest | null {
     if (typeof value !== SETTING_TYPES[key]) return null;
     settings[key] = value;
   }
+  if (!DISCORD_INVITE.test(settings.discordInvite as string)) settings.discordInvite = '';
 
   const modulesOff = Object.prototype.hasOwnProperty.call(raw, 'modulesOff') ? parseModulesOff(raw.modulesOff) : [];
   if (!modulesOff) return null;

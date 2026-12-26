@@ -27,5 +27,11 @@ export default {
   'mdShop.o.reflect': 'Część obrażeń wraca do tego, kto cię uderzył.',
   'mdShop.o.ignoreDefense': 'Czasem cios przebija całą obronę.',
   'mdShop.needs': 'Wymaga {count} zrobionych Master Resetów',
-  'mdShop.err.need': 'W MD Shop najlepsze części +13, doskonałe części i skrzydła poziomu 2 są za monety tylko dla tych, którzy zrobili już od 1 do 3 Master Resetów.',
+  'mdShop.err.need': 'W MD Shop najlepsze części +10 ~ +13, doskonałe części i skrzydła poziomu 2 są za monety tylko dla tych, którzy zrobili już od 1 do 3 Master Resetów.',
+  'mdShop.getCoins': 'Wymień na MD Coins',
+  'mdShop.noMoney': 'Nic tu nie jest sprzedawane za pieniądze: wszystko kupujesz za Master Resety. 1 Master Reset = {coins} MD Coins.',
+  'mdShop.how': 'Rób Master Resety, grając, wymieniaj je tutaj na MD Coins i kupuj, co chcesz. Monety są dla całego konta. Siła z każdego Master Resetu zostaje z tobą. Wymiany nie można cofnąć.',
+  'mdShop.ok.exchange': 'Gotowe! Monety są na twoim koncie.',
+  'reward.hourly': 'Za każdą godzinę online',
+  'mdShop.cat.zen': 'Zen',
 } satisfies Partial<Record<keyof typeof en, string>>;

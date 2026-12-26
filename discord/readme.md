@@ -20,3 +20,5 @@ webhook, and it only reads (OpenMU's `PlugInConfiguration`, the proxy's `/presen
 
 `mu discord` on the server asks for the two webhook addresses (hidden while pasted) and restarts only this
 service. The addresses are secrets: they live in `mu.env` and `env/discord.env`, never in git or in a log.
+It also asks for the public invite players see on the chat, in the guide and in the welcome window (`MU_DISCORD_INVITE`,
+`server.json` `discordInvite`; empty hides the button).

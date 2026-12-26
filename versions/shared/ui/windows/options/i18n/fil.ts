@@ -404,9 +404,9 @@ export default {
   'options.help.fidelity':
     'Ang Klasiko ay eksaktong ang orihinal na client. Ina-on ng Pinahusay at Ultra ang mga pagpapahusay sa ibaba; baguhin ang isa at magiging Custom ang preset.',
   'options.section.improvements': 'Mga pagpapahusay',
-  'options.autoManaPotion': 'Awtomatikong mana potion',
-  'options.help.autoManaPotion':
-    'Iniinom ang pinakamalaking mana potion sa iyong bag kapag bumaba ang mana mo sa ilalim ng ikasampu, hanggang isa bawat segundo. Sa mga server lamang na pumapayag dito.',
+  'options.autoPotion': 'Awtomatikong potion',
+  'options.help.autoPotion':
+    'Kusang iniinom ang pinakamalaking potion sa bag: buhay na mababa sa kalahati, mana na mababa sa ikalimang bahagi, shield (SD) na mababa sa ikatlong bahagi. Hindi habang bukas ang tindahan, vault o trade. Sa mga server lang na pumapayag.',
   'options.needs.server': 'Hindi ito pinapayagan ng server na ito.',
   'options.autoQuiver': 'Awtomatikong lalagyan ng palaso',
   'options.help.autoQuiver':

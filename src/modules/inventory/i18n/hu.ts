@@ -21,4 +21,5 @@ export default {
   'notify.cannotUseItem': 'Ez a tárgy így nem használható',
   'notify.cannotStore': 'Ez a tárgy nem tehető raktárba',
   'notify.cannotTrade': 'Ez a tárgy nem cserélhető',
+  'notify.noPotion': 'Nincs ilyen italod. Potion Girl Amy árulja Lorenciában (127, 86).',
 } satisfies Partial<Record<keyof typeof en, string>>;

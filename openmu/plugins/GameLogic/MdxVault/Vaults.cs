@@ -38,12 +38,27 @@ internal static class Vaults
         : GmSkins.MastersOf(account).Count > 0 ? Most
         : await VaultStore.CountAsync(db, ((IIdentifiable)account).Id).ConfigureAwait(false);
 
-    /// <summary>Opens a vault wherever the player stands, or in place of the one that is open. The reason when it does not.</summary>
+    /// <summary>Which vault the keepers open for the player from now on, until he leaves the game. What to tell him.</summary>
+    public static async ValueTask<string> ChooseAsync(Player player, int number)
+    {
+        await using var db = await VaultStore.OpenAsync().ConfigureAwait(false);
+        var count = await CountAsync(player, db).ConfigureAwait(false);
+        if (Refusal(number, count) is { } refusal)
+        {
+            return refusal;
+        }
+
+        States.GetValue(player, _ => new State()).Chosen = number;
+        return $"Bau {number} escolhido: fale com o guarda do bau em qualquer cidade para abrir.";
+    }
+
+    /// <summary>Opens a vault in place of the one that is open: the window's arrows, in front of a keeper. The reason when it does not.</summary>
     public static async ValueTask<string> OpenAsync(Player player, int number)
     {
-        if (player.Account is not { } account || player.CurrentMap is not { } map || !player.IsAlive)
+        if (player.Account is not { } account || !player.IsAlive
+            || player.PlayerState.CurrentState != PlayerState.NpcDialogOpened || player.OpenedNpc?.Definition.NpcWindow != NpcWindow.VaultStorage)
         {
-            return "Agora nao da para abrir o bau.";
+            return "Fale com o guarda do bau para abrir.";
         }
 
         var state = States.GetValue(player, _ => new State());
@@ -52,37 +67,13 @@ internal static class Vaults
         {
             await using var db = await VaultStore.OpenAsync().ConfigureAwait(false);
             var count = await CountAsync(player, db).ConfigureAwait(false);
-            if (number < 1 || number > count)
+            if (Refusal(number, count) is { } refusal)
             {
-                return number is > 0 and <= Most
-                    ? $"Voce tem {count} de {Most} baus. Compre a Expansao de Bau no MD Shop e use-a para abrir o /bau {count + 1}."
-                    : $"Use /bau 1 ate /bau {count}.";
+                return refusal;
             }
 
-            if (player.GameContext.Configuration.Monsters.FirstOrDefault(m => m.NpcWindow == NpcWindow.VaultStorage) is not { } keeper)
-            {
-                return "Agora nao da para abrir o bau.";
-            }
-
-            var isSwitch = player.PlayerState.CurrentState == PlayerState.NpcDialogOpened && player.OpenedNpc?.Definition.NpcWindow == NpcWindow.VaultStorage;
-            if (!isSwitch && !await player.PlayerState.TryAdvanceToAsync(PlayerState.NpcDialogOpened).ConfigureAwait(false))
-            {
-                return "Feche a janela, a troca ou a loja aberta antes de abrir o bau.";
-            }
-
-            try
-            {
-                var storage = await StorageAsync(player, account, state, db, number).ConfigureAwait(false);
-                player.OpenedNpc = new NonPlayerCharacter(new MonsterSpawnArea { MonsterDefinition = keeper }, keeper, map);
-                player.Vault = new Storage(InventoryConstants.WarehouseSize * 2, storage);
-            }
-            catch
-            {
-                player.Vault = null;
-                player.OpenedNpc = null;
-                await player.PlayerState.TryAdvanceToAsync(PlayerState.EnteredWorld).ConfigureAwait(false);
-                throw;
-            }
+            player.Vault = new Storage(InventoryConstants.WarehouseSize * 2, await StorageAsync(player, account, state, db, number).ConfigureAwait(false));
+            state.Chosen = number;
         }
         catch (Exception ex)
         {
@@ -98,7 +89,7 @@ internal static class Vaults
         return string.Empty;
     }
 
-    /// <summary>Whatever opened it (the NPC too): puts a game master's gear in at the first time and tells the client which one it is.</summary>
+    /// <summary>Before a vault is shown: a keeper always opens the first, the chosen one takes its place. Puts a game master's gear in at the first time and tells the client which one it is.</summary>
     public static async ValueTask BeforeShownAsync(Player player)
     {
         if (player.Vault is not { } vault || player.Account is not { } account)
@@ -107,7 +98,26 @@ internal static class Vaults
         }
 
         var number = 1;
-        if (States.TryGetValue(player, out var state) && state.Loaded.FirstOrDefault(l => ReferenceEquals(l.Value, vault.ItemStorage)) is { Value: not null } open)
+        if (States.TryGetValue(player, out var state) && state.Chosen > 1 && ReferenceEquals(vault.ItemStorage, account.Vault))
+        {
+            await state.Gate.WaitAsync().ConfigureAwait(false);
+            try
+            {
+                await using var books = await VaultStore.OpenAsync().ConfigureAwait(false);
+                vault = new Storage(InventoryConstants.WarehouseSize * 2, await StorageAsync(player, account, state, books, state.Chosen).ConfigureAwait(false));
+                player.Vault = vault;
+            }
+            catch (Exception ex)
+            {
+                player.Logger.LogError(ex, "MDx vaults: {Player} could not open {Number}, the first one opens.", player.Name, state.Chosen);
+            }
+            finally
+            {
+                state.Gate.Release();
+            }
+        }
+
+        if (state is not null && state.Loaded.FirstOrDefault(l => ReferenceEquals(l.Value, vault.ItemStorage)) is { Value: not null } open)
         {
             number = open.Key;
         }
@@ -128,6 +138,12 @@ internal static class Vaults
             player.Logger.LogError(ex, "MDx vaults: {Player}'s number {Number} was not told.", player.Name, number);
         }
     }
+
+    /// <summary>Why the account cannot have that vault; null when it can.</summary>
+    private static string? Refusal(int number, int count) =>
+        number >= 1 && number <= count ? null
+        : number is > 0 and <= Most ? $"Voce tem {count} de {Most} baus. Compre a Expansao de Bau no MD Shop e use-a para ter o /bau {count + 1}."
+        : $"Use /bau 1 ate /bau {count}.";
 
     private static async ValueTask<ItemStorage> StorageAsync(Player player, Account account, State state, NpgsqlConnection db, int number)
     {
@@ -234,6 +250,8 @@ internal static class Vaults
     private sealed class State
     {
         public SemaphoreSlim Gate { get; } = new(1);
+
+        public int Chosen { get; set; } = 1;
 
         public Dictionary<int, ItemStorage> Loaded { get; } = [];
     }

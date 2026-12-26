@@ -21,4 +21,5 @@ export default {
   'notify.cannotUseItem': 'لا يمكن استخدام هذا الغرض بهذه الطريقة',
   'notify.cannotStore': 'لا يمكن تخزين هذا الغرض',
   'notify.cannotTrade': 'لا يمكن تبادل هذا الغرض',
+  'notify.noPotion': 'ليست لديك هذه الجرعة. تبيعها Potion Girl Amy في Lorencia (127, 86).',
 } satisfies Partial<Record<keyof typeof en, string>>;

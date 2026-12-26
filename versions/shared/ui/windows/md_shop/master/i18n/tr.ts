@@ -9,7 +9,7 @@ export default {
   'master.sure': 'Emin misin? Geri dönüşü yok.',
   'master.price': 'Her seçenek, eşyanın gücüne göre 1, 2 veya 3 Master Reset tutar, en fazla 3 seçenek. Şans da seçenek sayılır.',
   'master.power': 'Yaptığın her Master Reset, harcansa da harcanmasa da, karakteri hasar, can ve kalkanda kalıcı olarak %1 güçlendirir, en fazla %50. Şu anki bonusun: %{count}.',
-  'master.gate': 'MD Shop\'ta en iyi +13 parçalar, mükemmel parçalar ve 2. seviye kanatlar jetonla yalnızca 1 ila 3 Master Reset yapmış olanlara satılır.',
+  'master.gate': 'MD Shop\'ta en iyi +10 ~ +13 parçalar, mükemmel parçalar ve 2. seviye kanatlar jetonla yalnızca 1 ila 3 Master Reset yapmış olanlara satılır.',
   'master.wings': '3. seviye kanatlar {count} Master Reset eder, en fazla 3 özellikle.',
   'master.item': 'Silah, zırh, kalkan ve kanatlar +15, yüzük ve kolyeler +4 gelir.',
   'master.pick': 'Bir eşya ve özelliklerini seç',

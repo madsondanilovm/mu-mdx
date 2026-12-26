@@ -27,5 +27,11 @@ export default {
   'mdShop.o.reflect': 'Part del dany torna a qui t\'ha colpejat.',
   'mdShop.o.ignoreDefense': 'De tant en tant un cop travessa tota la defensa.',
   'mdShop.needs': 'Calen {count} Master Resets fets',
-  'mdShop.err.need': 'Al MD Shop, les millors peces +13, les excel·lents i les ales de nivell 2 només es venen per monedes a qui ja ha fet d\'1 a 3 Master Resets.',
+  'mdShop.err.need': 'Al MD Shop, les millors peces +10 ~ +13, les excel·lents i les ales de nivell 2 només es venen per monedes a qui ja ha fet d\'1 a 3 Master Resets.',
+  'mdShop.getCoins': 'Canviar per MD Coins',
+  'mdShop.noMoney': 'Aquí no es ven res per diners: tot es compra amb Master Resets. 1 Master Reset = {coins} MD Coins.',
+  'mdShop.how': 'Fes Master Resets jugant, canvia\'ls aquí per MD Coins i compra el que vulguis. Les monedes valen per a tot el compte. La força que et va donar cada Master Reset es queda amb tu. El canvi no es pot desfer.',
+  'mdShop.ok.exchange': 'Fet! Les monedes són al teu compte.',
+  'reward.hourly': 'Cada hora en línia',
+  'mdShop.cat.zen': 'Zen',
 } satisfies Partial<Record<keyof typeof en, string>>;

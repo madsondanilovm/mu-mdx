@@ -21,4 +21,5 @@ export default {
   'notify.cannotUseItem': 'ওই আইটেম এভাবে ব্যবহার করা যায় না',
   'notify.cannotStore': 'এই আইটেম রাখা যায় না',
   'notify.cannotTrade': 'এই আইটেম লেনদেন করা যায় না',
+  'notify.noPotion': 'আপনার কাছে এই পোশন নেই। Potion Girl Amy এটি Lorencia-তে বিক্রি করে (127, 86)।',
 } satisfies Partial<Record<keyof typeof en, string>>;

@@ -27,5 +27,11 @@ export default {
   'mdShop.o.reflect': 'Kaltearen zati bat jo zaituenari itzultzen zaio.',
   'mdShop.o.ignoreDefense': 'Noizean behin kolpe batek defentsa osoa zeharkatzen du.',
   'mdShop.needs': '{count} Master Reset eginda behar dira',
-  'mdShop.err.need': 'MD Shopen, +13 pieza onenak, bikainak eta 2. mailako hegoak txanponen truke 1 eta 3 Master Reset artean egin dituenari bakarrik saltzen zaizkio.',
+  'mdShop.err.need': 'MD Shopen, +10 ~ +13 pieza onenak, bikainak eta 2. mailako hegoak txanponen truke 1 eta 3 Master Reset artean egin dituenari bakarrik saltzen zaizkio.',
+  'mdShop.getCoins': 'MD Coinsengatik trukatu',
+  'mdShop.noMoney': 'Hemen ezer ez da diruz saltzen: dena Master Resetekin erosten da. 1 Master Reset = {coins} MD Coins.',
+  'mdShop.how': 'Egin Master Resetak jolasten, trukatu hemen MD Coinsengatik eta erosi nahi duzuna. Txanponek kontu osorako balio dute. Master Reset bakoitzak emandako indarra zurekin geratzen da. Trukea behin betikoa da.',
+  'mdShop.ok.exchange': 'Eginda! Txanponak zure kontuan daude.',
+  'reward.hourly': 'Linean ordu bakoitzeko',
+  'mdShop.cat.zen': 'Zen',
 } satisfies Partial<Record<keyof typeof en, string>>;

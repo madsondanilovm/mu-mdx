@@ -34,6 +34,14 @@ export const BrandMark = () => (
   </span>
 );
 
+const ZenPile = () => (
+  <svg className="mds-crown" viewBox="0 0 64 48" aria-hidden="true">
+    {[[14, 38], [32, 40], [50, 38], [23, 30], [41, 30], [32, 20]].map(([x, y]) => (
+      <g key={`${x}-${y}`}><ellipse cx={x} cy={y + 3} rx="11" ry="5" fill="#8d5312" /><ellipse cx={x} cy={y} rx="11" ry="5" fill="#f0c050" stroke="#fff0b4" /></g>
+    ))}
+  </svg>
+);
+
 const Crown = () => (
   <svg className="mds-crown" viewBox="0 0 64 48" aria-hidden="true">
     <path d="M6 40 2 12l16 12L32 4l14 20 16-12-4 28z" fill="url(#mds-coin-face)" stroke="#5b3208" strokeWidth="2" strokeLinejoin="round" />
@@ -45,13 +53,14 @@ const Crown = () => (
 /** What a product is called: the game's own name for the item, with its colour and level. */
 export function productName(product: ShopProduct): string {
   const item = shopItem(product);
+  if (product.zen) return `${number(product.zen * 1_000_000)} Zen`;
   return item ? itemDisplayName(item) : t('mdShop.vipName', { count: product.days });
 }
 
 export function Picture({ product, spin = false, item = shopItem(product) }: { product: ShopProduct; spin?: boolean; item?: Item | null }): ReactNode {
   return (
     <span className={`mds-picture${product.variant ? ` is-${product.variant}` : ''}`}>
-      {item ? <ItemIcon item={item} spin={spin} /> : <Crown />}
+      {item ? <ItemIcon item={item} spin={spin} /> : product.zen ? <ZenPile /> : <Crown />}
     </span>
   );
 }

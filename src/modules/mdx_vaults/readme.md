@@ -6,7 +6,7 @@ and four expansions of 32 squares a character. The rules, `/bau` and the two ite
 
 ## Public API
 - `vaults`: the observable state (`count`, `open`).
-- `openVault(number)`: what `/bau <number>` does, from the arrows on the window.
+- `openVault(number)`: another vault in place of the open one, from the arrows on the window. `/bau <number>` only chooses which one the keepers open.
 - `MOST_VAULTS`, `MOST_EXTENSIONS`.
 
 ## How it works

@@ -398,9 +398,9 @@ export default {
   'options.help.fidelity':
     'Clàssic és el client original, tal qual. Millorat i Ultra activen les millores de sota; si en canvies una, el predefinit passa a Personalitzat.',
   'options.section.improvements': 'Millores',
-  'options.autoManaPotion': 'Poció de manà automàtica',
-  'options.help.autoManaPotion':
-    'Beu la poció de manà més gran de la bossa quan el manà baixa d\'una desena part, com a màxim una per segon. Només als servidors que ho permeten.',
+  'options.autoPotion': 'Pocions automàtiques',
+  'options.help.autoPotion':
+    'Beu sol la poció més gran de la bossa: vida per sota de la meitat, mana per sota d\'un cinquè, escut (SD) per sota d\'un terç. No beu amb botiga, bagul o intercanvi oberts. Només en servidors que ho permeten.',
   'options.needs.server': 'Aquest servidor no ho permet.',
   'options.autoQuiver': 'Buirac automàtic',
   'options.help.autoQuiver':

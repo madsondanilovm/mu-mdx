@@ -16,9 +16,9 @@ using MUnique.OpenMU.GameLogic.PlugIns.ChatCommands;
 using MUnique.OpenMU.Persistence;
 using MUnique.OpenMU.PlugIns;
 
-/// <summary>`/bau` says how many vaults the account has, `/bau 3` opens the third.</summary>
+/// <summary>`/bau` says how many vaults the account has, `/bau 3` chooses the third: it opens at a vault keeper.</summary>
 [PlugIn]
-[Display(Name = "MDx vaults command", Description = "/bau: how many vaults one has; /bau 1 to /bau 50 opens one.")]
+[Display(Name = "MDx vaults command", Description = "/bau: how many vaults one has; /bau 1 to /bau 50 chooses the one the vault keepers open.")]
 [Guid("0b5b2a17-9c3e-4c8f-8c0b-5d1e2f7a6b31")]
 public class VaultCommand : IChatCommandPlugIn
 {
@@ -41,7 +41,7 @@ public class VaultCommand : IChatCommandPlugIn
         {
             await using var db = await VaultStore.OpenAsync().ConfigureAwait(false);
             var count = await Vaults.CountAsync(player, db).ConfigureAwait(false);
-            await player.ShowBlueMessageAsync(count == 1 ? $"Voce tem 1 de {Vaults.Most} baus: abra com /bau 1." : $"Voce tem {count} de {Vaults.Most} baus: abra com /bau 1 ate /bau {count}.").ConfigureAwait(false);
+            await player.ShowBlueMessageAsync(count == 1 ? $"Voce tem 1 de {Vaults.Most} baus: fale com o guarda do bau para abrir." : $"Voce tem {count} de {Vaults.Most} baus: escolha com /bau 1 ate /bau {count} e fale com o guarda do bau.").ConfigureAwait(false);
             if (count < Vaults.Most)
             {
                 await player.ShowBlueMessageAsync("Quer mais? Compre a Expansao de Bau no MD Shop e use o item.").ConfigureAwait(false);
@@ -50,10 +50,7 @@ public class VaultCommand : IChatCommandPlugIn
             return;
         }
 
-        if (await Vaults.OpenAsync(player, int.TryParse(words[1], out var number) ? number : 0).ConfigureAwait(false) is { Length: > 0 } reason)
-        {
-            await player.ShowBlueMessageAsync(reason).ConfigureAwait(false);
-        }
+        await player.ShowBlueMessageAsync(await Vaults.ChooseAsync(player, int.TryParse(words[1], out var number) ? number : 0).ConfigureAwait(false)).ConfigureAwait(false);
     }
 }
 
@@ -155,7 +152,7 @@ public sealed class VaultExpansionConsumeHandler : BaseConsumeHandlerPlugIn
 
         await this.ConsumeSourceItemAsync(player, item).ConfigureAwait(false);
         await Vaults.SayAsync(player, new { vaults = count }).ConfigureAwait(false);
-        await player.ShowBlueMessageAsync($"Bau novo! Agora voce tem {count}: abra com /bau {count}.").ConfigureAwait(false);
+        await player.ShowBlueMessageAsync($"Bau novo! Agora voce tem {count}: escolha com /bau {count} e fale com o guarda do bau.").ConfigureAwait(false);
         return true;
     }
 }

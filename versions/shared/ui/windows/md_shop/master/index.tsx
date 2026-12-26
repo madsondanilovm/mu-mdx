@@ -66,7 +66,7 @@ const Choice = observer(({ reward }: { reward: Reward }) => {
     setSure(false);
     setOptions(options.includes(option) ? options.filter(o => o !== option) : [...options, option]);
   };
-  const lines: [RewardOption, string, string][] = gearOptions(reward, reward.wing).map(([n, text, help]) => [`${n}` as RewardOption, text, help]);
+  const lines: [RewardOption, string, string][] = gearOptions(reward, reward.wing ? 'third' : null).map(([n, text, help]) => [`${n}` as RewardOption, text, help]);
   if (reward.luck) lines.push(['luck', t('master.luck'), `${t('item.luckSoul')} · ${t('item.luckCritical')}`]);
   const item = itemOf(reward, options);
   return (
