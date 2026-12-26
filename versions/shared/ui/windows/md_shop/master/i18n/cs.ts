@@ -3,7 +3,7 @@ import type en from './en';
 export default {
   'master.saved': 'Nastřádané Master Resety',
   'master.total': 'Celkem provedeno: {count}',
-  'master.need': 'Vyžaduje {resets} resetů, úroveň {level}, {zen} zenu a žádné PK. Resety, úroveň a body se vrátí na začátek. Předměty, kouzla, povolání a Master Level zůstanou.',
+  'master.need': 'Každých 50 resetů má hodnotu 1 Master Resetu. Další vyžaduje celkem {resets} resetů, úroveň {level}, {zen} zenu a žádné PK. Vrátíš se na úroveň 1, ale resety, body, předměty, kouzla, třída i Master Level ti zůstanou.',
   'master.now': 'Tvé resety: {resets} z {max}',
   'master.do': 'Provést Master Reset',
   'master.sure': 'Opravdu? Není cesty zpět.',

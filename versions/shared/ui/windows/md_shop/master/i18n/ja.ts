@@ -3,7 +3,7 @@ import type en from './en';
 export default {
   'master.saved': '貯まったマスターリセット',
   'master.total': '合計回数：{count}',
-  'master.need': 'リセット {resets} 回、レベル {level}、{zen} ゼン、PK なしが必要です。リセット回数、レベル、ポイントは最初に戻ります。アイテム、魔法、クラス、マスターレベルは残ります。',
+  'master.need': '50リセットごとにMaster Reset 1回分になります。次は累計{resets}リセット、レベル{level}、{zen}ゼンが必要で、PK状態ではできません。レベル1に戻りますが、リセット数、ポイント、アイテム、魔法、クラス、Master Levelは残ります。',
   'master.now': 'あなたのリセット：{resets} / {max}',
   'master.do': 'マスターリセットをする',
   'master.sure': '本当によろしいですか？元に戻せません。',

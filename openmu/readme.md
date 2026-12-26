@@ -122,8 +122,11 @@ in the shop (`mu_plugins.shop_setting`), to the account. The first prices are ma
 - VIP adds 0.5 to `BonusExperienceRate`: 50% more experience.
 - `MdxOwner`: the account with the game master character `MU_OWNER` (default `MD`) pays nothing and sets prices.
 
-Master Reset (`GameLogic/MdxMaster/`, client half `src/modules/mdx_master`): at the reset limit and level, for a
-billion zen, a character trades all its resets for one Master Reset (`/masterreset` twice, or the MD Shop's page).
+Resets have no end (`sql/mdx_reset.sql`, 10 million zen each). A character has 120000 points at most (`MdxStatLimitPlugIn`):
+from there `MdxResets` leaves them where they are and a reset only counts.
+
+Master Reset (`GameLogic/MdxMaster/`, client half `src/modules/mdx_master`): every 50 resets are worth one, for a
+billion zen and the way back to level 1; the resets go on counting and the points stay (`/masterreset` twice, or the MD Shop's page).
 They add up per character and buy equipment there: one per option, three options at most, luck being one; third wings
 cost ten. Those are the first prices, the owner sets each item's in the MD Shop. Pieces come at the highest level their item has, +15 at most. The constants are at the top of `MasterResetPlugIn`.
 
@@ -131,7 +134,7 @@ cost ten. Those are the first prices, the owner sets each item's in the MD Shop.
 - `Rewards`: the MD Shop's weapons, armors and jewelry that can be excellent (so nothing that needs level 380), whether
   or not they are for sale there, plus the third wings.
 - `mu_plugins.master_reset` keeps `done` and `available`; `pending` marks one under way, settled at the next question by
-  whether the character was saved reset. `master_reward` has a line for each item handed over; a failed one is refunded.
+  whether the character was saved at a low level. `master_reward` has a line for each item handed over; a failed one is refunded.
 
 Online reward (`GameLogic/Rewards/`, client half `src/modules/mdx_rewards`): each full hour in the world a Jewel of Bless and
 `HourCoins` MD Coins, ten hours in a week a feather. The server counts the time from the client's pulses.

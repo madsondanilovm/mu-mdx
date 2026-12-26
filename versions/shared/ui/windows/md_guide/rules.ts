@@ -1,10 +1,10 @@
 /** The server's numbers the guide quotes. `rules.test.ts` reads them back from the server's own files. */
-export const RESET = { level: 400, zen: 10_000_000, points: 500, max: 50 } as const;
-export const MASTER = { monster: 95, max: 200 } as const;
+export const RESET = { level: 400, zen: 10_000_000, points: 500, most: 120_000 } as const;
+export const MASTER = { monster: 95, max: 200, resets: 50 } as const;
 export const BUFF_LEVEL = 220;
 export const PK_CLEAR_ZEN = 100_000_000;
 /** Resets the cost table shows. */
-export const RESET_ROWS = [1, 2, 5, 10, 20, 30, 40, 50] as const;
+export const RESET_ROWS = [1, 10, 25, 50, 100, 150, 200, 240] as const;
 
 /**
  * Where to level, easiest first: the hero's levels, the map (`/move` names), the level its first warp asks

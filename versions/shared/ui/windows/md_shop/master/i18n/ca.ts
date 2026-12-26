@@ -3,7 +3,7 @@ import type en from './en';
 export default {
   'master.saved': 'Master Resets acumulats',
   'master.total': 'Fets en total: {count}',
-  'master.need': 'Demana {resets} resets, nivell {level}, {zen} de zen i no tenir PK. Els resets, el nivell i els punts tornen a l\'inici. Conserves objectes, màgies, classe i Master Level.',
+  'master.need': 'Cada 50 resets valen 1 Master Reset. El pròxim demana {resets} resets en total, nivell {level}, {zen} de zen i estar sense PK. Tornes al nivell 1, però conserves els resets, punts, objectes, màgies, classe i Master Level.',
   'master.now': 'Els teus resets: {resets} de {max}',
   'master.do': 'Fer el Master Reset',
   'master.sure': 'N\'estàs segur? No hi ha marxa enrere.',

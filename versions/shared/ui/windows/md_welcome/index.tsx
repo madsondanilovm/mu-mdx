@@ -9,9 +9,10 @@ import { uiClick } from '@/controllers/sound/sfx';
 import { i18n, t, type TextKey } from '@/i18n';
 import { closeWelcome, WELCOME_WINDOW } from '@/modules/mdx_starter/starter';
 import { HOUR_COINS } from '@/modules/mdx_rewards/rewards';
+import { MASTER_RESET } from '@/modules/mdx_master/master';
 import { MASTER_COINS } from '@/modules/mdx_shop/shop';
 import { DiscordButton } from '../_shared/discord_button';
-import { BUFF_LEVEL, RESET } from '../md_guide/rules';
+import { BUFF_LEVEL, MASTER, RESET } from '../md_guide/rules';
 
 const WIDTH = 640;
 const HEIGHT = 540;
@@ -19,6 +20,7 @@ const HEIGHT = 540;
 const MOBILE_LAYER = 1200;
 
 const key = (action: KeyAction): string => keyLabel(KeyBindings[action]);
+const number = (value: number): string => value.toLocaleString(document.documentElement.lang || undefined);
 const list = (...lines: string[]): ReactNode => <ol>{lines.map(line => <li key={line}>{line}</li>)}</ol>;
 
 /** The guide's own lines, only the few a first character needs. */
@@ -35,8 +37,8 @@ const TABS: readonly { title: TextKey | 'Discord'; body: () => ReactNode }[] = [
     title: 'guide.s.shop',
     body: () => (
       <>
-        <p className="welcome-rule">{t('mdShop.noMoney', { coins: MASTER_COINS.toLocaleString(document.documentElement.lang || undefined) })}</p>
-        {list(t('guide.kit'), t('guide.masterReset', { max: RESET.max, level: RESET.level }), t('mdShop.how'), t('guide.pay'), t('guide.online', { coins: HOUR_COINS }))}
+        <p className="welcome-rule">{t('mdShop.noMoney', { coins: number(MASTER_COINS) })}</p>
+        {list(t('guide.kit'), t('guide.masterReset', { max: MASTER.resets, level: RESET.level, zen: number(MASTER_RESET.zen) }), t('mdShop.how'), t('guide.pay'), t('guide.online', { coins: HOUR_COINS }))}
       </>
     ),
   },

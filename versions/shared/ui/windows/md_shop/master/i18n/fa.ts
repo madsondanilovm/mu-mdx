@@ -3,7 +3,7 @@ import type en from './en';
 export default {
   'master.saved': 'Master Reset های جمع‌شده',
   'master.total': 'کل انجام‌شده: {count}',
-  'master.need': 'به {resets} ریست، لول {level}، {zen} زن و نداشتن PK نیاز دارد. ریست‌ها، لول و امتیازها به آغاز برمی‌گردند. آیتم‌ها، جادوها، کلاس و Master Level می‌مانند.',
+  'master.need': 'هر 50 ریست برابر با 1 Master Reset است. بعدی در مجموع {resets} ریست، سطح {level}، {zen} زن و نداشتن PK می‌خواهد. به سطح 1 برمی‌گردی، اما ریست‌ها، امتیازها، آیتم‌ها، جادوها، کلاس و Master Level می‌مانند.',
   'master.now': 'ریست‌های تو: {resets} از {max}',
   'master.do': 'انجام Master Reset',
   'master.sure': 'مطمئنی؟ راه برگشتی نیست.',

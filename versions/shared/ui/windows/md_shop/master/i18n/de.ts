@@ -3,7 +3,7 @@ import type en from './en';
 export default {
   'master.saved': 'Gesammelte Master Resets',
   'master.total': 'Insgesamt gemacht: {count}',
-  'master.need': 'Verlangt {resets} Resets, Stufe {level}, {zen} Zen und keinen PK. Resets, Stufe und Punkte beginnen von vorn. Gegenstände, Zauber, Klasse und Master Level bleiben.',
+  'master.need': 'Je 50 Resets sind 1 Master Reset wert. Dein nächster braucht insgesamt {resets} Resets, Level {level}, {zen} Zen und keinen PK. Du kehrst auf Level 1 zurück, behältst aber Resets, Punkte, Gegenstände, Zauber, Klasse und Master Level.',
   'master.now': 'Deine Resets: {resets} von {max}',
   'master.do': 'Master Reset machen',
   'master.sure': 'Bist du sicher? Es gibt kein Zurück.',

@@ -3,7 +3,7 @@ import type en from './en';
 export default {
   'master.saved': 'জমা Master Reset',
   'master.total': 'মোট করা হয়েছে: {count}',
-  'master.need': '{resets}টি রিসেট, লেভেল {level}, {zen} জেন এবং PK না থাকা দরকার। রিসেট, লেভেল ও পয়েন্ট শুরুতে ফিরে যায়। জিনিস, জাদু, ক্লাস ও Master Level থাকে।',
+  'master.need': 'প্রতি 50টি রিসেট 1টি Master Reset-এর সমান। পরেরটির জন্য মোট {resets}টি রিসেট, লেভেল {level}, {zen} জেন এবং PK ছাড়া থাকা দরকার। আপনি লেভেল 1-এ ফিরবেন, কিন্তু রিসেট, পয়েন্ট, আইটেম, জাদু, ক্লাস ও Master Level থেকে যাবে।',
   'master.now': 'আপনার রিসেট: {max}টির মধ্যে {resets}টি',
   'master.do': 'Master Reset করুন',
   'master.sure': 'আপনি কি নিশ্চিত? ফেরার পথ নেই।',

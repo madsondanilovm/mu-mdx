@@ -3,7 +3,7 @@ import type en from './en';
 export default {
   'master.saved': 'Master Reset المتجمعة',
   'master.total': 'المجموع المنجز: {count}',
-  'master.need': 'يتطلب {resets} إعادة ضبط والمستوى {level} و {zen} زن وعدم وجود PK. تعود مرات إعادة الضبط والمستوى والنقاط إلى البداية. تبقى الأغراض والسحر والفئة و Master Level.',
+  'master.need': 'كل 50 ريسيت تساوي 1 Master Reset. التالي يحتاج إلى {resets} ريسيت إجمالاً، والمستوى {level}، و{zen} زين، ومن دون PK. تعود إلى المستوى 1، لكن تبقى لك الريسيتات والنقاط والأغراض والتعاويذ والفئة وMaster Level.',
   'master.now': 'مرات إعادة الضبط لديك: {resets} من {max}',
   'master.do': 'قم بـ Master Reset',
   'master.sure': 'هل أنت متأكد؟ لا رجعة في ذلك.',

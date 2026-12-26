@@ -3,7 +3,7 @@ import type en from './en';
 export default {
   'master.saved': 'Sakupljeni Master Reseti',
   'master.total': 'Ukupno urađeno: {count}',
-  'master.need': 'Traži {resets} reseta, nivo {level}, {zen} zena i da nemaš PK. Reseti, nivo i poeni se vraćaju na početak. Predmeti, čarolije, klasa i Master Level ostaju.',
+  'master.need': 'Svakih 50 resetova vredi 1 Master Reset. Sledeći traži ukupno {resets} resetova, nivo {level}, {zen} zena i da nemaš PK. Vraćaš se na nivo 1, ali zadržavaš resetove, poene, predmete, magije, klasu i Master Level.',
   'master.now': 'Tvoji reseti: {resets} od {max}',
   'master.do': 'Uradi Master Reset',
   'master.sure': 'Da li si siguran? Nema povratka.',

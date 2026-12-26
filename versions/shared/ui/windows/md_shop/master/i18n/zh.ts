@@ -3,7 +3,7 @@ import type en from './en';
 export default {
   'master.saved': '累积的大师转生',
   'master.total': '总共完成：{count}',
-  'master.need': '需要 {resets} 次转生、{level} 级、{zen} 金币且没有 PK。转生次数、等级和点数回到起点。物品、魔法、职业和大师等级保留。',
+  'master.need': '每50次重置可换1次Master Reset。下一次需要累计{resets}次重置、{level}级、{zen}金币，并且没有PK。你会回到1级，但重置次数、点数、物品、魔法、职业和Master Level都会保留。',
   'master.now': '你的转生：{resets} / {max}',
   'master.do': '进行大师转生',
   'master.sure': '确定吗？无法撤销。',

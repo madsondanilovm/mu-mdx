@@ -1,7 +1,7 @@
 const en = {
   'master.saved': 'Saved Master Resets',
   'master.total': 'Done in all: {count}',
-  'master.need': 'Needs {resets} resets, level {level}, {zen} zen and no PK. Your resets, level and points go back to the start. Items, spells, class and Master Level stay.',
+  'master.need': 'Every 50 resets are worth 1 Master Reset. Your next one needs {resets} resets in all, level {level}, {zen} zen and no PK. You go back to level 1, but your resets, points, items, spells, class and Master Level stay.',
   'master.now': 'Your resets: {resets} of {max}',
   'master.do': 'Do the Master Reset',
   'master.sure': 'Are you sure? There is no way back.',

@@ -3,7 +3,7 @@ import type en from './en';
 export default {
   'master.saved': 'Biriken Master Reset',
   'master.total': 'Toplam yapılan: {count}',
-  'master.need': '{resets} reset, {level}. seviye, {zen} zen ve PK olmaması gerekir. Resetlerin, seviyen ve puanların başa döner. Eşyalar, büyüler, sınıf ve Master Level kalır.',
+  'master.need': 'Her 50 reset 1 Master Reset değerindedir. Sıradaki için toplam {resets} reset, {level}. seviye, {zen} zen gerekir ve PK olmamalısın. 1. seviyeye dönersin ama resetlerin, puanların, eşyaların, büyülerin, sınıfın ve Master Level’ın kalır.',
   'master.now': 'Resetlerin: {resets} / {max}',
   'master.do': 'Master Reset yap',
   'master.sure': 'Emin misin? Geri dönüşü yok.',

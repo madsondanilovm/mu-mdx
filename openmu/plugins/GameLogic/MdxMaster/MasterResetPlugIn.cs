@@ -24,13 +24,13 @@ using MUnique.OpenMU.PlugIns;
 using Npgsql;
 
 /// <summary>
-/// Master Reset: a character trades all its resets for one, saves them up and swaps them for equipment of its
-/// choice. One option costs one, three (the most) cost three; third wings cost ten. Luck is an option like any other.
+/// Master Reset: every <see cref="Resets"/> resets a character did are worth one, for its level and zen; the resets go on
+/// counting and the points stay. It saves them up and swaps them for equipment of its choice. One option costs one, three (the most) cost three; third wings cost ten. Luck is an option like any other.
 /// Those are the first prices: the owner sets each piece's in the MD Shop.
 /// The client half is `src/modules/mdx_master`.
 /// </summary>
 [PlugIn]
-[Display(Name = "MDx Master Reset", Description = "Trades all resets for a Master Reset, and Master Resets for equipment.")]
+[Display(Name = "MDx Master Reset", Description = "A Master Reset for every 50 resets, and equipment for Master Resets.")]
 [Guid("4f0a8a52-6b7e-4d0a-8c39-2e5d7b91c6a4")]
 public sealed class MasterResetPlugIn : IModulePacketPlugIn
 {
@@ -40,8 +40,8 @@ public sealed class MasterResetPlugIn : IModulePacketPlugIn
     internal const int MaxOptions = 3;
     internal const byte ItemLevel = 15;
 
-    /// <summary>Resets it takes where the reset rules name no limit.</summary>
-    private const int DefaultResets = 50;
+    /// <summary>Resets each Master Reset takes, counted once.</summary>
+    internal const int Resets = 50;
     private const string Luck = "luck";
 
     private static readonly ConditionalWeakTable<Player, SemaphoreSlim> Gates = new();
@@ -111,12 +111,12 @@ public sealed class MasterResetPlugIn : IModulePacketPlugIn
         await gate.WaitAsync().ConfigureAwait(false);
         try
         {
-            if (Missing(player) is { Length: > 0 } missing)
+            await using var db = await MasterStore.OpenAsync().ConfigureAwait(false);
+            if (Missing(player, (await MasterStore.ReadAsync(db, known.Id).ConfigureAwait(false)).Done) is { Length: > 0 } missing)
             {
                 return missing;
             }
 
-            await using var db = await MasterStore.OpenAsync().ConfigureAwait(false);
             await MasterStore.BeginAsync(db, known.Id, account.Id).ConfigureAwait(false);
             if (!player.TryRemoveMoney(Zen))
             {
@@ -124,25 +124,7 @@ public sealed class MasterResetPlugIn : IModulePacketPlugIn
                 return "zen";
             }
 
-            var character = player.SelectedCharacter!;
-            player.Attributes![Stats.Resets] = 0;
-            player.Attributes[Stats.Level] = 1;
-            character.Experience = 0;
-            character.LevelUpPoints = 0;
-            foreach (var stat in character.CharacterClass!.StatAttributes.Where(s => s.IncreasableByPlayer))
-            {
-                player.Attributes[stat.Attribute] = stat.BaseValue;
-            }
-
-            // Home, as OpenMU's own reset: no level 1 wakes up on the hardest map.
-            if (character.CharacterClass.HomeMap is { } home
-                && await player.GameContext.GetMapAsync((ushort)home.Number).ConfigureAwait(false) is { SafeZoneSpawnGate: { } gateHome })
-            {
-                character.PositionX = (byte)Rand.NextInt(gateHome.X1, gateHome.X2);
-                character.PositionY = (byte)Rand.NextInt(gateHome.Y1, gateHome.Y2);
-                character.CurrentMap = gateHome.Map;
-            }
-
+            await MdxResets.StartAgainAsync(player, 1).ConfigureAwait(false);
             if (await player.SaveProgressAsync().ConfigureAwait(false))
             {
                 await MasterStore.SettleAsync(db, known.Id, true).ConfigureAwait(false);
@@ -164,23 +146,21 @@ public sealed class MasterResetPlugIn : IModulePacketPlugIn
     }
 
     /// <summary>What the player still lacks for a Master Reset; empty when nothing.</summary>
-    internal static string Missing(Player player)
+    internal static string Missing(Player player, int done)
     {
-        var (resets, level) = Rules(player);
         return player.Attributes is not { } attributes || player.SelectedCharacter is not { } character ? "failed"
-            : (int)attributes[Stats.Resets] < resets ? "resets"
-            : player.Level < level ? "level"
+            : (int)attributes[Stats.Resets] < Need(done) ? "resets"
+            : player.Level < Level(player) ? "level"
             : character.PlayerKillCount > 0 || character.State > HeroState.Normal ? "pk"
             : player.Money < Zen ? "zen"
             : player.PlayerState.CurrentState != PlayerState.EnteredWorld || player.CurrentMiniGame is not null ? "busy"
             : string.Empty;
     }
 
-    internal static (int Resets, int Level) Rules(Player player)
-    {
-        var rules = player.GameContext.FeaturePlugIns.GetPlugIn<ResetFeaturePlugIn>()?.Configuration;
-        return (rules?.ResetLimit is > 0 and var limit ? limit : DefaultResets, rules?.RequiredLevel ?? 400);
-    }
+    /// <summary>Resets the next Master Reset takes, all the character ever did.</summary>
+    internal static int Need(int done) => (done + 1) * Resets;
+
+    internal static int Level(Player player) => player.GameContext.FeaturePlugIns.GetPlugIn<ResetFeaturePlugIn>()?.Configuration?.RequiredLevel ?? 400;
 
     private static async ValueTask SendStateAsync(Player player, string result)
     {
@@ -189,13 +169,12 @@ public sealed class MasterResetPlugIn : IModulePacketPlugIn
             return;
         }
 
-        var (resets, level) = Rules(player);
         await using var db = await MasterStore.OpenAsync().ConfigureAwait(false);
         var gate = Gates.GetValue(player, _ => new SemaphoreSlim(1));
         await gate.WaitAsync().ConfigureAwait(false);
         try
         {
-            await MasterStore.SettleAsync(db, known.Id, (int)attributes[Stats.Resets] < resets).ConfigureAwait(false);
+            await MasterStore.SettleAsync(db, known.Id, player.Level < Level(player)).ConfigureAwait(false);
         }
         finally
         {
@@ -203,7 +182,7 @@ public sealed class MasterResetPlugIn : IModulePacketPlugIn
         }
 
         var (done, available) = await MasterStore.ReadAsync(db, known.Id).ConfigureAwait(false);
-        await SendAsync(player, new { op = "state", done, available, resets = (int)attributes[Stats.Resets], need = resets, level, zen = Zen, missing = Missing(player), result }).ConfigureAwait(false);
+        await SendAsync(player, new { op = "state", done, available, resets = (int)attributes[Stats.Resets], need = Need(done), level = Level(player), zen = Zen, missing = Missing(player, done), result }).ConfigureAwait(false);
     }
 
     private static async ValueTask<string> ClaimAsync(Player player, JsonElement ask)
@@ -330,11 +309,18 @@ internal class MasterResetCommand : IChatCommandPlugIn
     /// <inheritdoc />
     public async ValueTask HandleCommandAsync(Player player, string command)
     {
-        var missing = MasterResetPlugIn.Missing(player);
+        var done = 0;
+        if (player.SelectedCharacter is IIdentifiable known)
+        {
+            await using var db = await MasterStore.OpenAsync().ConfigureAwait(false);
+            (done, _) = await MasterStore.ReadAsync(db, known.Id).ConfigureAwait(false);
+        }
+
+        var missing = MasterResetPlugIn.Missing(player, done);
         if (missing.Length == 0 && !(Asked.TryGetValue(player, out var at) && DateTime.UtcNow - (DateTime)at < ConfirmTime))
         {
             Asked.AddOrUpdate(player, DateTime.UtcNow);
-            await player.ShowBlueMessageAsync("Master Reset: zera seus resets, nivel e pontos. Digite /masterreset de novo em 20s para confirmar.").ConfigureAwait(false);
+            await player.ShowBlueMessageAsync("Master Reset: volta ao nivel 1; seus resets e pontos ficam. Digite /masterreset de novo em 20s para confirmar.").ConfigureAwait(false);
             return;
         }
 
@@ -344,10 +330,9 @@ internal class MasterResetCommand : IChatCommandPlugIn
             missing = await MasterResetPlugIn.ResetAsync(player).ConfigureAwait(false);
         }
 
-        var (resets, level) = MasterResetPlugIn.Rules(player);
         if (missing.Length > 0)
         {
-            await player.ShowBlueMessageAsync($"Master Reset: precisa de {resets} resets, nivel {level}, 1 bilhao de zen, sem PK e sem janelas abertas.").ConfigureAwait(false);
+            await player.ShowBlueMessageAsync($"Master Reset: precisa de {MasterResetPlugIn.Need(done)} resets, nivel {MasterResetPlugIn.Level(player)}, 1 bilhao de zen, sem PK e sem janelas abertas.").ConfigureAwait(false);
         }
     }
 }

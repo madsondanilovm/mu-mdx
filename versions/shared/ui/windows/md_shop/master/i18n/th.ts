@@ -3,7 +3,7 @@ import type en from './en';
 export default {
   'master.saved': 'Master Reset ที่สะสมไว้',
   'master.total': 'ทำไปทั้งหมด: {count}',
-  'master.need': 'ต้องมี {resets} รีเซ็ต เลเวล {level} {zen} เซน และไม่ติด PK จำนวนรีเซ็ต เลเวล และแต้มจะกลับไปเริ่มต้น ไอเทม เวทมนตร์ คลาส และ Master Level ยังอยู่',
+  'master.need': 'ทุก 50 รีเซ็ตมีค่าเท่ากับ 1 Master Reset ครั้งต่อไปต้องมีรวม {resets} รีเซ็ต เลเวล {level} เซน {zen} และไม่ติด PK คุณจะกลับไปเลเวล 1 แต่รีเซ็ต แต้ม ไอเทม เวทมนตร์ คลาส และ Master Level ยังอยู่',
   'master.now': 'รีเซ็ตของคุณ: {resets} จาก {max}',
   'master.do': 'ทำ Master Reset',
   'master.sure': 'แน่ใจหรือไม่ ย้อนกลับไม่ได้',
