@@ -28,19 +28,22 @@ public class MdxPvpBalancePlugIn : IPlayerStateChangedPlugIn
     private const float DefenseRate = 0.5f;
     private const float Defense = 1f / 6;
 
+    /// <summary>The points 50 resets give. OpenMU multiplies the stats of some classes with each other: past this the others need more.</summary>
+    private const float Lifetime = 28000;
+
     /// <summary>
     /// By class family (class number / 4), DW DK Elf MG DL Summoner RF: OpenMU's own rates by agility, the damage we add for
-    /// each point of the stats the class fights with, and those. A build of all energy is a support: its buffs are its strength.
+    /// each point of the stats the class fights with, for each point past <see cref="Lifetime"/>, and those stats. A build of all energy is a support: its buffs are its strength.
     /// </summary>
-    private static readonly (float AttackRate, float DefenseRate, float Defense, float Damage, AttributeDefinition[] Fights)[] Families =
+    private static readonly (float AttackRate, float DefenseRate, float Defense, float Damage, float Extra, AttributeDefinition[] Fights)[] Families =
     [
-        (4f, 0.25f, 1f / 8, 0.08f, [Stats.TotalAgility, Stats.TotalEnergy]),
-        (4.5f, 0.5f, 1f / 6, 0.44f, [Stats.TotalStrength, Stats.TotalAgility]),
-        (0.6f, 0.1f, 1f / 20, 0f, [Stats.TotalStrength, Stats.TotalAgility]),
-        (3.5f, 0.25f, 1f / 10, 0.16f, [Stats.TotalStrength, Stats.TotalAgility]),
-        (4f, 0.5f, 1f / 14, 0.31f, [Stats.TotalStrength, Stats.TotalAgility, Stats.TotalLeadership]),
-        (3.5f, 0.5f, 1f / 6, 0.37f, [Stats.TotalAgility, Stats.TotalEnergy]),
-        (3.6f, 0.2f, 1f / 16, 0.08f, [Stats.TotalStrength, Stats.TotalAgility, Stats.TotalVitality]),
+        (4f, 0.25f, 1f / 8, 0.08f, 1.5f, [Stats.TotalAgility, Stats.TotalEnergy]),
+        (4.5f, 0.5f, 1f / 6, 0.44f, 2.5f, [Stats.TotalStrength, Stats.TotalAgility]),
+        (0.6f, 0.1f, 1f / 20, 0f, 1.0f, [Stats.TotalStrength, Stats.TotalAgility]),
+        (3.5f, 0.25f, 1f / 10, 0.16f, 1.8f, [Stats.TotalStrength, Stats.TotalAgility]),
+        (4f, 0.5f, 1f / 14, 0.31f, 0.7f, [Stats.TotalStrength, Stats.TotalAgility, Stats.TotalLeadership]),
+        (3.5f, 0.5f, 1f / 6, 0.37f, 2.6f, [Stats.TotalAgility, Stats.TotalEnergy]),
+        (3.6f, 0.2f, 1f / 16, 0.08f, 0.9f, [Stats.TotalStrength, Stats.TotalAgility, Stats.TotalVitality]),
     ];
 
     private static readonly AttributeDefinition[] Points = [Stats.TotalStrength, Stats.TotalAgility, Stats.TotalVitality, Stats.TotalEnergy, Stats.TotalLeadership];
@@ -53,7 +56,7 @@ public class MdxPvpBalancePlugIn : IPlayerStateChangedPlugIn
             return;
         }
 
-        var (_, _, _, damage, fights) = Families[characterClass.Number >> 2];
+        var (_, _, _, damage, extra, fights) = Families[characterClass.Number >> 2];
         foreach (var stat in fights)
         {
             Add(attributes, Stats.FinalDamageIncreasePvp, stat, damage * share);
@@ -63,6 +66,20 @@ public class MdxPvpBalancePlugIn : IPlayerStateChangedPlugIn
         {
             Add(attributes, Stats.MaximumShield, point, Shield * share);
         }
+
+        if (extra <= 0)
+        {
+            return;
+        }
+
+        var past = new SimpleElement(Past(), AggregateType.AddRaw);
+        attributes.AddElement(past, Stats.FinalDamageIncreasePvp);
+        foreach (var point in Points)
+        {
+            attributes.GetOrCreateAttribute(point).ValueChanged += (_, _) => past.Value = Past();
+        }
+
+        float Past() => Math.Max(0, Points.Sum(point => attributes[point]) - Lifetime) * extra * share;
     }
 
     /// <inheritdoc />
