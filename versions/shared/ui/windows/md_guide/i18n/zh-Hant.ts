@@ -68,7 +68,7 @@ export default {
   'guide.sup.sum': '狂暴和傷害反射更強',
   'guide.sup.rf': '為隊友提高體力和閃避',
   'guide.sup.dl': '為隊友提高爆擊傷害',
-  'guide.pvpTime': '沒有人會被一擊殺死：另一名玩家每秒最多奪走你生命和護盾總量的10%。',
+  'guide.pvpTime': '沒有人會被一擊殺死：另一名玩家每秒最多奪走你生命和護盾總量的15%。',
   'guide.pvpPots': '護盾（SD）先掉。要不停地交替喝生命藥水和SD藥水：SD藥水每次只恢復1%，只能爭取時間。在正確的距離使用正確的魔法。',
   'guide.arenaMap': 'Arena：所有圍欄場地都已開放，共有{count}個組隊刷怪點，適合{from}到{to}級。在那裡死亡會在入口復活，入口是安全區。',
   'guide.potions': 'Lorencia的藥水商人出售250瓶裝：生命、魔法、解毒劑和SD。',

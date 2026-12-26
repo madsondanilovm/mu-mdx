@@ -22,6 +22,10 @@ LIFETIME = 28000  # the points 50 resets give; what each class adds to a blow fo
 # Far past what a second can take: how fast one's hand or connection is no longer decides.
 EXTRA = {'BK': 2.5, 'SM': 1.5, 'ELF': 1.0, 'MG': 1.8, 'DL': 0.7, 'SUM': 2.6, 'RF': 0.9}
 FULL = 30000
+# Each class's part (MdxPvpGuardPlugIn.cs): how hard it strikes one who fights from afar when in reach (0: it fights from afar itself),
+# how much of such a one's blows it takes, and how much of a second's most its reflection may take. `duel` is without these.
+PARTS = {'SM': (0, 1, .1), 'BK': (1.5, .6, .25), 'ELF': (0, 1, .1), 'MG': (1.25, .8, .15), 'DL': (1.25, .75, .2), 'SUM': (0, 1, .2), 'RF': (1.5, .65, .2)}
+SHIELD_FROM_AFAR, SHIELD_FROM_FIGHTER, SHIELD_STRIKES = .35, .65, .7  # the Defense skill of a shield
 # Agility points a point of the speed its blows go by, and `haste` of src/controllers/anim/playSpeed.ts: what speed past 200 adds.
 SPEED = {'BK': 15, 'SM': 10, 'ELF': 50, 'MG': 15, 'DL': 10, 'SUM': 20, 'RF': 9}
 
@@ -92,6 +96,16 @@ def duel(a, d, points, damage, split=None, split2=None, power=0, armour=0, criti
     return (shield + life) / rate, (shield + life) / max(rate - 2 * POTION * shield, 1e-9)
 
 
+def taken(a, d, points, damage, reach=True, shielded=(), potions=True):
+    """The share of `d` that `a` takes in a second, each class playing its part, what `d`'s own blows bring back on it included, less shield potions."""
+    close, _, reflects = PARTS[a]
+    fighter, stands, _ = PARTS[d]
+    part = (close if reach else 0) if close and not fighter else 1 if close else stands
+    part *= (SHIELD_FROM_FIGHTER if close else SHIELD_FROM_AFAR) if 'd' in shielded else 1
+    part *= SHIELD_STRIKES if 'a' in shielded else 1
+    return part / duel(a, d, points, damage)[0] + MOST_A_SECOND * reflects / (2 if fighter else 1) - (2 * POTION if potions else 0)
+
+
 def average(points, damage, a):
     return math.exp(sum(math.log(duel(d, a, points, damage)[0] / duel(a, d, points, damage)[0]) for d in CLASSES) / len(CLASSES))
 
@@ -119,6 +133,10 @@ def show(damage):
             fights = [duel(a, d, points, damage) for d in CLASSES]
             print(f'{a:>5}' + ''.join(f'{f[0]:6.1f}' for f in fights) + '   |' + ''.join(f'{min(f[1], 999):6.0f}' for f in fights) + '   |'
                   + ''.join(f'{duel(d, a, points, damage)[0] / f[0]:6.2f}' for d, f in zip(CLASSES, fights)) + f'   {average(points, damage, a):.2f}')
+    for title, more in (('each playing its part, in reach', {}), ('the same, the other behind a raised shield', {'shielded': 'd'})):
+        print(f'\n{title}: seconds with shield potions, {FULL} in each stat | {POINTS} points')
+        for a in CLASSES:
+            print(f'{a:>5}' + '   |'.join(''.join(f'{1 / max(taken(a, d, points, damage, **more), 1e-3):6.0f}' for d in CLASSES) for points in (FULL, POINTS)))
     print('\nall energy against the usual builds (advantage)')
     for a in CLASSES:
         print(f'{a:>5}' + ''.join(f'{duel(d, a, POINTS, damage, None, SUPPORT)[0] / duel(a, d, POINTS, damage, SUPPORT)[0]:6.2f}' for d in CLASSES))
@@ -155,6 +173,16 @@ def check(damage):
         for d in CLASSES:
             if not .85 < duel(d, a, FULL, damage)[0] / duel(a, d, FULL, damage)[0] < 1.18:
                 bad.append(f'{a} against {d} with {FULL} in each stat: {duel(d, a, FULL, damage)[0] / duel(a, d, FULL, damage)[0]:.2f}')
+    for points in (FULL, POINTS):
+        for a in (c for c in CLASSES if PARTS[c][0]):
+            for d in (c for c in CLASSES if not PARTS[c][0]):
+                wins = taken(a, d, points, damage) / max(1e-9, taken(d, a, points, damage))
+                if not 1.3 < wins:
+                    bad.append(f'{a} in reach of {d} at {points}: {wins:.2f}')
+                if a == 'BK' and taken(d, a, points, damage, shielded='d') > .02:
+                    bad.append(f'{d} brings a shielded {a} down at {points}')
+                if taken(d, a, points, damage) <= 0:
+                    bad.append(f'{d} never brings a {a} without a shield down at {points}')
     for points in (POINTS, POINTS * .6):
         for a in CLASSES:
             if not .85 < average(points, damage, a) / AIM[a] < 1.2:

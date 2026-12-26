@@ -68,7 +68,7 @@ export default {
   'guide.sup.sum': 'Jači Berserker i odbijanje štete',
   'guide.sup.rf': 'Više vitalnosti i izbegavanja za prijatelje',
   'guide.sup.dl': 'Više kritične štete za prijatelje',
-  'guide.pvpTime': 'Niko ne gine od jednog udarca: drugi igrač ti skida najviše 10% života i štita u sekundi.',
+  'guide.pvpTime': 'Niko ne gine od jednog udarca: drugi igrač ti skida najviše 15% života i štita u sekundi.',
   'guide.pvpPots': 'Štit (SD) pada prvi. Stalno naizmenično pij napitke za život i SD: SD napitak vraća po 1%, pa samo dobija vreme. Koristi pravu magiju na pravoj udaljenosti.',
   'guide.arenaMap': 'Arena: sva ograđena polja su otvorena, sa {count} grupnih spotova za nivoe {from} - {to}. Ko tamo pogine, oživi na ulazu, koji je bezbedna zona.',
   'guide.potions': 'Prodavačica napitaka u Lorenciji prodaje pakete od 250: život, mana, protivotrov i SD.',

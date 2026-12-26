@@ -68,7 +68,7 @@ export default {
   'guide.sup.sum': 'Berserker và phản sát thương mạnh hơn',
   'guide.sup.rf': 'Thêm thể lực và né tránh cho bạn bè',
   'guide.sup.dl': 'Thêm sát thương chí mạng cho bạn bè',
-  'guide.pvpTime': 'Không ai chết vì một đòn: người chơi khác chỉ lấy tối đa 10% máu và khiên của bạn mỗi giây.',
+  'guide.pvpTime': 'Không ai chết vì một đòn: người chơi khác chỉ lấy tối đa 15% máu và khiên của bạn mỗi giây.',
   'guide.pvpPots': 'Khiên (SD) mất trước. Hãy uống xen kẽ thuốc máu và SD liên tục: thuốc SD mỗi lần hồi 1%, nên chỉ kéo dài thời gian. Dùng đúng phép ở đúng tầm.',
   'guide.arenaMap': 'Arena: mọi khu có hàng rào đều mở, có {count} spot nhóm cho cấp {from} đến {to}. Chết ở đó sẽ hồi sinh tại lối vào, là khu an toàn.',
   'guide.potions': 'Người bán thuốc ở Lorencia bán gói 250: máu, mana, giải độc và SD.',

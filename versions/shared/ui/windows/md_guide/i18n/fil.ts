@@ -68,7 +68,7 @@ export default {
   'guide.sup.sum': 'Mas malakas na Berserker at pagbalik ng damage',
   'guide.sup.rf': 'Dagdag na vitality at pag-iwas sa mga kaibigan',
   'guide.sup.dl': 'Dagdag na critical damage sa mga kaibigan',
-  'guide.pvpTime': 'Walang namamatay sa isang tama: hanggang 10% lang ng buhay at shield mo bawat segundo ang makukuha ng ibang manlalaro.',
+  'guide.pvpTime': 'Walang namamatay sa isang tama: hanggang 15% lang ng buhay at shield mo bawat segundo ang makukuha ng ibang manlalaro.',
   'guide.pvpPots': 'Unang nauubos ang shield (SD). Salitan at tuloy-tuloy na uminom ng potion ng buhay at SD: 1% lang ang ibinabalik ng SD potion, kaya oras lang ang nakukuha. Gamitin ang tamang spell sa tamang layo.',
   'guide.arenaMap': 'Arena: bukas ang lahat ng nababakurang lugar, may {count} group spot para sa level {from} hanggang {to}. Ang mamatay doon ay nabubuhay sa pasukan, na ligtas na lugar.',
   'guide.potions': 'Nagtitinda ang potion seller sa Lorencia ng tig-250: buhay, mana, antidote at SD.',

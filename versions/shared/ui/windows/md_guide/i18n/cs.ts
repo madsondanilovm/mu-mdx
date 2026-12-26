@@ -68,7 +68,7 @@ export default {
   'guide.sup.sum': 'Silnější Berserker a odraz poškození',
   'guide.sup.rf': 'Víc vitality a úhybů pro přátele',
   'guide.sup.dl': 'Víc kritického poškození pro přátele',
-  'guide.pvpTime': 'Nikdo nezemře jedním zásahem: jiný hráč ti vezme nejvýš 10 % života a štítu za sekundu.',
+  'guide.pvpTime': 'Nikdo nezemře jedním zásahem: jiný hráč ti vezme nejvýš 15 % života a štítu za sekundu.',
   'guide.pvpPots': 'Štít (SD) padá první. Pij stále střídavě lektvary života a SD: lektvar SD vrátí pokaždé 1 %, takže jen získává čas. Použij správné kouzlo na správnou vzdálenost.',
   'guide.arenaMap': 'Arena: všechna ohrazená pole jsou otevřená, s {count} skupinovými spoty pro úrovně {from} až {to}. Kdo tam zemře, ožije u vchodu, v bezpečné zóně.',
   'guide.potions': 'Prodavačka lektvarů v Lorencii prodává balení po 250: život, mana, protijed a SD.',

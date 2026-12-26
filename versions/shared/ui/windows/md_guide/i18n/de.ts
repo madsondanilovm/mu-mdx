@@ -68,7 +68,7 @@ export default {
   'guide.sup.sum': 'Stärkerer Berserker und stärkere Schadensreflexion',
   'guide.sup.rf': 'Mehr Vitalität und Ausweichen für Freunde',
   'guide.sup.dl': 'Mehr kritischer Schaden für Freunde',
-  'guide.pvpTime': 'Niemand stirbt an einem einzigen Treffer: Ein anderer Spieler nimmt dir höchstens 10 % von Leben und Schild pro Sekunde.',
+  'guide.pvpTime': 'Niemand stirbt an einem einzigen Treffer: Ein anderer Spieler nimmt dir höchstens 15 % von Leben und Schild pro Sekunde.',
   'guide.pvpPots': 'Der Schild (SD) fällt zuerst. Trinke ständig abwechselnd Lebens- und SD-Tränke: Ein SD-Trank gibt jedes Mal 1 % zurück, er verschafft also nur Zeit. Nutze den richtigen Zauber auf die richtige Entfernung.',
   'guide.arenaMap': 'Arena: Alle eingezäunten Felder sind offen, mit {count} Gruppenspots für die Stufen {from} bis {to}. Wer dort stirbt, erwacht am Eingang, einer sicheren Zone.',
   'guide.potions': 'Die Trankverkäuferin in Lorencia verkauft 250er-Pakete: Leben, Mana, Gegengift und SD.',

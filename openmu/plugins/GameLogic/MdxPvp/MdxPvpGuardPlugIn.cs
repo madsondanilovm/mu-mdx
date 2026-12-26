@@ -10,7 +10,8 @@ using MUnique.OpenMU.PlugIns;
 /// <summary>
 /// What a blow of one player takes from another. The more one attacker strikes in a second, the less the rest of it takes,
 /// whatever the gear, the combo or a lucky row of critical hits; and shield and health run out together, or a class with
-/// little health fell with most of its shield left. OpenMU tells of a hit before it looks whether one died of it, so the
+/// little health fell with most of its shield left. On top of that each class has its part: a fighter in reach brings a
+/// caster or an archer down fast and stands their blows longer, and behind a raised shield they hardly hurt him. OpenMU tells of a hit before it looks whether one died of it, so the
 /// right amounts are set in between.
 /// </summary>
 [PlugIn]
@@ -21,6 +22,30 @@ public class MdxPvpGuardPlugIn : IAttackableGotHitPlugIn, IPlayerStateChangedPlu
     /// <summary>Of shield and health together: a second's blows take all they strike up to the first, and never the second; `tools/balance/pvp.py`.</summary>
     private const float FreeASecond = 0.055f;
     private const float MostASecond = 0.085f;
+
+    /// <summary>
+    /// By class family (class number / 4), DW DK Elf MG DL Summoner RF: how hard he strikes one who fights from afar within
+    /// <see cref="Reach"/>, how much of such a one's blows he takes, and how much of a second's most his reflection may take.
+    /// The first is 0 for those who fight from afar.
+    /// </summary>
+    private static readonly (float Close, float Stands, float Reflects)[] Parts =
+    [
+        (0f, 1f, 0.1f),
+        (1.5f, 0.6f, 0.25f),
+        (0f, 1f, 0.1f),
+        (1.25f, 0.8f, 0.15f),
+        (1.25f, 0.75f, 0.2f),
+        (0f, 1f, 0.2f),
+        (1.5f, 0.65f, 0.2f),
+    ];
+
+    private const int Reach = 3;
+
+    /// <summary>The Defense skill of a shield (magic effect 200): what gets through from afar and from a fighter, and what its bearer's own blows are worth meanwhile.</summary>
+    private const short RaisedShield = 200;
+    private const float ShieldFromAfar = 0.35f;
+    private const float ShieldFromFighter = 0.65f;
+    private const float ShieldStrikes = 0.7f;
 
     private static readonly ConditionalWeakTable<Player, Fight> Fights = new();
 
@@ -72,7 +97,8 @@ public class MdxPvpGuardPlugIn : IAttackableGotHitPlugIn, IPlayerStateChangedPlu
                 : stats[Stats.CurrentHealth] + hitInfo.HealthDamage;
             var shield = both - health;
 
-            var taken = Math.Min(both, fight.Take(striker, hit, stats[Stats.MaximumHealth] + stats[Stats.MaximumShield]));
+            var reflected = hitInfo.Attributes.HasFlag(DamageAttributes.Reflected);
+            var taken = Math.Min(both, fight.Take(striker, reflected, hit, stats[Stats.MaximumHealth] + stats[Stats.MaximumShield]) * Part(striker, victim, reflected));
             var ofHealth = taken * Math.Min(hitInfo.HealthDamage / hit, health / both);
             if (taken - ofHealth > shield)
             {
@@ -84,6 +110,32 @@ public class MdxPvpGuardPlugIn : IAttackableGotHitPlugIn, IPlayerStateChangedPlu
         }
     }
 
+    /// <summary>What the two classes, the distance and a raised shield make of a blow.</summary>
+    private static float Part(Player striker, Player victim, bool reflected)
+    {
+        var (close, _, reflects) = PartsOf(striker);
+        var (fighter, stands, _) = PartsOf(victim);
+        if (reflected)
+        {
+            // It hurts those with little health most.
+            return fighter > 0 ? reflects / 2 : reflects;
+        }
+
+        var part = close > 0 && fighter <= 0 && striker.GetDistanceTo(victim) <= Reach ? close
+            : close <= 0 ? stands : 1;
+        if (IsShielded(victim))
+        {
+            part *= close > 0 ? ShieldFromFighter : ShieldFromAfar;
+        }
+
+        return IsShielded(striker) ? part * ShieldStrikes : part;
+    }
+
+    private static (float Close, float Stands, float Reflects) PartsOf(Player player) =>
+        player.SelectedCharacter?.CharacterClass is { } known && known.Number >> 2 < Parts.Length ? Parts[known.Number >> 2] : (0, 1, 0.1f);
+
+    private static bool IsShielded(Player player) => player.MagicEffectList.ActiveEffects.ContainsKey(RaisedShield);
+
     /// <summary>What blows of this share of shield and health take in a second.</summary>
     private static float Paced(float struck)
     {
@@ -94,13 +146,13 @@ public class MdxPvpGuardPlugIn : IAttackableGotHitPlugIn, IPlayerStateChangedPlu
     /// <summary>What a player's enemies struck him with in the running second of each, and his health before its last change.</summary>
     private sealed class Fight
     {
-        public Dictionary<Player, (long Since, float Struck)> Strikes { get; } = new();
+        public Dictionary<(Player Striker, bool Reflected), (long Since, float Struck)> Strikes { get; } = new();
 
         public float Health { get; set; }
 
         public float Before { get; set; } = float.MaxValue;
 
-        public float Take(Player striker, float hit, float whole)
+        public float Take(Player striker, bool reflected, float hit, float whole)
         {
             var now = Environment.TickCount64;
             foreach (var old in this.Strikes.Where(s => now - s.Value.Since >= 2000).Select(s => s.Key).ToList())
@@ -109,14 +161,14 @@ public class MdxPvpGuardPlugIn : IAttackableGotHitPlugIn, IPlayerStateChangedPlu
             }
 
             // Whole seconds one after the other, so a slow blow does not lose the time between two.
-            var (since, struck) = this.Strikes.TryGetValue(striker, out var known) ? known : (now, 0f);
+            var (since, struck) = this.Strikes.TryGetValue((striker, reflected), out var known) ? known : (now, 0f);
             if (now - since >= 1000)
             {
                 (since, struck) = (since + 1000, 0f);
             }
 
             var all = struck + (hit / whole);
-            this.Strikes[striker] = (since, all);
+            this.Strikes[(striker, reflected)] = (since, all);
             return (Paced(all) - Paced(struck)) * whole;
         }
     }

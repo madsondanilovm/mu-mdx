@@ -68,7 +68,7 @@ export default {
   'guide.sup.sum': 'Silniejszy Berserker i odbicie obrażeń',
   'guide.sup.rf': 'Więcej żywotności i uników dla przyjaciół',
   'guide.sup.dl': 'Więcej obrażeń krytycznych dla przyjaciół',
-  'guide.pvpTime': 'Nikt nie ginie od jednego ciosu: inny gracz zabiera najwyżej 10% twojego życia i tarczy na sekundę.',
+  'guide.pvpTime': 'Nikt nie ginie od jednego ciosu: inny gracz zabiera najwyżej 15% twojego życia i tarczy na sekundę.',
   'guide.pvpPots': 'Tarcza (SD) spada pierwsza. Pij stale na zmianę mikstury życia i SD: mikstura SD oddaje 1% za każdym razem, więc tylko zyskuje czas. Używaj właściwego czaru z właściwej odległości.',
   'guide.arenaMap': 'Arena: wszystkie ogrodzone pola są otwarte, z {count} spotami grupowymi dla poziomów {from} - {to}. Kto tam zginie, odradza się przy wejściu, w bezpiecznej strefie.',
   'guide.potions': 'Sprzedawczyni mikstur w Lorencii sprzedaje paczki po 250: życie, mana, antidotum i SD.',

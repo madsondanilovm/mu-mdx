@@ -66,7 +66,7 @@ const en = {
   'guide.sup.sum': 'Stronger Berserker and damage reflection',
   'guide.sup.rf': 'More vitality and dodging for friends',
   'guide.sup.dl': 'More critical damage for friends',
-  'guide.pvpTime': 'Nobody dies from one hit: another player can take at most 10% of your life and shield a second.',
+  'guide.pvpTime': 'Nobody dies from one hit: another player can take at most 15% of your life and shield a second.',
   'guide.pvpPots': 'The shield (SD) goes first. Keep drinking life and SD potions in turn: an SD potion gives back 1% each time, so it only buys time. Use the right spell at the right range.',
   'guide.arenaMap': 'Arena: every fenced field is open, with {count} group spots for levels {from} to {to}. If you die there, you wake up at the entrance, which is a safe zone.',
   'guide.potions': 'The potion seller in Lorencia sells packs of 250: life, mana, antidote and SD.',

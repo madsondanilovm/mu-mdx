@@ -68,7 +68,7 @@ export default {
   'guide.sup.sum': 'Berserker eta kalte-islapen indartsuagoak',
   'guide.sup.rf': 'Bizitasun eta saihesketa gehiago lagunentzat',
   'guide.sup.dl': 'Kalte kritiko gehiago lagunentzat',
-  'guide.pvpTime': 'Inor ez da kolpe bakarrarekin hiltzen: beste jokalari batek zure bizitzaren eta ezkutuaren %10 ken dezake segundoko gehienez.',
+  'guide.pvpTime': 'Inor ez da kolpe bakarrarekin hiltzen: beste jokalari batek zure bizitzaren eta ezkutuaren %15 ken dezake segundoko gehienez.',
   'guide.pvpPots': 'Ezkutua (SD) erortzen da lehenik. Txandakatu bizitza- eta SD-edabeak etengabe: SDkoak %1 itzultzen du aldiko, beraz denbora baino ez du irabazten. Erabili sorgin egokia distantzia egokian.',
   'guide.arenaMap': 'Arena: hesitutako eremu guztiak irekita daude, {count} talde-spotekin {from} eta {to} mailen artean. Han hiltzen bazara, sarreran berpizten zara, eta hori gune segurua da.',
   'guide.potions': 'Lorenciako edabe-saltzaileak 250eko sortak saltzen ditu: bizitza, mana, antidotoa eta SD.',

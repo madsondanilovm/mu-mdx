@@ -68,7 +68,7 @@ export default {
   'guide.sup.sum': 'Berserker et renvoi de dégâts plus forts',
   'guide.sup.rf': 'Plus de vitalité et d\'esquive pour les amis',
   'guide.sup.dl': 'Plus de dégâts critiques pour les amis',
-  'guide.pvpTime': 'Personne ne meurt d\'un seul coup : un autre joueur vous retire au plus 10 % de votre vie et bouclier par seconde.',
+  'guide.pvpTime': 'Personne ne meurt d\'un seul coup : un autre joueur vous retire au plus 15 % de votre vie et bouclier par seconde.',
   'guide.pvpPots': 'Le bouclier (SD) tombe d\'abord. Alternez sans arrêt potions de vie et de SD : celle de SD rend 1 % à chaque fois, elle fait donc seulement gagner du temps. Utilisez le bon sort à la bonne portée.',
   'guide.arenaMap': 'Arena : tous les enclos sont ouverts, avec {count} spots de groupe pour les niveaux {from} à {to}. Si vous y mourez, vous renaissez à l\'entrée, qui est une zone sûre.',
   'guide.potions': 'La vendeuse de potions de Lorencia vend des lots de 250 : vie, mana, antidote et SD.',
