@@ -9,7 +9,7 @@ export default {
   'master.sure': 'Biztos vagy benne? Nincs visszaút.',
   'master.price': 'Minden opció 1, 2 vagy 3 Master Resetbe kerül a tárgy erejétől függően, legfeljebb 3 opcióval. A szerencse is opciónak számít.',
   'master.power': 'Minden megcsinált Master Reset, elköltve vagy sem, örökre 1%-kal erősebbé teszi a karaktert sebzésben, életben és pajzsban, legfeljebb 50%-ig. A bónuszod most: {count}%.',
-  'master.gate': 'Az MD Shopban a legjobb +13-as darabokat, a kiváló darabokat és a 2. szintű szárnyakat érmékért csak az veheti meg, aki már csinált 1-3 Master Resetet.',
+  'master.gate': 'Az MD Shopban a legjobb +10 ~ +13-as darabokat, a kiváló darabokat és a 2. szintű szárnyakat érmékért csak az veheti meg, aki már csinált 1-3 Master Resetet.',
   'master.wings': 'A 3. szintű szárny ára {count} Master Reset, legfeljebb 3 tulajdonsággal.',
   'master.item': 'A fegyver, páncél, pajzs és szárny +15, a gyűrű és medál +4.',
   'master.pick': 'Válassz egy tárgyat és a tulajdonságait',

@@ -27,9 +27,11 @@ export default {
   'mdShop.o.reflect': 'O parte din daune se întoarce la cel care te-a lovit.',
   'mdShop.o.ignoreDefense': 'Din când în când o lovitură trece prin toată apărarea.',
   'mdShop.needs': 'Sunt necesare {count} Master Reseturi făcute',
-  'mdShop.err.need': 'În MD Shop, cele mai bune piese +13, cele excelente și aripile de nivel 2 se vând pe monede doar cui a făcut deja 1 - 3 Master Reseturi.',
+  'mdShop.err.need': 'În MD Shop, cele mai bune piese +10 ~ +13, cele excelente și aripile de nivel 2 se vând pe monede doar cui a făcut deja 1 - 3 Master Reseturi.',
   'mdShop.getCoins': 'Schimbă în MD Coins',
   'mdShop.noMoney': 'Nimic aici nu se vinde pe bani: totul se cumpără cu Master Reseturi. 1 Master Reset = {coins} MD Coins.',
   'mdShop.how': 'Fă Master Reseturi jucând, schimbă-le aici în MD Coins și cumpără ce vrei. Monedele sunt pentru tot contul. Puterea dată de fiecare Master Reset rămâne a ta. Schimbul este definitiv.',
   'mdShop.ok.exchange': 'Gata! Monedele sunt în contul tău.',
+  'reward.hourly': 'La fiecare oră online',
+  'mdShop.cat.zen': 'Zen',
 } satisfies Partial<Record<keyof typeof en, string>>;

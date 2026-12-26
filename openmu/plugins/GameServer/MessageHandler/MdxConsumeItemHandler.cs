@@ -5,9 +5,12 @@ using System.Runtime.CompilerServices;
 using System.Runtime.InteropServices;
 using Microsoft.Extensions.Logging;
 using MUnique.OpenMU.DataModel.Configuration.Items;
+using MUnique.OpenMU.DataModel.Entities;
 using MUnique.OpenMU.GameLogic;
+using MUnique.OpenMU.GameLogic.MdxPvp;
 using MUnique.OpenMU.GameLogic.PlayerActions;
 using MUnique.OpenMU.GameLogic.PlayerActions.ItemConsumeActions;
+using MUnique.OpenMU.GameLogic.Views.Inventory;
 using MUnique.OpenMU.Network.Packets.ClientToServer;
 using MUnique.OpenMU.Network.PlugIns;
 using MUnique.OpenMU.PlugIns;
@@ -74,7 +77,16 @@ internal class MdxConsumeItemHandler : IPacketHandlerPlugIn
             player.PotionCooldownUntil = pauses[kind];
         }
 
-        await this._consume.HandleConsumeRequestAsync(player, message.ItemSlot, message.TargetSlot, fruit).ConfigureAwait(false);
+        var item = player.Inventory?.GetItem(message.ItemSlot);
+        if (item is not null && MdxFightPotions.For(player, item.Definition) is { } weak)
+        {
+            await DrinkAsync(player, item, weak).ConfigureAwait(false);
+        }
+        else
+        {
+            await this._consume.HandleConsumeRequestAsync(player, message.ItemSlot, message.TargetSlot, fruit).ConfigureAwait(false);
+        }
+
         if (kind >= 0)
         {
             pauses[kind] = player.PotionCooldownUntil;
@@ -83,6 +95,23 @@ internal class MdxConsumeItemHandler : IPacketHandlerPlugIn
         if (isInvited && player.PlayerState.CurrentState == PlayerState.EnteredWorld)
         {
             await player.PlayerState.TryAdvanceToAsync(state!).ConfigureAwait(false);
+        }
+    }
+
+    /// <summary>As OpenMU's `ItemConsumeAction`, with a handler of ours.</summary>
+    private static async ValueTask DrinkAsync(Player player, Item item, IItemConsumeHandlerPlugIn handler)
+    {
+        if (!await handler.ConsumeItemAsync(player, item, null, FruitUsage.Undefined).ConfigureAwait(false))
+        {
+            await player.InvokeViewPlugInAsync<IRequestedItemConsumptionFailedPlugIn>(p => p.RequestedItemConsumptionFailedAsync()).ConfigureAwait(false);
+        }
+        else if (item.Durability == 0)
+        {
+            await player.DestroyInventoryItemAsync(item).ConfigureAwait(false);
+        }
+        else
+        {
+            await player.InvokeViewPlugInAsync<IItemDurabilityChangedPlugIn>(p => p.ItemDurabilityChangedAsync(item, true)).ConfigureAwait(false);
         }
     }
 

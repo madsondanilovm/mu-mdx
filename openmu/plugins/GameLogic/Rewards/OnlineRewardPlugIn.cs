@@ -7,6 +7,7 @@ using System.Runtime.InteropServices;
 using System.Text.Json;
 using Microsoft.Extensions.Logging;
 using MUnique.OpenMU.DataModel.Entities;
+using MUnique.OpenMU.GameLogic.MdxShop;
 using MUnique.OpenMU.GameLogic.Modules;
 using MUnique.OpenMU.GameLogic.PlugIns;
 using MUnique.OpenMU.GameLogic.Views.Inventory;
@@ -16,13 +17,15 @@ using MUnique.OpenMU.Persistence.EntityFramework;
 using MUnique.OpenMU.PlugIns;
 using Npgsql;
 
-/// <summary>Accrues online time on the server and awards one selected item per hour.</summary>
+/// <summary>Accrues online time on the server: a Jewel of Bless and MD Coins each hour, a feather each week.</summary>
 [PlugIn]
 [Display(Name = "MDx Online Rewards", Description = "Server-validated online time rewards.")]
 [Guid("3b3907bb-2389-438f-86db-78012d9cd22e")]
 public sealed class OnlineRewardPlugIn : IModulePacketPlugIn
 {
-    private const int Hour = 3600;
+
+    /// <summary>MD Coins an hour gives besides the jewel; `HOUR_COINS` in the client.</summary>
+    private const int HourCoins = 100;
     private static readonly ConditionalWeakTable<Player, Session> Sessions = new();
     private static readonly SemaphoreSlim InitLock = new(1);
     private static bool initialized;
@@ -96,17 +99,9 @@ public sealed class OnlineRewardPlugIn : IModulePacketPlugIn
                 bool weekly = op.GetString() == "claimWeekly";
                 if (op.GetString() == "claim" || weekly)
                 {
-                    string? selected = weekly ? "feather" :
-                        root.TryGetProperty("choice", out var choice) && choice.ValueKind == JsonValueKind.String
-                            ? choice.GetString() : null;
-                    var definition = selected switch
-                    {
-                        "bless" => player.GameContext.Configuration.Items.FirstOrDefault(i => i.Group == 14 && i.Number == 13),
-                        "chaos" => player.GameContext.Configuration.Items.FirstOrDefault(i => i.Group == 12 && i.Number == 15),
-                        "life" => player.GameContext.Configuration.Items.FirstOrDefault(i => i.Group == 14 && i.Number == 16),
-                        "feather" => player.GameContext.Configuration.Items.FirstOrDefault(i => i.Group == 13 && i.Number == 14),
-                        _ => null,
-                    };
+                    var definition = player.GameContext.Configuration.Items.FirstOrDefault(weekly
+                        ? i => i is { Group: 13, Number: 14 }
+                        : i => i is { Group: 14, Number: 13 });
                     if (definition is null || player.Inventory is not { } inventory) result = "unavailable";
                     else
                     {
@@ -143,6 +138,11 @@ public sealed class OnlineRewardPlugIn : IModulePacketPlugIn
                                 {
                                     await player.InvokeViewPlugInAsync<IItemAppearPlugIn>(p => p.ItemAppearAsync(item)).ConfigureAwait(false);
                                     result = "ok";
+                                    if (!weekly)
+                                    {
+                                        await using var books = await ShopStore.OpenAsync().ConfigureAwait(false);
+                                        await ShopStore.RewardAsync(books, account.Id, HourCoins, "online").ConfigureAwait(false);
+                                    }
                                 }
                             }
                         }

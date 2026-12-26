@@ -9,7 +9,7 @@ export default {
   'master.sure': 'Bạn chắc chứ? Không thể hoàn tác.',
   'master.price': 'Mỗi tùy chọn tốn 1, 2 hoặc 3 Master Reset tùy sức mạnh vật phẩm, tối đa 3 tùy chọn. May mắn cũng tính là tùy chọn.',
   'master.power': 'Mỗi Master Reset đã làm, dù đã dùng hay chưa, giúp nhân vật mạnh thêm 1% vĩnh viễn về sát thương, máu và khiên, tối đa 50%. Thưởng hiện tại của bạn: {count}%.',
-  'master.gate': 'Trong MD Shop, đồ +13 tốt nhất, đồ excellent và cánh cấp 2 chỉ bán bằng xu cho người đã làm từ 1 đến 3 Master Reset.',
+  'master.gate': 'Trong MD Shop, đồ +10 ~ +13 tốt nhất, đồ excellent và cánh cấp 2 chỉ bán bằng xu cho người đã làm từ 1 đến 3 Master Reset.',
   'master.wings': 'Cánh cấp 3 giá {count} Master Reset, tối đa 3 dòng.',
   'master.item': 'Vũ khí, giáp, khiên và cánh là +15, nhẫn và dây chuyền là +4.',
   'master.pick': 'Chọn một món đồ và các dòng của nó',

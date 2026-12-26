@@ -8,7 +8,7 @@ using MUnique.OpenMU.GameLogic.Attributes;
 using MUnique.OpenMU.GameLogic.MdxVault;
 
 /// <summary>One thing the shop sells. Prices, daily limit, tag and whether it is for sale can be changed in the game (`mu_plugins.shop_price`).</summary>
-/// <param name="Id">group-number-level-variant-days, or vip-days.</param>
+/// <param name="Id">group-number-level-variant-days, vip-days, or zen-millions.</param>
 /// <param name="Days">Days a rented item stays, or a VIP lasts; 0 is for good.</param>
 /// <param name="Daily">How many an account may take a day; 0 is no limit.</param>
 /// <param name="Classes">Bit per class family: DW DK Elf MG DL Summoner RF.</param>
@@ -17,9 +17,12 @@ internal sealed record ShopProduct(string Id, string Category, ItemDefinition? I
     /// <summary>`Price` of what MD Coins do not buy.</summary>
     public const int NotForCoins = -1;
 
+    /// <summary>From here on a level counts as high for `Needs`.</summary>
+    public const int HighLevel = 10;
+
     public bool OnSale { get; init; } = true;
 
-    /// <summary>MD Coins on top of `Price` for the top level, for luck and for an excellent option.</summary>
+    /// <summary>MD Coins on top of `Price` for each level, for luck and for each option.</summary>
     public int HighPrice { get; init; }
 
     public int LuckPrice { get; init; }
@@ -32,15 +35,18 @@ internal sealed record ShopProduct(string Id, string Category, ItemDefinition? I
     public ShopChoice Choice => this.Item is { } item && this.Days == 0 && this.Category != "pets" ? ShopBuild.ChoiceOf(item) : ShopChoice.None;
 
     public long CoinsFor(ShopBuild build) =>
-        (long)this.Price + (build.Level > 0 ? this.HighPrice : 0) + (build.Luck ? this.LuckPrice : 0) + (build.Options.Count > 0 ? this.ExcellentPrice : 0);
+        (long)this.Price + ((long)this.HighPrice * build.Level) + (build.Luck ? this.LuckPrice : 0) + ((long)this.ExcellentPrice * build.Options.Count);
 
-    /// <summary>Master Resets a character must have done before coins buy the piece: plain, at the top level, with an excellent option.</summary>
+    /// <summary>Master Resets a character must have done before coins buy the piece: plain, from +10 on, with an excellent option.</summary>
     public int[] Needs => this.Item is not { } item || this.Choice is ShopChoice.None ? [0, 0, 0]
         : this.Choice is ShopChoice.ThirdWing ? [5, 5, 5]
-        : item.Group == 12 && ShopCatalogue.SecondWings.Contains(item.Number) ? [1, 2, 3]
+        : ShopBuild.IsSecondWing(item) ? [1, 2, 3]
         : [0, ShopCatalogue.TierOf(item) - 1, this.Choice is ShopChoice.Excellent ? ShopCatalogue.TierOf(item) : 0];
 
-    public int NeedOf(ShopBuild build) => this.Needs[build.Options.Count > 0 ? 2 : build.Level > 0 ? 1 : 0];
+    public int NeedOf(ShopBuild build) => this.Needs[build.Options.Count > 0 ? 2 : build.Level >= HighLevel ? 1 : 0];
+
+    /// <summary>Zen it hands over; 0 for anything else.</summary>
+    public int Zen => this.Category == "zen" && int.TryParse(this.Id.AsSpan(4), out var millions) ? millions * 1_000_000 : 0;
 
     public ShopProduct With(ShopChange change) => this with
     {
@@ -94,6 +100,16 @@ internal static class ShopCatalogue
         [0] = 1000, [1] = 1000, [2] = 1000, [41] = 1000, [3] = 3000, [4] = 3000, [5] = 3000, [6] = 3000, [42] = 3000, [49] = 3000,
     };
 
+    /// <summary>Zen for coins: millions and price. Never better than selling the jewels the same coins buy to a merchant.</summary>
+    private static readonly (int Millions, int Price)[] ZenPacks = [(10, 40), (100, 350), (500, 1700), (1000, 3300)];
+
+    /// <summary>MD Coins for each level, for luck and for each option of any piece, until the owner changes them.</summary>
+    private const int LevelPrice = 100;
+    private const int OptionPrice = 200;
+
+    /// <summary>A third wing at +0, as many as its Master Resets give.</summary>
+    private const int ThirdWingPrice = ThirdWingMasters * ShopStore.MasterCoins;
+
     /// <summary>What makes room, by number in group 14: the inventory expansion and the vault expansion (MdxVault/VaultPlugIns.cs).</summary>
     private static readonly Dictionary<short, int> Expansions = new() { [162] = 1000, [163] = 1000 };
 
@@ -101,7 +117,7 @@ internal static class ShopCatalogue
     private static readonly HashSet<(byte, short)> Left = [(13, 19), (14, 51), (14, 52), (14, 99), (13, 67), (13, 39), (13, 40), (13, 41), (14, 63)];
 
     private static readonly HashSet<string> Shown =
-        ["vip-30", "vip-7", "14-162-0--0", "14-163-0--0", "13-37-0-black-30", "13-37-0-gold-30", "13-80-0--30", "13-64-0--30", "12-5-0--0", "12-4-0--0", "12-3-0--0", "14-13-0--0", "14-14-0--0", "14-16-0--0"];
+        ["vip-30", "vip-7", "zen-100", "zen-1000", "14-162-0--0", "14-163-0--0", "13-37-0-black-30", "13-37-0-gold-30", "13-80-0--30", "13-64-0--30", "12-5-0--0", "12-4-0--0", "12-3-0--0", "14-13-0--0", "14-14-0--0", "14-16-0--0"];
 
     internal static readonly HashSet<short> SecondWings = [3, 4, 5, 6, 42, 49];
 
@@ -116,6 +132,8 @@ internal static class ShopCatalogue
             Product("vip", null, 0, string.Empty, 7, 500, 0, AllClasses, string.Empty, "vip-7"),
             Product("vip", null, 0, string.Empty, 30, 1500, 0, AllClasses, "new", "vip-30"),
         };
+
+        products.AddRange(ZenPacks.Select(z => Product("zen", null, 0, string.Empty, 0, z.Price, 0, AllClasses, "new", $"zen-{z.Millions}")));
 
         foreach (var (number, level, classes) in QuestItems)
         {
@@ -154,40 +172,26 @@ internal static class ShopCatalogue
         return new ShopProduct(id, category, item, level, variant, days, price, daily, classes, tag, Shown.Contains(id));
     }
 
-    /// <summary>
-    /// The first prices of the choices, for coins of which a Master Reset gives a thousand. The top level and luck cost by the tier; with an
-    /// excellent option at the top level a piece comes to 900 a tier, a little under the Master Resets the same option costs at +15.
-    /// </summary>
-    private static ShopProduct FirstPrices(ShopProduct product)
+    /// <summary>The first prices of the choices: the same for every piece, by the owner's rule.</summary>
+    private static ShopProduct FirstPrices(ShopProduct product) => product.Choice is ShopChoice.None ? product : product with
     {
-        if (product.Choice is ShopChoice.None)
+        HighPrice = LevelPrice,
+        LuckPrice = OptionPrice,
+        ExcellentPrice = product.Choice is ShopChoice.Plain ? 0 : OptionPrice,
+        MasterPrice = product.Choice switch
         {
-            return product;
-        }
-
-        if (product.Choice is ShopChoice.ThirdWing)
-        {
-            return product with { MasterPrice = ThirdWingMasters, HighPrice = 4000, LuckPrice = 1000, ExcellentPrice = 3000 };
-        }
-
-        var tier = TierOf(product.Item!);
-        var high = product.Category == "wings" ? product.Price / 2 : 250 * tier;
-        var excellent = product.Choice is ShopChoice.Excellent;
-        return product with
-        {
-            HighPrice = high,
-            LuckPrice = 100 * tier,
-            ExcellentPrice = excellent ? Math.Max(50, (900 * tier) - product.Price - high) : 0,
-            MasterPrice = excellent ? tier : 0,
-        };
-    }
+            ShopChoice.ThirdWing => ThirdWingMasters,
+            ShopChoice.Excellent => TierOf(product.Item!),
+            _ => 0,
+        },
+    };
 
     private static ShopProduct Default(ItemDefinition item)
     {
         var classes = ClassesOf(item);
         if (ShopBuild.IsThirdWing(item))
         {
-            return Product("wings", item, 0, string.Empty, 0, ShopProduct.NotForCoins, 0, classes);
+            return Product("wings", item, 0, string.Empty, 0, ThirdWingPrice, 0, classes);
         }
 
         if (item.Group == 14 && Expansions.TryGetValue(item.Number, out var expansion))

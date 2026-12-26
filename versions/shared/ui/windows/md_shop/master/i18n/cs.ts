@@ -9,7 +9,7 @@ export default {
   'master.sure': 'Opravdu? Není cesty zpět.',
   'master.price': 'Každá volba stojí 1, 2 nebo 3 Master Resety podle síly předmětu, nejvýš 3 volby. Štěstí se počítá jako volba.',
   'master.power': 'Každý udělaný Master Reset, utracený či ne, navždy zesílí postavu o 1 % v poškození, životě a štítu, až do 50 %. Tvůj bonus teď: {count} %.',
-  'master.gate': 'V MD Shopu se nejlepší kusy +13, excelentní kusy a křídla úrovně 2 prodávají za mince jen tomu, kdo už udělal 1 až 3 Master Resety.',
+  'master.gate': 'V MD Shopu se nejlepší kusy +10 ~ +13, excelentní kusy a křídla úrovně 2 prodávají za mince jen tomu, kdo už udělal 1 až 3 Master Resety.',
   'master.wings': 'Křídla 3. úrovně stojí {count} Master Resetů, až se 3 vlastnostmi.',
   'master.item': 'Zbraně, zbroje, štíty a křídla jsou +15, prsteny a přívěsky +4.',
   'master.pick': 'Vyber předmět a jeho vlastnosti',

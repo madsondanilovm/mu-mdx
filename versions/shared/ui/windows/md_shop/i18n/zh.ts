@@ -27,9 +27,11 @@ export default {
   'mdShop.o.reflect': '部分伤害返还给攻击者。',
   'mdShop.o.ignoreDefense': '偶尔有一击会无视全部防御。',
   'mdShop.needs': '需要已做过{count}次大师重置',
-  'mdShop.err.need': '在MD Shop，最好的+13装备、卓越装备和2级翅膀，只卖给已做过1到3次大师重置的玩家（用金币购买时）。',
+  'mdShop.err.need': '在MD Shop，最好的+10 ~ +13装备、卓越装备和2级翅膀，只卖给已做过1到3次大师重置的玩家（用金币购买时）。',
   'mdShop.getCoins': '兑换MD Coins',
   'mdShop.noMoney': '这里没有任何东西用金钱出售：一切都用大师转生购买。1次大师转生 = {coins} MD Coins。',
   'mdShop.how': '通过游戏完成大师转生，在这里兑换成MD Coins，买你想要的东西。金币全账号通用。每次大师转生带来的力量会保留。兑换不可撤销。',
   'mdShop.ok.exchange': '完成！金币已到你的账号。',
+  'reward.hourly': '每在线1小时',
+  'mdShop.cat.zen': 'Zen',
 } satisfies Partial<Record<keyof typeof en, string>>;

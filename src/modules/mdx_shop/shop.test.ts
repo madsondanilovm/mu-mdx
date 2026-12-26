@@ -1,6 +1,6 @@
 import { beforeEach, describe, expect, it } from 'vitest';
 import { readFileSync } from 'node:fs';
-import { boughtItem, buildText, CHOICE, coinsFor, inClass, inMasters, leftToday, MASTER_COINS, needOf, parseProduct, PLAIN, receive, shop, shopItem } from './shop';
+import { boughtItem, buildText, CHOICE, coinsFor, HIGH_LEVEL, inClass, inMasters, leftToday, MASTER_COINS, MOST_OPTIONS, needOf, parseProduct, PLAIN, receive, shop, shopItem } from './shop';
 
 const FENRIR = ['13-37-0-gold-30', 'pets', 3800, 0, 127, 'limited', 1, 2, 2, 1];
 const QUEST = ['14-23-1--0', 'quest', 0, 5, 0b0100111, '', 0, 1, 1, 1];
@@ -25,17 +25,25 @@ describe('MD Shop', () => {
   });
 
   it('prices and writes the choices of a piece as the server does', () => {
-    const sword = parseProduct(['0-3-0--0', 'weapons', 500, 0, 2, '', 0, 1, 3, 1, 700, 100, 600, 1, 2, 13, 1, 0, 1, 2])!;
-    expect(sword).toMatchObject({ high: 700, luck: 100, exc: 600, master: 1, choice: CHOICE.excellent, top: 13, hasLuck: true });
-    expect([PLAIN, { ...PLAIN, high: true }, { ...PLAIN, option: 1 }].map(b => needOf(sword, b))).toEqual([0, 1, 2]);
-    const build = { high: true, luck: true, option: 3 };
-    expect([coinsFor(sword, build), buildText(sword, build)]).toEqual([1900, '13le3']);
-    expect(shopItem(sword, build)).toMatchObject({ lvl: 13, luck: true, excellentFlags: 0b100 });
-    expect([coinsFor(sword, { high: false, luck: false, option: 0 }), buildText(sword, { high: false, luck: false, option: 0 })]).toEqual([500, '']);
+    const sword = parseProduct(['0-3-0--0', 'weapons', 500, 0, 2, '', 0, 1, 3, 1, 100, 200, 200, 1, 2, 13, 1, 0, 1, 2])!;
+    expect(sword).toMatchObject({ high: 100, luck: 200, exc: 200, master: 1, choice: CHOICE.excellent, top: 13, hasLuck: true });
+    expect([PLAIN, { ...PLAIN, level: 9 }, { ...PLAIN, level: 10 }, { ...PLAIN, options: [1] }].map(b => needOf(sword, b))).toEqual([0, 0, 1, 2]);
+    // Each level 100, luck and each option 200: the owner's rule.
+    expect([1, 2, 13].map(level => coinsFor(sword, { ...PLAIN, level }) - 500)).toEqual([100, 200, 1300]);
+    const build = { level: 13, luck: true, options: [3, 6] };
+    expect([coinsFor(sword, build), buildText(build)]).toEqual([500 + 1300 + 600, '13le3e6']);
+    expect(shopItem(sword, build)).toMatchObject({ lvl: 13, luck: true, excellentFlags: 0b100100 });
+    expect([coinsFor(sword, PLAIN), buildText(PLAIN)]).toEqual([500, '']);
     expect(boughtItem(sword, '7l')).toMatchObject({ lvl: 7, luck: true });
-    const wing = parseProduct(['12-36-0--0', 'wings', -1, 0, 2, '', 0, 5, 3, 1, 4000, 1000, 3000, 10, 3, 13, 1])!;
-    expect(shopItem(wing, { high: false, luck: false, option: 2 })).toMatchObject({ wingOptions: 0b10 });
+    expect(boughtItem(sword, '13le3e6')).toMatchObject({ lvl: 13, excellentFlags: 0b100100 });
+    const wing = (choice: number) => parseProduct(['12-36-0--0', 'wings', 10000, 0, 2, '', 0, 5, 3, 1, 100, 200, 200, 10, choice, 13, 1])!;
+    for (const choice of [CHOICE.secondWing, CHOICE.thirdWing]) expect(shopItem(wing(choice), { level: 0, luck: false, options: [1, 2] })).toMatchObject({ wingOptions: 0b11 });
+    const zen = parseProduct(['zen-500', 'zen', 1700, 0, 127, 'new', 0, 0, 0, 1])!;
+    expect([zen.zen, zen.days, shopItem(zen)]).toEqual([500, 0, null]);
     const plugin = readFileSync('openmu/plugins/GameLogic/MdxShop/ShopBuild.cs', 'utf8');
+    const catalogue = readFileSync('openmu/plugins/GameLogic/MdxShop/ShopCatalogue.cs', 'utf8');
+    const constant = (text: string, name: string) => Number(new RegExp(`const int ${name} = (\\d+);`).exec(text)?.[1]);
+    expect([constant(plugin, 'MostOptions'), constant(catalogue, 'HighLevel'), constant(catalogue, 'LevelPrice'), constant(catalogue, 'OptionPrice')]).toEqual([MOST_OPTIONS, HIGH_LEVEL, 100, 200]);
     expect(Object.keys(CHOICE)).toEqual(/enum ShopChoice\s*\{([^}]*)\}/.exec(plugin)![1].match(/\w+/g)!.map(name => name[0].toLowerCase() + name.slice(1)));
   });
 

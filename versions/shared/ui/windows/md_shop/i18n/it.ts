@@ -27,9 +27,11 @@ export default {
   'mdShop.o.reflect': 'Parte del danno torna a chi ti ha colpito.',
   'mdShop.o.ignoreDefense': 'Ogni tanto un colpo attraversa tutta la difesa.',
   'mdShop.needs': 'Servono {count} Master Reset fatti',
-  'mdShop.err.need': 'Nel MD Shop i migliori pezzi +13, gli eccellenti e le ali di livello 2 si vendono per monete solo a chi ha già fatto da 1 a 3 Master Reset.',
+  'mdShop.err.need': 'Nel MD Shop i migliori pezzi +10 ~ +13, gli eccellenti e le ali di livello 2 si vendono per monete solo a chi ha già fatto da 1 a 3 Master Reset.',
   'mdShop.getCoins': 'Ottieni MD Coins',
   'mdShop.noMoney': 'Qui niente si vende per soldi: tutto si compra con i Master Reset. 1 Master Reset = {coins} MD Coins.',
   'mdShop.how': 'Fai Master Reset giocando, scambiali qui con MD Coins e compra quello che vuoi. Le monete valgono per tutto l\'account. La forza data da ogni Master Reset resta tua. Lo scambio è definitivo.',
   'mdShop.ok.exchange': 'Fatto! Le monete sono nel tuo account.',
+  'reward.hourly': 'Ogni ora online',
+  'mdShop.cat.zen': 'Zen',
 } satisfies Partial<Record<keyof typeof en, string>>;

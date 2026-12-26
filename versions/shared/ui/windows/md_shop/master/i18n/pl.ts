@@ -9,7 +9,7 @@ export default {
   'master.sure': 'Na pewno? Nie ma odwrotu.',
   'master.price': 'Każda opcja kosztuje 1, 2 lub 3 Master Resety, zależnie od siły przedmiotu, najwyżej 3 opcje. Szczęście liczy się jako opcja.',
   'master.power': 'Każdy zrobiony Master Reset, wydany czy nie, czyni postać na stałe o 1% silniejszą w obrażeniach, życiu i tarczy, do 50%. Twój bonus teraz: {count}%.',
-  'master.gate': 'W MD Shop najlepsze części +13, doskonałe części i skrzydła poziomu 2 są za monety tylko dla tych, którzy zrobili już od 1 do 3 Master Resetów.',
+  'master.gate': 'W MD Shop najlepsze części +10 ~ +13, doskonałe części i skrzydła poziomu 2 są za monety tylko dla tych, którzy zrobili już od 1 do 3 Master Resetów.',
   'master.wings': 'Skrzydła 3 poziomu kosztują {count} Master Resetów, z maksymalnie 3 opcjami.',
   'master.item': 'Broń, zbroje, tarcze i skrzydła są +15, pierścienie i wisiorki +4.',
   'master.pick': 'Wybierz przedmiot i jego opcje',

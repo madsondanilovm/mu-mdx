@@ -27,9 +27,11 @@ export default {
   'mdShop.o.reflect': 'يعود جزء من الضرر إلى من ضربك.',
   'mdShop.o.ignoreDefense': 'من حين لآخر تخترق ضربة الدفاع كله.',
   'mdShop.needs': 'يلزم إنجاز {count} Master Reset',
-  'mdShop.err.need': 'في MD Shop، أفضل قطع +13 والقطع الممتازة وأجنحة المستوى 2 تُباع بالعملات فقط لمن أنجز من 1 إلى 3 Master Reset.',
+  'mdShop.err.need': 'في MD Shop، أفضل قطع +10 ~ +13 والقطع الممتازة وأجنحة المستوى 2 تُباع بالعملات فقط لمن أنجز من 1 إلى 3 Master Reset.',
   'mdShop.getCoins': 'استبدال بـ MD Coins',
   'mdShop.noMoney': 'لا شيء يُباع هنا بالمال: كل شيء يُشترى بـ Master Reset. 1 Master Reset = {coins} MD Coins.',
   'mdShop.how': 'اجمع Master Reset باللعب، واستبدلها هنا بـ MD Coins، واشترِ ما تريد. العملات للحساب كله. القوة التي منحك إياها كل Master Reset تبقى معك. لا يمكن التراجع عن الاستبدال.',
   'mdShop.ok.exchange': 'تم! العملات في حسابك.',
+  'reward.hourly': 'كل ساعة متصلًا',
+  'mdShop.cat.zen': 'Zen',
 } satisfies Partial<Record<keyof typeof en, string>>;

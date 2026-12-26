@@ -31,6 +31,7 @@ public class MdxPvpGuardPlugIn : IAttackableGotHitPlugIn
             return;
         }
 
+        MdxFightPotions.Blow(victim, striker);
         var hit = (float)hitInfo.HealthDamage + hitInfo.ShieldDamage;
         var most = (stats[Stats.MaximumHealth] + stats[Stats.MaximumShield]) * MostASecond;
         var losses = Losses.GetValue(victim, _ => new());

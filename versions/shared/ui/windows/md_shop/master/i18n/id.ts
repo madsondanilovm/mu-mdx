@@ -9,7 +9,7 @@ export default {
   'master.sure': 'Kamu yakin? Tidak bisa dibatalkan.',
   'master.price': 'Setiap opsi berharga 1, 2 atau 3 Master Reset, sesuai kekuatan item, paling banyak 3 opsi. Luck dihitung sebagai opsi.',
   'master.power': 'Setiap Master Reset yang kamu lakukan, terpakai atau tidak, membuat karakter 1% lebih kuat selamanya dalam damage, HP dan perisai, hingga 50%. Bonusmu sekarang: {count}%.',
-  'master.gate': 'Di MD Shop, barang +13 terbaik, barang excellent dan sayap level 2 dijual dengan koin hanya untuk yang sudah melakukan 1 sampai 3 Master Reset.',
+  'master.gate': 'Di MD Shop, barang +10 ~ +13 terbaik, barang excellent dan sayap level 2 dijual dengan koin hanya untuk yang sudah melakukan 1 sampai 3 Master Reset.',
   'master.wings': 'Sayap level 3 seharga {count} Master Reset, hingga 3 opsi.',
   'master.item': 'Senjata, zirah, perisai, dan sayap datang +15, cincin dan liontin +4.',
   'master.pick': 'Pilih barang dan opsinya',

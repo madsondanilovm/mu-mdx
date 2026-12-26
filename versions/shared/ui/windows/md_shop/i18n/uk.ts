@@ -27,9 +27,11 @@ export default {
   'mdShop.o.reflect': 'Частина шкоди повертається тому, хто вас ударив.',
   'mdShop.o.ignoreDefense': 'Іноді удар проходить крізь увесь захист.',
   'mdShop.needs': 'Потрібно зроблених Master Reset: {count}',
-  'mdShop.err.need': 'У MD Shop найкращі речі +13, чудові речі й крила 2 рівня продаються за монети лише тим, хто вже зробив від 1 до 3 Master Reset.',
+  'mdShop.err.need': 'У MD Shop найкращі речі +10 ~ +13, чудові речі й крила 2 рівня продаються за монети лише тим, хто вже зробив від 1 до 3 Master Reset.',
   'mdShop.getCoins': 'Обміняти на MD Coins',
   'mdShop.noMoney': 'Тут нічого не продається за гроші: усе купується за Master Reset. 1 Master Reset = {coins} MD Coins.',
   'mdShop.how': 'Робіть Master Reset у грі, міняйте їх тут на MD Coins і купуйте що завгодно. Монети спільні для всього акаунта. Сила за кожен Master Reset залишається з вами. Обмін не можна скасувати.',
   'mdShop.ok.exchange': 'Готово! Монети на вашому акаунті.',
+  'reward.hourly': 'За кожну годину онлайн',
+  'mdShop.cat.zen': 'Zen',
 } satisfies Partial<Record<keyof typeof en, string>>;

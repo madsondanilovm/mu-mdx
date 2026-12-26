@@ -27,9 +27,11 @@ export default {
   'mdShop.o.reflect': 'ক্ষতির একাংশ আঘাতকারীর কাছে ফিরে যায়।',
   'mdShop.o.ignoreDefense': 'মাঝে মাঝে একটি আঘাত পুরো প্রতিরক্ষা ভেদ করে।',
   'mdShop.needs': '{count}টি Master Reset করা থাকতে হবে',
-  'mdShop.err.need': 'MD Shop-এ সেরা +13 টুকরো, এক্সিলেন্ট টুকরো ও লেভেল 2 ডানা কয়েনে শুধু তাদের কাছে বিক্রি হয় যারা 1 থেকে 3টি Master Reset করেছে।',
+  'mdShop.err.need': 'MD Shop-এ সেরা +10 ~ +13 টুকরো, এক্সিলেন্ট টুকরো ও লেভেল 2 ডানা কয়েনে শুধু তাদের কাছে বিক্রি হয় যারা 1 থেকে 3টি Master Reset করেছে।',
   'mdShop.getCoins': 'MD Coins-এ বদলান',
   'mdShop.noMoney': 'এখানে কিছুই টাকায় বিক্রি হয় না: সব কেনা হয় Master Reset দিয়ে। 1 Master Reset = {coins} MD Coins.',
   'mdShop.how': 'খেলে Master Reset করুন, এখানে MD Coins-এ বদলান আর যা চান কিনুন। কয়েন পুরো অ্যাকাউন্টের জন্য। প্রতিটি Master Reset-এর দেওয়া শক্তি আপনারই থাকে। বদল ফেরানো যায় না।',
   'mdShop.ok.exchange': 'হয়ে গেছে! কয়েন আপনার অ্যাকাউন্টে।',
+  'reward.hourly': 'প্রতি অনলাইন ঘণ্টায়',
+  'mdShop.cat.zen': 'Zen',
 } satisfies Partial<Record<keyof typeof en, string>>;

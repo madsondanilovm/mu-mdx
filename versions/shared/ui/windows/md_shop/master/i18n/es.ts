@@ -9,7 +9,7 @@ export default {
   'master.sure': '¿Seguro? No hay vuelta atrás.',
   'master.price': 'Cada opción cuesta 1, 2 o 3 Master Resets, según la fuerza del objeto, con 3 opciones como máximo. La suerte cuenta como opción.',
   'master.power': 'Cada Master Reset hecho, gastado o no, hace al personaje un 1% más fuerte para siempre en daño, vida y escudo, hasta el 50%. Tu bono ahora: {count}%.',
-  'master.gate': 'En el MD Shop, las mejores piezas +13, las excelentes y las alas de nivel 2 solo se venden por monedas a quien ya hizo de 1 a 3 Master Resets.',
+  'master.gate': 'En el MD Shop, las mejores piezas +10 ~ +13, las excelentes y las alas de nivel 2 solo se venden por monedas a quien ya hizo de 1 a 3 Master Resets.',
   'master.wings': 'Las alas de nivel 3 cuestan {count} Master Resets, con hasta 3 opciones.',
   'master.item': 'Armas, armaduras, escudos y alas vienen a +15; anillos y colgantes a +4.',
   'master.pick': 'Elige un objeto y sus opciones',

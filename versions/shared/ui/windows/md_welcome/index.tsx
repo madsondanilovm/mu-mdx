@@ -8,6 +8,7 @@ import { useIsMobile } from '@/controllers/interface/mobile';
 import { uiClick } from '@/controllers/sound/sfx';
 import { i18n, t, type TextKey } from '@/i18n';
 import { closeWelcome, WELCOME_WINDOW } from '@/modules/mdx_starter/starter';
+import { HOUR_COINS } from '@/modules/mdx_rewards/rewards';
 import { MASTER_COINS } from '@/modules/mdx_shop/shop';
 import { DiscordButton } from '../_shared/discord_button';
 import { BUFF_LEVEL, RESET } from '../md_guide/rules';
@@ -35,7 +36,7 @@ const TABS: readonly { title: TextKey | 'Discord'; body: () => ReactNode }[] = [
     body: () => (
       <>
         <p className="welcome-rule">{t('mdShop.noMoney', { coins: MASTER_COINS.toLocaleString(document.documentElement.lang || undefined) })}</p>
-        {list(t('guide.kit'), t('guide.masterReset', { max: RESET.max, level: RESET.level }), t('mdShop.how'), t('guide.pay'), t('guide.online'))}
+        {list(t('guide.kit'), t('guide.masterReset', { max: RESET.max, level: RESET.level }), t('mdShop.how'), t('guide.pay'), t('guide.online', { coins: HOUR_COINS }))}
       </>
     ),
   },

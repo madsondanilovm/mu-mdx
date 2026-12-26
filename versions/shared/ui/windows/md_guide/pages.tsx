@@ -4,6 +4,7 @@ import { MuWindows } from '@/controllers/interface/windowManager';
 import { uiClick } from '@/controllers/sound/sfx';
 import { t, type TextKey } from '@/i18n';
 import { starter, STARTER_WINDOW } from '@/modules/mdx_starter/starter';
+import { HOUR_COINS } from '@/modules/mdx_rewards/rewards';
 import { showMasterPage } from '@/modules/mdx_master/master';
 import { masterRules } from '../md_shop/master';
 import { MOST_POINTS } from '@/modules/hero/statLimit';
@@ -94,7 +95,7 @@ const Spells = () => (
 );
 
 const ClassChange = () => list('guide.class2', 'guide.class22', 'guide.class3', 'guide.classItems', 'guide.resetTip');
-const Shop = () => list('guide.coins', 'guide.pay', 'guide.build', 'guide.vaults', 'guide.vip', 'guide.online', 'guide.spellsFree', 'guide.classItems');
+const Shop = () => list('guide.coins', 'guide.pay', 'guide.build', 'guide.vaults', 'guide.vip', ['guide.online', { coins: HOUR_COINS }], 'guide.spellsFree', 'guide.classItems');
 const Pvp = () => list('guide.pvpTime', 'guide.pvpPots', 'guide.fight', 'guide.arena', ['guide.pk', { zen: number(PK_CLEAR_ZEN) }], 'guide.death', 'guide.pkMode');
 
 /** Each class: the stats that make a fighter of it (`Fights` in MdxPvpBalancePlugIn.cs) and what its energy gives as a support. */

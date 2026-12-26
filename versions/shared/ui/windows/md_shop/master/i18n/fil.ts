@@ -9,7 +9,7 @@ export default {
   'master.sure': 'Sigurado ka ba? Hindi na ito mababawi.',
   'master.price': 'Bawat option ay 1, 2 o 3 Master Reset, ayon sa lakas ng item, hanggang 3 option. Bilang na option ang luck.',
   'master.power': 'Bawat Master Reset na nagawa, nagastos man o hindi, ay nagpapalakas sa karakter nang 1% habambuhay sa damage, buhay at shield, hanggang 50%. Bonus mo ngayon: {count}%.',
-  'master.gate': 'Sa MD Shop, ang pinakamagagandang +13, ang mga excellent at ang level 2 na pakpak ay ibinebenta sa coins sa nakagawa na ng 1 hanggang 3 Master Reset lamang.',
+  'master.gate': 'Sa MD Shop, ang pinakamagagandang +10 ~ +13, ang mga excellent at ang level 2 na pakpak ay ibinebenta sa coins sa nakagawa na ng 1 hanggang 3 Master Reset lamang.',
   'master.wings': 'Ang level 3 na pakpak ay {count} Master Reset, hanggang 3 option.',
   'master.item': 'Dumarating na +15 ang sandata, baluti, kalasag at pakpak; +4 ang singsing at kuwintas.',
   'master.pick': 'Pumili ng gamit at mga option nito',

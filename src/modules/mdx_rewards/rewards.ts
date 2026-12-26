@@ -4,7 +4,10 @@ import { EventBus } from '@/core/eventBus';
 import type { InProcessApi } from '../_api/host';
 
 export const rewardState = observable({ seconds: 0, daySeconds: 0, weekSeconds: 0, weekClaimed: false, periodsAvailable: false, result: '', ready: false });
-export type RewardChoice = 'bless' | 'chaos' | 'life' | 'feather';
+/** MD Coins an hour online gives besides a Jewel of Bless: `HourCoins` in OnlineRewardPlugIn.cs. */
+export const HOUR_COINS = 100;
+export const HOUR = 3600;
+export const WEEK_GOAL = 36000;
 let api: InProcessApi | undefined;
 let timer: ReturnType<typeof setInterval> | undefined;
 const encoder = new TextEncoder();
@@ -14,14 +17,14 @@ function send(data: object): void {
   try { api?.sendPacket(encoder.encode(JSON.stringify(data))); } catch { /* Disconnected. */ }
 }
 
-export function claimReward(choice: RewardChoice): void {
-  if (!rewardState.ready || rewardState.seconds < 3600) return;
+export function claimReward(): void {
+  if (!rewardState.ready || rewardState.seconds < HOUR) return;
   runInAction(() => { rewardState.result = ''; rewardState.ready = false; });
-  send({ op: 'claim', choice });
+  send({ op: 'claim' });
 }
 
 export function claimWeeklyReward(): void {
-  if (!rewardState.ready || !rewardState.periodsAvailable || rewardState.weekSeconds < 36000 || rewardState.weekClaimed) return;
+  if (!rewardState.ready || !rewardState.periodsAvailable || rewardState.weekSeconds < WEEK_GOAL || rewardState.weekClaimed) return;
   runInAction(() => { rewardState.result = ''; rewardState.ready = false; });
   send({ op: 'claimWeekly' });
 }

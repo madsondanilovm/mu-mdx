@@ -38,6 +38,9 @@ public sealed class MdxShopPlugIn : IModulePacketPlugIn, IPlayerStateChangedPlug
     private const int MaxPrice = 1_000_000;
     private const int MaxMasters = 1_000;
 
+    /// <summary>Zen a bag is filled up to: a little under what it can count.</summary>
+    private const long MaxZen = 2_000_000_000;
+
     /// <summary>Whether coins are sold for Pix (<see cref="BitFlow"/>). Off: the game is not pay to win.</summary>
     private static readonly bool SellsCoins = false;
 
@@ -539,6 +542,30 @@ public sealed class MdxShopPlugIn : IModulePacketPlugIn, IPlayerStateChangedPlug
     /// <summary>Puts a purchase into the bag, or leaves it waiting in "Minhas compras".</summary>
     private static async ValueTask<string> HandOverAsync(Player player, Guid account, NpgsqlConnection db, ShopProduct product, ShopBuild build, long purchase)
     {
+        if (product.Zen > 0)
+        {
+            // What does not fit waits in "Minhas compras", as an item does.
+            if (player.PlayerState.CurrentState != PlayerState.EnteredWorld || (long)player.Money + product.Zen > MaxZen)
+            {
+                return "bag";
+            }
+
+            if (!await ShopStore.ClaimAsync(db, account, purchase).ConfigureAwait(false))
+            {
+                return "gone";
+            }
+
+            player.Money += product.Zen;
+            if (await player.SaveProgressAsync().ConfigureAwait(false))
+            {
+                return string.Empty;
+            }
+
+            player.Money -= product.Zen;
+            await ShopStore.UnclaimAsync(db, purchase).ConfigureAwait(false);
+            return "bag";
+        }
+
         if (product.Item is null)
         {
             if (!await ShopStore.ClaimAsync(db, account, purchase).ConfigureAwait(false))

@@ -102,6 +102,15 @@ internal static class ShopStore
         return true;
     }
 
+    /// <summary>Gives an account coins for something other than money or a Master Reset.</summary>
+    public static async ValueTask RewardAsync(NpgsqlConnection db, Guid account, int coins, string reason)
+    {
+        await using var transaction = await db.BeginTransactionAsync().ConfigureAwait(false);
+        await LockAsync(db, account).ConfigureAwait(false);
+        await GiveAsync(db, account, coins, reason, string.Empty).ConfigureAwait(false);
+        await transaction.CommitAsync().ConfigureAwait(false);
+    }
+
     public static ValueTask<DateTime> VipUntilAsync(NpgsqlConnection db, Guid account) =>
         db.OneAsync<DateTime>("SELECT until FROM mu_plugins.vip WHERE account_id=@a AND until > now()", ("a", account));
 

@@ -373,8 +373,8 @@
     legend { float: left; display: flex; width: 100%; padding: 0; color: #93e6a2; font-weight: 700; }
   }
   .mds-build em, .msr-options em { display: block; color: #a5967d; font-size: 11px; font-style: normal; }
-  .mds-levels { display: grid; grid-template-columns: 1fr 1fr; gap: 6px;
-    button { display: flex; align-items: center; justify-content: center; gap: 8px; padding: 7px; font: 700 15px Georgia, serif; color: #cbb893; border: 1px solid #4a3826; border-radius: 8px; background: #17120f;
+  .mds-levels { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; small { grid-column: 1 / -1; }
+    button { display: flex; align-items: center; justify-content: center; gap: 8px; padding: 6px 0; font: 700 13px Georgia, serif; color: #cbb893; border: 1px solid #4a3826; border-radius: 8px; background: #17120f;
       small { margin: 0; font: 700 11px Inter, Arial, sans-serif; }
       &[aria-pressed='true'] { color: #fff1d0; border-color: #d7aa5d; background: linear-gradient(180deg, #6b4a22, #3d2913); } }
   }

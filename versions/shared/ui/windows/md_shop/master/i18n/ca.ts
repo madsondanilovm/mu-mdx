@@ -9,7 +9,7 @@ export default {
   'master.sure': 'N\'estàs segur? No hi ha marxa enrere.',
   'master.price': 'Cada opció costa 1, 2 o 3 Master Resets, segons la força de l\'objecte, amb 3 opcions com a màxim. La sort compta com a opció.',
   'master.power': 'Cada Master Reset fet, gastat o no, fa el personatge un 1% més fort per sempre en dany, vida i escut, fins al 50%. El teu bonus ara: {count}%.',
-  'master.gate': 'Al MD Shop, les millors peces +13, les excel·lents i les ales de nivell 2 només es venen per monedes a qui ja ha fet d\'1 a 3 Master Resets.',
+  'master.gate': 'Al MD Shop, les millors peces +10 ~ +13, les excel·lents i les ales de nivell 2 només es venen per monedes a qui ja ha fet d\'1 a 3 Master Resets.',
   'master.wings': 'Les ales de nivell 3 costen {count} Master Resets, amb fins a 3 opcions.',
   'master.item': 'Armes, armadures, escuts i ales vénen a +15; anells i penjolls a +4.',
   'master.pick': 'Tria un objecte i les seves opcions',

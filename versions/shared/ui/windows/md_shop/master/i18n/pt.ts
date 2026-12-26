@@ -9,7 +9,7 @@ export default {
   'master.sure': 'Tem certeza? Não tem volta.',
   'master.price': 'Cada opcional custa 1, 2 ou 3 Master Resets, conforme a força do item, com no máximo 3 opcionais. Sorte conta como opcional.',
   'master.power': 'Cada Master Reset feito, gasto ou não, deixa o personagem 1% mais forte para sempre em dano, vida e escudo, até 50%. Seu bônus agora: {count}%.',
-  'master.gate': 'No MD Shop, as melhores peças +13, as excelentes e as asas level 2 só são vendidas por moedas a quem já fez de 1 a 3 Master Resets.',
+  'master.gate': 'No MD Shop, as melhores peças +10 ~ +13, as excelentes e as asas level 2 só são vendidas por moedas a quem já fez de 1 a 3 Master Resets.',
   'master.wings': 'Asa level 3 custa {count} Master Resets, com até 3 opcionais.',
   'master.item': 'Armas, armaduras, escudos e asas vêm +15; anéis e pendants vêm +4.',
   'master.pick': 'Escolha um item e os opcionais',

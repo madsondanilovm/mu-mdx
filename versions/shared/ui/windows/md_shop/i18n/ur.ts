@@ -27,9 +27,11 @@ export default {
   'mdShop.o.reflect': 'نقصان کا کچھ حصہ مارنے والے کو واپس جاتا ہے۔',
   'mdShop.o.ignoreDefense': 'کبھی کبھی ایک وار پورا دفاع توڑ دیتا ہے۔',
   'mdShop.needs': '{count} مکمل Master Reset درکار ہیں',
-  'mdShop.err.need': 'MD Shop میں بہترین +13 ٹکڑے، ایکسیلنٹ ٹکڑے اور لیول 2 پر سکوں سے صرف اسے ملتے ہیں جس نے 1 سے 3 Master Reset کر لیے ہوں۔',
+  'mdShop.err.need': 'MD Shop میں بہترین +10 ~ +13 ٹکڑے، ایکسیلنٹ ٹکڑے اور لیول 2 پر سکوں سے صرف اسے ملتے ہیں جس نے 1 سے 3 Master Reset کر لیے ہوں۔',
   'mdShop.getCoins': 'MD Coins میں بدلیں',
   'mdShop.noMoney': 'یہاں کچھ بھی پیسوں سے نہیں بکتا: سب کچھ Master Reset سے خریدا جاتا ہے۔ 1 Master Reset = {coins} MD Coins۔',
   'mdShop.how': 'کھیل کر Master Reset کریں، یہاں انہیں MD Coins میں بدلیں اور جو چاہیں خریدیں۔ سکے پورے اکاؤنٹ کے لیے ہیں۔ ہر Master Reset کی دی ہوئی طاقت آپ کے پاس رہتی ہے۔ تبادلہ واپس نہیں ہوتا۔',
   'mdShop.ok.exchange': 'ہو گیا! سکے آپ کے اکاؤنٹ میں ہیں۔',
+  'reward.hourly': 'ہر آن لائن گھنٹے پر',
+  'mdShop.cat.zen': 'Zen',
 } satisfies Partial<Record<keyof typeof en, string>>;

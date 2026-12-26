@@ -27,9 +27,11 @@ export default {
   'mdShop.o.reflect': 'ความเสียหายบางส่วนสะท้อนกลับไปหาผู้โจมตี',
   'mdShop.o.ignoreDefense': 'บางครั้งการโจมตีทะลุการป้องกันทั้งหมด',
   'mdShop.needs': 'ต้องทำ Master Reset แล้ว {count} ครั้ง',
-  'mdShop.err.need': 'ใน MD Shop ของ +13 ที่ดีที่สุด ของ excellent และปีกเลเวล 2 ขายด้วยเหรียญเฉพาะผู้ที่ทำ Master Reset แล้ว 1 ถึง 3 ครั้ง',
+  'mdShop.err.need': 'ใน MD Shop ของ +10 ~ +13 ที่ดีที่สุด ของ excellent และปีกเลเวล 2 ขายด้วยเหรียญเฉพาะผู้ที่ทำ Master Reset แล้ว 1 ถึง 3 ครั้ง',
   'mdShop.getCoins': 'แลกเป็น MD Coins',
   'mdShop.noMoney': 'ที่นี่ไม่มีอะไรขายด้วยเงินจริง: ทุกอย่างซื้อด้วย Master Reset 1 Master Reset = {coins} MD Coins',
   'mdShop.how': 'เล่นเพื่อทำ Master Reset แลกเป็น MD Coins ที่นี่ แล้วซื้อสิ่งที่ต้องการ เหรียญใช้ได้ทั้งบัญชี พลังที่ได้จาก Master Reset แต่ละครั้งยังอยู่กับคุณ แลกแล้วย้อนกลับไม่ได้',
   'mdShop.ok.exchange': 'เรียบร้อย! เหรียญอยู่ในบัญชีของคุณแล้ว',
+  'reward.hourly': 'ทุกชั่วโมงที่ออนไลน์',
+  'mdShop.cat.zen': 'Zen',
 } satisfies Partial<Record<keyof typeof en, string>>;
