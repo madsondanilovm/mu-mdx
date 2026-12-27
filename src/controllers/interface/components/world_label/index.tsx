@@ -1,7 +1,8 @@
 import { With } from 'miniplex';
 import './style.less';
-import { useRef, type PointerEvent } from 'react';
+import { useEffect, useRef, type PointerEvent } from 'react';
 import { Entity } from '@/ecs/world';
+import { stackLabel } from './dropStack';
 import { usePositionOnScreen } from '@/controllers/interface/hooks';
 
 type Props = {
@@ -13,6 +14,10 @@ type Props = {
   bold?: boolean;
   /** The set item's blue box instead of the black one (ZzzInventory.cpp:6634-6637). */
   setItem?: boolean;
+  /** Ours (`mdxHud`): the drop's plate, kept off the other names (`dropStack.ts`). */
+  stacked?: boolean;
+  /** Zen: a coin before the amount on that plate. */
+  money?: boolean;
   /** Extra class on the label root (`drop` makes it clickable). */
   className?: string;
   onPointerDown?: (ev: PointerEvent<HTMLDivElement>) => void;
@@ -30,6 +35,8 @@ export const WorldLabel = ({
   colour,
   bold,
   setItem,
+  stacked,
+  money,
   className,
   onPointerDown,
   onPointerEnter,
@@ -37,7 +44,10 @@ export const WorldLabel = ({
 }: Props) => {
   const elementRef = useRef<HTMLDivElement>(null);
 
+  const textRef = useRef<HTMLDivElement>(null);
+
   usePositionOnScreen(entity, elementRef, 0, 0);
+  useEffect(() => (stacked && textRef.current ? stackLabel(entity, textRef.current) : undefined), [entity, stacked, text]);
 
   return (
     <div
@@ -45,7 +55,8 @@ export const WorldLabel = ({
       className={className ? `world-label ${className}` : 'world-label'}
     >
       <div
-        className={`text${bold ? ' bold' : ''}${setItem ? ' set-item' : ''}`}
+        ref={textRef}
+        className={`text${bold ? ' bold' : ''}${setItem ? ' set-item' : ''}${money ? ' is-money' : ''}`}
         style={colour ? { color: colour } : undefined}
         onPointerDown={onPointerDown}
         onPointerEnter={onPointerEnter}

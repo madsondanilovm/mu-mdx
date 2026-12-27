@@ -112,7 +112,7 @@ export const Send = observer(() => {
   const [sure, setSure] = useState(false);
   const count = Math.floor(Number(amount) || 0);
   const ready = name.trim().length > 0 && count > 0;
-  const short = !shop.infinite && count > shop.coins;
+  const short = !shop.gives && count > shop.coins;
   const sent = shop.message?.what === 'send' && !shop.message.error;
   useEffect(() => { if (sent) setAmount(''); }, [sent]);
   return (

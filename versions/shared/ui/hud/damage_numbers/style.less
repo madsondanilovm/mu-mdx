@@ -25,18 +25,43 @@
     position: relative;
   }
 
-  .combat-value {
-    display: inline-block;
-    font: italic 800 19px/1.1 'Trebuchet MS', Arial, sans-serif;
+  // MU MDx's numbers: a dark rim outside the digits, the kind's colour, light from above.
+  .mdx-value {
+    position: absolute;
+    display: flex;
+    align-items: baseline;
+    gap: 3px;
+    width: max-content;
+    color: #ffc46b;
+    font: 800 21px/1 'Trebuchet MS', 'Segoe UI', Arial, sans-serif;
     font-variant-numeric: tabular-nums;
-    letter-spacing: -0.7px;
-    -webkit-text-stroke: 0.6px #351b10;
-    text-shadow: 0 1px 1px #000, 0 2px 3px #000, 0 0 5px #a46436;
+    filter: drop-shadow(0 2px 2px #000a);
+    will-change: transform, opacity;
 
-    &.miss {
-      font-size: 15px;
-      letter-spacing: 1px;
+    b, small { -webkit-text-stroke: 4px #160d07; paint-order: stroke fill; }
+    b { position: relative; font-weight: 800; letter-spacing: 0.2px; }
+    b::after {
+      content: attr(data-text);
+      position: absolute;
+      inset: 0;
+      color: transparent;
+      background: linear-gradient(180deg, #ffffffd9 12%, #fff0 62%);
+      background-clip: text;
+      -webkit-background-clip: text;
+      -webkit-text-stroke: 0;
     }
+    small { font-size: 0.62em; color: #fff; }
+
+    &.is-big { font-size: 31px; b, small { -webkit-text-stroke-width: 5px; } }
+    &.is-self { color: #ff5140; }
+    &.is-critical { color: #35b4ff; }
+    &.is-excellent { color: #2fe58d; }
+    &.is-ignore { color: #2ee0e6; }
+    &.is-reflect { color: #ff64e4; }
+    &.is-poison { color: #8bdc3c; }
+    &.is-dark { color: #b68aff; }
+    &.is-shield { font-size: 16px; color: #ffe14d; }
+    &.is-miss { font-size: 15px; color: #c9ced6; letter-spacing: 1px; }
   }
 
   // A glyph is a solid colour cut out by the atlas, which is how the original

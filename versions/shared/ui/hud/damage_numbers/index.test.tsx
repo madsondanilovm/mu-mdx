@@ -2,7 +2,7 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 import type { Events } from '@/core/eventBus/events';
 
 vi.stubGlobal('location', { search: '', hostname: 'localhost', href: 'http://localhost/' });
-const { spawnsFor } = await import('.');
+const { mdxSpawnsFor, spawnsFor } = await import('.');
 
 const hit = { entity: {}, healthDamage: 120, shieldDamage: 0, kind: 0, isDouble: false, isTriple: false } as unknown as Events['objectDamaged'];
 
@@ -15,5 +15,11 @@ describe('damage numbers', () => {
     expect(spawnsFor(hit, false)).toEqual([]);
     vi.stubGlobal('document', { hidden: false });
     expect(spawnsFor(hit, false)).toHaveLength(1);
+  });
+
+  it("draws one number a hit on MU MDx's own look, two or three blows told beside it", () => {
+    vi.stubGlobal('document', { hidden: false });
+    const spawns = mdxSpawnsFor({ ...hit, kind: 2, isTriple: true, shieldDamage: 30 }, false);
+    expect(spawns.map(s => [s.value, s.mdx.kind, s.mdx.times, s.mdx.big])).toEqual([[120, 'excellent', 3, true], [30, 'shield', 1, false]]);
   });
 });

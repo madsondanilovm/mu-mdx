@@ -46,6 +46,8 @@ const empty = () => ({
   rate: MASTER_COINS as number,
   infinite: false,
   owner: false,
+  /** Sends MD Coins without having them: the owner, and a game master on his character. */
+  gives: false,
   vip: 0,
   taken: {} as Record<string, number>,
   purchases: [] as ShopPurchase[],
@@ -180,6 +182,7 @@ export function receive(answer: Answer): void {
         shop.rate = Number(answer.rate) || MASTER_COINS;
         shop.infinite = answer.infinite === true;
         shop.owner = answer.owner === true;
+        shop.gives = answer.gives === true;
         shop.vip = Number(answer.vip) || 0;
         shop.taken = (answer.taken as Record<string, number>) ?? {};
         break;
