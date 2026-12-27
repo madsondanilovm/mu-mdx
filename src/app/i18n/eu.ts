@@ -20,4 +20,10 @@ export default {
   'notify.cannotBuy': 'Ezin duzu objektu hori erosi',
   'notify.updateAvailable':
     'Bertsio berri bat dago: orria berriro kargatuko da zerbitzari-zerrendara itzultzen zarenean.',
+  'update.title': 'Jokoa eguneratzeko deskonektatuta',
+  'update.needed': 'Eguneratzea beharrezkoa da',
+  'update.text': 'Bertsio berria prest dago. Egin klik eguneratzeko eta jokora itzultzeko.',
+  'update.waiting': 'Eguneratzea instalatzen ari da. Bi minutu inguru behar ditu, eta botoia piztuko da prest dagoenean.',
+  'update.button': 'Eguneratu jokoa',
+  'update.soon': 'Jokoa {seconds} segundo barru eguneratuko da. Deskonektatu egingo zara; zure pertsonaia gordeta dago.',
 } satisfies Partial<Record<keyof typeof en, string>>;

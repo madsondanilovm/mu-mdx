@@ -19,4 +19,10 @@ export default {
   'notify.noAnswerRestored': 'サーバーが応答しませんでした - アイテムを戻しました',
   'notify.cannotBuy': 'そのアイテムは購入できません',
   'notify.updateAvailable': '新しいバージョンがあります。サーバー一覧に戻るとページを再読み込みします。',
+  'update.title': 'ゲーム更新のため切断されました',
+  'update.needed': '更新が必要です',
+  'update.text': '新しいバージョンの準備ができました。クリックして更新し、ゲームに戻ってください。',
+  'update.waiting': '更新をインストールしています。約2分かかります。準備ができるとボタンが点灯します。',
+  'update.button': 'ゲームを更新',
+  'update.soon': '{seconds}秒後にゲームを更新します。切断されますが、キャラクターは保存されています。',
 } satisfies Partial<Record<keyof typeof en, string>>;

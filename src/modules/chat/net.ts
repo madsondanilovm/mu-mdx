@@ -151,6 +151,7 @@ export function installNet(): void {
     // 10..15 are the slide-help marquee, which has no window here yet.
     switch (p.Type) {
       case 0:
+        if (text.startsWith('[MDX-UPDATE')) break; // `src/app/updateLock.ts` shows it
         Notices.create(translateServerText(text));
         break;
       case 1:

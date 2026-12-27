@@ -20,4 +20,10 @@ export default {
   'notify.cannotBuy': 'Ne možeš da kupiš taj predmet',
   'notify.updateAvailable':
     'Izašla je nova verzija: stranica će se ponovo učitati kada se vratiš na listu servera.',
+  'update.title': 'Veza je prekinuta radi ažuriranja igre',
+  'update.needed': 'Potrebno je ažuriranje',
+  'update.text': 'Nova verzija je spremna. Klikni da ažuriraš i vratiš se u igru.',
+  'update.waiting': 'Ažuriranje se instalira. Traje oko dva minuta, a dugme se pali kada bude spremno.',
+  'update.button': 'Ažuriraj igru',
+  'update.soon': 'Ažuriranje igre za {seconds} sekundi. Veza će biti prekinuta; tvoj lik je sačuvan.',
 } satisfies Partial<Record<keyof typeof en, string>>;

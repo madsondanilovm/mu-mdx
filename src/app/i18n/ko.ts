@@ -19,4 +19,10 @@ export default {
   'notify.noAnswerRestored': '서버가 응답하지 않아 아이템을 되돌렸습니다',
   'notify.cannotBuy': '그 아이템은 살 수 없습니다',
   'notify.updateAvailable': '새 버전이 나왔습니다. 서버 목록으로 돌아가면 페이지를 새로 고칩니다.',
+  'update.title': '게임 업데이트를 위해 연결이 끊어졌습니다',
+  'update.needed': '업데이트가 필요합니다',
+  'update.text': '새 버전이 준비되었습니다. 클릭하여 업데이트하고 게임으로 돌아오세요.',
+  'update.waiting': '업데이트를 설치하고 있습니다. 약 2분이 걸리며, 준비되면 버튼이 켜집니다.',
+  'update.button': '게임 업데이트',
+  'update.soon': '{seconds}초 후 게임을 업데이트합니다. 연결이 끊어지지만 캐릭터는 저장됩니다.',
 } satisfies Partial<Record<keyof typeof en, string>>;

@@ -18,6 +18,12 @@ const en = {
   'notify.cannotBuy': 'You cannot buy that item',
   /** `buildCheck.ts`: a new build is out during a game session. */
   'notify.updateAvailable': 'A new version is out: the page reloads once you are back at the server list.',
+  'update.title': 'Disconnected to update the game',
+  'update.needed': 'Update required',
+  'update.text': 'The new version is ready. Click to update and come back to the game.',
+  'update.waiting': 'The update is being installed. This takes about two minutes, and the button lights up when it is ready.',
+  'update.button': 'Update the game',
+  'update.soon': 'Game update in {seconds} seconds. You will be disconnected; your character is saved.',
 };
 
 export default en;

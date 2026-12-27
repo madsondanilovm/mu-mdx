@@ -19,4 +19,10 @@ export default {
   'notify.noAnswerRestored': 'لم يستجب الخادم - تمت استعادة الغرض',
   'notify.cannotBuy': 'لا يمكنك شراء هذا الغرض',
   'notify.updateAvailable': 'صدر إصدار جديد: ستعاد تحميل الصفحة عند عودتك إلى قائمة الخوادم.',
+  'update.title': 'تم قطع الاتصال لتحديث اللعبة',
+  'update.needed': 'التحديث مطلوب',
+  'update.text': 'الإصدار الجديد جاهز. انقر للتحديث والعودة إلى اللعبة.',
+  'update.waiting': 'يجري تثبيت التحديث. يستغرق نحو دقيقتين، ويضيء الزر عندما يصبح جاهزًا.',
+  'update.button': 'تحديث اللعبة',
+  'update.soon': 'تحديث اللعبة خلال {seconds} ثانية. سيتم قطع اتصالك، وشخصيتك محفوظة.',
 } satisfies Partial<Record<keyof typeof en, string>>;

@@ -20,4 +20,10 @@ export default {
   'notify.cannotBuy': 'Kamu tidak dapat membeli item itu',
   'notify.updateAvailable':
     'Versi baru telah tersedia: halaman akan dimuat ulang begitu kamu kembali ke daftar server.',
+  'update.title': 'Terputus untuk memperbarui game',
+  'update.needed': 'Pembaruan diperlukan',
+  'update.text': 'Versi baru sudah siap. Klik untuk memperbarui dan kembali ke game.',
+  'update.waiting': 'Pembaruan sedang dipasang. Perlu sekitar dua menit, dan tombol menyala saat sudah siap.',
+  'update.button': 'Perbarui game',
+  'update.soon': 'Pembaruan game dalam {seconds} detik. Kamu akan terputus; karaktermu tersimpan.',
 } satisfies Partial<Record<keyof typeof en, string>>;

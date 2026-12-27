@@ -20,4 +20,10 @@ export default {
   'notify.cannotBuy': 'Bu eşyayı satın alamazsın',
   'notify.updateAvailable':
     'Yeni bir sürüm çıktı: sunucu listesine döndüğünde sayfa yeniden yüklenecek.',
+  'update.title': 'Oyunu güncellemek için bağlantı kesildi',
+  'update.needed': 'Güncelleme gerekli',
+  'update.text': 'Yeni sürüm hazır. Güncellemek ve oyuna dönmek için tıkla.',
+  'update.waiting': 'Güncelleme yükleniyor. Yaklaşık iki dakika sürer; hazır olduğunda düğme yanar.',
+  'update.button': 'Oyunu güncelle',
+  'update.soon': 'Oyun {seconds} saniye içinde güncellenecek. Bağlantın kesilecek; karakterin kaydedildi.',
 } satisfies Partial<Record<keyof typeof en, string>>;

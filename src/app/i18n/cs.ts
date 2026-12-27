@@ -20,4 +20,10 @@ export default {
   'notify.cannotBuy': 'Tento předmět nemůžeš koupit',
   'notify.updateAvailable':
     'Je k dispozici nová verze: stránka se znovu načte, až se vrátíš na seznam serverů.',
+  'update.title': 'Odpojeno kvůli aktualizaci hry',
+  'update.needed': 'Je nutná aktualizace',
+  'update.text': 'Nová verze je připravena. Klikni, aktualizuj a vrať se do hry.',
+  'update.waiting': 'Aktualizace se instaluje. Trvá to asi dvě minuty a tlačítko se rozsvítí, až bude hotovo.',
+  'update.button': 'Aktualizovat hru',
+  'update.soon': 'Aktualizace hry za {seconds} sekund. Budeš odpojen; tvá postava je uložena.',
 } satisfies Partial<Record<keyof typeof en, string>>;

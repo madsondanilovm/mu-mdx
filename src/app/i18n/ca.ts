@@ -20,4 +20,10 @@ export default {
   'notify.cannotBuy': 'No pots comprar aquest objecte',
   'notify.updateAvailable':
     'Hi ha una versió nova: la pàgina es recarregarà quan tornis a la llista de servidors.',
+  'update.title': 'Desconnectat per actualitzar el joc',
+  'update.needed': 'Actualització necessària',
+  'update.text': 'La nova versió és a punt. Fes clic per actualitzar i tornar al joc.',
+  'update.waiting': 'L’actualització s’està instal·lant. Triga uns dos minuts, i el botó s’encén quan és a punt.',
+  'update.button': 'Actualitza el joc',
+  'update.soon': 'Actualització del joc en {seconds} segons. Et desconnectaràs; el teu personatge queda desat.',
 } satisfies Partial<Record<keyof typeof en, string>>;

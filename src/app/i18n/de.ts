@@ -20,4 +20,10 @@ export default {
     'Der Server hat nicht geantwortet - Gegenstand wiederhergestellt',
   'notify.cannotBuy': 'Diesen Gegenstand kannst du nicht kaufen',
   'notify.updateAvailable': 'Eine neue Version ist da: Die Seite lädt neu, sobald du zurück in der Serverliste bist.',
+  'update.title': 'Getrennt, um das Spiel zu aktualisieren',
+  'update.needed': 'Update erforderlich',
+  'update.text': 'Die neue Version ist bereit. Klicke, um zu aktualisieren und ins Spiel zurückzukehren.',
+  'update.waiting': 'Das Update wird installiert. Das dauert etwa zwei Minuten, und der Knopf leuchtet auf, wenn es bereit ist.',
+  'update.button': 'Spiel aktualisieren',
+  'update.soon': 'Spiel-Update in {seconds} Sekunden. Du wirst getrennt; dein Charakter ist gespeichert.',
 } satisfies Partial<Record<keyof typeof en, string>>;

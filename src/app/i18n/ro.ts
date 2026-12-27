@@ -19,4 +19,10 @@ export default {
   'notify.noAnswerRestored': 'Serverul nu a răspuns - obiectul a fost restaurat',
   'notify.cannotBuy': 'Nu poți cumpăra acel obiect',
   'notify.updateAvailable': 'A apărut o versiune nouă: pagina se reîncarcă după ce revii la lista de servere.',
+  'update.title': 'Deconectat pentru actualizarea jocului',
+  'update.needed': 'Actualizare necesară',
+  'update.text': 'Noua versiune este gata. Apasă pentru a actualiza și a reveni în joc.',
+  'update.waiting': 'Actualizarea se instalează. Durează cam două minute, iar butonul se aprinde când este gata.',
+  'update.button': 'Actualizează jocul',
+  'update.soon': 'Actualizarea jocului în {seconds} secunde. Vei fi deconectat; personajul tău este salvat.',
 } satisfies Partial<Record<keyof typeof en, string>>;
