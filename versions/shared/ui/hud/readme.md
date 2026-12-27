@@ -21,7 +21,7 @@ Always-on interface elements, one folder per element, same shape as a window. Re
 | `low_health_overlay` | low_health_overlay (world, 10) | red or blue screen-edge pulse at low health or mana | Hero, options |
 | `world_objects` | world_objects (world, 20) | drop names and tooltips (ALT), and hosts name tags, party bars, emoji bubbles | Ecs.world, drops, options |
 | `damage_numbers` | damage_numbers (world, 30) | floating damage, miss and shield numbers | `objectDamaged` events |
-| `world_overlay` | - | shared placement for enhanced damage and drop labels | screen projections |
+| `world_overlay` | - | shared placement for enhanced drop labels | screen projections |
 | `target_health_bar` | target_health_bar (hud, 10) | the target's name and health bar | Ecs.world |
 | `map_name_banner` | map_name_banner (hud, 20) | the map name picture on entering a map | Loading.sceneLoading, events |
 | `perf_readout` | perf_readout (hud, 30) | frames, frame time and server round trip | Ecs.world, options |
@@ -57,7 +57,6 @@ Always-on interface elements, one folder per element, same shape as a window. Re
 ## Tests
 
 - `world_overlay/layout.test.ts`: label separation, priority and viewport bounds.
-- `damage_numbers/index.test.tsx`: enhanced hits are shown once, with multipliers and shield values.
 - `bottom_bar/belt.test.tsx`: the bar draws the potion slots the version has (four, three, none).
 - `damage_numbers/index.test.tsx`: no number is made while the page is hidden (they would all rise
   together when it shows).

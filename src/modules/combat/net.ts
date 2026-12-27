@@ -30,6 +30,9 @@ import { playerPlaySpeed } from '@/controllers/anim/playSpeed';
 import { runInAction } from 'mobx';
 import { heldWeapons } from '@/controllers/actors';
 import { serverSetting } from '../servers/serverManifest';
+import { joinHitParts } from './hitParts';
+
+const tellHit = joinHitParts(hit => EventBus.emit('objectDamaged', hit));
 
 /** `SetAction_Fenrir_Damage` (ZzzAI.cpp:283-311): the rider's flinch, by what is in hand. */
 function fenrirDamageAction(obj: Entity): PlayerAction {
@@ -276,7 +279,7 @@ function applyObjectHit(p: ObjectHitView) {
   }
 
   if (obj.screenPosition) {
-    EventBus.emit('objectDamaged', {
+    tellHit({
       entity: obj as any,
       healthDamage: p.HealthDamage,
       shieldDamage: p.ShieldDamage,
