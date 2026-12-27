@@ -5,53 +5,6 @@
   pointer-events: none;
 }
 
-.premium-damage {
-  .premium-hit {
-    --hit-color: #ffd58a;
-    display: inline-flex;
-    align-items: baseline;
-    gap: 4px;
-    padding: 1px 6px 2px;
-    border: 1px solid color-mix(in srgb, var(--hit-color) 42%, transparent);
-    border-radius: 5px;
-    background: linear-gradient(180deg, #20170eea, #100d0bea);
-    color: var(--hit-color);
-    box-shadow: 0 2px 5px #0009, inset 0 1px 0 #ffffff16;
-    white-space: nowrap;
-    font: 700 clamp(15px, 1.4vw, 22px)/1.1 'Trebuchet MS', Arial, sans-serif;
-    font-variant-numeric: tabular-nums;
-    text-shadow: 0 1px 2px #000;
-    animation: premium-hit-life 950ms ease-out both;
-
-    strong { font-weight: 800; }
-    small {
-      font-size: 0.62em;
-      letter-spacing: 0.04em;
-      opacity: 0.9;
-    }
-    &.critical {
-      --hit-color: #fff0ad;
-      border-color: #dfaa48;
-      background: linear-gradient(180deg, #503213f2, #21150df2);
-    }
-    &.self { --hit-color: #ff9890; }
-    &.shield { --hit-color: #90e7f0; }
-    &.miss { --hit-color: #d0d9e4; font-size: 14px; letter-spacing: 0.08em; }
-    &.kind-ignore { --hit-color: #90e7f0; }
-    &.kind-excellent { --hit-color: #9bf1bd; }
-    &.kind-critical { --hit-color: #9acfff; }
-    &.kind-reflect { --hit-color: #f4a5df; }
-    &.kind-poison { --hit-color: #b9e77e; }
-    &.kind-dark { --hit-color: #c9b0ff; }
-  }
-}
-
-@keyframes premium-hit-life {
-  0% { opacity: 0; }
-  10%, 68% { opacity: 1; }
-  100% { opacity: 0; }
-}
-
 // The anchor. `usePositionOnScreen` owns its `transform`, and parks it far
 // off-screen until the entity has a projected position - the same arrangement
 // `.world-label` uses.
