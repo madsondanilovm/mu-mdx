@@ -212,6 +212,8 @@ Some maps have no `spec.ts` (balgasrefuge, gmarea, karutan2, raklionboss) or no 
   tick in five; it is never a batched prop.
 - `tarkan/impactGlowObject.test.ts`: the temple glow is `BITMAP_IMPACT`, its size and colour
   breathing together.
+- `stadium/city.test.ts`: the PvP city in the coliseum (`stadium/city.ts`): one can walk from both arrivals over the sand and
+  not out of it, its arrivals are safe, and the server has the same tiles.
 - `stadium/brazierObject.test.ts`: the brazier's card is `Luminosity * 5` every frame, whatever the
   pillar's scale; its fire is `lampFlares`.
 - `losttower/towerMachineObject.test.ts`: the machines draw `BITMAP_MAGIC + 1` (19) and

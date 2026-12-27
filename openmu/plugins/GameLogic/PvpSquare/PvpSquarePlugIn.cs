@@ -52,14 +52,13 @@ public class PvpSquarePlugIn : IObjectAddedToMapPlugIn, IAttackableGotHitPlugIn
     /// <inheritdoc />
     public void AttackableGotHit(IAttackable attackable, IAttacker attacker, HitInfo hitInfo)
     {
-        if (!IsOn
-            || attackable is not Player killed
+        if (attackable is not Player killed
             || attacker is not Player killer
             || killed == killer
             || killed.Attributes is not { } attributes
             || attributes[Stats.CurrentHealth] >= 1
-            || !IsInside(killed)
-            || !IsInside(killer))
+            || !IsFree(killed)
+            || !IsFree(killer))
         {
             return;
         }
@@ -83,6 +82,9 @@ public class PvpSquarePlugIn : IObjectAddedToMapPlugIn, IAttackableGotHitPlugIn
             states.TryRemove(new KeyValuePair<(Player, Player), DateTime>(pair, until));
         }
     }
+
+    /// <summary>In the square, or on the sand of the Arena city.</summary>
+    private static bool IsFree(Player player) => MdxArena.ArenaCity.IsOnSand(player) || (IsOn && IsInside(player));
 
     private static bool IsInside(Player player) =>
         player.CurrentMap?.Definition.Number == Lorencia

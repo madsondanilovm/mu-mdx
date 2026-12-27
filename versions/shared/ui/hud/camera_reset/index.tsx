@@ -8,6 +8,7 @@ import { uiClick } from '@/controllers/sound/sfx';
 import { Social } from '@/modules/social/social';
 import { useIsMobile } from '@/controllers/interface/mobile';
 import { t } from '@/i18n';
+import { ArenaButton } from '../../windows/md_arena/button';
 import { PkMode } from '../pk_mode';
 import { cornerPanelSpan } from '../minimap/corner';
 
@@ -75,6 +76,7 @@ export const CameraReset = observer(() => {
         )}
       </div>
       <PkMode mobile={mobile} />
+      {(mobile || !GameOptions.minimapCorner) && <ArenaButton mobile={mobile} />}
     </div>
   );
 });

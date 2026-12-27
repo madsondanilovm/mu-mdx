@@ -32,7 +32,7 @@
   position: absolute;
   inset: 0;
   overflow: hidden;
-  cursor: grab;
+  cursor: pointer;
   touch-action: none;
 
   &.is-dragging {
@@ -72,6 +72,16 @@
   border-radius: 50%;
   background: #ff8c28;
   box-shadow: 0 0 3px #240900;
+}
+
+// Where a click on the map sends the hero.
+.minimap-goal {
+  box-sizing: border-box;
+  border: 2px solid #fff;
+  border-radius: 50%;
+  background: #3fd46a;
+  box-shadow: 0 0 0 3px #3fd46a66, 0 0 8px #000;
+  pointer-events: none;
 }
 
 .minimap-spot-dot {

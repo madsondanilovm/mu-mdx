@@ -5,6 +5,7 @@ import { signTypes } from '../../objects/signs/signLabels';
 import type { World } from '@/ecs/world';
 import { TW_NOMOVE, TW_SAFEZONE } from '@/controllers/terrain/consts';
 import { ARENA_DOORS, ARENA_START } from './arena';
+import { openCity } from './city';
 import { StadiumBrazierObject } from './brazierObject';
 
 /**
@@ -42,6 +43,8 @@ export async function createStadium(world: World) {
 
   for (const door of ARENA_DOORS) world.setTerrainFlags(...door, TW_NOMOVE, false);
   world.setTerrainFlags(ARENA_START.x, ARENA_START.y, ARENA_START.width, ARENA_START.height, TW_SAFEZONE, true);
+
+  openCity(world);
 
   const tiles = terrain.MapTileObjects;
 

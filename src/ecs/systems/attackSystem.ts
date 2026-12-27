@@ -24,7 +24,7 @@ import { MOUSE_UPDATE_SECONDS_MAX } from '../../controllers/combat/inputGate';
 import { skillDefinition } from '@versions/shared/skills/skillsDatabase';
 import { truncatePathWithinRange } from '../../controllers/actors/approachPath';
 import { isHostilePlayer } from '../../controllers/combat/playerTarget';
-import { pkMode } from '../../controllers/combat/pkMode';
+import { isFreeGround, pkMode } from '../../controllers/combat/pkMode';
 import { Social } from '../../modules/social/social';
 import { duelEnemyId } from '../../modules/events/duel';
 import { ammoInHand, ammoReload, type Hands } from '../../controllers/combat/weaponRange';
@@ -202,7 +202,7 @@ export function canAttackPlayer(
 ): boolean {
   return (
     isAttackablePlayer(world, e) &&
-    isHostilePlayer(e, { duelEnemyId: duelEnemyId(), ctrl: ctrl || (pkMode.on && !isPartyMate(e)) })
+    isHostilePlayer(e, { duelEnemyId: duelEnemyId(), ctrl: ctrl || ((pkMode.on || isFreeGround(world.mapIndex, e.transform!.pos.x, e.transform!.pos.z)) && !isPartyMate(e)) })
   );
 }
 

@@ -169,6 +169,8 @@ export type Entity = Partial<{
     parts: ModelObject[];
   };
   pathfinding: {
+    /** Search the whole map for the way, not only as far as a click on the ground needs. */
+    far?: boolean;
     from: IVector2Like;
     to: IVector2Like;
     path: IVector2Like[] | null;
