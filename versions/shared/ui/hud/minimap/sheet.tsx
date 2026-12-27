@@ -203,9 +203,10 @@ const SheetView = ({
   const scale = useUiStageScale();
   const mapSize = ZOOM_LEVELS[zoom];
   const rotation = useMapRotation(true);
-  const { dragging, handlers } = useMapDrag(mapSize, scale, rotation, setPan);
-
   const center: MapPoint = { x: hero.x + pan.v, y: hero.y + pan.u };
+  const { dragging, handlers } = useMapDrag(mapSize, scale, rotation, setPan,
+    () => ({ ...center, atX: CENTER_X, atY: CENTER_Y }), close);
+
   const tx = (center.y / TERRAIN_SIZE) * mapSize;
   const ty = (center.x / TERRAIN_SIZE) * mapSize;
   // The hero sits off the centre by the pan, upright as the original draws it.

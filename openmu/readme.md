@@ -144,6 +144,10 @@ Item use (`GameServer/MessageHandler/MdxConsumeItemHandler.cs`): OpenMU refuses 
 "entered world", so a dialog the server still thought open, or an unanswered invitation, kept a player from drinking. Ours closes
 the dialog first, lets the invitation wait, gives life, mana and shield potions a pause each instead of one for all, and logs the state when a use is still refused (a trade).
 
+PvP city (`GameLogic/MdxArena/`, `sql/mdx_arena.sql`): the coliseum of the Arena's map, with safe stands and a ranking each month
+(`mu_plugins.arena_score`; `src/modules/mdx_arena/readme.md` has its rules). A kill on its sand gives no PK (`PvpSquarePlugIn`), and
+the fallen wakes up in the stands: `ArenaPlugIn` cancels OpenMU's own respawn through `Player._respawnAfterDeathCts`.
+
 PvP balance (`GameLogic/MdxPvp/`, `sql/mdx_pvp.sql`, `sql/mdx_support.sql`, `tools/balance/pvp.py`): OpenMU's formulas grow apart with the
 points many resets give (a Soul Master took a tenth of a Blade Knight's blow and won five to one).
 

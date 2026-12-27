@@ -25,6 +25,7 @@ import {
   useWorldMinimap,
   type MapPan,
 } from './shared';
+import { ArenaButton } from '../../windows/md_arena/button';
 import { markerTurn } from './rotation';
 
 /**
@@ -119,7 +120,10 @@ export const MinimapCorner = observer(() => {
   const scale = PANEL_SCALE * uiScaleFactor(GameOptions.uiScale);
   const mapSize = ZOOM_LEVELS[zoom];
   const rotation = useMapRotation(shown);
-  const { dragging, handlers } = useMapDrag(mapSize, scale, rotation, setPan);
+  const { dragging, handlers } = useMapDrag(mapSize, scale, rotation, setPan, () => {
+    const pos = Ecs.world?.playerEntity?.transform.pos;
+    return { x: (pos?.x ?? 0) + pan.v, y: (pos?.z ?? 0) + pan.u };
+  });
 
   // Before paint, so the picture never shows its top-left corner for a frame.
   useLayoutEffect(() => {
@@ -144,7 +148,7 @@ export const MinimapCorner = observer(() => {
 
       const pos = current.playerEntity?.transform?.pos;
       const picture = pictureRef.current;
-      if (!pos || !picture || (pos.x === lastX && pos.z === lastY)) return;
+      if (!pos || (pos.x === lastX && pos.z === lastY)) return;
       lastX = pos.x;
       lastY = pos.z;
 
@@ -152,7 +156,7 @@ export const MinimapCorner = observer(() => {
       const heroTy = (pos.x / TERRAIN_SIZE) * mapSize;
       const tx = heroTx + (pan.u / TERRAIN_SIZE) * mapSize;
       const ty = heroTy + (pan.v / TERRAIN_SIZE) * mapSize;
-      picture.style.transform = `translate(${-tx}px, ${-ty}px)`;
+      if (picture) picture.style.transform = `translate(${-tx}px, ${-ty}px)`;
       const hero = heroRef.current;
       if (hero) {
         hero.style.left = `${heroTx - HERO_SIZE / 2}px`;
@@ -167,7 +171,8 @@ export const MinimapCorner = observer(() => {
     return () => cancelAnimationFrame(frame);
   }, [shown, map, mapSize, minimap, pan]);
 
-  if (!shown || !minimap) return null;
+  // A world without a map has the bar alone.
+  if (!shown || minimap === undefined) return null;
 
   const onWheel = (event: React.WheelEvent) => {
     setZoom(z =>
@@ -178,11 +183,11 @@ export const MinimapCorner = observer(() => {
   return (
     <div
       className="minimap-corner-panel"
-      style={{ width: PANEL, height: PANEL, transform: `scale(${scale})` }}
+      style={{ width: PANEL, height: minimap ? PANEL : 0, transform: `scale(${scale})` }}
       onWheel={onWheel}
       onContextMenu={e => e.preventDefault()}
     >
-      <div className={`minimap-corner-clip${dragging ? ' is-dragging' : ''}`} {...handlers}>
+      {minimap && <div className={`minimap-corner-clip${dragging ? ' is-dragging' : ''}`} {...handlers}>
         <div
           className="minimap-corner-spin"
           style={{ transform: `rotate(${rotation}deg)` }}
@@ -218,9 +223,10 @@ export const MinimapCorner = observer(() => {
             </div>
           </div>
         </div>
-      </div>
-      <Frame width={PANEL} height={PANEL} />
+      </div>}
+      {minimap && <Frame width={PANEL} height={PANEL} />}
       <div className="minimap-corner-bar" style={{ transform: `scale(${1 / PANEL_SCALE})` }}>
+        <ArenaButton />
         {isPanned(pan) && <CenterButton onClick={() => setPan(NO_PAN)} />}
         <div ref={coordsRef} className="minimap-corner-coords" />
       </div>

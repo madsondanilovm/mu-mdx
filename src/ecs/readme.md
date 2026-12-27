@@ -108,6 +108,7 @@ The entity world (miniplex) and the systems that step it every frame, in a fixed
 - `systems/modelLoaderSystem.test.ts`: `selectNearest` puts the nearest pending models first without a sort.
 - `systems/othersShown.test.ts`: the crowd options hide only other players' gear effects and pets, never a
   ridden mount, the hero's or a monster's; hold other players' and the NPCs' clips, never the hero, a monster or a trap.
+- `systems/mapWalkSystem.test.ts`: a click on the map goes to the nearest ground, is asked again when cut short and ends.
 - `systems/playerControllerSystem.test.ts`: a ground click calls off a standing cast, except while the
   right button is held; a click while the server slides the hero in is lost, walk and attack alike.
 - `systems/skillCastSystem.test.ts`: a cast that cuts a walk stops it on the path's next node.

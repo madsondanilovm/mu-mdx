@@ -8,6 +8,8 @@ import type { ISystemFactory, World } from '../world';
 import { TERRAIN_SIZE } from '../../controllers/terrain/consts';
 import { EventBus } from '../../core/eventBus';
 
+const WHOLE_MAP = { maxExpansions: TERRAIN_SIZE * TERRAIN_SIZE };
+
 /** Dev switch: draw the tiles of each path the hero walks. */
 const DEBUG_PATHFINDING = false;
 
@@ -55,7 +57,8 @@ export const PathfindingSystem: ISystemFactory = world => {
 
         pathfinding.path = world.pathfinder.search(
           pathfinding.from,
-          pathfinding.to
+          pathfinding.to,
+          pathfinding.far ? WHOLE_MAP : undefined
         );
 
         pathfinding.calculated = true;

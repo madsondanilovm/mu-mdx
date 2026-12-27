@@ -48,6 +48,7 @@ import { CharacterSelectSystem } from './systems/characterSelectSystem';
 import { SceneReadySystem } from './systems/sceneReadySystem';
 import { AttackSystem } from './systems/attackSystem';
 import { TargetCycleSystem } from './systems/targetCycleSystem';
+import { MapWalkSystem } from './systems/mapWalkSystem';
 import { MuHelperSystem } from './systems/muHelperSystem';
 import { SkillCastSystem } from './systems/skillCastSystem';
 import { SkillSystem } from './systems/skillSystem';
@@ -82,6 +83,8 @@ const factories: ISystemFactory[] = [
   ItemPickupSystem,
   NpcTalkSystem,
   PlayerControllerSystem,
+  // After it: a click on the ground this frame ends the walk the map asked for.
+  MapWalkSystem,
   // Before AttackSystem: a key press this frame picks the target the swing
   // loop then works on, exactly as a click would have.
   TargetCycleSystem,

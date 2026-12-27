@@ -11,6 +11,7 @@ import { MDX_HUNT_SPOTS } from '@versions/shared/maps/mdxHuntSpots';
 import { ARENA_SPOTS } from '@versions/shared/maps/stadium/arena';
 import { useMuSprite } from '@/controllers/interface/components/mu_sprite';
 import { MuButton } from '@/controllers/interface/components/mu_button';
+import { mapWalk, walkOnMap } from '@/ecs/systems/mapWalkSystem';
 import { mapRotation } from './rotation';
 
 /**
@@ -66,11 +67,14 @@ export type MapPoint = { x: number; y: number };
 
 /** Our own marker kind for party members; not in the file format. */
 const PARTY_KIND = 3;
+/** Where the map sent the hero. */
+const GOAL_KIND = 90;
 
 export const MARKER_SIZE: Record<number, number> = {
   [MinimapMarkerKind.Npc]: NPC_SIZE,
   [MinimapMarkerKind.Portal]: PORTAL_SIZE,
   [PARTY_KIND]: PARTY_SIZE,
+  [GOAL_KIND]: 16,
   [MinimapMarkerKind.Monster]: 10,
   [MinimapMarkerKind.HuntSpot]: 16,
 };
@@ -106,12 +110,14 @@ export function useHuntMarkers(active: boolean, map: number | undefined): Minima
       kind: MinimapMarkerKind.HuntSpot, x: s.x, y: s.y, rotation: 0, name: monsterRegistry.def(s.monster)?.Name ?? '',
     })),
     ...live,
+    ...(mapWalk.goal?.map === map ? [{ kind: GOAL_KIND, x: mapWalk.goal.x, y: mapWalk.goal.y, rotation: 0, name: '' }] : []),
   ];
 }
 
 export const MarkerGlyph = ({ marker, size, style, children }: {
   marker: MinimapMarker; size: number; style?: CSSProperties; children?: React.ReactNode;
 }) => {
+  if (marker.kind === GOAL_KIND) return <div className="minimap-goal" style={{ width: size, height: size, ...style }}>{children}</div>;
   if (marker.kind === MinimapMarkerKind.Monster || marker.kind === MinimapMarkerKind.HuntSpot) {
     return (
       <div className={marker.kind === MinimapMarkerKind.Monster ? 'minimap-monster-dot' : 'minimap-spot-dot'}
@@ -342,11 +348,18 @@ function dragToPan(sx: number, sy: number, mapSize: number, scale: number, rotat
  * the handlers go on, so a drag that leaves it (or the window) keeps
  * following until the button comes up.
  */
+/** A press that moves less than this is a tap, not a drag. */
+const TAP_PIXELS = 6;
+
 export function useMapDrag(
   mapSize: number,
   scale: number,
   rotation: number,
-  setPan: React.Dispatch<React.SetStateAction<MapPan>>
+  setPan: React.Dispatch<React.SetStateAction<MapPan>>,
+  /** The tile under the view's centre, and where that centre is in it (the middle, unless told). */
+  view: () => { x: number; y: number; atX?: number; atY?: number },
+  /** A tap walks there; after it, this. */
+  onWalk?: () => void
 ): {
   dragging: boolean;
   handlers: Pick<
@@ -355,12 +368,19 @@ export function useMapDrag(
   >;
 } {
   const [dragging, setDragging] = useState(false);
-  const held = useRef<{ id: number; x: number; y: number } | null>(null);
+  const held = useRef<{ id: number; x: number; y: number; moved: number } | null>(null);
 
   const end = (e: React.PointerEvent<HTMLDivElement>) => {
-    if (held.current?.id !== e.pointerId) return;
+    const h = held.current;
+    if (h?.id !== e.pointerId) return;
     held.current = null;
     setDragging(false);
+    if (e.type !== 'pointerup' || h.moved > TAP_PIXELS) return;
+    const box = e.currentTarget.getBoundingClientRect();
+    const { x, y, atX = box.width / scale / 2, atY = box.height / scale / 2 } = view();
+    // Dragging the point under the finger to the centre would pan by this much.
+    const d = dragToPan(box.left + atX * scale - e.clientX, box.top + atY * scale - e.clientY, mapSize, scale, rotation);
+    if (walkOnMap(x + d.v, y + d.u)) onWalk?.();
   };
 
   return {
@@ -369,13 +389,14 @@ export function useMapDrag(
       onPointerDown: e => {
         if (e.button !== 0) return;
         e.currentTarget.setPointerCapture(e.pointerId);
-        held.current = { id: e.pointerId, x: e.clientX, y: e.clientY };
+        held.current = { id: e.pointerId, x: e.clientX, y: e.clientY, moved: 0 };
         setDragging(true);
       },
       onPointerMove: e => {
         const h = held.current;
         if (!h || h.id !== e.pointerId) return;
         const d = dragToPan(e.clientX - h.x, e.clientY - h.y, mapSize, scale, rotation);
+        h.moved += Math.abs(e.clientX - h.x) + Math.abs(e.clientY - h.y);
         h.x = e.clientX;
         h.y = e.clientY;
         setPan(p => ({ u: p.u + d.u, v: p.v + d.v }));

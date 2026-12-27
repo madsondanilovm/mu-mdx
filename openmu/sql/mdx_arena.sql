@@ -31,3 +31,22 @@ FROM spots p JOIN config."GameMapDefinition" m ON m."Number" = 6
   JOIN config."MonsterDefinition" d ON d."Number" = p.monster_number AND d."ObjectKind" = 0
 ON CONFLICT ("Id") DO NOTHING;
 COMMIT;
+
+-- The PvP city: the coliseum's two gates opened, and a potion seller in its stands, by the vault keeper OpenMU has there (versions/shared/maps/stadium/city.ts).
+BEGIN;
+DO $$
+DECLARE spot record;
+BEGIN
+  FOR spot IN SELECT 3 + ty * 256 + tx AS tile FROM (VALUES (61, 138, 3, 1), (61, 183, 3, 1)) g(x, y, width, height),
+    generate_series(x, x + width - 1) tx, generate_series(y, y + height - 1) ty LOOP
+    UPDATE config."GameMapDefinition" SET "TerrainData" = set_byte("TerrainData", spot.tile, 1)
+    WHERE "Number" = 6 AND length("TerrainData") = 65539 AND get_byte("TerrainData", spot.tile) <> 1;
+  END LOOP;
+END $$;
+INSERT INTO config."MonsterSpawnArea"
+  ("Id", "GameMapId", "MonsterDefinitionId", "Direction", "Quantity", "SpawnTrigger", "WaveNumber", "X1", "X2", "Y1", "Y2")
+SELECT md5('mdx-arena-city:' || p.npc || ':' || p.x || ':' || p.y)::uuid, m."Id", d."Id", p.direction, 1, 0, 0, p.x, p.x, p.y, p.y
+FROM (VALUES (253, 56, 140, 2)) p(npc, x, y, direction)
+  JOIN config."GameMapDefinition" m ON m."Number" = 6 JOIN config."MonsterDefinition" d ON d."Number" = p.npc
+ON CONFLICT ("Id") DO NOTHING;
+COMMIT;
