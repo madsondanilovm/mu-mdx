@@ -5,6 +5,9 @@ import type en from './en';
 export default {
   'muHelper.title': 'MU Helper',
   'muHelper.tabHunt': 'Berburu',
+  'muHelper.auto': 'Otomatis',
+  'muHelper.autoHint': 'Pada Otomatis, pembantu memakai skill terbaik kelasmu.',
+  'muHelper.tabSupport': 'Dukungan',
   'muHelper.tabObtain': 'Pungut',
   'muHelper.huntRange': 'Jarak berburu',
   'muHelper.obtainRange': 'Jarak pungut',

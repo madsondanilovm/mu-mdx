@@ -5,6 +5,9 @@ import type en from './en';
 export default {
   'muHelper.title': 'MU Helper',
   'muHelper.tabHunt': 'Vânătoare',
+  'muHelper.auto': 'Automat',
+  'muHelper.autoHint': 'Pe Automat, ajutorul folosește cele mai bune abilități ale clasei tale.',
+  'muHelper.tabSupport': 'Sprijin',
   'muHelper.tabObtain': 'Colectare',
   'muHelper.huntRange': 'Raza de vânătoare',
   'muHelper.obtainRange': 'Raza de colectare',

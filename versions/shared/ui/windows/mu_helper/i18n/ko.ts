@@ -5,6 +5,9 @@ import type en from './en';
 export default {
   'muHelper.title': 'MU 헬퍼',
   'muHelper.tabHunt': '사냥',
+  'muHelper.auto': '자동',
+  'muHelper.autoHint': '자동으로 두면 도우미가 직업의 가장 좋은 스킬을 사용합니다.',
+  'muHelper.tabSupport': '지원',
   'muHelper.tabObtain': '획득',
   'muHelper.huntRange': '사냥 범위',
   'muHelper.obtainRange': '획득 범위',

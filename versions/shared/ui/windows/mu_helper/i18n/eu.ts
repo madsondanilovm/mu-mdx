@@ -5,6 +5,9 @@ import type en from './en';
 export default {
   'muHelper.title': 'MU Helper',
   'muHelper.tabHunt': 'Ehiza',
+  'muHelper.auto': 'Automatikoa',
+  'muHelper.autoHint': 'Automatikoan, laguntzaileak zure klaseko trebetasun onenak erabiltzen ditu.',
+  'muHelper.tabSupport': 'Laguntza',
   'muHelper.tabObtain': 'Bilketa',
   'muHelper.huntRange': 'Ehiza-eremua',
   'muHelper.obtainRange': 'Bilketa-eremua',

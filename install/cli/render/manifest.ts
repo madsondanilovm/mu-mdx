@@ -59,6 +59,7 @@ export function serverManifest(c: Config, modules: readonly ModuleEntry[] = []):
       heldHitRequest: c.heldHitRequest,
       retryLoginWhenConnected: c.retryLoginWhenConnected,
       muHelperAfterReconnect: c.muHelperAfterReconnect,
+      muHelperAuto: c.muHelperAuto,
       autoManaPotion: c.autoManaPotion,
       autoQuiver: c.autoQuiver,
       restAnyWall: c.restAnyWall,

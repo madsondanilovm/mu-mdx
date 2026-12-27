@@ -5,6 +5,9 @@ import type en from './en';
 export default {
   'muHelper.title': 'MU Helper',
   'muHelper.tabHunt': 'शिकार',
+  'muHelper.auto': 'स्वचालित',
+  'muHelper.autoHint': 'स्वचालित पर सहायक आपकी क्लास के सबसे अच्छे कौशल इस्तेमाल करता है।',
+  'muHelper.tabSupport': 'सहायता',
   'muHelper.tabObtain': 'उठाना',
   'muHelper.huntRange': 'शिकार की दूरी',
   'muHelper.obtainRange': 'उठाने की दूरी',

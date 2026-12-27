@@ -18,6 +18,8 @@ type ServerSettings = {
   readonly retryLoginWhenConnected: boolean;
   /** Ask for the MU Helper again after an automatic reconnect when it was running (ours: the original has no resume). */
   readonly muHelperAfterReconnect: boolean;
+  /** The MU Helper picks the class's skills and buffs itself in the slots left empty (ours: the original stands still). */
+  readonly muHelperAuto: boolean;
   /** Drink a potion from the bag when life, mana or shield runs low (ours: the original never drinks by itself). */
   readonly autoManaPotion: boolean;
   /** Put the next quiver in as soon as one runs out (the original waits for the next shot's CheckArrow, ZzzInterface.cpp:1206). */
@@ -77,6 +79,7 @@ export const ORIGINAL_SETTINGS: ServerSettings = {
   heldHitRequest: false,
   retryLoginWhenConnected: false,
   muHelperAfterReconnect: false,
+  muHelperAuto: false,
   autoManaPotion: false,
   autoQuiver: false,
   restAnyWall: false,
@@ -103,6 +106,7 @@ const SETTING_TYPES: { readonly [K in keyof ServerSettings]: ServerSettings[K] e
   heldHitRequest: 'boolean',
   retryLoginWhenConnected: 'boolean',
   muHelperAfterReconnect: 'boolean',
+  muHelperAuto: 'boolean',
   autoManaPotion: 'boolean',
   autoQuiver: 'boolean',
   restAnyWall: 'boolean',

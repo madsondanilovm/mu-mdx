@@ -5,6 +5,9 @@ import type en from './en';
 export default {
   'muHelper.title': 'MU Helper',
   'muHelper.tabHunt': 'شکار',
+  'muHelper.auto': 'خودکار',
+  'muHelper.autoHint': 'در حالت خودکار، دستیار از بهترین مهارت‌های کلاس شما استفاده می‌کند.',
+  'muHelper.tabSupport': 'پشتیبانی',
   'muHelper.tabObtain': 'برداشت',
   'muHelper.huntRange': 'شعاع شکار',
   'muHelper.obtainRange': 'شعاع برداشت',

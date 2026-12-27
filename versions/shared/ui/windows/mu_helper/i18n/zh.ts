@@ -5,6 +5,9 @@ import type en from './en';
 export default {
   'muHelper.title': '自动挂机',
   'muHelper.tabHunt': '狩猎',
+  'muHelper.auto': '自动',
+  'muHelper.autoHint': '设为“自动”时，助手会使用你职业的最佳技能。',
+  'muHelper.tabSupport': '辅助',
   'muHelper.tabObtain': '拾取',
   'muHelper.huntRange': '狩猎范围',
   'muHelper.obtainRange': '拾取范围',

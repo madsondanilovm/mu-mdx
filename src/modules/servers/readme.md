@@ -190,6 +190,10 @@ connect server's own list (`Servers.serverList`) is filled by `session/net.ts`.
 - `muHelperAfterReconnect`: after the automatic reconnect (`session/sessionResume.ts`) the client
   asks for the MU Helper again when it was running at the drop (`mu_helper/resume.ts`). Keeping an
   AFK helper going is botting policy, so the server decides; off, it stays off.
+- `muHelperAuto`: the MU Helper picks the class's skills and buffs itself in the empty slots, swings
+  the weapon when no skill can go out, and a character that never saved starts with zen, jewels,
+  excellent and ancient picked up (`mu_helper/autoSkills.ts`). The original stands still. Gameplay
+  automation, so the server decides.
 - `autoManaPotion`: lets the player's `autoManaPotion` option drink a mana potion by itself when
   the mana runs low (`inventory/autoMana.ts`); the original never drinks by itself. Off (the
   original), the option is greyed and does nothing.

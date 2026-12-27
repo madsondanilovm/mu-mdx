@@ -5,6 +5,9 @@ import type en from './en';
 export default {
   'muHelper.title': 'MU Helper',
   'muHelper.tabHunt': 'Vadászat',
+  'muHelper.auto': 'Automatikus',
+  'muHelper.autoHint': 'Automatikus módban a segítő a kasztod legjobb képességeit használja.',
+  'muHelper.tabSupport': 'Támogatás',
   'muHelper.tabObtain': 'Gyűjtés',
   'muHelper.huntRange': 'Vadászati körzet',
   'muHelper.obtainRange': 'Gyűjtési körzet',

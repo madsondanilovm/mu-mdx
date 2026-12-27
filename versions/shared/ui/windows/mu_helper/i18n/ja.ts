@@ -5,6 +5,9 @@ import type en from './en';
 export default {
   'muHelper.title': 'MU ヘルパー',
   'muHelper.tabHunt': '狩り',
+  'muHelper.auto': '自動',
+  'muHelper.autoHint': '「自動」では、ヘルパーが職業の最適なスキルを使います。',
+  'muHelper.tabSupport': 'サポート',
   'muHelper.tabObtain': '取得',
   'muHelper.huntRange': '狩りの範囲',
   'muHelper.obtainRange': '取得の範囲',

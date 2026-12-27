@@ -5,6 +5,9 @@ import type en from './en';
 export default {
   'muHelper.title': 'MU Helper',
   'muHelper.tabHunt': 'Av',
+  'muHelper.auto': 'Otomatik',
+  'muHelper.autoHint': 'Otomatikte yardımcı, sınıfının en iyi becerilerini kullanır.',
+  'muHelper.tabSupport': 'Destek',
   'muHelper.tabObtain': 'Toplama',
   'muHelper.huntRange': 'Av menzili',
   'muHelper.obtainRange': 'Toplama menzili',

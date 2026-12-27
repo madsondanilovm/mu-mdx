@@ -5,6 +5,9 @@ import type en from './en';
 export default {
   'muHelper.title': 'MU Helper',
   'muHelper.tabHunt': 'Săn',
+  'muHelper.auto': 'Tự động',
+  'muHelper.autoHint': 'Ở chế độ Tự động, trợ thủ dùng những kỹ năng tốt nhất của lớp nhân vật.',
+  'muHelper.tabSupport': 'Hỗ trợ',
   'muHelper.tabObtain': 'Nhặt đồ',
   'muHelper.huntRange': 'Phạm vi săn',
   'muHelper.obtainRange': 'Phạm vi nhặt',

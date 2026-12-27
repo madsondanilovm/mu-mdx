@@ -118,6 +118,10 @@ everything the stack reads is rendered from `mu.env`, so `mu config` can change 
   drop. Off, it stays off until the player starts it. Your botting policy: it keeps an AFK
   helper hunting through a dropped connection.
 
+  `muHelperAuto` (`mu config` > Features, `MU_HELPER_AUTO`, default off) lets the MU Helper pick
+  the class's skills and buffs itself in the slots the player left empty, and swing the weapon when
+  no skill can go out. Off, it stands still there, as the original.
+
   `autoManaPotion` (`mu config` > Features, `MU_AUTO_MANA_POTION`, default off) lets a player
   turn on the client's automatic mana potion (Options > Game): under a tenth of the mana it drinks
   the biggest mana potion in the bag, at most one a second, the same request the W key sends. Off,

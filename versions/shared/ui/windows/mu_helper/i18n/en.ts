@@ -3,6 +3,9 @@
 const en = {
   'muHelper.title': 'MU Helper',
   'muHelper.tabHunt': 'Hunt',
+  'muHelper.auto': 'Automatic',
+  'muHelper.autoHint': 'On Automatic, the helper uses the best skills of your class.',
+  'muHelper.tabSupport': 'Support',
   'muHelper.tabObtain': 'Obtain',
   'muHelper.huntRange': 'Hunting range',
   'muHelper.obtainRange': 'Obtaining range',

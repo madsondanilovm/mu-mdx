@@ -5,6 +5,9 @@ import type en from './en';
 export default {
   'muHelper.title': 'MU Helper',
   'muHelper.tabHunt': 'ล่า',
+  'muHelper.auto': 'อัตโนมัติ',
+  'muHelper.autoHint': 'เมื่อเป็นอัตโนมัติ ผู้ช่วยจะใช้สกิลที่ดีที่สุดของอาชีพคุณ',
+  'muHelper.tabSupport': 'สนับสนุน',
   'muHelper.tabObtain': 'เก็บของ',
   'muHelper.huntRange': 'ระยะการล่า',
   'muHelper.obtainRange': 'ระยะการเก็บของ',

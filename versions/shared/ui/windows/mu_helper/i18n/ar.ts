@@ -5,6 +5,9 @@ import type en from './en';
 export default {
   'muHelper.title': 'MU Helper',
   'muHelper.tabHunt': 'الصيد',
+  'muHelper.auto': 'تلقائي',
+  'muHelper.autoHint': 'في الوضع التلقائي يستخدم المساعد أفضل مهارات فئتك.',
+  'muHelper.tabSupport': 'الدعم',
   'muHelper.tabObtain': 'الالتقاط',
   'muHelper.huntRange': 'نطاق الصيد',
   'muHelper.obtainRange': 'نطاق الالتقاط',

@@ -5,6 +5,9 @@ import type en from './en';
 export default {
   'muHelper.title': 'MU Helper',
   'muHelper.tabHunt': 'Κυνήγι',
+  'muHelper.auto': 'Αυτόματο',
+  'muHelper.autoHint': 'Στο Αυτόματο, ο βοηθός χρησιμοποιεί τις καλύτερες ικανότητες της κλάσης σου.',
+  'muHelper.tabSupport': 'Υποστήριξη',
   'muHelper.tabObtain': 'Μάζεμα',
   'muHelper.huntRange': 'Εμβέλεια κυνηγιού',
   'muHelper.obtainRange': 'Εμβέλεια μαζέματος',
