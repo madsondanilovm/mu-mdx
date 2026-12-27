@@ -11,6 +11,7 @@ import {
 import { useMuSprite } from '@/controllers/interface/components/mu_sprite';
 import { pageHidden } from '@/core/utils';
 import { isOn } from '@/controllers/fidelity';
+import { WorldOverlay } from '../world_overlay';
 
 const FONT_FILE = 'FontTest.OZT';
 
@@ -94,7 +95,41 @@ type Spawn = {
   colour: Rgb;
   scale: number;
   height: number;
+  tone?: 'normal' | 'critical' | 'shield' | 'miss' | 'self';
+  multiplier?: number;
+  hitKind?: string;
 };
+
+export interface MdxLook {
+  kind: string;
+  times: number;
+  big: boolean;
+}
+
+const MDX_KIND = ['normal', 'ignore', 'excellent', 'critical', 'reflect', 'poison', 'dark'] as const;
+
+export function mdxSpawnsFor(event: Events['objectDamaged'], onSelf: boolean): (Spawn & { mdx: MdxLook })[] {
+  const { healthDamage, shieldDamage, kind, isDouble, isTriple } = event;
+  if (pageHidden()) return [];
+  const base = { colour: SHIELD_COLOUR, scale: NORMAL_SCALE, height: 0 };
+  const name = onSelf && kind === 0 ? 'self' : (MDX_KIND[kind] ?? 'normal');
+  const out: (Spawn & { mdx: MdxLook })[] = [
+    healthDamage === 0
+      ? { ...base, value: MISS, mdx: { kind: 'miss', times: 1, big: false } }
+      : { ...base, value: healthDamage, mdx: { kind: name, times: isTriple ? 3 : isDouble ? 2 : 1, big: (kind >= 1 && kind <= 3) || isTriple } },
+  ];
+  if (shieldDamage > 0) out.push({ ...base, value: shieldDamage, mdx: { kind: 'shield', times: 1, big: false } });
+  return out;
+}
+
+/** Enhanced mode draws each hit once, even for double and triple attacks. */
+export function premiumSpawnsFor(event: Events['objectDamaged'], onSelf: boolean): Spawn[] {
+  return mdxSpawnsFor(event, onSelf).map(({ mdx, ...spawn }) => {
+    const tone = mdx.kind === 'miss' ? 'miss' : mdx.kind === 'shield' ? 'shield'
+      : mdx.kind === 'self' ? 'self' : mdx.big ? 'critical' : 'normal';
+    return { ...spawn, tone, hitKind: mdx.kind, multiplier: mdx.times > 1 ? mdx.times : undefined };
+  });
+}
 
 export function spawnsFor(event: Events['objectDamaged'], onSelf: boolean): Spawn[] {
   const { healthDamage, shieldDamage, kind, isDouble, isTriple } = event;
@@ -138,33 +173,9 @@ export function spawnsFor(event: Events['objectDamaged'], onSelf: boolean): Spaw
   return spawns;
 }
 
-/** Ours (`mdxHud`): one number a hit in place of the original's stacked shadows, its kind told by colour and size. */
-export interface MdxLook {
-  kind: string;
-  /** Two or three blows in one: said beside the number. */
-  times: number;
-  big: boolean;
-}
-
-const MDX_KIND = ['normal', 'ignore', 'excellent', 'critical', 'reflect', 'poison', 'dark'] as const;
-
-export function mdxSpawnsFor(event: Events['objectDamaged'], onSelf: boolean): (Spawn & { mdx: MdxLook })[] {
-  const { healthDamage, shieldDamage, kind, isDouble, isTriple } = event;
-  if (pageHidden()) return [];
-  const base = { colour: SHIELD_COLOUR, scale: NORMAL_SCALE, height: 0 };
-  const name = onSelf && kind === 0 ? 'self' : (MDX_KIND[kind] ?? 'normal');
-  const out: (Spawn & { mdx: MdxLook })[] = [
-    healthDamage === 0
-      ? { ...base, value: MISS, mdx: { kind: 'miss', times: 1, big: false } }
-      : { ...base, value: healthDamage, mdx: { kind: name, times: isTriple ? 3 : isDouble ? 2 : 1, big: (kind >= 1 && kind <= 3) || isTriple } },
-  ];
-  if (shieldDamage > 0) out.push({ ...base, value: shieldDamage, mdx: { kind: 'shield', times: 1, big: false } });
-  return out;
-}
-
 type FloatingNumber = Spawn & {
-  mdx?: MdxLook;
   id: number;
+  born: number;
   entity: With<Entity, 'transform' | 'screenPosition'>;
 };
 
@@ -177,9 +188,10 @@ export const DamageNumbers = () => {
   useEventBus('objectDamaged', event => {
     const onSelf = event.entity.localPlayer === true;
 
-    const spawned = (isOn('mdxHud') ? mdxSpawnsFor : spawnsFor)(event, onSelf).map(spawn => ({
+    const spawned = (isOn('mdxHud') ? premiumSpawnsFor(event, onSelf) : spawnsFor(event, onSelf)).map(spawn => ({
       ...spawn,
       id: nextId.current++,
+      born: performance.now(),
       entity: event.entity,
     }));
 
@@ -208,10 +220,12 @@ export const DamageNumbers = () => {
 
   return (
     <div className="damage-numbers">
-      {numbers.map(number => number.mdx ? (
-        <MdxNumber key={number.id} number={number} look={number.mdx} onDone={remove} />
-      ) : (
-        <FloatingDamageNumber
+      {numbers.map(number => (
+        number.tone ? <PremiumDamageNumber
+          key={number.id}
+          number={number}
+          onDone={remove}
+        /> : <FloatingDamageNumber
           key={number.id}
           number={number}
           font={font}
@@ -222,51 +236,31 @@ export const DamageNumbers = () => {
   );
 };
 
-const MDX_SECONDS = 1.05;
-const MDX_BIG_SECONDS = 1.35;
-const MDX_RISE = 78;
-/** How far apart the numbers of quick blows start, by turns. */
-const MDX_SPREAD = [0, 40, -40, 22, -22];
-
-/** Pops in, rises slower and slower, and fades in its last third: a transform and an opacity a frame. */
-const MdxNumber = ({ number, look, onDone }: { number: FloatingNumber; look: MdxLook; onDone: (id: number) => void }) => {
-  const anchorRef = useRef<HTMLDivElement>(null);
-  const valueRef = useRef<HTMLDivElement>(null);
-  usePositionOnScreen(number.entity, anchorRef);
-
+const PremiumDamageNumber = ({ number, onDone }: {
+  number: FloatingNumber;
+  onDone: (id: number) => void;
+}) => {
   useEffect(() => {
-    const from = performance.now();
-    const seconds = look.big ? MDX_BIG_SECONDS : MDX_SECONDS;
-    const x = look.kind === 'shield' ? 34 : MDX_SPREAD[number.id % MDX_SPREAD.length];
-    const top = (number.entity.screenPosition.worldOffsetZ * MU_SCALE - SPAWN_HEIGHT) * PX_PER_MU + (look.kind === 'shield' ? 24 : 0);
-    let frame = 0;
-    const step = (now: number) => {
-      const at = Math.min(1, (now - from) / 1000 / seconds);
-      if (at >= 1) {
-        onDone(number.id);
-        return;
-      }
-      const element = valueRef.current;
-      if (element) {
-        const rise = MDX_RISE * (1 - (1 - at) ** 3);
-        const pop = 1 + (look.big ? 0.9 : 0.35) * Math.max(0, 1 - at * 7) ** 2;
-        element.style.transform = `translate(-50%, ${(top - rise).toFixed(1)}px) translateX(${x}px) scale(${pop.toFixed(3)})`;
-        element.style.opacity = Math.min(1, (1 - at) * 3).toFixed(3);
-      }
-      frame = requestAnimationFrame(step);
-    };
-    frame = requestAnimationFrame(step);
-    return () => cancelAnimationFrame(frame);
-  }, [number, look, onDone]);
-
-  const text = number.value === MISS ? 'MISS' : number.value.toLocaleString('pt-BR');
+    const timer = setTimeout(() => onDone(number.id), 950);
+    return () => clearTimeout(timer);
+  }, [number.id, onDone]);
   return (
-    <div ref={anchorRef} className="damage-number">
-      <div ref={valueRef} className={`mdx-value is-${look.kind}${look.big ? ' is-big' : ''}`}>
-        <b data-text={text}>{text}</b>
-        {look.times > 1 && <small>×{look.times}</small>}
-      </div>
-    </div>
+    <WorldOverlay
+      entity={number.entity}
+      priority={10}
+      className="premium-damage"
+      offsetY={() => {
+        const age = Math.min(1, (performance.now() - number.born) / 950);
+        const anchor = number.entity.screenPosition.worldOffsetZ * MU_SCALE;
+        return (anchor - SPAWN_HEIGHT) * PX_PER_MU - 38 * age;
+      }}
+    >
+      <span className={`premium-hit ${number.tone} kind-${number.hitKind ?? 'normal'}`}>
+        {number.tone === 'shield' && <small>SD</small>}
+        <strong>{number.value === MISS ? 'MISS' : number.value.toLocaleString('pt-BR')}</strong>
+        {!!number.multiplier && <small>×{number.multiplier}</small>}
+      </span>
+    </WorldOverlay>
   );
 };
 

@@ -6,6 +6,7 @@ import { TerrainDecal } from '../../controllers/fx/moveTargetEffect';
 import { dropTier, type DropTier } from '@/controllers/item_rules';
 import { lighting } from '../../controllers/lighting';
 import type { Entity, ISystemFactory } from '../world';
+import { isOn } from '@/controllers/fidelity';
 
 /**
  * Renders server-driven object effects:
@@ -17,6 +18,12 @@ import type { Entity, ISystemFactory } from '../world';
 
 const GLOW_TEXTURE = 'Effect/flare01.OZJ';
 const GLOW_SCALE = 1.4;
+const CREST_TEXTURE = '/ui/mdx/drop-crest.png';
+const CREST_SCALE = 1.7;
+const CREST_LIGHT = {
+  excellent: [0.12, 0.42, 0.22],
+  archangel: [0.45, 0.18, 0.52],
+} as const;
 const GLOW_LIGHT: Record<Exclude<DropTier, 'normal'>, [number, number, number]> = {
   excellent: [0.25, 0.7, 0.3],
   high: [0.7, 0.55, 0.15],
@@ -49,8 +56,10 @@ export function showObjectEffect(scene: Scene, entity: Entity, effect: BurstKind
 
 export const ObjectEffectSystem: ISystemFactory = world => {
   const drops = world.with('droppedItem', 'transform');
-  const glows = new Map<Entity, TerrainDecal>();
+  const glows = new Map<Entity, { decal: TerrainDecal; tier: Exclude<DropTier, 'normal'> }>();
   const pool: TerrainDecal[] = [];
+  const crests = new Map<Entity, TerrainDecal>();
+  const crestPool: TerrainDecal[] = [];
   let glowSeq = 0;
 
   EventBus.on('objectEffect', ({ entity, effect }) => {
@@ -81,32 +90,49 @@ export const ObjectEffectSystem: ISystemFactory = world => {
       0,
       GLOW_LIGHT[tier]
     );
-    glows.set(e, decal);
+    glows.set(e, { decal, tier });
   });
 
   drops.onEntityRemoved.subscribe(e => {
-    const decal = glows.get(e);
-    if (!decal) return;
-    decal.hide();
+    const crest = crests.get(e);
+    if (crest) {
+      crest.hide();
+      crests.delete(e);
+      crestPool.push(crest);
+    }
+    const glow = glows.get(e);
+    if (!glow) return;
+    glow.decal.hide();
     glows.delete(e);
-    pool.push(decal);
+    pool.push(glow.decal);
   });
 
   return {
     update: () => {
+      const premium = isOn('mdxHud');
+      if (!premium && crests.size) {
+        for (const crest of crests.values()) {
+          crest.hide();
+          crestPool.push(crest);
+        }
+        crests.clear();
+      }
       // Decals drape lazily once their texture arrives.
-      for (const [e, decal] of glows) {
-        if (decal.enabled) continue;
-        const tier = dropTier(e.droppedItem!);
-        if (tier === 'normal') continue;
-        decal.draw(
-          world,
-          e.transform!.pos.x,
-          e.transform!.pos.z,
-          GLOW_SCALE,
-          0,
-          GLOW_LIGHT[tier]
-        );
+      for (const [e, { decal, tier }] of glows) {
+        const transform = e.transform;
+        if (!transform) continue;
+        if (!decal.enabled) {
+          decal.draw(world, transform.pos.x, transform.pos.z, GLOW_SCALE, 0, GLOW_LIGHT[tier]);
+        }
+        if (!premium || (tier !== 'excellent' && tier !== 'archangel')) continue;
+        let crest = crests.get(e);
+        if (!crest) {
+          crest = crestPool.pop() ?? new TerrainDecal(world, `dropCrest${glowSeq++}`, CREST_TEXTURE, CREST_SCALE);
+          crests.set(e, crest);
+        }
+        if (!crest.enabled) {
+          crest.draw(world, transform.pos.x, transform.pos.z, CREST_SCALE, 0, CREST_LIGHT[tier]);
+        }
       }
     },
   };

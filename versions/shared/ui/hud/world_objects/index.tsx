@@ -2,7 +2,8 @@ import { observer } from 'mobx-react-lite';
 import { Bag } from '@/modules/inventory';
 import { Drops } from '@/modules/drops';
 import { Ecs } from '@/ecs/current';
-import { useEffect, useMemo, useRef, useState } from 'react';
+import './style.less';
+import { useEffect, useMemo, useRef, useState, type CSSProperties, type ComponentProps } from 'react';
 import type { With } from 'miniplex';
 import { WorldLabel } from '@/controllers/interface/components/world_label';
 import { NameTags } from '../name_tags';
@@ -15,9 +16,10 @@ import { dropPassesLootFilter } from '@/modules/drops/lootFilter';
 import { GameOptions } from '@/controllers/settings';
 import { ItemTooltip } from '../../components/item_tooltip';
 import { ItemLinkHover } from '@/controllers/interface/itemLinkHover';
-import { isOn } from '@/controllers/fidelity';
 import type { Entity } from '@/ecs/world';
 import { stableKeyOf } from '@/core/stableKey';
+import { isOn } from '@/controllers/fidelity';
+import { WorldOverlay } from '../world_overlay';
 
 const isAlt = (code: string) => code === 'AltLeft' || code === 'AltRight';
 
@@ -55,7 +57,7 @@ function useDropNamesOverlay(): { overlay: boolean; showAll: boolean } {
 
 type DropEntity = With<Entity, 'transform' | 'screenPosition' | 'droppedItem'>;
 
-/** "Zen 12345" reads "12.345 Zen" on MU MDx's plate. */
+/** Display the amount before the currency name in the enhanced plate. */
 function dropName(entity: DropEntity): string {
   const name = entity.objectNameInWorld ?? '';
   const zen = entity.droppedItem.isMoney && isOn('mdxHud') ? /\d+/.exec(name) : null;
@@ -63,6 +65,27 @@ function dropName(entity: DropEntity): string {
 }
 
 type Point = { x: number; y: number };
+
+function DropName({ priority, money, ...props }: ComponentProps<typeof WorldLabel> & {
+  priority: number;
+  money: boolean;
+}) {
+  if (!isOn('mdxHud')) return <WorldLabel {...props} />;
+  return (
+    <WorldOverlay entity={props.entity} priority={priority} className="premium-drop">
+      <div
+        className={`premium-drop-text${money ? ' money' : ''}`}
+        style={{ '--drop-color': money ? '#f6ca66' : props.colour } as CSSProperties}
+        onPointerDown={props.onPointerDown}
+        onPointerEnter={props.onPointerEnter}
+        onPointerLeave={props.onPointerLeave}
+      >
+        <span className="drop-gem" aria-hidden="true" />
+        <span className="drop-name">{props.text}</span>
+      </div>
+    </WorldOverlay>
+  );
+}
 
 /**
  * Where the box opens. `ItemTooltip` keeps itself clear of the cursor art and
@@ -157,15 +180,15 @@ const DropLabel = observer(({
 
   return (
     <>
-      <WorldLabel
+      <DropName
         entity={entity}
+        priority={entity.droppedItem.isMoney ? 0 : look.bold || look.setItem ? 2 : 1}
+        money={entity.droppedItem.isMoney}
         text={dropName(entity)}
         colour={look.colour}
         bold={look.bold}
         setItem={look.setItem}
-        className={isOn('mdxHud') ? 'drop is-mdx' : 'drop'}
-        stacked={isOn('mdxHud')}
-        money={entity.droppedItem.isMoney}
+        className="drop"
         onPointerDown={ev => {
           if (ev.button !== 0) return;
           ev.stopPropagation();

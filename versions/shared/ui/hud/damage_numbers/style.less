@@ -5,6 +5,53 @@
   pointer-events: none;
 }
 
+.premium-damage {
+  .premium-hit {
+    --hit-color: #ffd58a;
+    display: inline-flex;
+    align-items: baseline;
+    gap: 4px;
+    padding: 1px 6px 2px;
+    border: 1px solid color-mix(in srgb, var(--hit-color) 42%, transparent);
+    border-radius: 5px;
+    background: linear-gradient(180deg, #20170eea, #100d0bea);
+    color: var(--hit-color);
+    box-shadow: 0 2px 5px #0009, inset 0 1px 0 #ffffff16;
+    white-space: nowrap;
+    font: 700 clamp(15px, 1.4vw, 22px)/1.1 'Trebuchet MS', Arial, sans-serif;
+    font-variant-numeric: tabular-nums;
+    text-shadow: 0 1px 2px #000;
+    animation: premium-hit-life 950ms ease-out both;
+
+    strong { font-weight: 800; }
+    small {
+      font-size: 0.62em;
+      letter-spacing: 0.04em;
+      opacity: 0.9;
+    }
+    &.critical {
+      --hit-color: #fff0ad;
+      border-color: #dfaa48;
+      background: linear-gradient(180deg, #503213f2, #21150df2);
+    }
+    &.self { --hit-color: #ff9890; }
+    &.shield { --hit-color: #90e7f0; }
+    &.miss { --hit-color: #d0d9e4; font-size: 14px; letter-spacing: 0.08em; }
+    &.kind-ignore { --hit-color: #90e7f0; }
+    &.kind-excellent { --hit-color: #9bf1bd; }
+    &.kind-critical { --hit-color: #9acfff; }
+    &.kind-reflect { --hit-color: #f4a5df; }
+    &.kind-poison { --hit-color: #b9e77e; }
+    &.kind-dark { --hit-color: #c9b0ff; }
+  }
+}
+
+@keyframes premium-hit-life {
+  0% { opacity: 0; }
+  10%, 68% { opacity: 1; }
+  100% { opacity: 0; }
+}
+
 // The anchor. `usePositionOnScreen` owns its `transform`, and parks it far
 // off-screen until the entity has a projected position - the same arrangement
 // `.world-label` uses.
@@ -23,45 +70,6 @@
 
   .digits {
     position: relative;
-  }
-
-  // MU MDx's numbers: a dark rim outside the digits, the kind's colour, light from above.
-  .mdx-value {
-    position: absolute;
-    display: flex;
-    align-items: baseline;
-    gap: 3px;
-    width: max-content;
-    color: #ffc46b;
-    font: 800 21px/1 'Trebuchet MS', 'Segoe UI', Arial, sans-serif;
-    font-variant-numeric: tabular-nums;
-    filter: drop-shadow(0 2px 2px #000a);
-    will-change: transform, opacity;
-
-    b, small { -webkit-text-stroke: 4px #160d07; paint-order: stroke fill; }
-    b { position: relative; font-weight: 800; letter-spacing: 0.2px; }
-    b::after {
-      content: attr(data-text);
-      position: absolute;
-      inset: 0;
-      color: transparent;
-      background: linear-gradient(180deg, #ffffffd9 12%, #fff0 62%);
-      background-clip: text;
-      -webkit-background-clip: text;
-      -webkit-text-stroke: 0;
-    }
-    small { font-size: 0.62em; color: #fff; }
-
-    &.is-big { font-size: 31px; b, small { -webkit-text-stroke-width: 5px; } }
-    &.is-self { color: #ff5140; }
-    &.is-critical { color: #35b4ff; }
-    &.is-excellent { color: #2fe58d; }
-    &.is-ignore { color: #2ee0e6; }
-    &.is-reflect { color: #ff64e4; }
-    &.is-poison { color: #8bdc3c; }
-    &.is-dark { color: #b68aff; }
-    &.is-shield { font-size: 16px; color: #ffe14d; }
-    &.is-miss { font-size: 15px; color: #c9ced6; letter-spacing: 1px; }
   }
 
   // A glyph is a solid colour cut out by the atlas, which is how the original
