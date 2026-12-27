@@ -13,10 +13,11 @@ the interface controller's (`AppState`, `controllers/interface/uiState.ts`).
 - `lifecycle.ts`: `resetForMapChange()`, what resets on a map change.
 - `backgroundTick.ts` (+ `backgroundTick.worker.ts`): the logic step while the browser gives no frames.
 - `buildCheck.ts` ("Builds", ours): a tab left open across a deploy compares its `BUILD_ID` with the
-  `build.json` every build ships (`vite.config.ts`), at start, every 5 min and on coming back to the
-  tab; on another build it clears the cache and reloads (`controllers/assets/cacheReset.ts`) at once
-  while there is no game session (the server list, where a disconnect lands too), else once the
-  session ends; never from the login, the characters or the world. A session flag stops a reload loop.
+  `build.json` every build ships (`vite.config.ts`), at start, every 5 min, on coming back to the tab and
+  when the game server goes away. On another build the page is locked, never reloaded by itself.
+- `updateLock.ts`, `UpdatePrompt.tsx` (ours): `mu update` (`install/cli/announce.ts`) says `[MDX-UPDATE 60]` a minute
+  before the game stops and `[MDX-UPDATE 0]` as it does: the first is a notice, the second leaves the server and locks
+  the page. The button works once `ready.json` is back, which the installer takes away and puts back when the game answers.
 - Start watch (`public/boot-watch.js`, ours): a plain script before the game that follows the start
   (`__mdxStage`), shows the error on the page when it stops, reloads once when an old copy of the page
   asks for removed files, and reports to `/diag`, which only the web service's log reads.

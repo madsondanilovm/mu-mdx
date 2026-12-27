@@ -19,4 +19,10 @@ export default {
   'notify.noAnswerRestored': 'Serwer nie odpowiedział - przedmiot przywrócony',
   'notify.cannotBuy': 'Nie możesz kupić tego przedmiotu',
   'notify.updateAvailable': 'Jest nowa wersja: strona przeładuje się po powrocie do listy serwerów.',
+  'update.title': 'Rozłączono, aby zaktualizować grę',
+  'update.needed': 'Wymagana aktualizacja',
+  'update.text': 'Nowa wersja jest gotowa. Kliknij, aby zaktualizować i wrócić do gry.',
+  'update.waiting': 'Trwa instalowanie aktualizacji. Potrwa to około dwóch minut, a przycisk zaświeci się, gdy będzie gotowa.',
+  'update.button': 'Zaktualizuj grę',
+  'update.soon': 'Aktualizacja gry za {seconds} sekund. Nastąpi rozłączenie; twoja postać jest zapisana.',
 } satisfies Partial<Record<keyof typeof en, string>>;

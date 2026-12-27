@@ -1,6 +1,9 @@
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { UIState } from '@/controllers/interface/uiState';
 import { buildAction, inGameSession } from './buildCheck';
+
+vi.mock('./updateLock', () => ({ updateLock: { since: 0 }, listenForUpdates: vi.fn(), lockForUpdate: vi.fn() }));
+vi.mock('@/modules/session', () => ({ Session: {} }));
 
 // A tab left open across a deploy compares its BUILD_ID with the served build.json.
 describe('buildAction', () => {

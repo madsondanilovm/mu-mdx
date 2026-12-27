@@ -19,4 +19,10 @@ export default {
   'notify.noAnswerRestored': '服务器没有响应 - 物品已还原',
   'notify.cannotBuy': '你无法购买这件物品',
   'notify.updateAvailable': '有新版本：回到服务器列表后页面会重新加载。',
+  'update.title': '已断开连接以更新游戏',
+  'update.needed': '需要更新',
+  'update.text': '新版本已准备好。点击更新并返回游戏。',
+  'update.waiting': '正在安装更新，大约需要两分钟，准备好后按钮会亮起。',
+  'update.button': '更新游戏',
+  'update.soon': '游戏将在{seconds}秒后更新。你将断开连接，角色已保存。',
 } satisfies Partial<Record<keyof typeof en, string>>;

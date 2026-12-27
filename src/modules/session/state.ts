@@ -74,6 +74,8 @@ export const Session = new (class {
    * taken the loss over. Set by `app/boot.tsx`; this module stays unaware of it.
    */
   resumeHook: (() => boolean) | null = null;
+  /** Told that the game server went away by itself (`src/app/buildCheck.ts`). */
+  lostHook?: () => void;
 
   private encryptor?: SimpleModulusEncryptor;
 
@@ -162,6 +164,7 @@ export const Session = new (class {
       // ordinary lost-connection path.
       if (this.retryGameServer('closed the connection')) return;
 
+      this.lostHook?.();
       // The session resume takes the loss over when it can (and when the
       // option is on); otherwise this is the old start-over path.
       if (this.resumeHook?.()) return;

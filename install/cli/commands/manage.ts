@@ -1,4 +1,5 @@
 // Everything after install: change settings, update from git, status, logs, backup, restore, uninstall.
+import { announceUpdate, markReady } from '../announce';
 import { join } from 'node:path';
 import { rmSync } from 'node:fs';
 import { backup, listBackups, restore } from '../backup';
@@ -67,6 +68,7 @@ export async function update(c: Config, p: Paths): Promise<void> {
     await git('merge', '--ff-only', '-q', `origin/${c.branch}`);
     saveState(c, p);
     await buildAll(stack, logFile(p, 'update'));
+    await ui.task('Telling the players', () => announceUpdate(stack));
     await ui.task('Restarting', () => stack.upAndRejoin());
     // By the new version's own code: this one still has the list of rules from before the pull.
     await ui.task('Applying MDx game rules', () => must(process.execPath, [join(p.repo, 'install', 'cli', 'main.ts'), 'rules']));
@@ -80,6 +82,7 @@ export async function update(c: Config, p: Paths): Promise<void> {
     saveState(c, p);
     await buildAll(stack, logFile(p, 'rollback'));
     await stack.upAndRejoin();
+    await markReady(stack);
     ui.note(`If the data needs to go back too: ${pc.bold(`mu restore ${saved}`)}`, 'Rolled back');
     process.exit(1);
   }

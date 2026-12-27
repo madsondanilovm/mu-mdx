@@ -19,4 +19,10 @@ export default {
   'notify.noAnswerRestored': 'Máy chủ không phản hồi - đã khôi phục vật phẩm',
   'notify.cannotBuy': 'Bạn không thể mua vật phẩm này',
   'notify.updateAvailable': 'Đã có phiên bản mới: trang sẽ tải lại khi bạn quay về danh sách máy chủ.',
+  'update.title': 'Đã ngắt kết nối để cập nhật trò chơi',
+  'update.needed': 'Cần cập nhật',
+  'update.text': 'Phiên bản mới đã sẵn sàng. Nhấn để cập nhật và quay lại trò chơi.',
+  'update.waiting': 'Đang cài đặt bản cập nhật. Mất khoảng hai phút, và nút sẽ sáng khi sẵn sàng.',
+  'update.button': 'Cập nhật trò chơi',
+  'update.soon': 'Trò chơi cập nhật sau {seconds} giây. Bạn sẽ bị ngắt kết nối; nhân vật đã được lưu.',
 } satisfies Partial<Record<keyof typeof en, string>>;

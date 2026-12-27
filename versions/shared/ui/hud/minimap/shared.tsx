@@ -103,7 +103,7 @@ export function useHuntMarkers(active: boolean, map: number | undefined): Minima
   if (!active || map === undefined) return NO_MARKERS;
   return [
     ...[...MDX_HUNT_SPOTS, ...ARENA_SPOTS.map(s => ({ ...s, map: 6 }))].filter(s => s.map === map).map(s => ({
-      kind: MinimapMarkerKind.HuntSpot, x: s.x, y: s.y, rotation: 0, name: 'Spot BK',
+      kind: MinimapMarkerKind.HuntSpot, x: s.x, y: s.y, rotation: 0, name: monsterRegistry.def(s.monster)?.Name ?? '',
     })),
     ...live,
   ];

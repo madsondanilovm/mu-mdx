@@ -19,4 +19,10 @@ export default {
   'notify.noAnswerRestored': 'Le serveur n’a pas répondu - objet restauré',
   'notify.cannotBuy': 'Vous ne pouvez pas acheter cet objet',
   'notify.updateAvailable': 'Une nouvelle version est disponible : la page se recharge à votre retour à la liste des serveurs.',
+  'update.title': 'Déconnecté pour mettre le jeu à jour',
+  'update.needed': 'Mise à jour nécessaire',
+  'update.text': 'La nouvelle version est prête. Cliquez pour mettre à jour et revenir au jeu.',
+  'update.waiting': 'La mise à jour s’installe. Cela prend environ deux minutes, et le bouton s’allume quand elle est prête.',
+  'update.button': 'Mettre le jeu à jour',
+  'update.soon': 'Mise à jour du jeu dans {seconds} secondes. Vous serez déconnecté ; votre personnage est sauvegardé.',
 } satisfies Partial<Record<keyof typeof en, string>>;

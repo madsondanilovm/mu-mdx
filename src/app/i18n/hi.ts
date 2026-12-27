@@ -19,4 +19,10 @@ export default {
   'notify.noAnswerRestored': 'सर्वर ने जवाब नहीं दिया - आइटम वापस रखा गया',
   'notify.cannotBuy': 'आप वह आइटम नहीं खरीद सकते',
   'notify.updateAvailable': 'नया वर्शन आ गया है: सर्वर सूची पर लौटते ही पेज फिर से लोड होगा।',
+  'update.title': 'गेम अपडेट करने के लिए डिस्कनेक्ट किया गया',
+  'update.needed': 'अपडेट ज़रूरी है',
+  'update.text': 'नया संस्करण तैयार है। अपडेट करके गेम में लौटने के लिए क्लिक करें।',
+  'update.waiting': 'अपडेट इंस्टॉल हो रहा है। इसमें लगभग दो मिनट लगते हैं, और तैयार होने पर बटन जल उठेगा।',
+  'update.button': 'गेम अपडेट करें',
+  'update.soon': 'गेम {seconds} सेकंड में अपडेट होगा। आप डिस्कनेक्ट हो जाएँगे; आपका किरदार सेव है।',
 } satisfies Partial<Record<keyof typeof en, string>>;

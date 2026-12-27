@@ -19,4 +19,10 @@ export default {
   'notify.noAnswerRestored': 'O servidor não respondeu - item restaurado',
   'notify.cannotBuy': 'Você não pode comprar esse item',
   'notify.updateAvailable': 'Há uma versão nova: a página recarrega quando você voltar à lista de servidores.',
+  'update.title': 'Desconectado para atualizar o jogo',
+  'update.needed': 'Atualização necessária',
+  'update.text': 'A nova versão está pronta. Clique para atualizar e voltar ao jogo.',
+  'update.waiting': 'A atualização está sendo instalada. Leva cerca de dois minutos, e o botão acende quando estiver pronta.',
+  'update.button': 'Atualizar o jogo',
+  'update.soon': 'Atualização do jogo em {seconds} segundos. Você será desconectado; seu personagem fica salvo.',
 } satisfies Partial<Record<keyof typeof en, string>>;

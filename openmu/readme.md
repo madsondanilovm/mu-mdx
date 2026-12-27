@@ -176,6 +176,10 @@ is over goes back to the free points. Not OpenMU's own maximum, which would cut 
 Arena (`sql/mdx_arena.sql`, client `versions/shared/maps/stadium/arena.ts`): the fenced fields are open and hold sixteen
 hunting groups, the way in is a safe zone, and one wakes up there (two of its three spawn gates stood in a wall).
 
+Hunting groups (`sql/mdx_hunt_spots.sql`, from `tools/place_hunt_spots.py` and `tools/generateMdxHuntSpots.ts`): seven
+monsters in each 5 x 5 all over every hunting map, back in the same place after four seconds. They replace the monsters
+OpenMU spreads over areas of half a map, kept in `mu_plugins.replaced_spawns`.
+
 Items do not wear out (`sql/mdx_no_wear.sql`); `MdxNoWearPlugIn` mends for free what already had.
 
 Potions (`sql/mdx_potions.sql`): Lorencia's seller has a stack of 250 of large healing, large mana, antidote and large shield.

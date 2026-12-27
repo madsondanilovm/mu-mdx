@@ -20,4 +20,10 @@ export default {
   'notify.cannotBuy': 'Ezt a tárgyat nem veheted meg',
   'notify.updateAvailable':
     'Új verzió érhető el: az oldal újratöltődik, amint visszatérsz a szerverlistához.',
+  'update.title': 'Leválasztva a játék frissítéséhez',
+  'update.needed': 'Frissítés szükséges',
+  'update.text': 'Az új verzió kész. Kattints a frissítéshez, és térj vissza a játékba.',
+  'update.waiting': 'A frissítés telepítése folyik. Körülbelül két percig tart, és a gomb kigyullad, amikor kész.',
+  'update.button': 'Játék frissítése',
+  'update.soon': 'Játékfrissítés {seconds} másodperc múlva. A kapcsolat megszakad; a karaktered el van mentve.',
 } satisfies Partial<Record<keyof typeof en, string>>;
