@@ -113,6 +113,7 @@ describe('server.json', () => {
     expect(JSON.parse(serverManifest({ ...domain, heldHitRequest: true })).settings.heldHitRequest).toBe(true);
     expect(JSON.parse(serverManifest({ ...domain, retryLoginWhenConnected: true })).settings.retryLoginWhenConnected).toBe(true);
     expect(JSON.parse(serverManifest({ ...domain, muHelperAfterReconnect: true })).settings.muHelperAfterReconnect).toBe(true);
+    expect(JSON.parse(serverManifest({ ...domain, muHelperAuto: true })).settings.muHelperAuto).toBe(true);
     expect(JSON.parse(serverManifest({ ...domain, autoManaPotion: true })).settings.autoManaPotion).toBe(true);
     expect(JSON.parse(serverManifest({ ...domain, autoQuiver: true })).settings.autoQuiver).toBe(true);
     expect(JSON.parse(serverManifest({ ...domain, restAnyWall: true })).settings.restAnyWall).toBe(true);
@@ -130,7 +131,7 @@ describe('server.json', () => {
   // The client is the reader: what the installer writes must pass its strict check.
   it('is what the client accepts', () => {
     for (const on of [false, true]) {
-      const settings = { heldHitRequest: on, retryLoginWhenConnected: on, muHelperAfterReconnect: on, autoManaPotion: on, autoQuiver: on, restAnyWall: on, jewelryUpgrade: on, jewelBundling: on, pvpSquare: on, liteAssets: on, discordInvite: on ? 'https://discord.gg/mumdx' : '' };
+      const settings = { heldHitRequest: on, retryLoginWhenConnected: on, muHelperAfterReconnect: on, muHelperAuto: on, autoManaPotion: on, autoQuiver: on, restAnyWall: on, jewelryUpgrade: on, jewelBundling: on, pvpSquare: on, liteAssets: on, discordInvite: on ? 'https://discord.gg/mumdx' : '' };
       expect(parseServerManifest(JSON.parse(serverManifest({ ...domain, ...settings })))?.settings).toEqual({ ...settings, resets: true });
     }
   });

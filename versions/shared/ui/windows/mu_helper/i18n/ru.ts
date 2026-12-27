@@ -5,6 +5,9 @@ import type en from './en';
 export default {
   'muHelper.title': 'MU Helper',
   'muHelper.tabHunt': 'Охота',
+  'muHelper.auto': 'Авто',
+  'muHelper.autoHint': 'В режиме «Авто» помощник использует лучшие умения вашего класса.',
+  'muHelper.tabSupport': 'Поддержка',
   'muHelper.tabObtain': 'Сбор',
   'muHelper.huntRange': 'Радиус охоты',
   'muHelper.obtainRange': 'Радиус сбора',

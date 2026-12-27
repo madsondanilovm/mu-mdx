@@ -3,7 +3,7 @@ import { Ecs } from '@/ecs/current';
 import { SessionResume } from '../session/sessionResume';
 import { onBeforeLogOut } from '../session/sessionExit';
 import { serverSetting } from '../servers/serverManifest';
-import { MuHelper } from './state';
+import { MuHelper, startMuHelperConfig } from './state';
 import { AppState, UIState } from '@/controllers/interface/uiState';
 
 /** After the resume, once the world around the character has loaded. */
@@ -29,7 +29,8 @@ export function installResume(): void {
   reaction(
     () => AppState.uiState === UIState.World || AppState.uiState === UIState.LoadingWorld,
     inWorld => {
-      if (!inWorld) MuHelper.stop();
+      if (inWorld) startMuHelperConfig();
+      else MuHelper.stop();
     }
   );
 

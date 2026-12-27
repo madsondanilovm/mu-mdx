@@ -5,6 +5,9 @@ import type en from './en';
 export default {
   'muHelper.title': 'MU Helper',
   'muHelper.tabHunt': 'Polowanie',
+  'muHelper.auto': 'Automatycznie',
+  'muHelper.autoHint': 'W trybie automatycznym pomocnik używa najlepszych umiejętności twojej klasy.',
+  'muHelper.tabSupport': 'Wsparcie',
   'muHelper.tabObtain': 'Zbieranie',
   'muHelper.huntRange': 'Zasięg polowania',
   'muHelper.obtainRange': 'Zasięg zbierania',

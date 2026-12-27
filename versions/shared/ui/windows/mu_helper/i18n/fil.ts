@@ -5,6 +5,9 @@ import type en from './en';
 export default {
   'muHelper.title': 'MU Helper',
   'muHelper.tabHunt': 'Mangaso',
+  'muHelper.auto': 'Awtomatiko',
+  'muHelper.autoHint': 'Sa Awtomatiko, ginagamit ng helper ang pinakamahusay na skill ng iyong class.',
+  'muHelper.tabSupport': 'Suporta',
   'muHelper.tabObtain': 'Pulutin',
   'muHelper.huntRange': 'Saklaw ng pangangaso',
   'muHelper.obtainRange': 'Saklaw ng pagpulot',

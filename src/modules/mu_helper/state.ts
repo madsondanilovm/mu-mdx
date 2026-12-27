@@ -7,6 +7,7 @@ import { moduleOn } from '../module';
 import { Hero } from '../hero';
 import { GameOptions } from '@/controllers/settings';
 import { LocalStorage } from '@/core/localStorage';
+import { serverSetting } from '../servers/serverManifest';
 import { restoreExtraItems } from './itemFilters';
 import {
   MuHelperSaveDataRequestPacket,
@@ -108,9 +109,14 @@ export const MuHelper = new (class {
     Session.sendToGS(packet.buffer);
   }
 
-  /** `CMuHelper::Stop` without the server's answer: the session it ran in is over (`resume.ts`). */
+  /**
+   * `CMuHelper::Stop` without the server's answer: the session it ran in is over (`resume.ts`). The
+   * settings go with it: the server sends none for a character that saved none, and it would hunt
+   * with the skills of the one before.
+   */
   stop() {
     this.active = false;
+    this.config = null;
   }
 
   setMuHelperConfig(config: Uint8Array) {
@@ -128,6 +134,13 @@ export const MuHelperState = observable({
   config: defaultMuHelperConfig() as MuHelperConfig,
   draft: defaultMuHelperConfig() as MuHelperConfig,
 });
+
+/** What a character that never saved starts with; ours (`muHelperAuto`) also picks up what is worth it. */
+function startingConfig(): MuHelperConfig {
+  const config = defaultMuHelperConfig();
+  if (serverSetting('muHelperAuto')) config.pickZen = config.pickJewel = config.pickExcellent = config.pickAncient = true;
+  return config;
+}
 
 /** The extra items as typed, per character, for the item filters: the blob keeps 14 characters. */
 const typedItemsKey = () => `mu_helper_items:${Hero.name}`;
@@ -161,9 +174,8 @@ export function ensureMuHelperWatching(): void {
   stopWatching = reaction(
     () => MuHelper.config,
     blob => {
-      if (!blob) return;
       runInAction(() => {
-        MuHelperState.config = decodeMuHelperConfig(blob);
+        MuHelperState.config = blob ? decodeMuHelperConfig(blob) : startingConfig();
         // A save echo while the window is up must not stomp live edits.
         if (!MuHelperState.windowOpen) {
           MuHelperState.draft = cloneConfig(MuHelperState.config);
@@ -172,6 +184,15 @@ export function ensureMuHelperWatching(): void {
     },
     { fireImmediately: true }
   );
+}
+
+/** Into the world with nothing saved: the world's own start (its `server.json` is known by now). */
+export function startMuHelperConfig(): void {
+  if (MuHelper.config) return;
+  runInAction(() => {
+    MuHelperState.config = startingConfig();
+    MuHelperState.draft = startingConfig();
+  });
 }
 
 export function toggleMuHelperWindow(open?: boolean): void {
@@ -186,7 +207,7 @@ export function toggleMuHelperWindow(open?: boolean): void {
 /** The Init button (`CNewUIMuHelper::Reset` defaults). */
 export function resetMuHelperDraft(): void {
   runInAction(() => {
-    MuHelperState.draft = defaultMuHelperConfig();
+    MuHelperState.draft = startingConfig();
   });
 }
 
@@ -201,6 +222,7 @@ export function saveMuHelperConfig(): void {
   runInAction(() => {
     MuHelperState.config = decodeMuHelperConfig(blob);
     MuHelperState.windowOpen = false;
+    MuHelper.setMuHelperConfig(blob);
   });
   if (Session.isOffline) return;
   const packet = MuHelperSaveDataRequestPacket.createPacket();

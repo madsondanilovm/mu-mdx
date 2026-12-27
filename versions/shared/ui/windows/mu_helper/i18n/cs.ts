@@ -5,6 +5,9 @@ import type en from './en';
 export default {
   'muHelper.title': 'MU Helper',
   'muHelper.tabHunt': 'Lov',
+  'muHelper.auto': 'Automaticky',
+  'muHelper.autoHint': 'V automatickém režimu pomocník používá nejlepší dovednosti tvé třídy.',
+  'muHelper.tabSupport': 'Podpora',
   'muHelper.tabObtain': 'Sběr',
   'muHelper.huntRange': 'Dosah lovu',
   'muHelper.obtainRange': 'Dosah sběru',

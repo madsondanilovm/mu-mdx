@@ -4,6 +4,7 @@ import type { World } from '../../ecs/world';
 const watched: string[] = [];
 const on = vi.hoisted(() => ({ module: false, helper: { active: false }, state: {} as Record<string, unknown> }));
 vi.mock('../module', () => ({ moduleOn: (id: string) => id !== 'mu_helper' || on.module }));
+vi.mock('../servers/serverManifest', async importOriginal => ({ ...(await importOriginal<object>()), serverSetting: () => false }));
 /** The item file row the pickup filter reads the drop's name from. */
 vi.mock('@/controllers/item_rules', async importOriginal => {
   const real = await importOriginal<typeof import('@/controllers/item_rules')>();
@@ -23,6 +24,7 @@ await (await import('../../version')).loadGameVersion('season6');
 const { updateMuHelperLoop } = await import('./loop');
 const { defaultMuHelperConfig } = await import('./config');
 const { HeroSkills } = await import('../skills');
+const { Hero } = await import('../hero');
 const { GameOptions } = await import('@/controllers/settings');
 
 describe('updateMuHelperLoop', () => {
@@ -53,6 +55,7 @@ describe('updateMuHelperLoop', () => {
     on.module = true;
     on.state.config = { ...defaultMuHelperConfig(), buffs: [buff, 0, 0] };
     HeroSkills.setSkillList([{ index: 0, number: buff, level: 0 }]);
+    Object.assign(Hero, { level: 400, str: 1000, agi: 1000, eng: 1000, currentMP: 1000, currentAG: 1000 });
     const hero = {
       transform: { pos: { x: 10, z: 10 } },
       attributeSystem: { isAboveZero: () => false },

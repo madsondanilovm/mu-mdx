@@ -1,7 +1,9 @@
 import { Merchant } from '../npc_shop';
 import { Bag } from '../inventory';
 import { Pets } from '../pets';
-import { HeroSkills } from '../skills';
+import { HeroSkills, skills } from '../skills';
+import { serverSetting } from '../servers/serverManifest';
+import { combat } from '@/controllers/combat';
 import { Hero } from '../hero';
 import { Social } from '../social/social';
 import { moduleOn } from '../module';
@@ -11,7 +13,8 @@ import { PetCommandModeEnum } from '@versions/shared/packets/ClientToServerPacke
 import { isAttackableEntity } from '../../ecs/systems/attackSystem';
 import type { Entity, World } from '../../ecs/world';
 import { ensureMuHelperWatching, MuHelperState, MuHelper } from './state';
-import type { MuHelperConfig } from './config';
+import { MAX_HUNTING_RANGE, type MuHelperConfig } from './config';
+import { autoAttackSkill, autoBuffs, learnedForm } from './autoSkills';
 import { matchesFilteredItem } from './itemFilters';
 import { GameOptions } from '@/controllers/settings';
 
@@ -37,6 +40,13 @@ const REPAIR_INTERVAL_SECONDS = 10;
 const STOP_REQUEST_INTERVAL = 3;
 /** Seconds between re-issued regroup walks. */
 const MOVE_REISSUE_SECONDS = 1;
+/** Ours: a buff that went out is not sent again for this long, whatever effect the server shows for it. */
+const BUFF_RETRY_SECONDS = 12;
+/** Ours: a walk that gets nowhere for this long gives its monster or drop up, for `SKIP_SECONDS`. */
+const STUCK_SECONDS = 3;
+const SKIP_SECONDS = 15;
+/** Ours: monsters this close to the target make an area skill worth it. */
+const AREA_TILES = 3;
 
 const HEAL_SKILL = 26; // Heal (Elf)
 const DRAIN_LIFE_SKILL = 214; // Drain Life (Summoner)
@@ -60,6 +70,11 @@ const BUFF_RULES: Readonly<Record<number, readonly [effect: number, timed: boole
   267: [130, true, false], 573: [130, true, false],
   268: [131, true, false], 569: [131, true, false], 572: [131, true, false],
 };
+
+/** Ours: the master rows of a buff show an effect of their own in OpenMU (`MagicEffectNumber`). */
+const MASTER_EFFECTS: Readonly<Record<number, readonly number[]>> = { 8: [135], 82: [138, 139] };
+
+export const isHelperBuff = (num: number): boolean => num in BUFF_RULES;
 
 /** Swell Life and its master rows wait out the combo's third blow (`m_iComboState == 2`). */
 const SWELL_LIFE = new Set([48, 356, 360]);
@@ -88,8 +103,18 @@ let lastTimerBuffSecond = -1;
 let repairCooldown = 0;
 let stopRequestCooldown = 0;
 let moveReissueCooldown = 0;
+/** Seconds the loop has run, for the two below. */
+let clock = 0;
+const buffSentAt = new Map<number, number>();
+let skipped = new WeakMap<Entity, number>();
+let walkGoal: object | null = null;
+let walkSince = 0;
 
 function resetRuntime(): void {
+  clock = 0;
+  buffSentAt.clear();
+  skipped = new WeakMap();
+  walkGoal = null;
   lastHeroTile = null;
   tickAccum = 0;
   loopCounter = 0;
@@ -119,6 +144,9 @@ function distanceByRange(range: number): number {
   return Math.ceil(Math.sqrt(range * range * 2));
 }
 
+/** A hunting range of 0 (a blob nobody filled in) finds nothing at all: the widest then. */
+const huntReach = (config: MuHelperConfig): number => distanceByRange(config.huntingRange || MAX_HUNTING_RANGE);
+
 function tileDistance(a: Point, b: Point): number {
   const dx = a.x - b.x;
   const dy = a.y - b.y;
@@ -139,6 +167,8 @@ function isLearned(num: number): boolean {
   return num > 0 && HeroSkills.skills.some(s => s.number === num);
 }
 
+const isSkipped = (e: Entity): boolean => (skipped.get(e) ?? 0) > clock;
+
 /** `(life * 100 + max - 1) / max` - the original's ceiling percent. */
 function heroHpPercent(): number {
   const { currentHP, maxHP } = Hero;
@@ -149,8 +179,10 @@ function heroHpPercent(): number {
 /** Issue a cast through the same seam a right-click uses. Returns busy. */
 function castSkill(world: World, num: number, target: Entity): boolean {
   if (world.castRequest) return true; // the player's own cast wins
+  if (!skills.canUse(num)) return false; // no mana or AG: the next step of the tick goes on
   if (HeroSkills.currentSkill !== num) HeroSkills.selectSkill(num);
   if (HeroSkills.currentSkill !== num) return false;
+  world.attackTarget = null;
   const pos = target.transform!.pos;
   world.castRequest = { target, point: { x: pos.x, y: pos.z } };
   return true;
@@ -195,13 +227,24 @@ function buffTarget(world: World, target: Entity, num: number): boolean {
   if (SWELL_LIFE.has(num) && comboState === 2) return false;
 
   const [effect, timed, targeted] = rule;
-  if (target.buffs?.has(effect) && !(timed && timerBuffOngoing)) return false;
-  return castSkill(world, num, targeted ? target : (world.playerEntity ?? target));
+  const again = timed && timerBuffOngoing;
+  const up = target.buffs?.has(effect) || MASTER_EFFECTS[effect]?.some(id => target.buffs?.has(id));
+  if (up && !again) return false;
+  // Per target, so a party's members each get theirs.
+  const key = num * 0x10000 + (target.netId ?? 0);
+  if (!again && clock - (buffSentAt.get(key) ?? -BUFF_RETRY_SECONDS) < BUFF_RETRY_SECONDS) return false;
+  const free = !world.castRequest;
+  const busy = castSkill(world, num, targeted ? target : (world.playerEntity ?? target));
+  if (busy && free) buffSentAt.set(key, clock);
+  return busy;
 }
 
 /** `CMuHelper::Buff` - rotate the three slots over self or the party. */
 function buff(world: World, hero: Entity, config: MuHelperConfig): boolean {
-  if (!config.buffs.some(n => n > 0)) return true;
+  const chosen = config.buffs.some(n => n > 0);
+  const buffs = chosen ? config.buffs.map(learnedForm) : serverSetting('muHelperAuto') ? autoBuffs() : [];
+  if (!buffs.length) return true;
+  buffIndex %= buffs.length;
 
   const partyMode = config.supportParty && Social.partyMembers.length > 0;
   const duration = partyMode ? config.buffDurationParty : config.buffDuration;
@@ -216,7 +259,7 @@ function buff(world: World, hero: Entity, config: MuHelperConfig): boolean {
     lastTimerBuffSecond = secondsElapsed;
   }
 
-  const skillNum = config.buffs[buffIndex];
+  const skillNum = buffs[buffIndex];
   let busy = false;
 
   if (partyMode) {
@@ -232,12 +275,12 @@ function buff(world: World, hero: Entity, config: MuHelperConfig): boolean {
     }
     buffPartyIndex = (buffPartyIndex + 1) % members.length;
     if (buffPartyIndex === 0) {
-      buffIndex = (buffIndex + 1) % config.buffs.length;
+      buffIndex = (buffIndex + 1) % buffs.length;
       if (buffIndex === 0) timerBuffOngoing = false;
     }
   } else {
     busy = skillNum > 0 && buffTarget(world, hero, skillNum);
-    buffIndex = (buffIndex + 1) % config.buffs.length;
+    buffIndex = (buffIndex + 1) % buffs.length;
     if (buffIndex === 0) timerBuffOngoing = false;
   }
 
@@ -260,7 +303,7 @@ function nearestTarget(world: World, hero: Entity, maxDistance: number): Entity 
   let best: Entity | null = null;
   let bestDist = maxDistance + 1;
   for (const e of world.netObjsQuery.entities) {
-    if (!isAttackableEntity(world, e)) continue;
+    if (!isAttackableEntity(world, e) || isSkipped(e)) continue;
     const dist = tileDistance(from, entityTile(e));
     if (dist < bestDist) {
       bestDist = dist;
@@ -270,8 +313,8 @@ function nearestTarget(world: World, hero: Entity, maxDistance: number): Entity 
   return best;
 }
 
-function countTargetsNearby(world: World, hero: Entity, maxDistance: number): number {
-  const from = heroTile(hero);
+function countTargetsNearby(world: World, around: Entity, maxDistance: number): number {
+  const from = entityTile(around);
   let count = 0;
   for (const e of world.netObjsQuery.entities) {
     if (!isAttackableEntity(world, e)) continue;
@@ -319,7 +362,7 @@ function recoverHealth(world: World, hero: Entity, config: MuHelperConfig): bool
     isLearned(DRAIN_LIFE_SKILL) &&
     hpPercent <= config.healThreshold
   ) {
-    const target = nearestTarget(world, hero, distanceByRange(config.huntingRange));
+    const target = nearestTarget(world, hero, huntReach(config));
     if (target && castSkill(world, DRAIN_LIFE_SKILL, target)) return false;
   }
 
@@ -367,7 +410,7 @@ function obtainItem(world: World, hero: Entity, config: MuHelperConfig): boolean
   let bestDist = maxDistance + 1;
   for (const e of world.netObjsQuery.entities) {
     // One request per drop: the original takes it off its list once asked for (`DeleteItem`, MuHelper.cpp:1252).
-    if (!e.droppedItem || e.droppedItem.pickupAsked || e.objOutOfScope) continue;
+    if (!e.droppedItem || e.droppedItem.pickupAsked || e.objOutOfScope || isSkipped(e)) continue;
     if (e.worldIndex !== undefined && e.worldIndex !== world.mapIndex) continue;
     if (!shouldObtain(config, e)) continue;
     const dist = tileDistance(from, entityTile(e));
@@ -378,6 +421,7 @@ function obtainItem(world: World, hero: Entity, config: MuHelperConfig): boolean
   }
 
   if (!best) return true;
+  world.attackTarget = null;
   world.pickupTarget = best;
   return false;
 }
@@ -391,6 +435,8 @@ function regroup(world: World, hero: Entity, config: MuHelperConfig): boolean {
   if (tileDistance(heroTile(hero), originalPos) > 1) {
     if (moveReissueCooldown <= 0) {
       moveReissueCooldown = MOVE_REISSUE_SECONDS;
+      world.castRequest = null;
+      world.attackTarget = null;
       walkTo(hero, originalPos);
     }
     return false;
@@ -409,15 +455,11 @@ function regroup(world: World, hero: Entity, config: MuHelperConfig): boolean {
  * not the attacker, so the client cannot know who is attacking it.
  */
 function selectAttackSkill(world: World, hero: Entity, config: MuHelperConfig): number {
-  const nearby = countTargetsNearby(
-    world,
-    hero,
-    distanceByRange(config.huntingRange)
-  );
+  const nearby = countTargetsNearby(world, hero, huntReach(config));
 
   for (const index of [1, 2] as const) {
-    const num = config.skills[index];
-    if (!isLearned(num)) continue;
+    const num = learnedForm(config.skills[index]);
+    if (!num || !skills.canUse(num)) continue;
     const cond = config.skillConditions[index];
     const interval = config.skillIntervals[index];
     if (cond.onTimer && interval > 0 && secondsElapsed % interval === 0) {
@@ -426,12 +468,44 @@ function selectAttackSkill(world: World, hero: Entity, config: MuHelperConfig): 
     if (cond.onCondition && nearby >= cond.minMobs) return num;
   }
 
-  return isLearned(config.skills[0]) ? config.skills[0] : 0;
+  return learnedForm(config.skills[0]);
+}
+
+/**
+ * Ours (`muHelperAuto`): with no basic skill chosen, or one that cannot go out now, the class's best;
+ * with none of those either, the weapon. The original stands still.
+ */
+function attackByItself(world: World, hero: Entity, target: Entity): void {
+  const num = autoAttackSkill(countTargetsNearby(world, target, AREA_TILES), hero.charAppearance);
+  if (num) castSkill(world, num, target);
+  else if (!world.castRequest) world.attackTarget = target;
+}
+
+/** What the hero walks to and gets no closer to: a wall or a crowd is in the way. */
+function giveUpStuckWalk(world: World, hero: Entity, moved: boolean): void {
+  const target = world.attackTarget;
+  const swinging =
+    !!target?.transform &&
+    tileDistance(heroTile(hero), entityTile(target)) <= Math.ceil(combat.attackRange(hero.charAppearance));
+  const goal = world.pickupTarget ?? world.castRequest ?? (swinging ? null : target) ?? null;
+  if (goal !== walkGoal || moved || !goal || world.rightPointerPressed) {
+    walkGoal = goal;
+    walkSince = clock;
+    return;
+  }
+  if (clock - walkSince < STUCK_SECONDS) return;
+  const entity = world.pickupTarget ?? world.castRequest?.target ?? target;
+  if (entity && entity !== hero) skipped.set(entity, clock + SKIP_SECONDS);
+  world.pickupTarget = null;
+  world.castRequest = null;
+  world.attackTarget = null;
+  currentTarget = null;
+  walkGoal = null;
 }
 
 /** `CMuHelper::Attack` (+ `SimulateComboAttack`) through the cast seam. */
 function attack(world: World, hero: Entity, config: MuHelperConfig): void {
-  const huntDistance = distanceByRange(config.huntingRange);
+  const huntDistance = huntReach(config);
 
   if (
     currentTarget &&
@@ -448,15 +522,16 @@ function attack(world: World, hero: Entity, config: MuHelperConfig): void {
   }
 
   let skillNum: number;
-  if (config.useCombo && config.skills.every(n => isLearned(n))) {
-    skillNum = config.skills[comboState];
+  const combo = config.useCombo ? config.skills.map(learnedForm) : [];
+  if (combo.length && combo.every(n => n > 0)) {
+    if (world.castRequest) return; // the blow before it is still on its way
+    skillNum = combo[comboState];
     comboState = (comboState + 1) % 3;
   } else {
     skillNum = selectAttackSkill(world, hero, config);
   }
-  if (skillNum <= 0) return;
-
-  castSkill(world, skillNum, currentTarget);
+  if (skillNum > 0 && castSkill(world, skillNum, currentTarget)) return;
+  if (serverSetting('muHelperAuto')) attackByItself(world, hero, currentTarget);
 }
 
 /** `CMuHelper::RepairEquipments` at the 50% durability line, throttled. */
@@ -524,8 +599,10 @@ export function updateMuHelperLoop(world: World, dt: number): void {
   // `MapChanged` that only snaps the position, so the map index alone misses
   // the warp and Regroup walks the length of the map back to the old anchor.
   const tile = heroTile(hero);
-  const jumped =
-    lastHeroTile !== null && tileDistance(lastHeroTile, tile) > TELEPORT_TILES;
+  const step = lastHeroTile === null ? 0 : tileDistance(lastHeroTile, tile);
+  const jumped = step > TELEPORT_TILES;
+  clock += dt;
+  giveUpStuckWalk(world, hero, step > 0);
   lastHeroTile = tile;
 
   if (world.mapIndex !== originMap || jumped) {

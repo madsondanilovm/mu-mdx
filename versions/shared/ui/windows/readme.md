@@ -30,7 +30,7 @@ One folder per in-game window. A window draws; its state and actions belong to i
 | `personal_shop` | my_shop (130), shop_browser (140) | the hero's stall; another player's stall | economy, inventory |
 | `character_info` | character_info (150) | stats and stat point buttons | Hero, hero, options |
 | `pet_info` | pet_info (160) | Dark Horse / Dark Raven sheet and raven commands | pets (`Pets`), hero |
-| `mu_helper` | mu_helper (170) | MU Helper settings, hunt and obtain tabs | mu_helper, skills, hero |
+| `mu_helper` | mu_helper (170) | MU Helper settings in a look of ours: hunt, support and obtain tabs, Save and Start | mu_helper, skills, hero |
 | `marketplace` | marketplace (190) | listings from the marketplace service | marketplace |
 | `md_guide` | md_guide (190) | the tutorial: the tab on the left edge and the guide; `rules.ts` holds the server's numbers it quotes | mdx_starter |
 | `md_starter` | md_starter (198) | the starter kit of a new account | mdx_starter |

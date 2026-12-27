@@ -5,6 +5,9 @@ import type en from './en';
 export default {
   'muHelper.title': 'MU Helper',
   'muHelper.tabHunt': 'Caza',
+  'muHelper.auto': 'Automático',
+  'muHelper.autoHint': 'En Automático, el ayudante usa las mejores habilidades de tu clase.',
+  'muHelper.tabSupport': 'Apoyo',
   'muHelper.tabObtain': 'Recogida',
   'muHelper.huntRange': 'Radio de caza',
   'muHelper.obtainRange': 'Radio de recogida',

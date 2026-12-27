@@ -5,6 +5,9 @@ import type en from './en';
 export default {
   'muHelper.title': 'MU Helper',
   'muHelper.tabHunt': 'Lov',
+  'muHelper.auto': 'Automatski',
+  'muHelper.autoHint': 'Na automatskom, pomoćnik koristi najbolje veštine tvoje klase.',
+  'muHelper.tabSupport': 'Podrška',
   'muHelper.tabObtain': 'Sakupljanje',
   'muHelper.huntRange': 'Domet lova',
   'muHelper.obtainRange': 'Domet sakupljanja',

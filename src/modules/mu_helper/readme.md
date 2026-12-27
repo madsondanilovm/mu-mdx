@@ -55,6 +55,19 @@ the two server packets, with its running state and the raw config blob (`MuHelpe
   `muHelperAfterReconnect`, it is asked to start again (`toggleMuHelper`) 3 s after the resume is
   back in, if it was running at the drop.
 
+- Skills by itself (`autoSkills.ts`, ours): where the world's `server.json` sets `muHelperAuto`, an
+  empty basic slot, or one that cannot go out now (mana, AG, weapon), casts the class's best learned
+  skill, an area one with two monsters or more within 3 tiles of the target; with none, it swings the
+  weapon (`world.attackTarget`). Three empty buff slots keep the class's own buffs up. A Magic
+  Gladiator goes by the higher of strength and energy. Off, it stands still as the original.
+- A chosen skill goes out as the master skill that took its place (`learnedForm`): the blob keeps the
+  number the player picked, which the hero no longer has once the tree strengthens it.
+- The settings are the character's: leaving the world drops them (`stop()`), since the server sends
+  none for a character that never saved and it would hunt with the skills of the one before.
+- A buff sent is not sent again for 12 s (OpenMU shows some master rows under an effect of their
+  own, `MASTER_EFFECTS`), a skill with no mana or AG leaves the turn to the next step, and a walk that
+  gets nowhere for 3 s leaves its monster or drop alone for 15 s.
+
 ## Packets
 - `MuHelperStatusUpdate` (BF 51): starts or pauses the helper; reports the zen it cost.
 - `MuHelperConfigurationData` (C2 AE): the saved config blob, stored as is.
@@ -74,6 +87,7 @@ the two server packets, with its running state and the raw config blob (`MuHelpe
 - a new config field: `MuHelperConfig`, `defaultMuHelperConfig`, `encodeMuHelperConfig` and
   `decodeMuHelperConfig` in `config.ts` (keep the reference byte layout), then the window.
 - a new helper behaviour: a step in `work` in `loop.ts`, through an existing input seam.
+- which skills a class uses by itself: the lists in `autoSkills.ts`.
 - a buff the "already buffed" check should see: `BUFF_RULES` in `loop.ts` (`BuffTarget`'s switch: the effect by
   skill number, the timer recast, member or caster). A skill not in it is never cast as a buff.
 
@@ -83,6 +97,8 @@ the two server packets, with its running state and the raw config blob (`MuHelpe
 - `loop.test.ts`, `state.test.ts`: nothing runs or starts while the module is off. `loop.test.ts`: switching
   it off lets go of its cast, swing and pickup; a buff is checked by skill number and a skill
   `BuffTarget` does not list is never cast; a drop already asked for is left alone.
+- `autoSkills.test.ts`: every class hunts with nothing chosen, with one, two and no usable skill; the
+  master form of a chosen skill; the settings of the character before are gone; a blocked walk.
 - `itemFilters.test.ts`: each filter, and the whole text put back over the cut slots. `loop.test.ts`:
   extra items match by name only until the filters are on. `state.test.ts`: the typed text survives
   a save only with the filters on.

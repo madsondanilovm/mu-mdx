@@ -50,6 +50,11 @@ describe('config file', () => {
     expect(envToConfig({}).muHelperAfterReconnect).toBe(false);
   });
 
+  it('stores the MU Helper that picks its own skills as MU_HELPER_AUTO, off unless set', () => {
+    expect(configToEnv({ ...config, muHelperAuto: true }).MU_HELPER_AUTO).toBe('on');
+    expect(envToConfig({}).muHelperAuto).toBe(false);
+  });
+
   it('stores the automatic mana potion as MU_AUTO_MANA_POTION, off unless set', () => {
     expect(configToEnv({ ...config, autoManaPotion: true }).MU_AUTO_MANA_POTION).toBe('on');
     expect(envToConfig({}).autoManaPotion).toBe(false);
