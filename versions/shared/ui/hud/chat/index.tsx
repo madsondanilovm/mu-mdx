@@ -33,6 +33,7 @@ import { GameOptions } from '@/controllers/settings';
 import { isKey } from '@/controllers/interface/keyBindings';
 import { EmojiText } from '../../components/emoji_text';
 import { EMOJI_CATALOG } from '@/modules/chat/emojis';
+import { MobileChat } from './mobile';
 import { EmojiPicker, RecentEmojis } from './emojiPicker';
 import { installItemLinkGesture } from './itemLinkGesture';
 import { isOn } from '@/controllers/fidelity';
@@ -1152,12 +1153,7 @@ export const ChatWindow = observer(() => {
   const modern = !mobile && isOn('mdxHud');
   const width = modern ? PANEL_WIDTH : CHATBOX_WIDTH;
   const viewport = useUiViewport();
-  // 281 px at the default 1.5 is 422 - wider than a phone, so the log hangs
-  // off the right edge. Capped for the draw only; the placement the player
-  // saved is untouched, so the same character on a desktop is unaffected.
-  const scale = mobile
-    ? Math.min(MuWindows.scaleOf(CHAT_ID), viewport.width / CHATBOX_WIDTH)
-    : MuWindows.scaleOf(CHAT_ID);
+  const scale = MuWindows.scaleOf(CHAT_ID);
 
   // Beside MU MDx's bar where the screen has the room, over it where not.
   const barZoom = Math.min(MuWindows.scaleOf(BAR_ID) * MDX_BAR.zoom, viewport.width / MDX_BAR.width);
@@ -1189,6 +1185,7 @@ export const ChatWindow = observer(() => {
     Social.openChatInput();
   });
 
+  if (mobile) return <MobileChat />;
   return (
     <div
       className={`chat-window${modern ? ' is-modern' : ''}`}

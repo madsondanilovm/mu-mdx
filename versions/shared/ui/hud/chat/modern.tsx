@@ -21,7 +21,7 @@ export const MODERN_WHISPER: CSSProperties = { left: 86, top: 6, width: 58, heig
 export const MODERN_FIELD: CSSProperties = { left: 148, top: 6, width: 132, height: 18 };
 export const MODERN_EMOJI = { left: 282, top: 7, width: 16, height: 16 };
 
-const MODE_KEYS: Record<ChatInputMode, TextKey> = { normal: 'chat.normal', party: 'chat.party', guild: 'chat.guild', gens: 'chat.gens' };
+export const MODE_KEYS: Record<ChatInputMode, TextKey> = { normal: 'chat.normal', party: 'chat.party', guild: 'chat.guild', gens: 'chat.gens' };
 
 /** Colours on the plate: no box behind a line, its kind is told by the tag. */
 const LINE_COLOR: Partial<Record<ChatLineType, string>> = {

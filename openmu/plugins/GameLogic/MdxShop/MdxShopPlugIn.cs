@@ -296,6 +296,7 @@ public sealed class MdxShopPlugIn : IModulePacketPlugIn, IPlayerStateChangedPlug
             rate = await ShopStore.RateAsync(db).ConfigureAwait(false),
             infinite = owner,
             owner,
+            gives = MdxOwner.Gives(player),
             vip = until == default ? 0 : new DateTimeOffset(until).ToUnixTimeMilliseconds(),
             taken = await ShopStore.TakenTodayAsync(db, account).ConfigureAwait(false),
         }).ConfigureAwait(false);
@@ -321,7 +322,13 @@ public sealed class MdxShopPlugIn : IModulePacketPlugIn, IPlayerStateChangedPlug
     private static async ValueTask<string?> SendCoinsAsync(Player player, Guid account, NpgsqlConnection db, JsonElement ask)
     {
         var amount = Number(ask, "amount");
-        if (amount is < 1 or > MaxTransfer || Text(ask, "to") is not { Length: > 0 and <= 10 } name)
+        return Text(ask, "to") is { } name ? await SendCoinsAsync(player, account, db, name, amount).ConfigureAwait(false) : "amount";
+    }
+
+    /// <summary>Sends coins to a player by name; empty when they went, else why not. `/coins` sends through here too.</summary>
+    internal static async ValueTask<string> SendCoinsAsync(Player player, Guid account, NpgsqlConnection db, string name, long amount)
+    {
+        if (amount is < 1 or > MaxTransfer || name.Length is < 1 or > 10)
         {
             return "amount";
         }
@@ -336,7 +343,7 @@ public sealed class MdxShopPlugIn : IModulePacketPlugIn, IPlayerStateChangedPlug
             return "self";
         }
 
-        if (!await ShopStore.SendAsync(db, account, player.Name, target.Account, target.Name, amount, MdxOwner.Is(player)).ConfigureAwait(false))
+        if (!await ShopStore.SendAsync(db, account, player.Name, target.Account, target.Name, amount, MdxOwner.Gives(player)).ConfigureAwait(false))
         {
             return "coins";
         }

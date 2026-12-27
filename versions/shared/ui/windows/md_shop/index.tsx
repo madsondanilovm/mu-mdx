@@ -2,6 +2,9 @@ import { useEffect, useMemo, useState, type ReactNode } from 'react';
 import { observer } from 'mobx-react-lite';
 import { runInAction } from 'mobx';
 import { MuWindows } from '@/controllers/interface/windowManager';
+import { isKey } from '@/controllers/interface/keyBindings';
+import { useEventBus } from '@/controllers/interface/hooks';
+import { Ecs } from '@/ecs/current';
 import { useWindowChrome } from '@/controllers/interface/components/mu_window';
 import { useIsMobile } from '@/controllers/interface/mobile';
 import { t, type TextKey } from '@/i18n';
@@ -85,6 +88,10 @@ export const MdShopWindow = observer(() => {
   const [drawn, setDrawn] = useState(PAGE);
   const close = () => MuWindows.setOpen(ID, false);
   const chrome = useWindowChrome(ID, { width: WIDTH, height: HEIGHT, onClose: close });
+
+  useEventBus('keyPressed', key => {
+    if (isKey('mdShop', key) && Ecs.world?.playerEntity) MuWindows.setOpen(ID, !MuWindows.isOpen(ID));
+  });
 
   const { wanted } = master;
   useEffect(() => {
@@ -175,7 +182,7 @@ export const MdShopWindow = observer(() => {
         <p className="mds-exclusive"><span>{t('mdShop.headerLine')}</span>{shop.vip > 0 && <em>{t('mdShop.vipUntil', { date: date(shop.vip) })}</em>}</p>
         <div className="mds-balance" data-no-drag>
           <Coin size={20} /><b>{shop.infinite ? '∞' : number(shop.coins)}</b>
-          <button type="button" className="mds-gold" onClick={() => setPage('coins')}>{t('mdShop.getCoins')}</button>
+          <button type="button" className="mds-gold" onClick={() => setPage(shop.gives ? 'send' : 'coins')}>{t(shop.gives ? 'mdShop.send' : 'mdShop.getCoins')}</button>
         </div>
         <button type="button" data-no-drag className="mds-close" onClick={close} aria-label={t('mdShop.close')}>×</button>
       </header>

@@ -13,6 +13,13 @@ internal static class MdxOwner
     public static bool Is(Player player) => player.Account?.Characters.Any(c =>
         c.CharacterStatus >= CharacterStatus.GameMaster && string.Equals(c.Name, Name, StringComparison.OrdinalIgnoreCase)) == true;
 
+    /// <summary>
+    /// Who sends MD Coins without having them: the owner's account, and a game master on his own character. Never
+    /// OpenMU's test accounts ("testgm"), whose password everybody knows.
+    /// </summary>
+    public static bool Gives(Player player) => Is(player)
+        || (player.SelectedCharacter?.CharacterStatus >= CharacterStatus.GameMaster && player.Account?.LoginName.StartsWith("test", StringComparison.OrdinalIgnoreCase) == false);
+
     /// <summary>Whether he plays the owner's own character right now.</summary>
     public static bool Plays(Player player) => player.SelectedCharacter is { CharacterStatus: >= CharacterStatus.GameMaster } character
         && string.Equals(character.Name, Name, StringComparison.OrdinalIgnoreCase);

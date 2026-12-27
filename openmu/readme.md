@@ -14,6 +14,7 @@ plugins/            MuPlugins.csproj: one DLL with every plugin, compiled agains
                     LoginTokens/: the token table, issue and token login, the upkeep task; Views/LoginTokens;
                     MdxResetGuard: `/reset` and the reset NPC, with our PK check (rules: sql/mdx_reset.sql);
                     MdxGmFenrirCommand: `/fenrir`, a golden Horn of Fenrir for a game master;
+                    MdxShop/MdxCoinsCommand: `/coins name amount`, MD Coins from a game master;
                     PvpSquare/: the square in Lorencia where a kill gives no PK (MU_PVP_SQUARE)
   GameServer/       packet group 0xE7: the group handler, the escrow request handler, the result view,
                     the login token handlers (03, 05) and view (04);

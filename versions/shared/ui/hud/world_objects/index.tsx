@@ -15,6 +15,7 @@ import { dropPassesLootFilter } from '@/modules/drops/lootFilter';
 import { GameOptions } from '@/controllers/settings';
 import { ItemTooltip } from '../../components/item_tooltip';
 import { ItemLinkHover } from '@/controllers/interface/itemLinkHover';
+import { isOn } from '@/controllers/fidelity';
 import type { Entity } from '@/ecs/world';
 import { stableKeyOf } from '@/core/stableKey';
 
@@ -53,6 +54,13 @@ function useDropNamesOverlay(): { overlay: boolean; showAll: boolean } {
 }
 
 type DropEntity = With<Entity, 'transform' | 'screenPosition' | 'droppedItem'>;
+
+/** "Zen 12345" reads "12.345 Zen" on MU MDx's plate. */
+function dropName(entity: DropEntity): string {
+  const name = entity.objectNameInWorld ?? '';
+  const zen = entity.droppedItem.isMoney && isOn('mdxHud') ? /\d+/.exec(name) : null;
+  return zen ? `${Number(zen[0]).toLocaleString('pt-BR')} Zen` : name;
+}
 
 type Point = { x: number; y: number };
 
@@ -151,11 +159,13 @@ const DropLabel = observer(({
     <>
       <WorldLabel
         entity={entity}
-        text={entity.objectNameInWorld ?? ''}
+        text={dropName(entity)}
         colour={look.colour}
         bold={look.bold}
         setItem={look.setItem}
-        className="drop"
+        className={isOn('mdxHud') ? 'drop is-mdx' : 'drop'}
+        stacked={isOn('mdxHud')}
+        money={entity.droppedItem.isMoney}
         onPointerDown={ev => {
           if (ev.button !== 0) return;
           ev.stopPropagation();

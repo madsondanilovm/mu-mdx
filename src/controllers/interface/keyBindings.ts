@@ -32,6 +32,7 @@ export type KeyAction =
   | 'sortInventory'
   | 'targetNearest'
   | 'replyWhisper'
+  | 'mdShop'
   | 'performanceReadout';
 
 export type KeyBindings = Record<KeyAction, string>;
@@ -60,6 +61,7 @@ export const KEY_ACTION_LABEL_KEYS: Record<KeyAction, TextKey> = {
   sortInventory: 'keys.sortInventory',
   targetNearest: 'keys.targetNearest',
   replyWhisper: 'keys.replyWhisper',
+  mdShop: 'mdShop.title',
   performanceReadout: 'keys.performanceReadout',
 };
 
@@ -95,6 +97,8 @@ const DEFAULTS: KeyBindings = {
   sortInventory: 'KeyS',
   targetNearest: 'KeyN',
   replyWhisper: 'KeyY',
+  // Ours: the MD Shop, on a letter no handler of the original reads.
+  mdShop: 'KeyJ',
   // Unbound on purpose: a diagnostics readout should not claim a letter from
   // a fresh install. An empty code matches no key press.
   performanceReadout: '',

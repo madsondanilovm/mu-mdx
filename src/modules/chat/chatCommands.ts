@@ -98,6 +98,7 @@ const CHAT_COMMANDS: readonly ChatCommand[] = [
   { name: '/setmasterlevel', usage: '<level> [char]', helpKey: 'cmd.setmasterlevel', gm: true },
   { name: '/getmasterleveluppoints', usage: '[char]', helpKey: 'cmd.getmasterleveluppoints', gm: true },
   { name: '/setmasterleveluppoints', usage: '<points> [char]', helpKey: 'cmd.setmasterleveluppoints', gm: true },
+  { name: '/coins', usage: '<nick> <MD Coins>', helpKey: 'mdShop.send', gm: true },
   { name: '/item', usage: '<group> <number> [lvl ex sk lu opt anc ancBonuslvl]', helpKey: 'cmd.item', gm: true },
   { name: '/clearinv', usage: '[char]', helpKey: 'cmd.clearinv', gm: true },
   { name: '/skin', usage: '<number>', helpKey: 'cmd.skin', gm: true },
