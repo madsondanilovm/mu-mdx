@@ -148,6 +148,15 @@ PvP city (`GameLogic/MdxArena/`, `sql/mdx_arena.sql`): the coliseum of the Arena
 (`mu_plugins.arena_score`; `src/modules/mdx_arena/readme.md` has its rules). A kill on its sand gives no PK (`PvpSquarePlugIn`), and
 the fallen wakes up in the stands: `ArenaPlugIn` cancels OpenMU's own respawn through `Player._respawnAfterDeathCts`.
 
+Event rewards (`GameLogic/MdxEvents/`): OpenMU gave Devil Square no items and its best zen to who killed least, Chaos Castle one
+jewel on the floor and Blood Castle one Chaos, all next to nothing where a reset costs 10 million zen.
+
+- `EventPrizes` has all of it by the event's level and the place: jewels and zen, a chance of a feather in Blood Castle, no equipment.
+- `MdxEventRewardsPlugIn` looks each second for a game which has ended and pays who is alive on its map, once, into the bag, or
+  at one's feet when that is full. Devil Square and Chaos Castle go by kills, Blood Castle needs the weapon brought back.
+  OpenMU's own rewards stay as they are. It reads `Winner` and `_gameStates` by reflection; a renamed one is an error in the log.
+- Blood Castle got stuck when the gate was shot before the bridge was open, for OpenMU counts it only afterwards: the plug-in counts it then.
+
 PvP balance (`GameLogic/MdxPvp/`, `sql/mdx_pvp.sql`, `sql/mdx_support.sql`, `tools/balance/pvp.py`): OpenMU's formulas grow apart with the
 points many resets give (a Soul Master took a tenth of a Blade Knight's blow and won five to one).
 
