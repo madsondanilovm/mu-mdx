@@ -18,6 +18,7 @@ import {
   MiniGameOpeningStatePacket,
   MiniGameScoreTablePacket,
 } from '@versions/shared/packets/ServerToClientPackets';
+import { rankByScore, type DevilSquareRank } from './devilSquareRanks';
 import type { EventLayer } from './layer';
 import { noteOpeningStateRequest, takeOpeningState } from './schedule';
 import {
@@ -71,13 +72,6 @@ const NO_TICKET_SLOT = 0xff;
 const MESSAGE_MS = 5000;
 
 // ---- 2. state + readers ----------------------------------------------------
-
-type DevilSquareRank = {
-  name: string;
-  score: number;
-  exp: number;
-  zen: number;
-};
 
 type DevilSquareResult = {
   /** 1-based rank of the hero, 0 when unplaced. */
@@ -252,16 +246,16 @@ export function installDevilSquare(): void {
 
     resultLeft = RESULT_SECONDS;
     runInAction(() => {
-      state.result = {
-        myRank: p.PlayerRank,
-        rows: p.getResults().map(r => ({
+      state.result = rankByScore(
+        p.getResults().map(r => ({
           name: r.PlayerName,
           // Signed on the wire, read as uint32 by the generated packet (B12).
           score: r.TotalScore | 0,
           exp: r.BonusExperience,
           zen: r.BonusMoney,
         })),
-      };
+        Hero.name
+      );
     });
   });
 }
